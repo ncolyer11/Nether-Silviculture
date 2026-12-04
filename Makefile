@@ -44,6 +44,7 @@ trace-4x3: $(BIN_DIR)/export_4x3_m3_k1
 	$(BIN_DIR)/export_4x3_m3_k1 research/python/data/m3_4x3_k1_trace.json
 
 verify: research trace-4x3
+	python3 foundations/crimson_fungi_reference.py
 	$(BIN_DIR)/verify_paper01_correlation --quick
 	$(BIN_DIR)/recalc_kirkwood_all --quick
 	$(BIN_DIR)/verify_bounds_soundness --quick

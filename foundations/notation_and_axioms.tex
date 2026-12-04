@@ -1,10 +1,29 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{silviculture_base}
+\usepackage{listings}
+
+\definecolor{codebg}{HTML}{F6F8FA}
+\definecolor{codekw}{HTML}{0550AE}
+\definecolor{codecmt}{HTML}{6E7781}
+\lstset{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecmt},
+    stringstyle=\color{teal!60!black},
+    frame=single,
+    rulecolor=\color{black!15},
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=0.5em,
+    belowskip=0.6em
+}
 
 \begin{document}
 \begin{center}
 {\Large\bfseries Foundations of Nether Silviculture:\\[0.25em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.4em]
-{\normalsize Shared Reference Standard for Future Research Papers and Thesis}
+{\normalsize Candidate Reference Standard for Research Papers and Thesis}
 \end{center}\vspace{0.4em}
 
 \noindent\fcolorbox{orange!70!black}{orange!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small
@@ -24,7 +43,7 @@ p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2;\ 0\text{ otherwise or if }
 \]
 For crimson nylium, new foliage becomes a crimson fungus independently with probability $1/9$.
 
-\section{Canonical Symbol Registry}
+\section{Candidate Symbol Registry}
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
 Symbol & Working Meaning \\ \midrule
@@ -40,11 +59,26 @@ $F(\pi),\ \Finc$ & Expected crimson fungi $\frac19\sum_{x\in\Grid\setminus\Block
 \caption{Candidate notation shared across \code{papers/} and \code{thesis/} (subject to revision).}
 \end{table}
 
-\section{Solver Hierarchy}
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item \textbf{Light (uncorrelated baseline):} Stores only $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$; fast but biased ($\sim 1\text{--}3.7\%$) and can misrank layouts (see Paper~01 and Paper~02 Appendix~B).
-    \item \textbf{Pairs $+$ Kirkwood (recommended default):} Propagates $Q(x)$ and $P_e(x)$ using Fr\'echet-clipped Kirkwood triple closure ($\le 0.16\%$ error across tested $5\times 5$ and $4\times 3$ benchmarks).
-    \item \textbf{Exact $2^{|T_{\mathrm{comp}}|}$ component solver:} Exact inclusion--exclusion over connected target-overlap components.
+\section{Calculating Expected Crimson Fungi and Bone Meal}
+To evaluate a candidate dispenser firing order on an uncleared crimson nylium platform, three progressively more accurate probability models compute expected crimson fungi per harvest $F$ and expected bone meal spent $B$ (all runnable standalone from \code{crimson\_fungi\_reference.py}):
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Uncorrelated single-cell estimate (\code{crimson\_light}):} Keeps only one emptiness probability $Q(x)$ per cell and approximates the joint trigger event by the product $Q(x)\,Q(t_d)$ for $x\ne t_d$. This runs in linear grid time but overestimates multi-cycle crimson fungi by up to $\sim 3.7\%$ when dispenser windows reuse cells, and can pick suboptimal layouts (Paper~01; Paper~02 Appendix~B).
+    \item \textbf{Pairs $+$ Kirkwood estimate (\code{crimson\_kirkwood}):} Tracks cell emptiness $Q(x)$ together with pairwise cell--target emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$, closing three-way terms with the Fr\'echet-clipped Kirkwood product. Across all tested crimson layouts it stays within $0.16\%$ of exact fungi counts while avoiding exponential blow-up, making it the practical default for layout optimisation.
+    \item \textbf{Exact subset-emptiness recursion (\code{crimson\_exact}):} Evolves the full joint emptiness $Q(\{x\}\cup T')$ across every subset $T'\subseteq T$ of dispenser targets ($2^M$ states per cell globally, or $2^{|T_{\mathrm{comp}}|}$ per connected overlap component). It reproduces exact crimson fungi and bone-meal expectations down to floating-point precision, at exponential cost in overlapping dispenser count.
 \end{enumerate}
+
+\textbf{Shared platform helpers.} Every crimson fungi calculation uses the active unblocked platform cells and the $5\times 5$ bone-meal draw distribution $p_d(x)$:
+\lstinputlisting[firstline=6,lastline=15]{crimson_fungi_reference.py}
+
+\textbf{1. Minimal uncorrelated single-cell crimson model (\code{crimson\_light}):}
+\lstinputlisting[firstline=18,lastline=32]{crimson_fungi_reference.py}
+
+\newpage
+\textbf{2. Minimal Pairs $+$ Kirkwood crimson model (\code{crimson\_kirkwood}):}
+\lstinputlisting[firstline=35,lastline=66]{crimson_fungi_reference.py}
+
+\textbf{3. Minimal exact $2^M$ subset-emptiness crimson model (\code{crimson\_exact}):}
+\lstinputlisting[firstline=69,lastline=90]{crimson_fungi_reference.py}
 
 \end{document}
