@@ -9,7 +9,7 @@
 \usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.52em}
 
-% ---------- notation (matching foliage_correlation.tex) ----------
+% ---------- notation (matching dispenser_correlation_error.tex) ----------
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\eq}[1]{\eqref{#1}}
@@ -26,13 +26,13 @@
 \end{center}\vspace{0.4em}
 
 \begin{abstract}\noindent
-Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{foliage\_correlation.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{654} ($2.47\times 10^4\times$ fewer, with $26{,}489$ total full simulations including warm-start seeding---a $611\times$ overall reduction). We provide a full glossary and place the complete formal optimality proof---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
+Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{dispenser\_correlation\_error.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{654} ($2.47\times 10^4\times$ fewer, with $26{,}489$ total full simulations including warm-start seeding---a $611\times$ overall reduction). We provide a full glossary and place the complete formal optimality proof---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
 \end{abstract}
 
 % =====================================================================
 \section{Platform setup, architecture overview, and notation}\label{sec:model}
 
-\textbf{Platform rules and notation.} Following \code{foliage\_correlation.pdf}, consider an $L$-row by $W$-column platform $\mathcal{G} = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ of crimson nylium cells $x$ ($N_{\mathrm{cell}} = LW - |\mathcal{B}|$ unblocked cells excluding blocked positions $\mathcal{B}$), with no clearing pistons. Exactly $M$ dispensers $d_1,\dots,d_M$ sit on distinct unblocked target cells $T=\{t_1,\dots,t_M\}$ and fire in a fixed cyclic permutation $\pi$ for $K$ cycles ($r\in\{1,\dots,K\}$, $N=MK$ firings total). Let $A_x$ denote the event that cell $x$ remains empty (un-foliaged), $Q_N(x)$ denote $Q(x)$ after all $N$ firings, and $F_{\mathrm{lex}}(T)$ denote the yield obtained when firing $T$ in row-major lexicographic order. Every expected fungi yield reported in the main text is evaluated using the \textbf{Pairs $+$ Kirkwood} model from \code{foliage\_correlation.pdf}; Table~\ref{tab:notation} summarises all notation.
+\textbf{Platform rules and notation.} Following \code{dispenser\_correlation\_error.pdf}, consider an $L$-row by $W$-column platform $\mathcal{G} = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ of crimson nylium cells $x$ ($N_{\mathrm{cell}} = LW - |\mathcal{B}|$ unblocked cells excluding blocked positions $\mathcal{B}$), with no clearing pistons. Exactly $M$ dispensers $d_1,\dots,d_M$ sit on distinct unblocked target cells $T=\{t_1,\dots,t_M\}$ and fire in a fixed cyclic permutation $\pi$ for $K$ cycles ($r\in\{1,\dots,K\}$, $N=MK$ firings total). Let $A_x$ denote the event that cell $x$ remains empty (un-foliaged), $Q_N(x)$ denote $Q(x)$ after all $N$ firings, and $F_{\mathrm{lex}}(T)$ denote the yield obtained when firing $T$ in row-major lexicographic order. Every expected fungi yield reported in the main text is evaluated using the \textbf{Pairs $+$ Kirkwood} model from \code{dispenser\_correlation\_error.pdf}; Table~\ref{tab:notation} summarises all notation.
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
@@ -45,7 +45,7 @@ $F=\frac19\sum_{x\in\mathcal{G}\setminus\mathcal{B}} \bigl(1-Q_N(x)\bigr)$ & exp
 $\pi_{1:h},\ R=M-h$ & fixed firing prefix of length $h$ and count of remaining unfixed dispensers $\mathcal{R}$\\
 $F_{\mathrm{inc}},\ U(\pi_{1:h},R)$ & best complete score found so far (incumbent) and certified upper bound for prefix $\pi_{1:h}$\\ \bottomrule
 \end{tabular}
-\caption{Core notation matching \code{foliage\_correlation.pdf}.}\label{tab:notation}
+\caption{Core notation matching \code{dispenser\_correlation\_error.pdf}.}\label{tab:notation}
 \end{table}
 
 \textbf{Search formulation.} The optimisation can be viewed as an upside-down search tree: at the top level it selects a symmetry-unique layout $T$ of $M$ dispenser positions, and descending levels lock in the cyclic firing order $\pi_1,\dots,\pi_M$. Before expanding any partial branch $(\pi_{1:h}, R)$, the pruning evaluator propagates safe lower and upper intervals $[Q^L, Q^U]$ and $[P_e^L, P_e^U]$ under the correlated growth rules; whenever that certified upper bound falls below $F_{\mathrm{inc}}$, the entire subtree is pruned without compromising global optimality.
@@ -113,7 +113,7 @@ By contrast, if each layout receives an \emph{oracle} per-set gap $F_{\mathrm{le
     \node[below,font=\scriptsize,align=center] at (2.5,-0.25)
       {\textbf{A--F}: 6 clumped dispensers in top-left corner\\
        $F_{\min}=1.4915,\ F_{\max}=1.7327 \ll 2.2437$\\
-       1-Box IBP $U=2.0389 < 2.2437$ (pruned)};
+       1-Box IBP $U=2.0800 < 2.2437$ (pruned)};
   \end{scope}
 
   % Right: Optimal M=6 set
@@ -145,7 +145,7 @@ By contrast, if each layout receives an \emph{oracle} per-set gap $F_{\mathrm{le
 % =====================================================================
 \section{State dynamics and pair coupling}\label{sec:reform}
 
-To keep the interval-bound construction and proofs self-contained, we state the exact single-firing state rules of the \textbf{Pairs $+$ Kirkwood} model (Eqs.~(8)--(12) of \code{foliage\_correlation.pdf}). At each step we maintain cell emptiness $Q(x)$ and pair emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$ for every dispenser $e\in\{1,\dots,M\}$ ($P_e(t_e)=Q(t_e)$, $P_e(t_d)=P_d(t_e)$). Firing dispenser $d$ updates pre-firing quantities via:
+To keep the interval-bound construction and proofs self-contained, we state the exact single-firing state rules of the \textbf{Pairs $+$ Kirkwood} model (Eqs.~(8)--(12) of \code{dispenser\_correlation\_error.pdf}). At each step we maintain cell emptiness $Q(x)$ and pair emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$ for every dispenser $e\in\{1,\dots,M\}$ ($P_e(t_e)=Q(t_e)$, $P_e(t_d)=P_d(t_e)$). Firing dispenser $d$ updates pre-firing quantities via:
 \begin{align}
 Q'(x) &= Q(x) - s_d(x)\,P_d(x) \qquad \bigl(\text{note: } Q'(t_d)=(1-s_0)Q(t_d)\bigr), \label{eq:kirk_Q}\\
 P_d'(x) &= m_d(\{x,t_d\})\,P_d(x) \qquad (x\ne t_d), \label{eq:kirk_Pd}\\
@@ -183,7 +183,7 @@ At any Branch-and-Bound node $(\pi_{1:h}, R)$, reindexing dispensers in candidat
     \item \textbf{Stage 0 (Exact cycle-1 prefix):} Simulate $(1,\dots,h)$ in cycle~1 exactly (zero interval width entering the tail search).
     \item \textbf{Stage 1 (Fast 1-Box filter, $O(MK)$ loop passes / $O(M^2 K N_{\mathrm{cell}})$ work):} If $R\ge 2$, propagate one bounding box across cycles $r=1,\dots,K$ (applying exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ at cycles $r\ge 2$). From start box $B=(Q^L,Q^U,P^L,P^U)$ entering the unfixed tail $\mathcal{R}$, let $\prod_{\mathrm{all}}(x)=\prod_{d\in\mathcal{R}}(1-s_d(x))$, $P_{\mathrm{end},e}^L(x)=P_e^L(x)\prod_{d\in\mathcal{R}}m_d(\{x,t_e\})$, and $Q_{\mathrm{excl},d}^L(x)=Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ (with self-target $t_d$ scaled directly by $1-s_0$ once). Update $Q'^L$ and $Q'^U$ by taking the sharper of worst-case unordered subtraction and quotient-bounded scaling against $Q_{\mathrm{excl},d}^L$, and scale each off-target $P_e^U(x)$ by a capped monotone multiplier $\max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})$ whenever $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x),P_{\mathrm{end},e}^L(t_d))$, where $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and $\rho_{\min}=\frac{P_{\mathrm{end},d}^L(x)P_{\mathrm{end},e}^L(t_d)}{Q^U(x)Q^U(t_e)Q^U(t_d)}$. This prunes clumped layouts in microseconds.
     \item \textbf{Stage 2 (Subset-DP cycle lattice, $R\le 6$):} Within each cycle $r=1,\dots,K$, apply $\mathrm{Step}_1\dots\mathrm{Step}_h$ in exact prefix order, then step a DP table $B[S]$ over subsets $S\subseteq \mathcal{R}$ ($2^R$ states). Merging paths arriving at $S'=S\cup\{v\}$ via componentwise hull $\mathrm{Join}(B_1,B_2)$ ($\min$ of lower bounds, $\max$ of upper bounds) and carrying $B[\mathcal{R}]$ into cycle $r+1$ (Figure~\ref{fig:subset_dp_visual}) tightens single-cycle correlation bounds.
-    \item \textbf{Stage 3 (Strongest-Pair Ordering Split):} If Stage~2 remains $\ge F_{\mathrm{inc}}$ and $R\ge 2$, select the unfixed pair $(u,v)$ with largest mutual hit $s_{uv}>0$, run Subset-DP twice---forbidding $v$ before $u$ across all $K$ cycles, then $u$ before $v$---and take $\max(U_{u\prec v}, U_{v\prec u})$. At root $h=0$ ($R\ge 4$), splitting the top two pairs (up to 4 runs) removes additional cross-cycle slack.
+    \item \textbf{Stage 3 (Strongest-Pair Ordering Split):} If Stage~2 remains $\ge F_{\mathrm{inc}}$ and $R\ge 3$ (during BnB tree search; also shown for $R=2$ in Table~\ref{tab:worked_bounds}), select the unfixed pair $(u,v)$ with largest mutual hit $s_{uv}>0$, run Subset-DP twice---forbidding $v$ before $u$ across all $K$ cycles, then $u$ before $v$---and take $\max(U_{u\prec v}, U_{v\prec u})$. At root $h=0$ ($R\ge 4$), splitting the top two pairs (up to 4 runs) removes additional cross-cycle slack.
 \end{enumerate}
 
 \begin{figure}[H]\centering
@@ -505,7 +505,7 @@ Warm-start seed (lex + 2-opt) & Fast pre-pass evaluating one lexicographic order
 Incumbent ($F_{\mathrm{inc}}$) & Best complete fungi score found so far during the search; used as the cutoff bar to prune weaker branches.\\
 Branch-and-Bound (BnB) & Search tree that builds firing orders one slot at a time and stops expanding any partial branch whose guaranteed ceiling sits below $F_{\mathrm{inc}}$.\\
 Prefix ($\pi_{1:h}$) vs.\ Suffix ($\mathcal{R}$) & The $h$ dispensers already locked in firing order vs.\ the $R=M-h$ unfixed dispensers remaining to be ordered.\\
-Pairs $+$ Kirkwood & Correlated foliage model from \code{foliage\_correlation.pdf} used for all yield calculations in this paper; tracks cell--dispenser pairs $P_e(x)$ plus clipped triple closure.\\
+Pairs $+$ Kirkwood & Correlated foliage model from \code{dispenser\_correlation\_error.pdf} used for all yield calculations in this paper; tracks cell--dispenser pairs $P_e(x)$ plus clipped triple closure.\\
 Interval Box ($B$) & Conservative lower/upper bounds $[Q^L,Q^U]$ and $[P_e^L,P_e^U]$ guaranteed to bracket the true state under every valid completion.\\
 Box-Step operator ($\mathrm{Step}_d$) & Guaranteed interval update mapping a pre-firing box $B$ to post-firing box $B'$ via exact monotonicity and piecewise-linear extrema.\\
 Join / Componentwise Hull & Merging two boxes arriving at the same Subset-DP bitmask by taking $\min$ of lower bounds and $\max$ of upper bounds.\\
@@ -652,7 +652,7 @@ If we relax the pruning cutoff to $U(\pi_{1:h},R) < F_{\mathrm{inc}}-\varepsilon
 % =====================================================================
 \section{Implementation note: why the legacy Stemlight Light solver can pick wrong layouts}\label{app:light_note}
 
-Earlier versions of Stemlight used a fast closed-form evaluator (\code{fast\_calc\_fung\_dist}, referred to as \emph{Light} in \code{foliage\_correlation.pdf}) that tracks only single-cell marginals $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$. As analysed in \code{foliage\_correlation.pdf}, neglecting dispenser--dispenser correlations overestimates multi-cycle yields by up to $\sim 3.7\%$ when dispenser windows overlap.
+Earlier versions of Stemlight used a fast closed-form evaluator (\code{fast\_calc\_fung\_dist}, referred to as \emph{Light} in \code{dispenser\_correlation\_error.pdf}) that tracks only single-cell marginals $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$. As analysed in \code{dispenser\_correlation\_error.pdf}, neglecting dispenser--dispenser correlations overestimates multi-cycle yields by up to $\sim 3.7\%$ when dispenser windows overlap.
 
 When searching for optimal layouts, using the legacy Stemlight Light solver sometimes lands on the same optimal dispenser set as the correlated models (for instance, exhaustive checks at $K=4$ agree on $4\times 4, M=4$ and $5\times 5, M=4,5$, merely overestimating yield by $1.7\text{--}2.3\%$). However, agreement is not guaranteed: on $4\times 3$, $M=3$, $K=4$ ($60$ canonical sets), the legacy Light solver selects a suboptimal layout:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]

@@ -22,7 +22,7 @@ Branches:
 ## 2. Feasibility, in brief
 
 - Generation and heatmaps are close to deterministic maths over source code you can read: very doable. The foliage
-  correlation note (`docs/foliage_correlation/`) is a small pilot of exactly this.
+  correlation note (`papers/01_dispenser_correlation_error/`) is a small pilot of exactly this.
 - Vines region manipulation: probably similar, since it is also an enumerable rule set.
 - Rates and core speed depend on game timing, update order and often RNG state, so results will be "within this model of
   the game", and the model has to be checked against the real game.
@@ -51,7 +51,7 @@ Branches:
 
 ## 5. Where things stand
 
-- Foliage correlation note: done, in `docs/foliage_correlation/` (PDF, LaTeX, figures, a runnable code excerpt).
+- Dispenser correlation error paper: done, in `papers/01_dispenser_correlation_error/` (PDF, LaTeX, figures, a runnable code excerpt).
   Covers crimson only. Warped, clearing pistons and blocked blocks are not covered. The cheap pairs-plus-Kirkwood
   scheme is not implemented in Stemlight and not timed.
 - Thesis: 11 sections, mostly narrative (`thesis/the_paper.tex`), no formal layer yet.
@@ -114,5 +114,5 @@ Clash to avoid: a set of dispensers is easiest as `\mathcal{D}`, so keep plain `
 
 ## 8. Pointers
 
-- Foliage correlation note: `docs/foliage_correlation/foliage_correlation.pdf`
+- Dispenser correlation error paper: `papers/01_dispenser_correlation_error/dispenser_correlation_error.pdf`
 - Thesis draft: `thesis/the_paper.tex`, `thesis/the_paper.pdf`

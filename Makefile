@@ -1,8 +1,22 @@
 SHELL := /bin/bash
 PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
+CXX := g++
+CXXFLAGS := -O3 -std=c++17 -pthread
 TEXSHARED := $(CURDIR)/shared/tex//:
 
-.PHONY: all foundations paper01 paper02 thesis clean
+CPP_DIR := research/cpp
+BIN_DIR := $(CPP_DIR)/bin
+CPP_SRCS := \
+	$(CPP_DIR)/verify_paper01_correlation.cpp \
+	$(CPP_DIR)/recalc_kirkwood_all.cpp \
+	$(CPP_DIR)/verify_bounds_soundness.cpp \
+	$(CPP_DIR)/bench_m6_complete.cpp \
+	$(CPP_DIR)/verify_remaining_paper.cpp \
+	$(CPP_DIR)/check_optima_agreement.cpp \
+	$(CPP_DIR)/export_4x3_m3_k1.cpp
+CPP_BINS := $(patsubst $(CPP_DIR)/%.cpp,$(BIN_DIR)/%,$(CPP_SRCS))
+
+.PHONY: all foundations paper01 paper02 thesis research verify trace-4x3 clean
 
 all: foundations paper01 paper02 thesis
 
@@ -10,7 +24,7 @@ foundations:
 	cd foundations && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null
 
 paper01:
-	cd papers/01_foliage_correlation && $(PDFLATEX) foliage_correlation.tex >/dev/null && $(PDFLATEX) foliage_correlation.tex >/dev/null
+	cd papers/01_dispenser_correlation_error && $(PDFLATEX) dispenser_correlation_error.tex >/dev/null && $(PDFLATEX) dispenser_correlation_error.tex >/dev/null
 
 paper02:
 	cd papers/02_firing_order_pruning && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null
@@ -18,5 +32,23 @@ paper02:
 thesis:
 	cd thesis && $(PDFLATEX) the_paper.tex >/dev/null && $(PDFLATEX) the_paper.tex >/dev/null
 
+$(BIN_DIR):
+	mkdir -p $(BIN_DIR)
+
+$(BIN_DIR)/%: $(CPP_DIR)/%.cpp $(CPP_DIR)/kirkwood_ibp.hpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+research: $(CPP_BINS)
+
+trace-4x3: $(BIN_DIR)/export_4x3_m3_k1
+	$(BIN_DIR)/export_4x3_m3_k1 research/python/data/m3_4x3_k1_trace.json
+
+verify: research trace-4x3
+	$(BIN_DIR)/verify_paper01_correlation --quick
+	$(BIN_DIR)/recalc_kirkwood_all --quick
+	$(BIN_DIR)/verify_bounds_soundness --quick
+	$(BIN_DIR)/verify_remaining_paper
+
 clean:
 	find . -type f \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.toc' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.synctex.gz' \) -delete
+	rm -rf $(BIN_DIR)

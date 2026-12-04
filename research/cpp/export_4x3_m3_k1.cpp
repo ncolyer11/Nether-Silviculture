@@ -176,7 +176,7 @@ struct Node {
     bool is_global_opt = false;
 };
 
-int main() {
+int main(int argc, char** argv) {
     init_tables();
     array<int, 12> smap[4];
     for (int r = 0; r < L; ++r) for (int c = 0; c < W; ++c) {
@@ -313,7 +313,8 @@ int main() {
          << " d1_open=" << d1_open << " d1_pruned=" << d1_pr
          << " leaves=" << leaves << " opt_cnt=" << opt_cnt << " best=" << best << "\n";
 
-    ofstream out("../python/data/m3_4x3_k1_trace.json");
+    const char* out_path = (argc > 1) ? argv[1] : "../python/data/m3_4x3_k1_trace.json";
+    ofstream out(out_path);
     out << fixed << setprecision(6) << "{\n  \"grid\":\"4x3 Crimson\", \"M\":3, \"K\":1, \"sets\":60, \"final_best\":" << best << ",\n  \"nodes\":[\n";
     for (size_t i = 0; i < nodes.size(); ++i) {
         auto& n = nodes[i];
