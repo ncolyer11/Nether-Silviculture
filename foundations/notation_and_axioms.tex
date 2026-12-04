@@ -5,10 +5,14 @@
 \begin{center}
 {\Large\bfseries Foundations of Nether Silviculture:\\[0.25em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.4em]
 {\normalsize Shared Reference Standard for Future Research Papers and Thesis}
-\end{center}\vspace{0.5em}
+\end{center}\vspace{0.4em}
+
+\noindent\fcolorbox{orange!70!black}{orange!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small
+\textbf{Draft Disclaimer:} This is an illustrative example document only. None of the notation, axioms, or conventions listed here are finalised yet and remain subject to change as the \emph{Nether Silviculture} research series develops.
+\end{minipage}}\par\vspace{0.5em}
 
 \begin{abstract}\noindent
-This foundation document freezes the core symbols, probability spaces, and bone-meal mechanics used across the \emph{Nether Silviculture} research series so that independent papers (dispenser correlation error, firing-order pruning, huge-fungi heatmaps, vine manipulation, and farm rate bounds) remain mutually consistent.
+This working foundation example outlines candidate symbols, probability spaces, and bone-meal mechanics for the \emph{Nether Silviculture} research series so that independent papers (dispenser correlation error, firing-order pruning, huge-fungi heatmaps, vine manipulation, and farm rate bounds) can eventually converge on a shared standard.
 \end{abstract}
 
 \section{Platform Geometry and Game Rules (Java Edition)}
@@ -23,7 +27,7 @@ For crimson nylium, new foliage becomes a crimson fungus independently with prob
 \section{Canonical Symbol Registry}
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
-Symbol & Frozen Meaning \\ \midrule
+Symbol & Working Meaning \\ \midrule
 $\Grid,\ \Blocked,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked$, unblocked count $LW-|\Blocked|$\\
 $M,\ K,\ N$ & Dispenser count, cycle count, and total firings ($N=MK$) \\
 $T,\ \pi,\ \Tcan$ & Unordered layout $\{t_1,\dots,t_M\}$, cyclic firing permutation, canonical symmetry representatives ($D_4/D_2$) \\
@@ -33,7 +37,7 @@ $A_x,\ Q(x),\ P_e(x)$ & Empty-cell event, cell emptiness $\Prob(A_x)$, and pair 
 $F(\pi),\ \Finc$ & Expected crimson fungi $\frac19\sum_{x\in\Grid\setminus\Blocked}(1-Q_N(x))$ and current Branch-and-Bound incumbent \\
 \bottomrule
 \end{tabular}
-\caption{Frozen notation shared across \code{papers/} and \code{thesis/}.}
+\caption{Candidate notation shared across \code{papers/} and \code{thesis/} (subject to revision).}
 \end{table}
 
 \section{Solver Hierarchy}
