@@ -1,0 +1,22 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{silviculture_base}[2026/12/05 Base typography and packages for Nether Silviculture]
+
+\RequirePackage[margin=2.25cm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,microtype}
+\RequirePackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float,array,enumitem}
+\RequirePackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\RequirePackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+
+\theoremstyle{plain}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+
+\input{notation_macros.tex}

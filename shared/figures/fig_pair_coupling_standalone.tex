@@ -1,0 +1,50 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\eq}[1]{\eqref{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,minimum height=0.85cm,align=center,font=\scriptsize},
+  >=Stealth
+]
+  % Grid mini-patch showing x, td, te
+  \draw[fill=gray!8,draw=gray!50] (-0.2,-0.2) rectangle (3.4,3.4);
+  \fill[blue!10] (0,0) rectangle (2.5,2.5);
+  \draw[blue!55!black,dashed,thick] (0,0) rectangle (2.5,2.5);
+  \fill[orange!12] (1.0,1.0) rectangle (3.2,3.2);
+  \draw[orange!70!black,dashed,thick] (1.0,1.0) rectangle (3.2,3.2);
+
+  \fill[blue!35] (0.9,0.9) rectangle (1.5,1.5);
+  \node[font=\scriptsize\bfseries] at (1.2,1.2) {$t_d$};
+  \fill[orange!45] (2.1,2.2) rectangle (2.7,2.8);
+  \node[font=\scriptsize\bfseries] at (2.4,2.5) {$t_e$};
+  \fill[teal!40] (1.8,1.2) rectangle (2.4,1.8);
+  \node[font=\scriptsize\bfseries] at (2.1,1.5) {$x$};
+
+  \draw[<->,red!70!black,thick] (1.5,1.2) -- (1.8,1.5);
+  \draw[<->,purple!70!black,thick] (1.5,1.35) -- (2.1,2.2);
+  \node[below,font=\scriptsize,align=center] at (1.6,-0.35) {Shared $5\times 5$ windows:\\$d$ hits both $x$ and $t_e$ in one firing};
+
+  % Equations boxes on the right
+  \node[box,fill=blue!7,draw=blue!55!black,text width=7.9cm] (qbox) at (8.7,2.85)
+    {\textbf{Cell marginal (Eq.~8):}\quad $Q'(x) = Q(x) - s_d(x)\,P_d(x)$\\[-1pt]
+     {\tiny Tracks exact $d$-target coupling via joint emptiness $P_d(x)$ (Light puts $Q(x)Q(t_d)$)}};
+
+  \node[box,fill=teal!8,draw=teal!60!black,text width=7.9cm] (pdbox) at (8.7,1.6)
+    {\textbf{Self \& target pairs (Eqs.~9--10):}\quad $P_d'(x)=m_d(\{x,t_d\})P_d(x),\ P_e'(t_d)=m_d(\{t_d,t_e\})P_e(t_d)$\\[-1pt]
+     {\tiny Exact geometric contraction (even when $x$ lies outside $d$'s window!)}};
+
+  \node[box,fill=orange!8,draw=orange!75!black,text width=7.9cm] (pebox) at (8.7,0.35)
+    {\textbf{Other pairs (Eqs.~11--12):}\quad $P_e'(x) = P_e(x) - (1-m_d(\{x,t_e\}))\,\kappa(x,t_e,t_d)$\\[-1pt]
+     {\tiny Triple $Q(\{x,t_e,t_d\})$ approximated via Fr\'echet-clipped Kirkwood ratio}};
+
+  \draw[->,thick,blue!60!black] (3.4,2.85) -- (qbox.west);
+  \draw[->,thick,teal!60!black] (3.4,1.6) -- (pdbox.west);
+  \draw[->,thick,orange!70!black] (3.4,0.35) -- (pebox.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float,array,enumitem}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.52em}
+
+% ---------- notation (matching foliage_correlation.tex) ----------
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\eq}[1]{\eqref{#1}}
+\theoremstyle{plain}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Guaranteed Optimal Dispenser Placement\\[0.2em]and Firing-Order Pruning for Nether Fungi on Nylium Platforms}\\[0.4em]
+{\normalsize Architecture evolution, per-layout bounds, benchmarks, and optimality proof}
+\end{center}\vspace{0.4em}
+
+\begin{abstract}\noindent
+Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{foliage\_correlation.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{654} ($2.47\times 10^4\times$ fewer, with $26{,}489$ total full simulations including warm-start seeding---a $611\times$ overall reduction). We provide a full glossary and place the complete formal optimality proof---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
+\end{abstract}
+
+% =====================================================================
+\section{Platform setup, architecture overview, and notation}\label{sec:model}
+
+\textbf{Platform rules and notation.} Following \code{foliage\_correlation.pdf}, consider an $L$-row by $W$-column platform $\mathcal{G} = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ of crimson nylium cells $x$ ($N_{\mathrm{cell}} = LW - |\mathcal{B}|$ unblocked cells excluding blocked positions $\mathcal{B}$), with no clearing pistons. Exactly $M$ dispensers $d_1,\dots,d_M$ sit on distinct unblocked target cells $T=\{t_1,\dots,t_M\}$ and fire in a fixed cyclic permutation $\pi$ for $K$ cycles ($r\in\{1,\dots,K\}$, $N=MK$ firings total). Let $A_x$ denote the event that cell $x$ remains empty (un-foliaged), $Q_N(x)$ denote $Q(x)$ after all $N$ firings, and $F_{\mathrm{lex}}(T)$ denote the yield obtained when firing $T$ in row-major lexicographic order. Every expected fungi yield reported in the main text is evaluated using the \textbf{Pairs $+$ Kirkwood} model from \code{foliage\_correlation.pdf}; Table~\ref{tab:notation} summarises all notation.
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
+$p_d(x)$ & single-draw hit chance from $d$ onto $x$: $k/81$ with $k=(3-|i|)(3-|j|)$ for offset $(i,j)=x-t_d$ inside its $5\times 5$ window ($|i|,|j|\le 2$; $0$ outside or on $\mathcal{B}$)\\
+$s_d(x)=1-(1-p_d(x))^9$ & per-firing probability that $d$ hits cell $x$ at least once ($s_0 := s_d(t_d) = 1-(8/9)^9\approx 0.65356$)\\
+$s_{ji} := s_{d_j}(t_i)$ & mutual hit probability between targets $t_j$ and $t_i$ ($s_{ji}=s_{ij}\in[0,s_0]$)\\
+$m_d(S)=\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ & probability that all 9 draws of one firing of $d$ miss every cell in set $S$\\
+$Q(x),\ P_e(x)$ & cell emptiness $\Prob(A_x)$ and pair emptiness $\Prob(A_x\cap A_{t_e})$ for dispenser $e$ (with $P_e(t_e)=Q(t_e)$)\\
+$F=\frac19\sum_{x\in\mathcal{G}\setminus\mathcal{B}} \bigl(1-Q_N(x)\bigr)$ & expected crimson fungi per harvest after $N=MK$ firings\\
+$\pi_{1:h},\ R=M-h$ & fixed firing prefix of length $h$ and count of remaining unfixed dispensers $\mathcal{R}$\\
+$F_{\mathrm{inc}},\ U(\pi_{1:h},R)$ & best complete score found so far (incumbent) and certified upper bound for prefix $\pi_{1:h}$\\ \bottomrule
+\end{tabular}
+\caption{Core notation matching \code{foliage\_correlation.pdf}.}\label{tab:notation}
+\end{table}
+
+\textbf{Search formulation.} The optimisation can be viewed as an upside-down search tree: at the top level it selects a symmetry-unique layout $T$ of $M$ dispenser positions, and descending levels lock in the cyclic firing order $\pi_1,\dots,\pi_M$. Before expanding any partial branch $(\pi_{1:h}, R)$, the pruning evaluator propagates safe lower and upper intervals $[Q^L, Q^U]$ and $[P_e^L, P_e^U]$ under the correlated growth rules; whenever that certified upper bound falls below $F_{\mathrm{inc}}$, the entire subtree is pruned without compromising global optimality.
+
+To motivate each layer of the architecture, consider constructing the exact pruning pipeline incrementally from a baseline global-threshold heuristic:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Step 1 --- Grid symmetry deduplication ($D_4$ / $D_2$):} Rotating or flipping a square $5\times 5$ grid ($8$ symmetries, $D_4$) or rectangular $4\times 3$ grid ($4$ symmetries, $D_2$) preserves expected fungi, so only one canonical representative per symmetry orbit is searched.
+    \item \textbf{Step 2 --- Global worst-case gap ($\Delta_{\mathrm{global}}$):} Evaluate one lexicographic firing order $F_{\mathrm{lex}}(T)$ per canonical layout $T$, add the worst permutation spread $\Delta_{\mathrm{global}}$ observed anywhere on the grid, and discard $T$ if $F_{\mathrm{lex}}(T)+\Delta_{\mathrm{global}} < F_{\mathrm{inc}}$. Although simple, overlapping clumps drive $\Delta_{\mathrm{global}}$ above $10\%$, letting $45.39\%$ of $M=6$ layouts survive.
+    \item \textbf{Step 3 --- Per-layout interval bounds (1-Box IBP):} Rather than applying a global worst-case bonus, propagate guaranteed intervals $[Q^L(x), Q^U(x)]$ and $[P_e^L(x), P_e^U(x)]$ through the pair-correlated step rules for \emph{that specific} layout $T$ and prefix $\pi_{1:h}$. Clumped layouts receive low ceilings immediately and prune.
+    \item \textbf{Step 4 --- Subset-DP cycle lattice (Subset-Box-IBP):} Evaluating unfixed dispensers in a single unordered bag still overestimates emptiness. Stepping across the $2^R$ bitmask lattice of subsets of the unfixed dispensers $\mathcal{R}$ within each cycle---joining intervals only at shared subsets---tightens bounds substantially while preserving exactness.
+    \item \textbf{Step 5 --- Strongest-pair ordering split (Pair-Split):} Merging all $R!$ orders into one cycle-end box forgets that if dispenser $u$ precedes $v$, it does so across \emph{every} cycle $1,\dots,K$. Branching on the strongest overlapping pair $(u,v)$ as $(u\prec v)$ vs.\ $(v\prec u)$ eliminates cross-cycle box inflation at the root.
+\end{enumerate}
+
+% =====================================================================
+\section{Why a single global gap threshold fails at larger \texorpdfstring{$M$}{M}}\label{sec:gap}
+
+For any unordered target set $T=\{t_1,\dots,t_M\}$, write
+\[
+F_{\max}(T)=\max_{\pi\in\mathrm{Perm}(T)} F(\pi),\qquad
+F_{\min}(T)=\min_{\pi\in\mathrm{Perm}(T)} F(\pi),\qquad
+\Delta(T)=F_{\max}(T)-F_{\min}(T),
+\]
+and define the global worst ordering gap $\Delta_{\mathrm{global}}=\max_T \Delta(T)$. Table~\ref{tab:global_gap} reports exhaustive brute-force measurements across all $D_4$-canonical sets on a $5\times 5$ crimson platform ($K=5$ cycles).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ & Canonical sets & Best $F^*$ & $\Delta_{\mathrm{global}}$ & $\Delta_{\mathrm{global}}/F^*$ & Passing $F_{\mathrm{lex}}+\Delta_{\mathrm{global}}\ge F^*$ \\
+\midrule
+2 & 49 & 1.490275 & 0.114214 & 7.66\% & 3 / 49 (6.12\%) \\
+3 & 319 & 1.818457 & 0.161874 & 8.90\% & 22 / 319 (6.90\%) \\
+4 & 1,666 & 2.032972 & 0.203216 & 10.00\% & 194 / 1,666 (11.64\%) \\
+5 & 6,814 & 2.145969 & 0.225889 & 10.53\% & 1,960 / 6,814 (28.76\%) \\
+6 & 22,475 & 2.243726 & 0.241150 & 10.75\% & 10,202 / 22,475 (45.39\%) \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive ordering gaps on $5\times 5$ crimson, $K=5$ cycles, uncleared.}
+\label{tab:global_gap}
+\end{table}
+
+Why does $\Delta_{\mathrm{global}}$ degrade from filtering out $93.9\%$ of sets at $M=2$ to failing on nearly half ($45.39\%$) at $M=6$? Figure~\ref{fig:layouts} shows the mechanism on the two extreme $M=6$ layouts:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Tight clumps create $\Delta_{\mathrm{global}}$ yet score poorly.} In Figure~\ref{fig:layouts}(a), the six red boxes \textbf{A--F} represent dispensers packed into one corner at $\{(0,0),(0,1),(0,2),(1,0),(2,0),(2,2)\}$. Because every dispenser steals fresh bone-meal draws from its neighbours, firing order swings the yield by $\Delta=0.241150$ ($10.75\%$)---but even its best order only reaches $1.7327$, far below $F^*=2.2437$.
+    \item \textbf{Near-optimal spread layouts saturate the $10.75\%$ band.} In Figure~\ref{fig:layouts}(b), the numbered cells \textbf{1--6} show the optimal layout fired in exact order $1:(0,0)\to 2:(3,3)\to 3:(3,0)\to 4:(4,2)\to 5:(0,3)\to 6:(2,4)$. Its true ordering swing is only $\Delta=0.039091$ ($1.74\%$), yet at $M=6$ on $5\times 5$, $8{,}960/22{,}475$ ($39.9\%$) canonical sets already have $F_{\mathrm{lex}} \ge 0.9\,F^*$, so adding $10.75\%$ fails to eliminate $10{,}202$ layouts.
+\end{itemize}
+By contrast, if each layout receives an \emph{oracle} per-set gap $F_{\mathrm{lex}}(T)+\Delta(T)\ge F^*$, only $1/1{,}666$ ($M=4$), $29/6{,}814$ ($M=5$), and $226/22{,}475$ ($1.01\%$, $M=6$) sets survive---confirming that the gap bound must be \textbf{per-layout and per-prefix}, not global.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.53]
+  % Left: Clumped worst-gap M=6 set
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (2.5,5.15) {(a) Worst-gap clump ($\Delta=0.2412$)};
+    \foreach \r in {0,...,4} {
+      \foreach \c in {0,...,4} {
+        \fill[gray!10] (\c,4-\r) rectangle (\c+1,5-\r);
+      }
+    }
+    \foreach \r/\c/\lab in {0/0/A, 0/1/B, 0/2/C, 1/0/D, 2/0/E, 2/2/F} {
+      \fill[red!22] (\c,4-\r) rectangle (\c+1,5-\r);
+      \draw[red!75!black,thick] (\c,4-\r) rectangle (\c+1,5-\r);
+      \node[font=\scriptsize\bfseries,red!65!black] at (\c+0.5,4.5-\r) {\lab};
+    }
+    \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
+    \draw[black,thick] (0,0) rectangle (5,5);
+    \node[below,font=\scriptsize,align=center] at (2.5,-0.25)
+      {\textbf{A--F}: 6 clumped dispensers in top-left corner\\
+       $F_{\min}=1.4915,\ F_{\max}=1.7327 \ll 2.2437$\\
+       1-Box IBP $U=2.0389 < 2.2437$ (pruned)};
+  \end{scope}
+
+  % Right: Optimal M=6 set
+  \begin{scope}[xshift=13.6cm]
+    \node[above,font=\small\bfseries] at (2.5,5.15) {(b) Global optimum ($\Delta=0.0391$)};
+    \foreach \r in {0,...,4} {
+      \foreach \c in {0,...,4} {
+        \fill[gray!10] (\c,4-\r) rectangle (\c+1,5-\r);
+      }
+    }
+    \draw[blue!65,dashed,very thick] (0.5,1.5) -- (2.5,0.5) -- (3.5,1.5) -- (4.5,2.5) -- (3.5,4.5);
+    \foreach \r/\c/\lab in {0/0/1, 3/3/2, 3/0/3, 4/2/4, 0/3/5, 2/4/6} {
+      \fill[teal!20] (\c,4-\r) rectangle (\c+1,5-\r);
+      \draw[teal!70!black,thick] (\c,4-\r) rectangle (\c+1,5-\r);
+      \node[font=\scriptsize\bfseries,teal!60!black] at (\c+0.5,4.5-\r) {\lab};
+    }
+    \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
+    \draw[black,thick] (0,0) rectangle (5,5);
+    \node[below,font=\scriptsize,align=center] at (2.5,-0.25)
+      {\textbf{1--6}: dispensers numbered in optimal firing order\\
+       $F_{\min}=2.2046,\ F^*=2.2437$ ($1.74\%$ spread)\\
+       Dashed line: interfering 5-dispenser chain $3\text{--}4\text{--}2\text{--}6\text{--}5$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why $\Delta_{\mathrm{global}}$ breaks at $M=6$ on $5\times 5$ ($K=5$). \textbf{A--F} in (a) mark the 6 clumped dispenser targets producing the worst $10.75\%$ swing, whose score sits far below $2.2437$. \textbf{1--6} in (b) show the optimal layout in firing order ($1$ is isolated; $3\text{--}4\text{--}2\text{--}6\text{--}5$ form the only interfering chain).}
+\label{fig:layouts}
+\end{figure}
+
+% =====================================================================
+\section{State dynamics and pair coupling}\label{sec:reform}
+
+To keep the interval-bound construction and proofs self-contained, we state the exact single-firing state rules of the \textbf{Pairs $+$ Kirkwood} model (Eqs.~(8)--(12) of \code{foliage\_correlation.pdf}). At each step we maintain cell emptiness $Q(x)$ and pair emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$ for every dispenser $e\in\{1,\dots,M\}$ ($P_e(t_e)=Q(t_e)$, $P_e(t_d)=P_d(t_e)$). Firing dispenser $d$ updates pre-firing quantities via:
+\begin{align}
+Q'(x) &= Q(x) - s_d(x)\,P_d(x) \qquad \bigl(\text{note: } Q'(t_d)=(1-s_0)Q(t_d)\bigr), \label{eq:kirk_Q}\\
+P_d'(x) &= m_d(\{x,t_d\})\,P_d(x) \qquad (x\ne t_d), \label{eq:kirk_Pd}\\
+P_e'(t_d) &= m_d(\{t_d,t_e\})\,P_e(t_d) \qquad (e\ne d), \label{eq:kirk_Petd}\\
+P_e'(x) &= P_e(x) - \bigl(1-m_d(\{x,t_e\})\bigr)\,\kappa(x,t_e,t_d) \qquad (x\notin\{t_d,t_e\},\ e\ne d), \label{eq:kirk_Pe}
+\end{align}
+where $\kappa(x,t_e,t_d)$ is the Kirkwood superposition ratio clipped via $\mathrm{clip}(z,\mathrm{lo},\mathrm{hi}) := \max\bigl(\mathrm{lo},\min(\mathrm{hi}, z)\bigr)$:
+\begin{equation}\label{eq:kappa}
+\begin{aligned}
+\kappa &= \mathrm{clip}\!\left(\frac{P_e(x)\,P_d(x)\,P_e(t_d)}{Q(x)\,Q(t_e)\,Q(t_d)},\;\;
+\mathrm{lo},\;\; \mathrm{hi}\right),\qquad \mathrm{hi} = \min\bigl(P_e(x),\; P_d(x),\; P_e(t_d)\bigr),\\
+\mathrm{lo} &= \max\bigl(0,\; P_e(x)+P_d(x)-Q(x),\; P_e(x)+P_e(t_d)-Q(t_e),\; P_d(x)+P_e(t_d)-Q(t_d)\bigr).
+\end{aligned}
+\end{equation}
+Because \eq{eq:kirk_Q}--\eq{eq:kirk_Pe} couple $Q$ and every pair array $P_e$ across steps, a firing permutation cannot be factored into independent per-step multipliers---Branch-and-Bound must propagate \emph{intervals on the full $(Q, P_e)$ state directly}.
+
+% =====================================================================
+\section{Guaranteed per-prefix upper bound}\label{sec:bound}
+
+At any Branch-and-Bound node $(\pi_{1:h}, R)$, reindexing dispensers in candidate firing order so the first $h\in\{0,\dots,M-1\}$ slots are fixed to prefix $(1,\dots,h)$, the remaining $R=M-h$ dispensers $\mathcal{R}=\{h+1,\dots,M\}$ can fire in any permutation across all $K$ cycles. An \emph{interval box} $B = ([Q^L, Q^U], [P^L, P^U])$ encloses a set of reachable states if $Q^L(x) \le Q(x) \le Q^U(x)$ and $P_e^L(x) \le P_e(x) \le P_e^U(x)$ hold componentwise; the resulting ceiling on expected fungi is $U(B) := \frac19\sum_{x\in\mathcal{G}\setminus\mathcal{B}} \bigl(1 - Q_N^L(x)\bigr)$.
+
+\textbf{Exact Box-Step Operator ($\mathrm{Step}_d(B)$).} Given a valid interval box $B$ right before dispenser $d$ fires, we propagate a guaranteed enclosure $B'=\mathrm{Step}_d(B)$ in three exact steps:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item For target $x=t_d$, $Q'^L(t_d)=(1-s_0)Q^L(t_d)$ and $Q'^U(t_d)=(1-s_0)Q^U(t_d)$. For $x\ne t_d$ inside $d$'s window, using $c_d(x) := P_d(x)/Q(x) \le 1$, set $\overline{c}_d(x)=\min(1,\,P_d^U(x)/Q^L(x))$ if $Q^L(x)>0$ (else $1$) and $\underline{c}_d(x)=\min(1,\,P_d^L(x)/Q^U(x))$ if $Q^U(x)>0$ (else $0$), giving
+    \begin{align}
+    Q'^L(x) &= \max\!\Bigl((1-s_d(x))Q^L(x),\;\; Q^L(x)-s_d(x)P_d^U(x),\;\; Q^L(x)\bigl(1-s_d(x)\overline{c}_d(x)\bigr)\Bigr), \label{eq:box_qlb}\\
+    Q'^U(x) &= \max\!\Bigl(Q'^L(x),\;\; \min\bigl(Q^U(x)-s_d(x)P_d^L(x),\;\; Q^U(x)(1-s_d(x)\underline{c}_d(x))\bigr)\Bigr). \label{eq:box_qub}
+    \end{align}
+    \item Self-pairs \eq{eq:kirk_Pd} and target-pairs \eq{eq:kirk_Petd} scale by exact constants $m_d(\{x,t_d\})$ and $m_d(\{t_d,t_e\})$.
+    \item For neighbour pairs $P_e'(x)$ in \eq{eq:kirk_Pe} ($x\notin\{t_d,t_e\}$), define $g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := q_{xe} - \alpha\,\kappa$ with $(q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := \bigl(P_e(x),\, P_d(x),\, P_e(t_d),\, Q(x),\, Q(t_e),\, Q(t_d)\bigr)$ and $\alpha = 1-m_d(\{x,t_e\})$. Because $\kappa$ increases in $(q_{xd}, q_{ed})$ and decreases in $(q_x, q_{te}, q_{td})$, the maximum occurs at $(q_{xd}^L, q_{ed}^L, \allowbreak q_x^U, q_{te}^U, q_{td}^U)$ and the minimum at $(q_{xd}^U, q_{ed}^U, \allowbreak q_x^L, q_{te}^L, q_{td}^L)$. Holding those five coordinates fixed, $g$ is \textbf{piecewise linear in $q_{xe}$}, so its exact min/max over $[P_e^L(x), P_e^U(x)]$ occur at the endpoints or the $\le 4$ clipping breakpoints (Appendix~\ref{app:proof}, Proposition~\ref{lem:pe_bounds}), followed by clamping $P_e'^U(x)\le \min(Q'^U(x), Q'^U(t_e))$.
+\end{enumerate}
+
+\textbf{Multi-stage Pruning Pipeline (Figure~\ref{fig:pipeline_flow}).} Because tighter bounds require more computation, the node evaluator applies four cascading stages and returns immediately once any stage falls below $F_{\mathrm{inc}}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Stage 0 (Exact cycle-1 prefix):} Simulate $(1,\dots,h)$ in cycle~1 exactly (zero interval width entering the tail search).
+    \item \textbf{Stage 1 (Fast 1-Box filter, $O(MK)$ loop passes / $O(M^2 K N_{\mathrm{cell}})$ work):} If $R\ge 2$, propagate one bounding box across cycles $r=1,\dots,K$ (applying exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ at cycles $r\ge 2$). From start box $B=(Q^L,Q^U,P^L,P^U)$ entering the unfixed tail $\mathcal{R}$, let $\prod_{\mathrm{all}}(x)=\prod_{d\in\mathcal{R}}(1-s_d(x))$, $P_{\mathrm{end},e}^L(x)=P_e^L(x)\prod_{d\in\mathcal{R}}m_d(\{x,t_e\})$, and $Q_{\mathrm{excl},d}^L(x)=Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ (with self-target $t_d$ scaled directly by $1-s_0$ once). Update $Q'^L$ and $Q'^U$ by taking the sharper of worst-case unordered subtraction and quotient-bounded scaling against $Q_{\mathrm{excl},d}^L$, and scale each off-target $P_e^U(x)$ by a capped monotone multiplier $\max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})$ whenever $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x),P_{\mathrm{end},e}^L(t_d))$, where $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and $\rho_{\min}=\frac{P_{\mathrm{end},d}^L(x)P_{\mathrm{end},e}^L(t_d)}{Q^U(x)Q^U(t_e)Q^U(t_d)}$. This prunes clumped layouts in microseconds.
+    \item \textbf{Stage 2 (Subset-DP cycle lattice, $R\le 6$):} Within each cycle $r=1,\dots,K$, apply $\mathrm{Step}_1\dots\mathrm{Step}_h$ in exact prefix order, then step a DP table $B[S]$ over subsets $S\subseteq \mathcal{R}$ ($2^R$ states). Merging paths arriving at $S'=S\cup\{v\}$ via componentwise hull $\mathrm{Join}(B_1,B_2)$ ($\min$ of lower bounds, $\max$ of upper bounds) and carrying $B[\mathcal{R}]$ into cycle $r+1$ (Figure~\ref{fig:subset_dp_visual}) tightens single-cycle correlation bounds.
+    \item \textbf{Stage 3 (Strongest-Pair Ordering Split):} If Stage~2 remains $\ge F_{\mathrm{inc}}$ and $R\ge 2$, select the unfixed pair $(u,v)$ with largest mutual hit $s_{uv}>0$, run Subset-DP twice---forbidding $v$ before $u$ across all $K$ cycles, then $u$ before $v$---and take $\max(U_{u\prec v}, U_{v\prec u})$. At root $h=0$ ($R\ge 4$), splitting the top two pairs (up to 4 runs) removes additional cross-cycle slack.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  scale=0.83,transform shape,
+  stage/.style={draw,rounded corners=3pt,minimum height=1.15cm,minimum width=2.25cm,align=center,font=\scriptsize},
+  cut/.style={draw=red!75!black,fill=red!8,rounded corners=3pt,minimum height=0.65cm,minimum width=2.05cm,align=center,font=\tiny\bfseries,text=red!70!black},
+  >=Stealth
+]
+  \node[stage,fill=gray!10,draw=gray!60!black] (s0) at (0,0) {\textbf{0. Prefix $(1,\dots,h)$}\\Exact cycle-1 sim\\{\tiny zero slack in cycle 1}};
+  \node[stage,fill=blue!7,draw=blue!55!black] (s1) at (3.8,0) {\textbf{1. 1-Box Filter}\\$O(M^2 K N_{\mathrm{cell}})$\\{\tiny $M=6$ opt: $2.6619$}};
+  \node[stage,fill=teal!8,draw=teal!60!black] (s2) at (7.6,0) {\textbf{2. Subset-DP}\\$2^R$ mask lattice\\{\tiny $M=6$ opt: $2.5256$}};
+  \node[stage,fill=orange!9,draw=orange!75!black] (s3) at (11.4,0) {\textbf{3. Pair-Split}\\Lock $u\prec v$ vs.\ $v\prec u$\\{\tiny $M=6$ opt: $2.4689$}};
+  \node[stage,fill=green!9,draw=green!55!black] (s4) at (15.2,0) {\textbf{Branch / Leaf}\\Expand $h+1$ or\\{\tiny update $F_{\mathrm{inc}}$}};
+
+  \node[cut] (p1) at (3.8,-1.55) {Prune if $< F_{\mathrm{inc}}$};
+  \node[cut] (p2) at (7.6,-1.55) {Prune if $< F_{\mathrm{inc}}$};
+  \node[cut] (p3) at (11.4,-1.55) {Prune if $< F_{\mathrm{inc}}$};
+
+  \draw[->,thick] (s0) -- (s1);
+  \draw[->,thick,blue!60!black] (s1) -- node[above,font=\tiny,inner sep=2pt]{$\ge F_{\mathrm{inc}}$} (s2);
+  \draw[->,thick,teal!60!black] (s2) -- node[above,font=\tiny,inner sep=2pt]{$\ge F_{\mathrm{inc}}$} (s3);
+  \draw[->,thick,orange!70!black] (s3) -- node[above,font=\tiny,inner sep=2pt]{$\ge F_{\mathrm{inc}}$} (s4);
+  \draw[->,thick,red!70!black,dashed] (s1) -- node[right,font=\tiny]{$<F_{\mathrm{inc}}$} (p1);
+  \draw[->,thick,red!70!black,dashed] (s2) -- node[right,font=\tiny]{$<F_{\mathrm{inc}}$} (p2);
+  \draw[->,thick,red!70!black,dashed] (s3) -- node[right,font=\tiny]{$<F_{\mathrm{inc}}$} (p3);
+\end{tikzpicture}
+\caption{Cascading upper-bound evaluator at search node $(\pi_{1:h}, R)$ (annotated with $h=0$ ceilings for the $M=6$ optimal set, $F^*=2.2437$). Cheap stages prune bad sets early; tighter stages run only on surviving nodes.}
+\label{fig:pipeline_flow}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  scale=0.92,transform shape,
+  mnode/.style={draw,rounded corners=2pt,font=\tiny,minimum width=0.92cm,minimum height=0.48cm,align=center,fill=blue!6},
+  >=Stealth
+]
+  % Left: 2^3 lattice inside one cycle
+  \node[font=\footnotesize\bfseries] at (1.9,3.55) {(a) Cycle-$r$ Subset-DP ($R=3$: $\{u,v,w\}$)};
+  \node[mnode] (m0) at (1.9,2.75) {$\emptyset$};
+  \node[mnode] (mu) at (0.4,1.85) {$\{u\}$};
+  \node[mnode,fill=red!8,draw=red!65!black] (mv) at (1.9,1.85) {$\{v\}$};
+  \node[mnode] (mw) at (3.4,1.85) {$\{w\}$};
+  \node[mnode] (muv) at (0.4,0.95) {$\{u,v\}$};
+  \node[mnode] (muw) at (1.9,0.95) {$\{u,w\}$};
+  \node[mnode,fill=red!8,draw=red!65!black] (mvw) at (3.4,0.95) {$\{v,w\}$};
+  \node[mnode,fill=teal!12,draw=teal!65!black] (mall) at (1.9,0.0) {$\{u,v,w\}$\\[-1pt]{\tiny $\mathrm{Join}\to r+1$}};
+
+  \draw[->,blue!60!black] (m0) -- (mu);
+  \draw[->,red!65!black,dashed] (m0) -- (mv);
+  \draw[->,blue!60!black] (m0) -- (mw);
+  \draw[->,blue!60!black] (mu) -- (muv);
+  \draw[->,blue!60!black] (mu) -- (muw);
+  \draw[->,red!65!black,dashed] (mv) -- (muv);
+  \draw[->,red!65!black,dashed] (mv) -- (mvw);
+  \draw[->,blue!60!black] (mw) -- (muw);
+  \draw[->,red!65!black,dashed] (mw) -- (mvw);
+  \draw[->,blue!60!black] (muv) -- (mall);
+  \draw[->,blue!60!black] (muw) -- (mall);
+  \draw[->,red!65!black,dashed] (mvw) -- (mall);
+
+  % Right: Pair-split geometric intuition
+  \node[font=\footnotesize\bfseries] at (9.9,3.55) {(b) Why Pair-Split trims cross-cycle hull inflation};
+  \draw[->] (6.5,0.2) -- (12.6,0.2) node[below left,font=\tiny]{$Q(t_u)$ after cycle 1};
+  \draw[->] (6.5,0.2) -- (6.5,2.85) node[right,font=\tiny]{$Q(t_v)$ after cycle 1};
+
+  % Joined box (dashed) vs two separate regions!
+  \fill[gray!12] (7.1,0.7) rectangle (11.7,2.45);
+  \draw[gray!60!black,dashed,thick] (7.1,0.7) rectangle (11.7,2.45);
+  \node[font=\tiny,gray!50!black,align=center] at (10.35,2.08) {Joined hull\\allows both high!};
+
+  % Branch u < v (u high, v hit low)
+  \fill[blue!18,draw=blue!65!black,thick] (9.7,0.7) rectangle (11.7,1.35);
+  \node[font=\tiny\bfseries,blue!60!black] at (10.7,1.02) {$u\prec v$};
+
+  % Branch v < u (v high, u hit low)
+  \fill[orange!20,draw=orange!70!black,thick] (7.1,1.8) rectangle (8.3,2.45);
+  \node[font=\tiny\bfseries,orange!70!black] at (7.7,2.12) {$v\prec u$};
+\end{tikzpicture}
+\caption{Subset-DP and Pair-Split mechanics. (a) Every ordering of $\{u,v,w\}$ traces a path from $\emptyset$ to $\{u,v,w\}$; locking $u\prec v$ deletes all dashed red transitions where $v$ fires before $u$. (b) Joining $(u\prec v)$ and $(v\prec u)$ into one cycle-end box lets both $Q(t_u)$ and $Q(t_v)$ sit at their upper limits entering cycle~2; splitting $(u,v)$ keeps the two regimes disjoint across all $K$ cycles.}
+\label{fig:subset_dp_visual}
+\end{figure}
+
+% =====================================================================
+\section{Worked example: optimal \texorpdfstring{$M=6$}{M=6} layout on \texorpdfstring{$5\times 5$}{5x5}}\label{sec:worked}
+
+Consider $M=6$ dispensers on an uncleared $5\times 5$ crimson platform over $K=5$ cycles. Exhaustive search over all $22{,}475\times 720=16{,}182{,}000$ firing schedules finds the unique canonical optimum
+\[
+T^* = \bigl\{(0,0),\ (3,3),\ (3,0),\ (4,2),\ (0,3),\ (2,4)\bigr\},
+\]
+whose structure and mutual hit weights $s_{ji}$ are drawn explicitly in Figure~\ref{fig:worked_layout}. Dispenser $t_1=(0,0)$ sits $\ge 3$ cells from every other target ($s_{1j}=0$), while $t_3\text{--}t_4\text{--}t_2\text{--}t_6\text{--}t_5$ form a 5-node interference chain with chord $t_4\text{--}t_6$. Across its $720$ permutations, expected fungi range from $F_{\min}=2.204634$ to $F^*=2.243726$ ($\Delta=0.039091=1.74\%$), achieved by the firing order $(0,0),(3,3),(3,0),(4,2),(0,3),(2,4)$; the unsorted lexicographic order gives $F_{\mathrm{lex}}=2.241835$.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.66]
+  \foreach \r in {0,...,4} {
+    \foreach \c in {0,...,4} {
+      \fill[gray!8] (\c,4-\r) rectangle (\c+1,5-\r);
+    }
+  }
+  % Shaded window of t4=(4,2)
+  \fill[blue!8] (0,0) rectangle (5,3);
+  \draw[blue!40,dotted,thick] (0,0) rectangle (5,3);
+
+  % Edges with s_ji weights
+  \draw[red!70!black,very thick] (0.5,1.5) -- node[below left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.2015$} (2.5,0.5);
+  \draw[red!70!black,very thick] (2.5,0.5) -- node[above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.3661$} (3.5,1.5);
+  \draw[red!70!black,very thick] (3.5,1.5) -- node[above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.3661$} (4.5,2.5);
+  \draw[red!70!black,very thick] (4.5,2.5) -- node[above right,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.2015$} (3.5,4.5);
+  \draw[orange!80!black,dashed,thick] (2.5,0.5) to[bend right=30] node[pos=0.45,above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.1058$} (4.5,2.5);
+
+  % Nodes t_1 .. t_6
+  \foreach \r/\c/\lab in {0/0/$t_1$, 3/3/$t_2$, 3/0/$t_3$, 4/2/$t_4$, 0/3/$t_5$, 2/4/$t_6$} {
+    \fill[teal!24] (\c,4-\r) rectangle (\c+1,5-\r);
+    \draw[teal!70!black,thick] (\c,4-\r) rectangle (\c+1,5-\r);
+    \node[font=\footnotesize\bfseries,teal!55!black] at (\c+0.5,4.5-\r) {\lab};
+  }
+  \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
+  \draw[black,thick] (0,0) rectangle (5,5);
+
+  % Side annotation panel
+  \node[right,align=left,font=\scriptsize] at (5.5,2.5) {
+    \textbf{Worked Example Notation ($5\times 5$, $M=6$, $K=5$):}\\[4pt]
+    $\bullet$ Targets indexed in optimal firing order:\\
+    \quad $t_1=(0,0),\ t_2=(3,3),\ t_3=(3,0),\ t_4=(4,2),\ t_5=(0,3),\ t_6=(2,4)$.\\[4pt]
+    $\bullet$ $t_1$ is target-isolated ($s_{1j}=0$ for all $j>1$).\\[4pt]
+    $\bullet$ Dotted blue box marks the $5\times 5$ window of $t_4=(4,2)$\\
+    \quad (clipped at platform edges; reaches $t_2, t_3, t_6$).\\[4pt]
+    $\bullet$ Solid red / dashed orange edges show mutual hit weights\\
+    \quad $s_{ji}$: firing $t_4$ early drains $t_2$ ($36.6\%$) and $t_3$ ($20.2\%$).
+  };
+\end{tikzpicture}
+\caption{Geometry and interference notation for the worked $M=6$ optimal layout on $5\times 5$.}
+\label{fig:worked_layout}
+\end{figure}
+
+Table~\ref{tab:worked_bounds} and Figure~\ref{fig:bounds_depth} track how each bound contracts as prefix length $h$ increases from $0$ (no firing order fixed) to $5$ (full permutation determined):
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Bound / stage vs.\ $h$ & $h=0$ & $h=1$ & $h=2$ & $h=3$ & $h=4$ & $h=5^\dagger$ \\ \midrule
+1-Box IBP (Stage 1) & 2.661856 & 2.630914 & 2.535645 & 2.439233 & 2.379428 & --- \\
+Subset-DP (Stage 2) & 2.525554 & 2.510290 & 2.293961 & 2.269101 & 2.260125 & --- \\
+1-Pair Split (Stage 3, $R\ge 2$) & \textbf{2.468901} & \textbf{2.455953} & \textbf{2.272398} & \textbf{2.247646} & \textbf{2.243726} & \textbf{2.243726} \\
+Stage 3 slack above $F^*=2.243726$ & $+0.225175$ & $+0.212227$ & $+0.028672$ & $+0.003920$ & $0.000000$ & $0.000000$ \\ \bottomrule
+\end{tabular}
+\caption{Upper bounds vs.\ prefix length $h$ on the optimal $M=6, K=5$ layout ($^\dagger$at $h=5$, $R=1$ uniquely determines the full permutation and BnB evaluates the exact leaf directly).}\label{tab:worked_bounds}
+\end{table}
+
+Once the prefix reaches $h=2$ (fixing isolated $t_1$ and high-degree hub $t_2=(3,3)$), the Subset-Box-IBP $+$ 1-Pair Split ceiling plunges from $2.456$ to $2.272$ (within $1.28\%$ of $F^*$), and by $h=3$ it sits within $0.17\%$ ($+0.00392$), eliminating suboptimal subtrees rapidly.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.4cm, height=5.5cm,
+    xlabel={Fixed prefix length $h$ (out of $M=6$ dispensers)},
+    ylabel={Upper bound on expected fungi $F$},
+    xmin=0, xmax=5,
+    xtick={0,1,2,3,4,5},
+    ymin=2.22, ymax=2.69,
+    grid=both, grid style={gray!20},
+    legend pos=north east,
+    legend style={font=\scriptsize,fill=white,fill opacity=0.95},
+    label style={font=\small}, tick label style={font=\footnotesize}
+]
+\addplot[blue!75!black, thick, mark=triangle*] coordinates {
+    (0,2.661856) (1,2.630914) (2,2.535645) (3,2.439233) (4,2.379428) (5,2.243726)
+};
+\addlegendentry{1-Box IBP (Stage 1)}
+
+\addplot[teal!70!black, thick, mark=square*] coordinates {
+    (0,2.525554) (1,2.510290) (2,2.293961) (3,2.269101) (4,2.260125) (5,2.243726)
+};
+\addlegendentry{Subset-Box-IBP (Stage 2)}
+
+\addplot[orange!80!black, very thick, mark=*] coordinates {
+    (0,2.468901) (1,2.455953) (2,2.272398) (3,2.247646) (4,2.243726) (5,2.243726)
+};
+\addlegendentry{Subset-Box-IBP $+$ 1-Pair Split (Stage 3, $R\ge 2$)}
+
+\addplot[black, dashed, thick, domain=0:5] {2.243726};
+\addlegendentry{True optimum $F^*=2.243726$}
+\end{axis}
+\end{tikzpicture}
+\caption{Upper-bound convergence across prefix depth $h$ on the optimal $M=6, K=5$ layout. Locking $t_2=(3,3)$ at $h=2$ eliminates the main cross-cycle box-hull slack.}
+\label{fig:bounds_depth}
+\end{figure}
+
+% =====================================================================
+\section{Benchmarks, algorithmic complexity, and scaling}\label{sec:solvers}
+
+\textbf{Branch-and-Bound benchmarks.} Table~\ref{tab:bnb} summarises instrumented C++ Branch-and-Bound runs seeded by one lexicographic evaluation per canonical set plus a 2-opt swap pass over the top 100 sets. Exhaustive verification across every canonical set ($M=2,3,4,5$ at $K=5$, $8{,}848$ total sets and $859{,}676$ permutations) recorded \textbf{0 violations} ($\min(U-F_{\max}) \ge 0$). Notably, separating in-tree leaf evaluations (``BnB leaves'') from incumbent-surviving leaves explains why only $3\text{--}18$ leaves survive the $F_{\mathrm{inc}}$ check: at $M=6, K=5$, the search visits $405{,}900$ tree nodes and evaluates $654$ exact schedules inside BnB (of which $3$ tie or exceed $F_{\mathrm{inc}}$), on top of $25{,}835$ warm-start seed evaluations ($26{,}489$ total exact simulations vs.\ $16{,}182{,}000$ brute force---a $2.47\times 10^4\times$ inside-tree leaf reduction and $611\times$ overall simulation reduction, illustrated on a logarithmic scale in Figure~\ref{fig:bnb_scale}).
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$M$ & $K$ & Canon.\ sets & Entered ($h=0$) & Visited nodes & BnB leaves (surv.) & Total full evals (vs.\ BF) & Optimal $F^*$ & Time \\
+\midrule
+3 & 5 & 319 & 1 (0.31\%) & 328 & 6 (6) & 826 (vs.\ 1,914) & 1.818457 & 0.029s (1c) \\
+4 & 5 & 1,666 & 51 (3.06\%) & 1,906 & 24 (24) & 2,800 (vs.\ 39,984) & 2.032972 & 1.22s (1c) \\
+5 & 5 & 6,814 & 3,200 (46.96\%) & 30,389 & 118 (18) & 9,012 (vs.\ 817,680) & 2.145969 & 11.09s (6c) \\
+6 & 5 & 22,475 & 18,524 (82.42\%) & 405,900 & 654 (3) & 26,489 (vs.\ 16,182,000) & 2.243726 & 221.8s (6c) \\
+\midrule
+6 & 4 & 22,475 & 18,568 (82.62\%) & 408,538 & 670 (3) & 26,490 (vs.\ 16,182,000) & 2.237965 & 179.2s (6c) \\
+\bottomrule
+\end{tabular}
+\caption{Exact Branch-and-Bound benchmarks on $5\times 5$ crimson (uncleared). ``BnB leaves (surv.)'' counts exact depth $h=M-1$ full-order evaluations inside the tree, with leaves achieving $\ge F_{\mathrm{inc}}$ in parentheses; ``Total full evals'' sums lexicographic + top-100 2-opt seed evals + BnB leaf evals; ``1c'' / ``6c'' denote 1 or 6 CPU cores. Single-core $M=5, K=5$ runs in $37.60\,\mathrm{s}$ ($3.4\times$ speedup on 6 cores with full soundness-checked splits).}
+\label{tab:bnb}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    ymode=log,
+    log origin=infty,
+    bar width=9pt,
+    width=13.4cm, height=6.4cm,
+    ymin=1, ymax=2e9,
+    ylabel={Count (log scale)},
+    symbolic x coords={M=3 (K=5), M=4 (K=5), M=5 (K=5), M=6 (K=4), M=6 (K=5)},
+    xtick=data,
+    xticklabel style={font=\footnotesize},
+    ytick={1,10,100,1000,10000,100000,1000000,10000000,100000000},
+    grid=major, grid style={gray!20},
+    legend style={at={(0.5,1.03)},anchor=south,legend columns=4,font=\scriptsize,/tikz/every even column/.append style={column sep=6pt}},
+    point meta=explicit symbolic,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny,rotate=90,anchor=west}
+]
+\addplot[fill=red!65!black,draw=red!80!black] coordinates {
+    (M=3 (K=5), 1914) [1,914]
+    (M=4 (K=5), 39984) [40.0k]
+    (M=5 (K=5), 817680) [818k]
+    (M=6 (K=4), 16182000) [16.2M]
+    (M=6 (K=5), 16182000) [16.2M]
+};
+\addlegendentry{Brute-force}
+
+\addplot[fill=blue!55!black,draw=blue!75!black] coordinates {
+    (M=3 (K=5), 328) [328]
+    (M=4 (K=5), 1906) [1,906]
+    (M=5 (K=5), 30389) [30.4k]
+    (M=6 (K=4), 408538) [409k]
+    (M=6 (K=5), 405900) [406k]
+};
+\addlegendentry{BnB nodes}
+
+\addplot[fill=orange!75!black,draw=orange!85!black] coordinates {
+    (M=3 (K=5), 826) [826]
+    (M=4 (K=5), 2800) [2,800]
+    (M=5 (K=5), 9012) [9,012]
+    (M=6 (K=4), 26490) [26.5k]
+    (M=6 (K=5), 26489) [26.5k]
+};
+\addlegendentry{Seed+BnB evals}
+
+\addplot[fill=teal!65!black,draw=teal!80!black] coordinates {
+    (M=3 (K=5), 6) [6]
+    (M=4 (K=5), 24) [24]
+    (M=5 (K=5), 118) [118]
+    (M=6 (K=4), 670) [670]
+    (M=6 (K=5), 654) [654]
+};
+\addlegendentry{BnB leaf evals}
+\end{axis}
+\end{tikzpicture}
+\caption{Logarithmic comparison of brute-force permutations vs.\ BnB visited nodes, total full-schedule evaluations (lex + 2-opt seed + BnB leaves), and in-tree BnB leaf evaluations across all five $5\times 5$ benchmarks.}
+\label{fig:bnb_scale}
+\end{figure}
+
+\textbf{Asymptotic and output-sensitive complexity vs.\ brute force.} Let $N_{\mathrm{cell}} = LW - |\mathcal{B}|$ be the number of unblocked nylium cells ($25$ on $5\times 5$), $M$ the number of dispensers, and $K$ the number of firing cycles. One firing step in the pair-correlated evaluator updates cell marginals across a dispenser's $5\times 5$ window ($\le 25$ cells) and pair arrays $P_e(x)$ for $(M-1)$ dispensers over up to $N_{\mathrm{cell}}$ cells in $\mathcal{O}(M N_{\mathrm{cell}})$ work, so one full $MK$-firing simulation costs
+\[
+T_{\mathrm{eval}} = \mathcal{O}(M^2 K N_{\mathrm{cell}}).
+\]
+Consequently, an exhaustive symmetry-reduced brute-force search over all canonical layouts $\mathcal{T}_{\mathrm{can}}$ under platform symmetry group $\mathrm{Sym}$ ($|\mathrm{Sym}|\le 8$; exact tight asymptotic scaling $|\mathcal{T}_{\mathrm{can}}| = \Theta\bigl(\binom{N_{\mathrm{cell}}}{M}/|\mathrm{Sym}|\bigr)$) and all $M!$ firing orders requires
+\[
+T_{\mathrm{brute}} = \mathcal{O}\!\left(\frac{1}{|\mathrm{Sym}|}\binom{N_{\mathrm{cell}}}{M}\, M!\; M^2 K N_{\mathrm{cell}}\right),
+\]
+growing factorially in $M$ ($16{,}182{,}000$ full evaluations at $M=6$ on $5\times 5$, and exceeding $4.79\times 10^8$ permutations per layout at $M=12$).
+
+By contrast, evaluating one Branch-and-Bound node $(\pi_{1:h}, R)$ with $R = M - h$ unfixed dispensers executes the following cascade:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Stage 0 (Incremental cycle-1 prefix) \& Stage 1 (1-Box filter):} Extending the cached cycle-1 prefix box along one tree edge takes one $\mathrm{Step}_d$ call in $\mathcal{O}(M N_{\mathrm{cell}})$; propagating the single box through $K$ cycles requires $O(MK)$ loop passes totaling $\mathcal{O}(M^2 K N_{\mathrm{cell}})$ work (independent of $2^R$).
+    \item \textbf{Stage 2 (Subset-DP, enabled only for $R \le R_{\mathrm{cap}}=6$) \& Stage 3 (Pair-Split):} Within each cycle, stepping across the $R \cdot 2^{R-1}$ directed transitions of the $R$-cube bitmask DAG (plus $(K-1)h$ prefix box-steps) takes
+    \[
+    T_{\mathrm{DP}}(h) = \mathcal{O}\!\bigl(K(R\,2^{R-1} + h)\, M N_{\mathrm{cell}}\bigr), \qquad R \le R_{\mathrm{cap}} = 6.
+    \]
+    Including the unsplit Stage~2 call, 1-Pair Split adds at most $2$ DP calls ($\le 3\,T_{\mathrm{DP}}$ below the root) and the $h=0$ 2-Pair Split adds at most $4$ ($\le 7\,T_{\mathrm{DP}}$ at the root). Capping DP at $R_{\mathrm{cap}}=6$ bounds per-node DP transitions by a constant ($\le 6\cdot 2^5 = 192$) regardless of $M$.
+    \item \textbf{Worst-case vs.\ output-sensitive runtime:} Like any exact permutation search, the theoretical worst-case runtime (if $F_{\mathrm{inc}}$ never pruned any branch) remains exponential, $\mathcal{O}\!\bigl(|\mathcal{T}_{\mathrm{can}}|\,\allowbreak(M!\,M^2 K N_{\mathrm{cell}} + \text{internal bounds})\bigr)$. In practice, the seed warm-start pass (polynomial in $N_{\mathrm{cell}}$ for fixed $M$, taking $N_{\mathrm{2opt}} \le S_{\mathrm{seed}} I_{\mathrm{2opt}} M^2$ evaluations over $S_{\mathrm{seed}}=100$ sets with $I_{\mathrm{2opt}}$ swap rounds) lifts $F_{\mathrm{inc}}$ close to (or equal to) $F^*$ before tree search begins, yielding output-sensitive cost
+    \[
+    T_{\mathrm{BnB}} = \mathcal{O}\!\Bigl(\bigl(|\mathcal{T}_{\mathrm{can}}| + N_{\mathrm{2opt}} + E_{\mathrm{leaf}}\bigr)\, M^2 K N_{\mathrm{cell}} \;+\; V_{\mathrm{nodes}}\cdot \overline{T}_{\mathrm{node}}\Bigr),
+    \]
+    where visited tree nodes $V_{\mathrm{nodes}}$ (with mean node cost $\overline{T}_{\mathrm{node}}$) and in-tree leaf evaluations $E_{\mathrm{leaf}}$ remain orders of magnitude below $|\mathcal{T}_{\mathrm{can}}|\cdot M!$.
+\end{itemize}
+
+\textbf{Scaling to rectangular platforms and larger $M$ ($\{4\text{--}7\}\times\{2\text{--}4\}$, $5\times 5$, $K\le 4$, $M\le 12$).} Typical Nether tree farm designs span rectangular platforms from $4\times 2$ up to $7\times 4$ (at most $28$ cells), $5\times 5$ platforms ($25$ cells), up to $K\le 4$ cycles, and $M\le 12$ dispensers. Because Subset-DP grows as $2^R$ while the outer search handles rectangular boards and up to $12$ dispensers, three engineering mechanisms adapt the exact algorithm cleanly to that full envelope:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Platform Symmetry Group ($D_4$ vs.\ $D_2$):} Square grids ($L=W$, like $5\times 5$) have $8$ symmetries ($D_4$: 4 rotations $\times$ 2 reflections). Non-square rectangles ($L\ne W$, such as $\{4\text{--}7\}\times\{2\text{--}4\}$) lose $90^\circ$ rotations and keep only $4$ symmetries ($D_2$: identity, horizontal flip, vertical flip, $180^\circ$ rotation), restricted to the subgroup preserving blocked cells $\mathcal{B}$.
+    \item \textbf{Subset-DP Cutoff ($R \le 6$) for $M \le 12$:} Running $2^R$ Subset-DP directly at $R=12$ ($4{,}096$ boxes per cycle) would be slow, whereas capping Subset-DP to subtrees with $R \le 6$ ($2^6=64$ states) and using the $O(M^2 K N_{\mathrm{cell}})$ 1-Box filter at shallow depths $R > 6$ keeps every node fast while preserving exactness (Theorem~\ref{thm:opt}).
+    \item \textbf{Multi-Core Worker Pool \& Incremental Prefix State:} Once canonical layouts share a single atomic incumbent $F_{\mathrm{inc}}$, each layout can be solved independently across CPU threads (yielding a $3.4\times$ speedup on 6 cores at $M=5$: $37.60\,\mathrm{s}\to 11.09\,\mathrm{s}$). Caching the exact prefix box $(Q_{\mathrm{pref}}, P_{\mathrm{pref}})$ along DFS branches avoids recomputing already-fixed firings $1,\dots,h$.
+\end{enumerate}
+
+% =====================================================================
+\clearpage
+\section{Glossary of terms and notation}\label{sec:glossary}
+
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}l@{\qquad}p{10.6cm}@{}}\toprule
+\textbf{Term} & \textbf{Plain-English Meaning} \\ \midrule
+Nylium / Crimson & Nether floor block being bone-mealed; each draw produces crimson foliage, $1/9$ of which is crimson fungi.\\
+Dispenser / Target $t_d$ & One dispenser aimed at block $t_d$. Firing makes 9 random draws in its $5\times 5$ window, but only triggers if $t_d$ is still empty.\\
+$5\times 5$ kernel window & Footprint around $t_d$ receiving bone-meal draws, weighted monotonically from centre $(9/81)$ to corners $(1/81)$.\\
+Hit weights ($p_d, s_d, m_d$) & Single-draw hit chance $p_d(x)$, per-firing hit chance $s_d(x)=1-(1-p_d(x))^9$, and joint miss chance $m_d(S)$ over cell set $S$.\\
+Mutual hit ($s_{ji}$) & Probability $s_{d_j}(t_i)$ that firing dispenser $j$ hits dispenser $i$'s target cell and blocks $i$ from firing.\\
+Cycle ($K$) & One complete round in which dispensers $1,2,\dots,M$ take their turn in order $\pi$; $K$ cycles give $MK$ turns total.\\
+Layout $T$ vs.\ Order $\pi$ & $T$ is the \emph{set} of dispenser positions (unordered); $\pi$ is the \emph{firing permutation} (ordered sequence) of $T$.\\
+Canonical set ($D_4$/$D_2$) & Single lexicographically smallest representative of a layout after accounting for grid flips and rotations ($8$ on squares, $4$ on rectangles).\\
+Warm-start seed (lex + 2-opt) & Fast pre-pass evaluating one lexicographic order per canonical set plus pairwise swaps on the top 100 layouts to initialise $F_{\mathrm{inc}}$ near $F^*$.\\
+Incumbent ($F_{\mathrm{inc}}$) & Best complete fungi score found so far during the search; used as the cutoff bar to prune weaker branches.\\
+Branch-and-Bound (BnB) & Search tree that builds firing orders one slot at a time and stops expanding any partial branch whose guaranteed ceiling sits below $F_{\mathrm{inc}}$.\\
+Prefix ($\pi_{1:h}$) vs.\ Suffix ($\mathcal{R}$) & The $h$ dispensers already locked in firing order vs.\ the $R=M-h$ unfixed dispensers remaining to be ordered.\\
+Pairs $+$ Kirkwood & Correlated foliage model from \code{foliage\_correlation.pdf} used for all yield calculations in this paper; tracks cell--dispenser pairs $P_e(x)$ plus clipped triple closure.\\
+Interval Box ($B$) & Conservative lower/upper bounds $[Q^L,Q^U]$ and $[P_e^L,P_e^U]$ guaranteed to bracket the true state under every valid completion.\\
+Box-Step operator ($\mathrm{Step}_d$) & Guaranteed interval update mapping a pre-firing box $B$ to post-firing box $B'$ via exact monotonicity and piecewise-linear extrema.\\
+Join / Componentwise Hull & Merging two boxes arriving at the same Subset-DP bitmask by taking $\min$ of lower bounds and $\max$ of upper bounds.\\
+1-Box vs.\ Subset-DP & 1-Box merges all unfixed dispensers loosely in $O(MK)$ loop passes ($O(M^2 K N_{\mathrm{cell}})$ work); Subset-DP tracks $2^R$ subset masks per cycle before joining at shared subsets.\\
+Subset-DP cutoff ($R\le 6$) & Threshold disabling $2^R$ bitmask DP at shallow tree depths ($R>6$) so per-node cost stays bounded even when $M\le 12$.\\
+Fr\'echet bounds ($\mathrm{lo},\mathrm{hi}$) & Hard probability limits guaranteeing any joint event $\Prob(A\cap B\cap C)$ stays valid regardless of triple closure approximation.\\
+Pair-Split & Splitting the strongest overlapping pair $(u,v)$ into $(u\prec v)$ and $(v\prec u)$ across all cycles to stop cycle-1 box merging from inflating cycle-2 ceilings.\\
+Tie margin ($\varepsilon$-optimal) & Relaxing the pruning cutoff to $F_{\mathrm{inc}}-\varepsilon$ so Branch-and-Bound collects every distinct exact tie ($\varepsilon=10^{-12}$) or near-optimal solution.\\ \bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\clearpage
+\appendix
+\section{Mathematical proof of global optimality}\label{app:proof}
+
+We now prove rigorously that every stage of the upper bound $U(\pi_{1:h},R)$ in Section~\ref{sec:bound} never underestimates $\max_{\pi\text{ extending }\pi_{1:h}} F(\pi)$, and that Branch-and-Bound over $\mathcal{T}_{\mathrm{can}}$ returns the exact global optimum (and, with margin $\varepsilon$, every distinct $\varepsilon$-optimal layout and order).
+
+\begin{prop}[Pair-State Probability Invariant]\label{lem:inv}
+At every firing step of \eq{eq:kirk_Q}--\eq{eq:kirk_Pe}, for all cells $x$ and dispensers $e$,
+\[
+0 < (8/9)^{9N} \le Q(x) \le 1,\qquad 0 \le P_e(x) \le \min\bigl(Q(x),\; Q(t_e)\bigr) \le 1,
+\]
+and both $Q(x)$ and $P_e(x)$ are non-increasing across firings.
+\end{prop}
+\begin{proof}
+At initialisation, $P_e(x)=Q(x)=Q(t_e)=1$. By induction, $Q'(x)\ge (1-s_0)Q(x) \ge (8/9)^{9N} > 0$. Assume $0\le P_e(x)\le \min(Q(x),Q(t_e))\le 1$ holds before dispenser $d$ fires. Define $\kappa := \max(\mathrm{lo},\min(\mathrm{hi}, z))$ with $z = \frac{P_e(x)P_d(x)P_e(t_d)}{Q(x)Q(t_e)Q(t_d)} \ge 0$; note $\max(\mathrm{lo},\mathrm{hi}) \le \min(P_e(x), P_d(x), P_e(t_d))$ when $\mathrm{lo}\le\mathrm{hi}$, and more generally $\kappa \le \max(\mathrm{lo},\mathrm{hi})$. Because $p_d\ge 0$ and $\kappa \in [0, P_e(x)]$ along valid trajectories (with $\kappa\ge 0$), each subtraction has a non-negative term and each scaling factor lies in $[0,1]$, so $Q'(x)\le Q(x)$ and $P_e'(x)\le P_e(x)$.
+For $x=t_d$: $P_d'(t_d)=Q'(t_d)$, and $P_e'(t_d)=m_d(\{t_d,t_e\})P_e(t_d)\le (1-s_0)Q(t_d)=Q'(t_d)$ since $m_d(\{t_d,t_e\})\le 1-s_0$, while $Q'(t_e)-P_e'(t_d) = (Q(t_e)-P_e(t_d)) + [(1-p_d(t_e))^9 - m_d(\{t_d,t_e\})]P_e(t_d) \ge 0$.
+For $d=e, x\ne t_d$: $Q'(x)-P_d'(x) = (Q(x)-P_d(x)) + [(1-p_d(x))^9 - m_d(\{x,t_d\})]P_d(x)\ge 0$, and $P_d'(x)\le (1-s_0)P_d(x)\le Q'(t_d)$.
+For $e\ne d, x\notin\{t_d,t_e\}$: because $\kappa \ge \mathrm{lo} \ge P_e(x)+P_d(x)-Q(x)$,
+\[
+Q'(x)-P_e'(x) \ge m_d(\{x,t_e\})\bigl(Q(x)-P_e(x)\bigr) + \bigl[(1-p_d(x))^9 - m_d(\{x,t_e\})\bigr]P_d(x) \ge 0.
+\]
+Using $\kappa \ge P_e(x)+P_e(t_d)-Q(t_e)$ similarly yields $Q'(t_e)-P_e'(x)\ge m_d(\{x,t_e\})(Q(t_e)-P_e(x))+[(1-p_d(t_e))^9 - m_d(\{x,t_e\})]P_e(t_d)\ge 0$. Non-negativity of $Q'(x)$ and $P_e'(x)$ follows since $P_d(x)\le Q(x)$ and $\kappa\le P_e(x)$ with $1-m_d\le 1$.
+\end{proof}
+
+\begin{prop}[Soundness of Exact Box-Step $\mathrm{Step}_d(B)$]\label{lem:pe_bounds}
+If $B=([Q^L,Q^U],[P^L,P^U])$ encloses state $(Q,P)$, then $\mathrm{Step}_d(B)$ encloses $(Q',P')$.
+\end{prop}
+\begin{proof}
+For $x=t_d$, $Q'(t_d)=(1-s_0)Q(t_d)$ is linear and increasing in $Q(t_d)$. For $x\ne t_d$, $Q'(x)=Q(x)-s_d(x)P_d(x)$ gives both $Q'(x)\ge Q^L(x)-s_d(x)P_d^U(x)$ and $Q'(x)\le Q^U(x)-s_d(x)P_d^L(x)$. By Proposition~\ref{lem:inv}, $c_d(x):=P_d(x)/Q(x)$ satisfies $\underline{c}_d(x)\le c_d(x)\le \overline{c}_d(x)\le 1$ (including the guarded boundary cases $Q^L(x)=0$ or $Q^U(x)=0$), and $Q'(x)=Q(x)(1-s_d(x)c_d(x))$, proving \eq{eq:box_qlb}--\eq{eq:box_qub}. Self and target pair contractions \eq{eq:kirk_Pd}--\eq{eq:kirk_Petd} are linear scaling with non-negative constants.
+
+For $P_e'(x)=g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td})$ in \eq{eq:kirk_Pe}: with $\mathrm{clip}(z,\mathrm{lo},\mathrm{hi}) := \max(\mathrm{lo}, \min(\mathrm{hi}, z))$, both the raw ratio $\frac{q_{xe}q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ and all four Fr\'echet bounds $\mathrm{lo},\mathrm{hi}$ in \eq{eq:kappa} are non-decreasing in $(q_{xd}, q_{ed})$ and non-increasing in $(q_x, q_{te}, q_{td})$ even on uncoupled box corners. Since $\alpha=1-m_d(\{x,t_e\})\in [0,1]$, $g$ is non-increasing in $(q_{xd},q_{ed})$ and non-decreasing in $(q_x,q_{te},q_{td})$, fixing those five coordinates at $(q_{xd}^L, q_{ed}^L, q_x^U, q_{te}^U, q_{td}^U)$ for the maximum and $(q_{xd}^U, q_{ed}^U, q_x^L, q_{te}^L, q_{td}^L)$ for the minimum. With those five fixed, let $\rho = \frac{q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ (taking $\kappa=\min(\mathrm{hi}, \max(\mathrm{lo}, \text{or } \mathrm{hi}\text{ if }q_{xd}q_{ed}>0))$ when $q_xq_{te}q_{td}=0$), $c_0=\max(0,q_{xd}+q_{ed}-q_{td})$, $c_1=q_x-q_{xd}$, $c_2=q_{te}-q_{ed}$, and $h_0=\min(q_{xd},q_{ed})$. Then $\kappa(q_{xe}) = \mathrm{clip}(\rho\,q_{xe},\,\max(c_0, q_{xe}-c_1, q_{xe}-c_2),\,\min(q_{xe}, h_0))$ is continuous and piecewise linear in $q_{xe}$ (Figure~\ref{fig:proof_pe_piecewise}). Because $\alpha\in[0,1]$, $g'(q_{xe})\in\{1, 1-\alpha\}\ge 0$ on every clipped piece, so $g$ can decrease only on the unclipped piece $\kappa=\rho\,q_{xe}$ ($\alpha\rho>1$) and attains its exact extrema over $[P_e^L(x),P_e^U(x)]$ at the interval endpoints or at the $\le 4$ intersections where $\rho\,q_{xe}$ meets $\max(c_0, q_{xe}-c_1, q_{xe}-c_2)$ or $\min(q_{xe},h_0)$ (for $\rho\ne 1$, solving $(q_{xd}-q_x)/(\rho-1)$ and $(q_{ed}-q_{te})/(\rho-1)$).
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.88,transform shape]
+  % Left: piecewise linear kappa(q_xe) vs g(q_xe)
+  \draw[->] (0,0) -- (5.8,0) node[right,font=\scriptsize]{$q_{xe}$};
+  \draw[->] (0,0) -- (0,3.6) node[above,font=\scriptsize]{$g(q_{xe})$};
+  % Endpoints
+  \draw[gray!60,dashed] (0.8,0) node[below,font=\tiny,black]{$P_e^L$} -- (0.8,3.3);
+  \draw[gray!60,dashed] (5.3,0) node[below,font=\tiny,black]{$P_e^U$} -- (5.3,3.3);
+  % Piecewise curve g(q_xe) = q_xe - alpha*kappa
+  \draw[blue!75!black,very thick]
+    (0.8,0.85) -- (1.9,1.75) -- (3.1,1.35) -- (4.3,2.35) -- (5.3,2.95);
+  \foreach \x/\y/\lbl in {0.8/0.85/endpoint, 1.9/1.75/kink 1, 3.1/1.35/kink 2 (min), 4.3/2.35/kink 3, 5.3/2.95/endpoint (max)} {
+    \fill[red!75!black] (\x,\y) circle (2.2pt);
+  }
+  \node[above,font=\tiny,red!70!black] at (1.9,1.82) {hi clip kink};
+  \node[below,font=\tiny,red!70!black] at (3.1,1.25) {lo clip kink};
+  \node[above left,font=\tiny,blue!75!black] at (5.3,2.95) {$g(q_{xe})=q_{xe}-\alpha\kappa$};
+
+  % Right: 6D box monotonicity summary
+  \node[draw,rounded corners=3pt,fill=gray!6,align=left,font=\scriptsize,text width=6.2cm] at (10.55,1.85) {
+    \textbf{Exact Extremisation Over the 6-D Box:}\\[3pt]
+    \raggedright
+    $\bullet$ Max of $g$ sets $(q_{xd}, q_{ed})$ at $P^L$ and $(q_x, q_{te}, q_{td})$ at $Q^U, P^U$.\\
+    $\bullet$ Min of $g$ sets $(q_{xd}, q_{ed})$ at $P^U$ and $(q_x, q_{te}, q_{td})$ at $Q^L, P^L$.\\
+    $\bullet$ Along the remaining 1-D coordinate $q_{xe}\in[P_e^L, P_e^U]$, slope only flips across the unclipped ratio piece where $\alpha \rho > 1$, so checking endpoints plus the $\le 4$ clip intersections is exact.
+  };
+\end{tikzpicture}
+\caption{Visualising Proposition~\ref{lem:pe_bounds}: holding the 5 monotone coordinates at their worst-case box corners reduces $P_e'(x)=g(q_{xe})$ to a 1-D piecewise-linear function whose exact extremes sit at endpoints or kink points.}
+\label{fig:proof_pe_piecewise}
+\end{figure}
+
+\begin{prop}[Validity of 1-Box Filter, Subset-DP, and Pair-Split]\label{lem:subset_dp}
+Every completion $\pi$ extending $\pi_{1:h}$ has final state enclosed by the Stage~1, Stage~2, and max-Pair-Split boxes, so $F(\pi) \le U(\pi_{1:h}, R)$ across all three stages.
+\end{prop}
+\begin{proof}
+In Stage~1 (1-Box filter), because $Q(x)$ and $P_e(x)$ are non-increasing, values anywhere inside a cycle's unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\prod_{\mathrm{all}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $c_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ ensures $\rho_{\mathrm{safe}}q_{xe}\le \kappa(q_{xe})$ so $q_{xe}-\alpha\rho_{\mathrm{safe}}q_{xe}$ has non-negative derivative with respect to $q_{xe}$, and only applying the contraction when $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ stays safely inside the unclipped/ratio-safe region above every true clipping kink regardless of firing order.
+
+In Stage~2 (Subset-DP), let $\sigma$ be the permutation of remaining dispensers $\mathcal{R}=\{h+1,\dots,M\}$ in any completion $\pi$. By induction on cycle $r=1,\dots,K$, the prefix $(1,\dots,h)$ applies exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ (empty at $r=1$ since already simulated) and $\sigma$ follows the path $\emptyset \to \{\sigma(1)\}\to\dots\to \{1,\dots,R\}$ in the $2^R$ bitmask DAG (Figure~\ref{fig:proof_subset_lattice}). At every bitmask $S$, Proposition~\ref{lem:pe_bounds} ensures $\mathrm{Step}_{\sigma(k)}(B[\text{prev}])$ encloses the true state and $\mathrm{Join}$ preserves enclosure, so $B[\{1,\dots,R\}]$ encloses the true cycle-end state.
+
+In Stage~3 (Pair-Split), every fixed permutation $\pi$ satisfies either $u\prec_\pi v$ across all $K$ cycles or $v\prec_\pi u$ across all $K$ cycles; the path in Figure~\ref{fig:proof_subset_lattice} stays entirely within transitions obeying that constraint in every cycle, so $\max(U_{u\prec v}, U_{v\prec u}) \ge F(\pi)$ (and similarly for the 4-way 2-pair partition at $h=0, R\ge 4$).
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  nd/.style={draw,rounded corners=2pt,font=\tiny,minimum width=0.85cm,minimum height=0.45cm,align=center},
+  >=Stealth
+]
+  \node[nd,fill=blue!8] (e0) at (0,0) {$\emptyset$};
+  \node[nd,fill=blue!8] (e1) at (2.2,0.9) {$\{1\}$};
+  \node[nd,fill=red!8,draw=red!65!black] (e2) at (2.2,0.0) {$\{2\}$};
+  \node[nd,fill=blue!8] (e3) at (2.2,-0.9) {$\{3\}$};
+  \node[nd,fill=teal!14,draw=teal!65!black,thick] (e12) at (4.8,0.9) {$\{1,2\}$};
+  \node[nd,fill=blue!8] (e13) at (4.8,0.0) {$\{1,3\}$};
+  \node[nd,fill=red!8,draw=red!65!black] (e23) at (4.8,-0.9) {$\{2,3\}$};
+  \node[nd,fill=teal!14,draw=teal!65!black,thick] (efull) at (7.4,0.0) {$\{1,2,3\}$};
+
+  \draw[->,very thick,teal!65!black] (e0) -- node[above left,font=\tiny]{path $(1,2,3)$} (e1);
+  \draw[->,very thick,teal!65!black] (e1) -- (e12);
+  \draw[->,very thick,teal!65!black] (e12) -- (efull);
+  \draw[->,blue!55!black] (e0) -- (e3);
+  \draw[->,blue!55!black] (e1) -- (e13);
+  \draw[->,blue!55!black] (e3) -- (e13);
+  \draw[->,blue!55!black] (e13) -- (efull);
+  \draw[->,red!65!black,dashed] (e0) -- (e2);
+  \draw[->,red!65!black,dashed] (e2) -- (e12);
+  \draw[->,red!65!black,dashed] (e2) -- (e23);
+  \draw[->,red!65!black,dashed] (e3) -- (e23);
+  \draw[->,red!65!black,dashed] (e23) -- (efull);
+
+  \node[right,align=left,font=\scriptsize,text width=5.2cm] at (8.2,0.0) {
+    $\bullet$ Every completion follows one path $\emptyset\to\dots\to\{1,\dots,R\}$ (bold teal: $1,2,3$).\\[4pt]
+    $\bullet$ Splitting $(1\prec 2)$ deletes every dashed red arrow entering $2$ before $1$ in \emph{all} cycles $1,\dots,K$, preserving soundness.
+  };
+\end{tikzpicture}
+\caption{Subset-DP bitmask DAG for Proposition~\ref{lem:subset_dp}: every valid permutation corresponds to one directed path; Pair-Split partitions paths cleanly into $u\prec v$ vs.\ $v\prec u$.}
+\label{fig:proof_subset_lattice}
+\end{figure}
+
+\begin{thm}[Global Optimality]\label{thm:opt}
+Let $\mathcal{T}_{\mathrm{can}}$ be the canonical representatives of $M$-element unblocked cell subsets under the subgroup of the platform symmetry group ($D_4$ for $L=W$, $D_2$ for $L\ne W$) preserving $\mathcal{B}$. Let $F_{\mathrm{inc}}$ be the final incumbent returned by Branch-and-Bound over $T\in\mathcal{T}_{\mathrm{can}}$ using the pair-correlated objective $F(\pi)$ when pruning any node $(\pi_{1:h},R)$ with $U(\pi_{1:h},R)<F_{\mathrm{inc}}$. Then
+\[
+F_{\mathrm{inc}} = \max_{\substack{T\subseteq \mathcal{G}\setminus\mathcal{B},\; |T|=M\\ \pi\in\mathrm{Perm}(T)}} F(\pi).
+\]
+\end{thm}
+\begin{proof}
+Every symmetry $\tau$ in the group preserves the unordered offset pair $\{|\mathrm{row}(t_d)-\mathrm{row}(x)|,\,\allowbreak |\mathrm{col}(t_d)-\mathrm{col}(x)|\}$ and blocked set $\mathcal{B}$, so $p_{\tau(d)}(\tau(x))=p_d(x)$ everywhere. By induction over all $MK$ firings in \eq{eq:kirk_Q}--\eq{eq:kirk_Pe}, $F(\tau(\pi))=F(\pi)$, so restricting outer sets to $\mathcal{T}_{\mathrm{can}}$ omits no achievable score.
+
+Suppose for contradiction that some optimal pair $(T^*,\pi^*)$ with $T^*\in\mathcal{T}_{\mathrm{can}}$ satisfies $F(\pi^*) > F_{\mathrm{inc},\mathrm{final}}$. Since $F_{\mathrm{inc}}$ only increases at evaluated feasible permutations, $F_{\mathrm{inc},\mathrm{final}}\ge F_{\mathrm{inc}}^{(k)}$ at every search step $k$. Because $(T^*,\pi^*)$ was never evaluated as a leaf, some ancestor $(\pi^*_{1:h}, R^*)$ ($0\le h\le M-1$) was pruned at some step $k$, meaning $U(\pi^*_{1:h}, R^*) < F_{\mathrm{inc}}^{(k)}$. By Proposition~\ref{lem:subset_dp},
+\[
+F(\pi^*) \le U(\pi^*_{1:h}, R^*) < F_{\mathrm{inc}}^{(k)} \le F_{\mathrm{inc},\mathrm{final}},
+\]
+a contradiction. Thus $F_{\mathrm{inc},\mathrm{final}} \ge F(\pi^*)$; since $F_{\mathrm{inc},\mathrm{final}}$ comes from an evaluated feasible schedule, equality holds.
+\end{proof}
+
+\begin{rem}[Finding every distinct $\varepsilon$-optimal solution]
+If we relax the pruning cutoff to $U(\pi_{1:h},R) < F_{\mathrm{inc}}-\varepsilon$ (setting $\varepsilon=10^{-12}$ to collect exact ties, or $\varepsilon>0$ for near-optima), record all evaluated leaves with $F(\pi)\ge F_{\mathrm{inc}}-\varepsilon$, and filter at the end against $F_{\mathrm{inc},\mathrm{final}}-\varepsilon$, Branch-and-Bound returns \emph{every} distinct optimal or $\varepsilon$-optimal layout and firing order (canonicalising orders under a layout's symmetry stabiliser removes any symmetric order duplicates).
+\end{rem}
+
+% =====================================================================
+\section{Implementation note: why the legacy Stemlight Light solver can pick wrong layouts}\label{app:light_note}
+
+Earlier versions of Stemlight used a fast closed-form evaluator (\code{fast\_calc\_fung\_dist}, referred to as \emph{Light} in \code{foliage\_correlation.pdf}) that tracks only single-cell marginals $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$. As analysed in \code{foliage\_correlation.pdf}, neglecting dispenser--dispenser correlations overestimates multi-cycle yields by up to $\sim 3.7\%$ when dispenser windows overlap.
+
+When searching for optimal layouts, using the legacy Stemlight Light solver sometimes lands on the same optimal dispenser set as the correlated models (for instance, exhaustive checks at $K=4$ agree on $4\times 4, M=4$ and $5\times 5, M=4,5$, merely overestimating yield by $1.7\text{--}2.3\%$). However, agreement is not guaranteed: on $4\times 3$, $M=3$, $K=4$ ($60$ canonical sets), the legacy Light solver selects a suboptimal layout:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Old Stemlight Light (biased):} picks $(1,2),(0,0),(3,0)$ with $F_{\mathrm{light}}=1.061145$, whose true exact fungi yield is only $1.040326$;
+    \item \textbf{Pairs $+$ Kirkwood \& Exact $2^M$ (agree):} both pick $(3,1),(1,2),(0,0)$ with $F_{\mathrm{kirk}}=1.041053$ and $F_{\mathrm{exact}}=1.041956$.
+\end{itemize}
+Because optimal layout rankings depend on relative overlap penalties, all search results in this work use \textbf{Pairs $+$ Kirkwood}. For software implementations such as Stemlight, we recommend exposing separate functions \code{calc\_crimson\_light}, \code{calc\_crimson\_kirkwood} (recommended default, updating $P_d(x)$ across the full platform), and \code{calc\_crimson\_exact} (exact $2^{|T_{\mathrm{comp}}|}$ recursion over connected overlap components $T_{\mathrm{comp}}$).
+
+\end{document}

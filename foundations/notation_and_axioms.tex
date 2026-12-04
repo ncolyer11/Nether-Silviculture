@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{silviculture_base}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Foundations of Nether Silviculture:\\[0.25em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.4em]
+{\normalsize Shared Reference Standard for Future Research Papers and Thesis}
+\end{center}\vspace{0.5em}
+
+\begin{abstract}\noindent
+This foundation document freezes the core symbols, probability spaces, and bone-meal mechanics used across the \emph{Nether Silviculture} research series so that independent papers (foliage correlation, firing-order pruning, huge-fungi heatmaps, vine manipulation, and farm rate bounds) remain mutually consistent.
+\end{abstract}
+
+\section{Platform Geometry and Game Rules (Java Edition)}
+We model a horizontal nylium platform as a finite rectangular grid $\Grid = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns) with optional blocked cells $\Blocked \subset \Grid$, leaving $\Ncell = LW - |\Blocked|$ active cells. Unless explicitly noted (e.g.\ dynamic piston clearing), platforms are uncleared: foliage generated on a cell persists permanently.
+
+Each dispenser $d$ aims at a distinct unblocked target block $t_d \in \Grid\setminus\Blocked$. Activating $d$ checks whether $t_d$ is still empty; if so, bone-mealing executes $9$ independent random offset draws $(i,j) = \mathrm{rand}(3)-\mathrm{rand}(3)$ along each axis ($i,j\in\{-2,\dots,2\}$). Thus a single draw strikes cell $x = t_d + (i,j)$ with probability
+\[
+p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2;\ 0\text{ otherwise or if }x\in\Blocked\text{ or }x\notin\Grid).
+\]
+For crimson nylium, new foliage becomes a crimson fungus independently with probability $1/9$.
+
+\section{Canonical Symbol Registry}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
+Symbol & Frozen Meaning \\ \midrule
+$\Grid,\ \Blocked,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked$, unblocked count $LW-|\Blocked|$\\
+$M,\ K,\ N$ & Dispenser count, cycle count, and total firings ($N=MK$) \\
+$T,\ \pi,\ \Tcan$ & Unordered layout $\{t_1,\dots,t_M\}$, cyclic firing permutation, canonical symmetry representatives ($D_4/D_2$) \\
+$p_d(x),\ s_d(x),\ s_{ji}$ & Single-draw hit chance, per-firing hit chance $1-(1-p_d(x))^9$, and target-to-target hit weight $s_{d_j}(t_i)$ \\
+$m_d(S),\ s_0$ & Joint miss chance $\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ and self-target hit probability $1-(8/9)^9\approx 0.65356$ \\
+$A_x,\ Q(x),\ P_e(x)$ & Empty-cell event, cell emptiness $\Prob(A_x)$, and pair emptiness $\Prob(A_x\cap A_{t_e})$ \\
+$F(\pi),\ \Finc$ & Expected crimson fungi $\frac19\sum_{x\in\Grid\setminus\Blocked}(1-Q_N(x))$ and current Branch-and-Bound incumbent \\
+\bottomrule
+\end{tabular}
+\caption{Frozen notation shared across \code{papers/} and \code{thesis/}.}
+\end{table}
+
+\section{Solver Hierarchy}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Light (uncorrelated baseline):} Stores only $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$; fast but biased ($\sim 1\text{--}3.7\%$) and can misrank layouts (see Paper~01 and Paper~02 Appendix~B).
+    \item \textbf{Pairs $+$ Kirkwood (recommended default):} Propagates $Q(x)$ and $P_e(x)$ using Fr\'echet-clipped Kirkwood triple closure ($\le 0.16\%$ error across tested $5\times 5$ and $4\times 3$ benchmarks).
+    \item \textbf{Exact $2^{|T_{\mathrm{comp}}|}$ component solver:} Exact inclusion--exclusion over connected target-overlap components.
+\end{enumerate}
+
+\end{document}
