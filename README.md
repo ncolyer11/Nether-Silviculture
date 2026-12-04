@@ -1,8 +1,8 @@
 # Nether Silviculture
 
-**Foundational Mathematics, Probabilistic Models, Optimisation Theory, and Formal Proofs for Nether Fungi on Nylium Platforms.**
+**Foundational Mathematics, Probabilistic Models, Optimisation Theory, and Formal Proofs for nether foliage (fungus, huge fungus, vines) generation, patterns, and farming.**
 
-> *Stemlight* implements computational tools built on top of this theory; this repository houses the underlying mathematics, standalone research papers, reproducible verification suites, shared figures, and the overarching thesis.
+> *Stemlight* implements computational tools built on top of this theory. This repository houses the underlying mathematics, standalone research papers, reproducible verification suites, shared figures, and the overarching thesis.
 
 ---
 
