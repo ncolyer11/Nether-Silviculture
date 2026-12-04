@@ -22,8 +22,10 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries Guaranteed Optimal Dispenser Placement and\\[0.2em]Firing-Order Pruning for Nether Fungi on Nylium Platforms}\\[0.4em]
-{\normalsize Architecture evolution, per-layout bounds, benchmarks, and optimality proof}
-\end{center}\vspace{0.4em}
+{\normalsize Architecture evolution, per-layout bounds, benchmarks, and optimality proof}\\[0.45em]
+{\normalsize ncolyer}\\[0.15em]
+{\small\textcolor{black!70}{Working draft --- last updated 5 December 2026}}
+\end{center}\vspace{0.3em}
 
 \begin{abstract}\noindent
 Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{dispenser\_correlation\_error.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{654} ($2.47\times 10^4\times$ fewer, with $26{,}489$ total full simulations including warm-start seeding---a $611\times$ overall reduction). We provide a full glossary and place the complete formal optimality proof---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
