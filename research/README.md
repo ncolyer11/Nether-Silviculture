@@ -20,6 +20,7 @@ Every empirical table, bound check, tree trace, and mathematical claim across bo
 ## Figures & Animations (`python/` & LaTeX TikZ)
 
 - **`python/make_4x3_m3_k1_tree.py`** — Renders [`shared/figures/bnb_full_tree_4x3_M3_K1.png`](../shared/figures/bnb_full_tree_4x3_M3_K1.png) from `python/data/m3_4x3_k1_trace.json` via `libcairo.so.2`.
-- **`python/manim_bnb_4x3_M3_K1.py`** — Renders the dark-mode `1080p60` circular-node CS Branch-and-Bound animation [`shared/figures/bnb_animation_4x3_M3_K1.mp4`](../shared/figures/bnb_animation_4x3_M3_K1.mp4) using Manim Community v0.22+ (`MovingCameraScene`, `LaggedStart`, `CubicBezier`, `Flash`).
+- **`python/manim_bnb_4x3_M3_K1.py`** — Renders the `1080p60` Branch-and-Bound tree animation [`shared/figures/bnb_animation_4x3_M3_K1.mp4`](../shared/figures/bnb_animation_4x3_M3_K1.mp4) using Manim Community v0.22+ (`BnBSearchTreeScene`).
+- **`python/render_minimal_bnb_video.py`** — Standalone Cairo/FFmpeg script that generated the earlier backup animation [`shared/figures/bnb_animation_4x3_M3_K1_cairo_backup.mp4`](../shared/figures/bnb_animation_4x3_M3_K1_cairo_backup.mp4).
 - **LaTeX TikZ / pgfplots Figures** — Figures 1–8 in [`firing_order_pruning.tex`](../papers/02_firing_order_pruning/firing_order_pruning.tex) and [`fig_pair_coupling_standalone.tex`](../shared/figures/fig_pair_coupling_standalone.tex) are compiled directly inside LaTeX from the verified outputs above.
 - **Paper 01 Code Excerpt** — [`papers/01_dispenser_correlation_error/`](../papers/01_dispenser_correlation_error/) includes `stemlight_crimson_excerpt.py`, `gen_code_tex.py`, and `lightclean.py` alongside pre-existing static PDFs `fig_single.pdf`, `fig_sets.pdf`, `fig_exA.pdf`, `fig_exB.pdf`.
