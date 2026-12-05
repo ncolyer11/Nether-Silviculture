@@ -1,8 +1,8 @@
 # Nether Silviculture
 
-**Foundational Mathematics, Probabilistic Models, Optimisation Theory, and Formal Proofs for nether foliage (fungus, huge fungus, vines) generation, patterns, and farming.**
+**Foundational Mathematics, Probabilistic Models, Optimisation Theory, and Formal Proofs for Nether Fungi on Nylium Platforms.**
 
-> *Stemlight* implements computational tools built on top of this theory. This repository houses the underlying mathematics, standalone research papers, reproducible verification suites, shared figures, and the overarching thesis.
+> *Stemlight* implements computational tools built on top of this theory; this repository houses the underlying mathematics, standalone research papers, reproducible verification suites, shared figures, and the overarching thesis.
 
 ---
 
@@ -27,7 +27,7 @@ nether-silviculture/
 
 ## Building Papers & Verification
 
-Requires `pdflatex` (`texlive-latex-base`, `texlive-latex-extra`, `pgfplots`), `g++` (C++17 with `-pthread`), `python3`, and `ffmpeg` (optional, for animations).
+Requires `pdflatex` (`texlive-latex-base`, `texlive-latex-extra`, `pgfplots`), `g++` (C++17 with `-pthread`), `python3`, and optionally `manim` + `ffmpeg` (for re-rendering animations).
 
 ```bash
 # Build foundations, all papers, and thesis PDFs
