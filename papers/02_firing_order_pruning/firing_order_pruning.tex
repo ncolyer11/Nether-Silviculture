@@ -9,32 +9,32 @@
 \usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.52em}
 
-% ---------- notation (matching dispenser_correlation_error.tex) ----------
-\newcommand{\Prob}{\mathbb{P}}
-\newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\eq}[1]{\eqref{#1}}
+% ---------- notation (shared single source of truth) ----------
+\input{notation_macros.tex}
 \theoremstyle{plain}
-\newtheorem{prop}{Proposition}
-\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{cor}{Corollary}[section]
 \theoremstyle{remark}
 \newtheorem*{rem}{Remark}
 
 \begin{document}
 \begin{center}
 {\Large\bfseries Guaranteed Optimal Dispenser Placement and\\[0.2em]Firing-Order Pruning for Nether Fungi on Nylium Platforms}\\[0.4em]
-{\normalsize Architecture evolution, per-layout bounds, benchmarks, and optimality proof}\\[0.45em]
+{\normalsize\itshape Architecture evolution, per-layout bounds, benchmarks, and optimality proof}\\[0.75em]
 {\normalsize ncolyer}\\[0.15em]
-{\small\textcolor{black!70}{Working draft --- last updated 5 December 2026}}
+{\small\textcolor{black!70}{Working draft --- last updated 8 December 2026}}
 \end{center}\vspace{0.3em}
 
 \begin{abstract}\noindent
-Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{dispenser\_correlation\_error.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{654} ($2.47\times 10^4\times$ fewer, with $26{,}489$ total full simulations including warm-start seeding---a $611\times$ overall reduction). We provide a full glossary and place the complete formal optimality proof---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
+Finding the globally optimal placement of $M$ dispensers on a crimson nylium platform requires choosing both which cells hold dispensers and the order in which they fire each cycle. Because checking all $M!$ firing permutations on every candidate layout quickly becomes intractable, we want a pruning filter that skips suboptimal layouts and subtrees without ever missing the true optimum. Throughout this work, expected crimson fungi yields are evaluated using the correlated \textbf{Pairs $+$ Kirkwood} model of \code{dispenser\_correlation\_error.pdf}. Starting from a simple single global worst-to-best gap threshold ($\Delta_{\mathrm{global}}$), we trace how each algorithmic layer---grid symmetry reduction, per-layout Interval Bound Propagation (1-Box IBP), cycle-level subset dynamic programming (Subset-Box-IBP), and strongest-pair ordering splits---tightens the bound while preserving an exact $100\%$ optimality guarantee. Across $5\times 5$ crimson platforms ($K=5$ cycles), exhaustive brute-force checks ($M=2\dots 5$) record \textbf{0 bound violations}, and at $M=6$ ($16{,}182{,}000$ brute-force permutations) Branch-and-Bound cuts in-tree leaf evaluations to \textbf{1,736} ($9.32\times 10^3\times$ fewer, with $27{,}571$ total full simulations including warm-start seeding---a $587\times$ overall reduction). We then extend exact Branch-and-Bound with formal soundness proofs to static blocked blocks ($\Blocked\subset\Grid$ under restricted symmetry $\Gblk$), between-cycle dispenser clearing ($\Cclr\subseteq T$ and a tightened \code{union\_clear} hull over all $2^M$ cleared masks), bone-meal self-sustainability constraints, and per-cycle harvest/compost bounds---verified with \textbf{0 violations} across $5{,}874{,}368$ exhaustive componentwise checks. We provide a full glossary and place the complete formal optimality proofs---alongside an implementation note comparing against older uncorrelated approximations---in the Appendices.
 \end{abstract}
 
 % =====================================================================
 \section{Platform setup, architecture overview, and notation}\label{sec:model}
 
-\textbf{Platform rules and notation.} Following \code{dispenser\_correlation\_error.pdf}, consider an $L$-row by $W$-column platform $\mathcal{G} = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ of crimson nylium cells $x$ ($N_{\mathrm{cell}} = LW - |\mathcal{B}|$ unblocked cells excluding blocked positions $\mathcal{B}$), with no clearing pistons. Exactly $M$ dispensers $d_1,\dots,d_M$ sit on distinct unblocked target cells $T=\{t_1,\dots,t_M\}$ and fire in a fixed cyclic permutation $\pi$ for $K$ cycles ($r\in\{1,\dots,K\}$, $N=MK$ firings total). Let $A_x$ denote the event that cell $x$ remains empty (un-foliaged), $Q_N(x)$ denote $Q(x)$ after all $N$ firings, and $F_{\mathrm{lex}}(T)$ denote the yield obtained when firing $T$ in row-major lexicographic order. Every expected fungi yield reported in the main text is evaluated using the \textbf{Pairs $+$ Kirkwood} model from \code{dispenser\_correlation\_error.pdf}; Table~\ref{tab:notation} summarises all notation.
+\textbf{Platform rules and notation.} Following \code{foundations/\allowbreak notation\_and\_axioms.pdf} and Paper~01 (\code{dispenser\_correlation\_error.pdf}), consider an $L$-row by $W$-column platform $\mathcal{G} = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ of crimson nylium cells $x$ ($N_{\mathrm{cell}} = LW - |\mathcal{B}|$ unblocked cells excluding blocked positions $\mathcal{B}$), with no clearing pistons (lifted in Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb}). Exactly $M$ dispensers $d_1,\dots,d_M$ sit on distinct unblocked target cells $T=\{t_1,\dots,t_M\}$ and fire in a fixed cyclic permutation $\pi$ for $K$ cycles ($r\in\{1,\dots,K\}$, $N=MK$ firings total). Let $A_x$ denote the event that cell $x$ remains empty (un-foliaged), $Q_N(x)$ denote $Q(x)$ after all $N$ firings, and $F_{\mathrm{lex}}(T)$ denote the yield obtained when firing $T$ in row-major lexicographic order. Every expected fungi yield reported in the main text is evaluated using the \textbf{Pairs $+$ Kirkwood} model from \code{dispenser\_correlation\_error.pdf}; Table~\ref{tab:notation} summarises all notation.
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
@@ -140,7 +140,7 @@ By contrast, if each layout receives an \emph{oracle} per-set gap $F_{\mathrm{le
        Dashed line: interfering 5-dispenser chain $3\text{--}4\text{--}2\text{--}6\text{--}5$};
   \end{scope}
 \end{tikzpicture}
-\caption{Why $\Delta_{\mathrm{global}}$ breaks at $M=6$ on $5\times 5$ ($K=5$). \textbf{A--F} in (a) mark the 6 clumped dispenser targets producing the worst $10.75\%$ swing, whose score sits far below $2.2437$. \textbf{1--6} in (b) show the optimal layout in firing order ($1$ is isolated; $3\text{--}4\text{--}2\text{--}6\text{--}5$ form the only interfering chain).}
+\caption{Why $\Delta_{\mathrm{global}}$ breaks at $M=6$ on $5\times 5$ ($K=5$). \textbf{A--F} in (a) mark the 6 clumped dispenser targets producing the worst $10.75\%$ swing, whose score sits far below $2.2437$. \textbf{1--6} in (b) show the optimal layout in firing order ($1$ is isolated; $3\text{--}4\text{--}2\text{--}6\text{--}5$ with chord $4\text{--}6$ form the only interfering component).}
 \label{fig:layouts}
 \end{figure}
 
@@ -177,7 +177,7 @@ At any Branch-and-Bound node $(\pi_{1:h}, R)$, reindexing dispensers in candidat
     Q'^U(x) &= \max\!\Bigl(Q'^L(x),\;\; \min\bigl(Q^U(x)-s_d(x)P_d^L(x),\;\; Q^U(x)(1-s_d(x)\underline{c}_d(x))\bigr)\Bigr). \label{eq:box_qub}
     \end{align}
     \item Self-pairs \eq{eq:kirk_Pd} and target-pairs \eq{eq:kirk_Petd} scale by exact constants $m_d(\{x,t_d\})$ and $m_d(\{t_d,t_e\})$.
-    \item For neighbour pairs $P_e'(x)$ in \eq{eq:kirk_Pe} ($x\notin\{t_d,t_e\}$), define $g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := q_{xe} - \alpha\,\kappa$ with $(q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := \bigl(P_e(x),\, P_d(x),\, P_e(t_d),\, Q(x),\, Q(t_e),\, Q(t_d)\bigr)$ and $\alpha = 1-m_d(\{x,t_e\})$. Because $\kappa$ increases in $(q_{xd}, q_{ed})$ and decreases in $(q_x, q_{te}, q_{td})$, the maximum occurs at $(q_{xd}^L, q_{ed}^L, \allowbreak q_x^U, q_{te}^U, q_{td}^U)$ and the minimum at $(q_{xd}^U, q_{ed}^U, \allowbreak q_x^L, q_{te}^L, q_{td}^L)$. Holding those five coordinates fixed, $g$ is \textbf{piecewise linear in $q_{xe}$}, so its exact min/max over $[P_e^L(x), P_e^U(x)]$ occur at the endpoints or the $\le 4$ clipping breakpoints (Appendix~\ref{app:proof}, Proposition~\ref{lem:pe_bounds}), followed by clamping $P_e'^U(x)\le \min(Q'^U(x), Q'^U(t_e))$.
+    \item For neighbour pairs $P_e'(x)$ in \eq{eq:kirk_Pe} ($x\notin\{t_d,t_e\}$), define $g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := q_{xe} - \alpha\,\kappa$ with $(q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td}) := \bigl(P_e(x),\, P_d(x),\, P_e(t_d),\, Q(x),\, Q(t_e),\, Q(t_d)\bigr)$ and $\alpha = 1-m_d(\{x,t_e\})$. Because $\kappa$ increases in $(q_{xd}, q_{ed})$ and decreases in $(q_x, q_{te}, q_{td})$, the maximum occurs at $(q_{xd}^L, q_{ed}^L, \allowbreak q_x^U, q_{te}^U, q_{td}^U)$ and the minimum at $(q_{xd}^U, q_{ed}^U, \allowbreak q_x^L, q_{te}^L, q_{td}^L)$. Holding those five coordinates fixed, $g$ is \textbf{piecewise linear and globally non-decreasing in $q_{xe}$} (since $\min(\mathrm{hi},\rho q_{xe})=\min(\min(1,\rho)q_{xe},h_0)$ has slope in $[0,1]$, giving $\kappa'(q_{xe})\in[0,1]$ and $g'(q_{xe})=1-\alpha\kappa'(q_{xe})\in[1-\alpha,1]\ge 0$), so its exact min and max over $[P_e^L(x), P_e^U(x)]$ occur directly at the endpoints $P_e^L(x)$ and $P_e^U(x)$ (Appendix~\ref{app:proof}, Proposition~\ref{lem:pe_bounds}; evaluating the $\le 4$ clipping breakpoints as well in C++ yields the identical extrema and remains $100\%$ sound), followed by clamping $P_e'^U(x)\le \min(Q'^U(x), Q'^U(t_e))$.
 \end{enumerate}
 
 \textbf{Multi-stage Pruning Pipeline (Figure~\ref{fig:pipeline_flow}).} Because tighter bounds require more computation, the node evaluator applies four cascading stages and returns immediately once any stage falls below $F_{\mathrm{inc}}$:
@@ -287,16 +287,16 @@ whose structure and mutual hit weights $s_{ji}$ are drawn explicitly in Figure~\
   }
   % Shaded window of t4=(4,2)
   \fill[blue!8] (0,0) rectangle (5,3);
-  \draw[blue!40,dotted,thick] (0,0) rectangle (5,3);
+  \draw[blue!65!black,densely dashed,thick] (0,0) rectangle (5,3);
 
-  % Edges with s_ji weights
-  \draw[red!70!black,very thick] (0.5,1.5) -- node[below left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.2015$} (2.5,0.5);
-  \draw[red!70!black,very thick] (2.5,0.5) -- node[above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.3661$} (3.5,1.5);
-  \draw[red!70!black,very thick] (3.5,1.5) -- node[above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.3661$} (4.5,2.5);
-  \draw[red!70!black,very thick] (4.5,2.5) -- node[above right,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.2015$} (3.5,4.5);
-  \draw[orange!80!black,dashed,thick] (2.5,0.5) to[bend right=30] node[pos=0.45,above left,font=\tiny\bfseries,fill=white,inner sep=1pt]{$0.1058$} (4.5,2.5);
+  % Edges (drawn beneath target tiles)
+  \draw[red!70!black,very thick] (0.5,1.5) -- (2.5,0.5);
+  \draw[red!70!black,very thick] (2.5,0.5) -- (3.5,1.5);
+  \draw[red!70!black,very thick] (3.5,1.5) -- (4.5,2.5);
+  \draw[red!70!black,very thick] (4.5,2.5) -- (3.5,4.5);
+  \draw[orange!80!black,dashed,thick] (2.5,0.5) to[bend right=38] (4.5,2.5);
 
-  % Nodes t_1 .. t_6
+  % Nodes t_1 .. t_6 and grid
   \foreach \r/\c/\lab in {0/0/$t_1$, 3/3/$t_2$, 3/0/$t_3$, 4/2/$t_4$, 0/3/$t_5$, 2/4/$t_6$} {
     \fill[teal!24] (\c,4-\r) rectangle (\c+1,5-\r);
     \draw[teal!70!black,thick] (\c,4-\r) rectangle (\c+1,5-\r);
@@ -305,13 +305,20 @@ whose structure and mutual hit weights $s_{ji}$ are drawn explicitly in Figure~\
   \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
   \draw[black,thick] (0,0) rectangle (5,5);
 
+  % Edge weight labels in top layer (non-colliding, strictly inside grid)
+  \path (0.5,1.5) -- node[pos=0.5,below left,font=\tiny\bfseries,text=red!70!black,fill=white,inner sep=1pt]{$0.2015$} (2.5,0.5);
+  \path (2.5,0.5) -- node[pos=0.45,above left,font=\tiny\bfseries,text=red!70!black,fill=white,inner sep=1pt]{$0.3661$} (3.5,1.5);
+  \path (3.5,1.5) -- node[pos=0.5,above left,font=\tiny\bfseries,text=red!70!black,fill=white,inner sep=1pt]{$0.3661$} (4.5,2.5);
+  \path (4.5,2.5) -- node[pos=0.5,left,font=\tiny\bfseries,text=red!70!black,fill=white,inner sep=1pt]{$0.2015$} (3.5,4.5);
+  \path (2.5,0.5) to[bend right=38] node[pos=0.50,below right,font=\tiny\bfseries,text=orange!80!black,fill=white,inner sep=0.6pt]{$0.1058$} (4.5,2.5);
+
   % Side annotation panel
   \node[right,align=left,font=\scriptsize] at (5.5,2.5) {
     \textbf{Worked Example Notation ($5\times 5$, $M=6$, $K=5$):}\\[4pt]
     $\bullet$ Targets indexed in optimal firing order:\\
     \quad $t_1=(0,0),\ t_2=(3,3),\ t_3=(3,0),\ t_4=(4,2),\ t_5=(0,3),\ t_6=(2,4)$.\\[4pt]
     $\bullet$ $t_1$ is target-isolated ($s_{1j}=0$ for all $j>1$).\\[4pt]
-    $\bullet$ Dotted blue box marks the $5\times 5$ window of $t_4=(4,2)$\\
+    $\bullet$ Dashed blue box marks the $5\times 5$ window of $t_4=(4,2)$\\
     \quad (clipped at platform edges; reaches $t_2, t_3, t_6$).\\[4pt]
     $\bullet$ Solid red / dashed orange edges show mutual hit weights\\
     \quad $s_{ji}$: firing $t_4$ early drains $t_2$ ($36.6\%$) and $t_3$ ($20.2\%$).
@@ -331,7 +338,7 @@ Subset-DP (Stage 2) & 2.525554 & 2.510290 & 2.293961 & 2.269101 & 2.260125 & ---
 1-Pair Split (Stage 3, $R\ge 2$) & \textbf{2.468901} & \textbf{2.455953} & \textbf{2.272398} & \textbf{2.247646} & \textbf{2.243726} & \textbf{2.243726} \\
 Stage 3 slack above $F^*=2.243726$ & $+0.225175$ & $+0.212227$ & $+0.028672$ & $+0.003920$ & $0.000000$ & $0.000000$ \\ \bottomrule
 \end{tabular}
-\caption{Upper bounds vs.\ prefix length $h$ on the optimal $M=6, K=5$ layout ($^\dagger$at $h=5$, $R=1$ uniquely determines the full permutation and BnB evaluates the exact leaf directly).}\label{tab:worked_bounds}
+\caption{Upper bounds vs.\ prefix length $h$ on the optimal $M=6, K=5$ layout ($^\dagger$\,at $h=5$, $R=1$ uniquely determines the full permutation and BnB evaluates the exact leaf directly).}\label{tab:worked_bounds}
 \end{table}
 
 Once the prefix reaches $h=2$ (fixing isolated $t_1$ and high-degree hub $t_2=(3,3)$), the Subset-Box-IBP $+$ 1-Pair Split ceiling plunges from $2.456$ to $2.272$ (within $1.28\%$ of $F^*$), and by $h=3$ it sits within $0.17\%$ ($+0.00392$), eliminating suboptimal subtrees rapidly.
@@ -346,8 +353,7 @@ Once the prefix reaches $h=2$ (fixing isolated $t_1$ and high-degree hub $t_2=(3
     xtick={0,1,2,3,4,5},
     ymin=2.22, ymax=2.69,
     grid=both, grid style={gray!20},
-    legend pos=north east,
-    legend style={font=\scriptsize,fill=white,fill opacity=0.95},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, fill=white, fill opacity=0.95, /tikz/every even column/.append style={column sep=8pt}},
     label style={font=\small}, tick label style={font=\footnotesize}
 ]
 \addplot[blue!75!black, thick, mark=triangle*] coordinates {
@@ -376,22 +382,22 @@ Once the prefix reaches $h=2$ (fixing isolated $t_1$ and high-degree hub $t_2=(3
 % =====================================================================
 \section{Benchmarks, algorithmic complexity, and scaling}\label{sec:solvers}
 
-\textbf{Branch-and-Bound benchmarks.} Table~\ref{tab:bnb} summarises instrumented C++ Branch-and-Bound runs seeded by one lexicographic evaluation per canonical set plus a 2-opt swap pass over the top 100 sets. Exhaustive verification across every canonical set ($M=2,3,4,5$ at $K=5$, $8{,}848$ total sets and $859{,}676$ permutations) recorded \textbf{0 violations} ($\min(U-F_{\max}) \ge 0$). Notably, separating in-tree leaf evaluations (``BnB leaves'') from incumbent-surviving leaves explains why only $3\text{--}18$ leaves survive the $F_{\mathrm{inc}}$ check: at $M=6, K=5$, the search visits $405{,}900$ tree nodes and evaluates $654$ exact schedules inside BnB (of which $3$ tie or exceed $F_{\mathrm{inc}}$), on top of $25{,}835$ warm-start seed evaluations ($26{,}489$ total exact simulations vs.\ $16{,}182{,}000$ brute force---a $2.47\times 10^4\times$ inside-tree leaf reduction and $611\times$ overall simulation reduction, illustrated on a logarithmic scale in Figure~\ref{fig:bnb_scale}).
+\textbf{Branch-and-Bound benchmarks.} Table~\ref{tab:bnb} summarises instrumented C++ Branch-and-Bound runs seeded by one lexicographic evaluation per canonical set plus a 2-opt swap pass over the top 100 sets. Exhaustive verification across every canonical set ($M=2,3,4,5$ at $K=5$, $8{,}848$ total sets and $859{,}676$ permutations) recorded \textbf{0 violations} ($\min(U-F_{\max}) \ge 0$). Notably, separating in-tree leaf evaluations (``BnB leaves'') from incumbent-surviving leaves explains why only $6\text{--}24$ leaves survive the $F_{\mathrm{inc}}$ check: at $M=6, K=5$, the search visits $422{,}675$ tree nodes and evaluates $1{,}736$ exact schedules inside BnB (of which all $12$ tied optimal schedules achieve $F_{\mathrm{inc}}$), on top of $25{,}835$ warm-start seed evaluations ($27{,}571$ total exact simulations vs.\ $16{,}182{,}000$ brute force---a $9.32\times 10^3\times$ inside-tree leaf reduction and $587\times$ overall simulation reduction, illustrated on a logarithmic scale in Figure~\ref{fig:bnb_scale}).\footnote{All benchmark numbers reflect the hardened C++ solver after fixing a depth-$k\ge 1$ DFS pair-row swap omission (swapping \code{P\_lb[k]}$\leftrightarrow$\code{P\_lb[j]} and \code{P\_ub[k]}$\leftrightarrow$\code{P\_ub[j]} whenever \code{arr[k]} and \code{arr[j]} swap) and applying the floating-point $10^{-15}$ denominator/straddle guards of Proposition~\ref{prop:compact_engine}, matching the formal proof down to machine precision.}
 
 \begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
 $M$ & $K$ & Canon.\ sets & Entered ($h=0$) & Visited nodes & BnB leaves (surv.) & Total full evals (vs.\ BF) & Optimal $F^*$ & Time \\
 \midrule
-3 & 5 & 319 & 1 (0.31\%) & 328 & 6 (6) & 826 (vs.\ 1,914) & 1.818457 & 0.029s (1c) \\
-4 & 5 & 1,666 & 51 (3.06\%) & 1,906 & 24 (24) & 2,800 (vs.\ 39,984) & 2.032972 & 1.22s (1c) \\
-5 & 5 & 6,814 & 3,200 (46.96\%) & 30,389 & 118 (18) & 9,012 (vs.\ 817,680) & 2.145969 & 11.09s (6c) \\
-6 & 5 & 22,475 & 18,524 (82.42\%) & 405,900 & 654 (3) & 26,489 (vs.\ 16,182,000) & 2.243726 & 221.8s (6c) \\
+3 & 5 & 319 & 1 (0.31\%) & 328 & 6 (6) & 826 (vs.\ 1,914) & 1.818457 & 0.021s (1c) \\
+4 & 5 & 1,666 & 51 (3.06\%) & 1,906 & 24 (24) & 2,800 (vs.\ 39,984) & 2.032972 & 0.727s (1c) \\
+5 & 5 & 6,814 & 3,200 (46.96\%) & 30,566 & 262 (20) & 9,156 (vs.\ 817,680) & 2.145969 & 6.60s (6c) \\
+6 & 5 & 22,475 & 18,524 (82.42\%) & 422,675 & 1,736 (12) & 27,571 (vs.\ 16,182,000) & 2.243726 & 159.1s (6c) \\
 \midrule
-6 & 4 & 22,475 & 18,568 (82.62\%) & 408,538 & 670 (3) & 26,490 (vs.\ 16,182,000) & 2.237965 & 179.2s (6c) \\
+6 & 4 & 22,475 & 18,568 (82.62\%) & 425,612 & 1,784 (12) & 27,604 (vs.\ 16,182,000) & 2.237965 & 112.0s (6c) \\
 \bottomrule
 \end{tabular}
-\caption{Exact Branch-and-Bound benchmarks on $5\times 5$ crimson (uncleared). ``BnB leaves (surv.)'' counts exact depth $h=M-1$ full-order evaluations inside the tree, with leaves achieving $\ge F_{\mathrm{inc}}$ in parentheses; ``Total full evals'' sums lexicographic + top-100 2-opt seed evals + BnB leaf evals; ``1c'' / ``6c'' denote 1 or 6 CPU cores. Single-core $M=5, K=5$ runs in $37.60\,\mathrm{s}$ ($3.4\times$ speedup on 6 cores with full soundness-checked splits).}
+\caption{Exact Branch-and-Bound benchmarks on $5\times 5$ crimson (uncleared). ``BnB leaves (surv.)'' counts exact depth $h=M-1$ full-order evaluations inside the tree, with leaves achieving $\ge F_{\mathrm{inc}}$ in parentheses; ``Total full evals'' sums lexicographic + top-100 2-opt seed evals + BnB leaf evals; ``1c'' / ``6c'' denote 1 or 6 CPU cores. Single-core $M=5, K=5$ runs in $28.04\,\mathrm{s}$ ($4.25\times$ speedup on 6 cores with full soundness-checked splits).}
 \label{tab:bnb}
 \end{table}
 
@@ -427,27 +433,27 @@ $M$ & $K$ & Canon.\ sets & Entered ($h=0$) & Visited nodes & BnB leaves (surv.) 
 \addplot[fill=blue!55!black,draw=blue!75!black] coordinates {
     (M=3 (K=5), 328) [328]
     (M=4 (K=5), 1906) [1,906]
-    (M=5 (K=5), 30389) [30.4k]
-    (M=6 (K=4), 408538) [409k]
-    (M=6 (K=5), 405900) [406k]
+    (M=5 (K=5), 30566) [30.6k]
+    (M=6 (K=4), 425612) [426k]
+    (M=6 (K=5), 422675) [423k]
 };
 \addlegendentry{BnB nodes}
 
 \addplot[fill=orange!75!black,draw=orange!85!black] coordinates {
     (M=3 (K=5), 826) [826]
     (M=4 (K=5), 2800) [2,800]
-    (M=5 (K=5), 9012) [9,012]
-    (M=6 (K=4), 26490) [26.5k]
-    (M=6 (K=5), 26489) [26.5k]
+    (M=5 (K=5), 9156) [9,156]
+    (M=6 (K=4), 27604) [27.6k]
+    (M=6 (K=5), 27571) [27.6k]
 };
 \addlegendentry{Seed+BnB evals}
 
 \addplot[fill=teal!65!black,draw=teal!80!black] coordinates {
     (M=3 (K=5), 6) [6]
     (M=4 (K=5), 24) [24]
-    (M=5 (K=5), 118) [118]
-    (M=6 (K=4), 670) [670]
-    (M=6 (K=5), 654) [654]
+    (M=5 (K=5), 262) [262]
+    (M=6 (K=4), 1784) [1,784]
+    (M=6 (K=5), 1736) [1,736]
 };
 \addlegendentry{BnB leaf evals}
 \end{axis}
@@ -485,14 +491,279 @@ By contrast, evaluating one Branch-and-Bound node $(\pi_{1:h}, R)$ with $R = M -
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
     \item \textbf{Platform Symmetry Group ($D_4$ vs.\ $D_2$):} Square grids ($L=W$, like $5\times 5$) have $8$ symmetries ($D_4$: 4 rotations $\times$ 2 reflections). Non-square rectangles ($L\ne W$, such as $\{4\text{--}7\}\times\{2\text{--}4\}$) lose $90^\circ$ rotations and keep only $4$ symmetries ($D_2$: identity, horizontal flip, vertical flip, $180^\circ$ rotation), restricted to the subgroup preserving blocked cells $\mathcal{B}$.
     \item \textbf{Subset-DP Cutoff ($R \le 6$) for $M \le 12$:} Running $2^R$ Subset-DP directly at $R=12$ ($4{,}096$ boxes per cycle) would be slow, whereas capping Subset-DP to subtrees with $R \le 6$ ($2^6=64$ states) and using the $O(M^2 K N_{\mathrm{cell}})$ 1-Box filter at shallow depths $R > 6$ keeps every node fast while preserving exactness (Theorem~\ref{thm:opt}).
-    \item \textbf{Multi-Core Worker Pool \& Incremental Prefix State:} Once canonical layouts share a single atomic incumbent $F_{\mathrm{inc}}$, each layout can be solved independently across CPU threads (yielding a $3.4\times$ speedup on 6 cores at $M=5$: $37.60\,\mathrm{s}\to 11.09\,\mathrm{s}$). Caching the exact prefix box $(Q_{\mathrm{pref}}, P_{\mathrm{pref}})$ along DFS branches avoids recomputing already-fixed firings $1,\dots,h$.
+    \item \textbf{Multi-Core Worker Pool \& Incremental Prefix State:} Once canonical layouts share a single atomic incumbent $F_{\mathrm{inc}}$, each layout can be solved independently across CPU threads (yielding a $4.25\times$ speedup on 6 cores at $M=5$: $28.04\,\mathrm{s}\to 6.60\,\mathrm{s}$). Caching the exact prefix box $(Q_{\mathrm{pref}}, P_{\mathrm{pref}})$ along DFS branches avoids recomputing already-fixed firings $1,\dots,h$.
+\end{enumerate}
+
+% =====================================================================
+\section{Static blocked blocks and pinned dispensers}\label{sec:blocked_pinned}
+
+We now extend exact Branch-and-Bound to static blocked blocks and pinned dispensers here, basic between-cycle clearing in Section~\ref{sec:clearing_bnb}, bone-meal self-sustainability constraints (and dispenser-count range search) in Section~\ref{sec:bm_constraints}, and advanced per-cycle realism in Section~\ref{sec:advanced_realism_bnb}, using the unified notation of \code{foundations/notation\_and\_axioms.pdf} and \code{dispenser\_correlation\_error.pdf}: $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked $\Blocked\subset\Grid$, active $\Active:=\Grid\setminus\Blocked$ ($\Ncell=|\Active|=LW-|\Blocked|\ge M$), 1-based targets $T=\{t_1,\dots,t_M\}\subseteq\Active$, cyclic firing order $\pi=(\pi_1,\dots,\pi_M)\in\mathrm{Perm}(T)$, and cleared targets $\Cclr\subseteq T$ (Warped nylium remains out of scope). Formal proofs for Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb} appear in Appendix~\ref{app:proof_ext}.
+
+\subsection{Blocked-preserving symmetry (\texorpdfstring{$\Gblk$}{G\_B}) and compacted active-cell engine}\label{subsec:blocked_sym}
+
+Following Section~10 of \code{dispenser\_correlation\_error.pdf}, static blocked cells $b\in\Blocked$ absorb draws with $p_d(b)=0$ (no reroll or occlusion), decouple from $\Active$, and cannot host targets ($T\subseteq\Active$). Because an arbitrary grid isometry in $\Gsym$ ($D_4$ of order $8$ if $L=W$; $D_2$ of order $4$ if $L\ne W$) can map active cells onto $\Blocked$, symmetry reduction restricts to the \emph{blocked-preserving subgroup}
+\[
+\Gblk := \bigl\{\tau\in\Gsym : \tau(\Blocked)=\Blocked\bigr\},
+\]
+with stabilisers $\mathrm{Stab}_{\Gblk}(T):=\{\tau\in\Gblk : \tau(T)=T\}$ and $\mathrm{Stab}_{\Gblk}(T,\Cclr):=\{\tau\in\mathrm{Stab}_{\Gblk}(T) : \tau(\Cclr)=\Cclr\}$, and row-major cell order $\mathrm{idx}(r,c)=rW+c$.
+
+\begin{thm}[Restricted symmetry canonicalisation and stabilisers]\label{thm:sym_blocked}
+Let $\Blocked\subset\Grid$ with $\Ncell=|\Active|\ge M$. Under all three crimson models (Light, Pairs $+$ Kirkwood, and Exact $2^M$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Equivariance)} For every $\tau\in\Gblk$, $T\subseteq\Active$, $\Cclr\subseteq T$, and $\pi\in\mathrm{Perm}(T)$, $F(\tau(\pi),\tau(\Cclr))=F(\pi,\Cclr)$ and $\Braw(\tau(\pi),\tau(\Cclr))=\Braw(\pi,\Cclr)$.
+    \item \emph{(Canonical placements \& Burnside count)} The $\le_{\mathrm{lex}}$-minimal transversal $\Tcan(\Blocked):=\{T\subseteq\Active : |T|=M,\ \forall\,\tau\in\Gblk,\ \mathrm{sort}(\tau(T))\ge_{\mathrm{lex}}\mathrm{sort}(T)\}$ contains one representative per $\Gblk$-orbit, has Burnside cardinality
+    \[
+    \bigl|\Tcan(\Blocked)\bigr| = \frac{1}{|\Gblk|}\sum_{\tau\in\Gblk}\bigl[z^M\bigr]\prod_{\gamma\in\mathrm{Cyc}(\tau|_{\Active})}\bigl(1+z^{|\gamma|}\bigr),
+    \]
+    and omits no achievable $(F,\Braw)$ pair.
+    \item \emph{(Canonical cleared masks)} For each $T\in\Tcan(\Blocked)$, $\mathcal{C}_{\mathrm{can}}(T):=\{\Cclr\subseteq T : \forall\,\tau\in\mathrm{Stab}_{\Gblk}(T),\ \allowbreak \mathrm{sort}(\tau(\Cclr))\ge_{\mathrm{lex}}\mathrm{sort}(\Cclr)\}$ gives an exact orbit transversal on $(T,\Cclr)$.
+    \item \emph{(First-slot stabiliser breaking)} Restricting the first firing slot $\pi_1$ to $\mathcal{F}_1(T,\Cclr):=\{t\in T : \forall\,\tau\in\mathrm{Stab}_{\Gblk}(T,\Cclr),\ \mathrm{idx}(\tau(t))\ge\mathrm{idx}(t)\}$ preserves every achievable $(F,\Braw)$ pair over $\mathrm{Perm}(T)$.
+\end{enumerate}
+\end{thm}
+
+Inside the evaluator, compacting all state arrays strictly onto $\Active$ removes blocked cells with zero approximation; auditing high-$K$ trajectories also identified four floating-point and general-kernel hardenings required for machine-precision soundness:
+
+\begin{prop}[Compacted active-cell engine and floating-point guard soundness]\label{prop:compact_engine}
+Indexing $Q^L,Q^U\in[0,1]^{\Ncell}$ and $P^L,P^U\in[0,1]^{M\times\Ncell}$ over $\Active$ with the lost-draw kernel $p_d(x)$ is bit-for-bit isomorphic to the full grid $\Grid$, so Propositions~\ref{lem:inv}--\ref{lem:subset_dp} hold verbatim on $\Active$. Furthermore, the evaluator stays sound down to machine precision (and for arbitrary sub-stochastic kernels $p_d(x)\ge 0$, $\sum_{x\in\Active}p_d(x)\le 1$) under four hardenings:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Stage~1 lower-bound denominator guard)} In \code{fast\_1box\_tail\_tight}, gate $\rho_{\mathrm{safe}}$ contraction on end-of-tail \emph{lower} bounds $Q'^L(x),Q'^L(t_e),Q'^L(t_d)>10^{-15}$ and $Q'^L(x)Q'^L(t_e)Q'^L(t_d)>10^{-15}$ rather than $Q^U$.\footnote{Gating on $Q^U(x)Q^U(t_e)Q^U(t_d)>10^{-15}$ permits a real $2.28\times 10^{-8}$ soundness violation at $K\in[15,20]$ under clearing when the true denominator drops below $10^{-15}$ while $Q^U$ remains above it.}
+    \item \emph{(Exact-step zero-floor and two-branch straddle guard)} In \code{eval\_g}, match the point evaluator's zero-floor ($\kappa_{\mathrm{raw}}=0\implies \kappa=\mathrm{lo}$) whenever any marginal $\le 10^{-15}$; in \code{pe\_step\_bounds}, when $[Q^L,Q^U]$ straddles $10^{-15}$, partition into $D_0$ ($\kappa_{\mathrm{raw}}=0$) and $D_+$ (clamping lower marginals to $\max(Q^L,10^{-15})$) and envelope both branches.
+    \item \emph{(Division-free prefix/suffix products)} Compute $Q_{\mathrm{excl},d}^L(x)=Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ via $O(R)$ prefix/suffix products instead of dividing by $1-s_d(x)$.
+    \item \emph{(Symmetric Pair-Split score)} Rank interfering pairs in Stage~3 by $\max(s_{uv},s_{vu})>0$.
+\end{enumerate}
+\end{prop}
+
+\subsection{Pinned dispensers}\label{subsec:pinned}
+
+In practical core design, a builder often wants to lock a subset of dispensers at fixed positions and types (for example, holding an existing uncleared or cleared dispenser in a structurally fixed spot) while letting the optimiser choose the remaining placements and the full firing order. Let $T_{\mathrm{pin}} = T_{\mathrm{pin}}^{\mathrm{unclr}} \sqcup T_{\mathrm{pin}}^{\mathrm{clr}} \subseteq \Active$ be the set of $M_{\mathrm{pin}}:=|T_{\mathrm{pin}}|\le M$ pinned targets, leaving $M_{\mathrm{free}}:=M-M_{\mathrm{pin}}$ free dispensers chosen from $\Active_{\mathrm{free}}:=\Active\setminus T_{\mathrm{pin}}$. Pinned dispensers keep their fixed coordinates and cleared/uncleared status while their positions in the cyclic firing order $\pi\in\mathrm{Perm}(T)$ remain freely optimised.
+
+\begin{cor}[Pinned-dispenser symmetry reduction]\label{cor:pinned}
+Define the block-and-pin-preserving symmetry subgroup
+\[
+G_{\Blocked,\mathrm{pin}} := \Bigl\{\tau\in\Gblk : \tau\bigl(T_{\mathrm{pin}}^{\mathrm{unclr}}\bigr)=T_{\mathrm{pin}}^{\mathrm{unclr}} \;\text{ and }\; \tau\bigl(T_{\mathrm{pin}}^{\mathrm{clr}}\bigr)=T_{\mathrm{pin}}^{\mathrm{clr}}\Bigr\}.
+\]
+Enumerating $G_{\Blocked,\mathrm{pin}}$-canonical free subsets $T_{\mathrm{free}}\subseteq\Active_{\mathrm{free}}$ of size $M_{\mathrm{free}}$ (forming $T=T_{\mathrm{pin}}\cup T_{\mathrm{free}}$, with Burnside cardinality given by Theorem~\ref{thm:sym_blocked}(2) on $\Active_{\mathrm{free}}$ with $M_{\mathrm{free}}$ and $G_{\Blocked,\mathrm{pin}}$), canonical free cleared masks $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{free}}$ under $\mathrm{Stab}_{G_{\Blocked,\mathrm{pin}}}(T_{\mathrm{free}})$ (forming $\Cclr=T_{\mathrm{pin}}^{\mathrm{clr}}\cup\Cclr^{\mathrm{free}}$), and first firing slot $\pi_1\in\mathcal{F}_1(T,\Cclr)$ under $\mathrm{Stab}_{G_{\Blocked,\mathrm{pin}}}(T_{\mathrm{free}},\Cclr^{\mathrm{free}})$ omits no achievable $(F,\Braw)$ pair over all valid pinned placements, cleared masks, and firing orders.
+\end{cor}
+
+Pinning shrinks the raw placement space from $\binom{\Ncell}{M}$ to $\binom{\Ncell-M_{\mathrm{pin}}}{M-M_{\mathrm{pin}}}$ (e.g.\ pinning $2$ dispensers on $5\times 5, M=6$ cuts raw placements $20\times$, from $177{,}100$ to $8{,}855$) and also tightens the \code{union\_clear} hull of Section~\ref{sec:clearing_bnb}.
+
+% =====================================================================
+\section{Basic between-cycle clearing}\label{sec:clearing_bnb}
+
+Under \emph{basic between-cycle clearing} (Section~11 of \code{dispenser\_correlation\_error.pdf}), a target subset $\Cclr\subseteq T$ is wiped empty strictly between cycles $c$ and $c+1$ ($c\in\{0,\dots,K-2\}$), acting on Pairs $+$ Kirkwood with zero closure error via
+\begin{equation}\label{eq:clear_point}
+Q'(x)=\begin{cases}1,&x\in\Cclr,\\ Q(x),&x\notin\Cclr,\end{cases}
+\qquad
+P'_e(x)=\begin{cases}
+1, & x\in\Cclr,\ t_e\in\Cclr,\\
+Q(x), & x\notin\Cclr,\ t_e\in\Cclr,\\
+Q(t_e), & x\in\Cclr,\ t_e\notin\Cclr,\\
+P_e(x), & x\notin\Cclr,\ t_e\notin\Cclr.
+\end{cases}
+\end{equation}
+A subtle structural dichotomy governs why our pruning pipeline survives clearing intact:
+\begin{quote}\small\itshape
+\textbf{Within-cycle vs.\ cross-cycle monotonicity:} Across a between-cycle clear \eq{eq:clear_point}, every coordinate $Q'(x)\ge Q(x)$ and $P'_e(x)\ge P_e(x)$ jumps \emph{upward}, breaking global cross-cycle monotonicity whenever $\Cclr\ne\varnothing$ and $K\ge 2$. Yet \emph{within} each individual cycle $c\in\{0,\dots,K-1\}$, no clears occur, so $Q(x)$ and $P_e(x)$ remain monotonically non-increasing across all $M$ firings $\pi_1,\dots,\pi_M$. Because Stage~1 (\code{fast\_1box\_tail\_tight}) relies on monotonicity only inside a single cycle's tail $\mathcal{R}$, its inner cycle body requires zero algorithmic modification!
+\end{quote}
+
+We call a box $B=([Q^L,Q^U],[P^L,P^U])$ \emph{box-valid} if $0\le Q^L(x)\le Q^U(x)\le 1$, $0\le P_e^L(x)\le P_e^U(x)\le\min(Q^U(x),Q^U(t_e))$, and $P_e^{[L,U]}(t_e)=Q^{[L,U]}(t_e)$ for all $x\in\Active$ and $e\in\{1,\dots,M\}$ (note that $P_e^L(x)\le Q^L(x)$ is \emph{not} required). Lemma~\ref{lem:box_valid} in Appendix~\ref{app:proof_ext} shows that $\mathrm{Step}_d$, $\mathrm{Join}$, and Stage~1 all preserve box-validity.
+
+\begin{prop}[Fixed-mask box clear $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$]\label{prop:fixed_clear_box}
+For any fixed $\Cclr\subseteq T$ and box-valid $B$, define $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B)$ by applying \eq{eq:clear_point} componentwise to both lower and upper bounds ($[Q^L,Q^U]\leftarrow[1,1]$ on $\Cclr$, copying $Q^{[L,U]}$ onto rows $t_e\in\Cclr$ and columns $x\in\Cclr$). Then $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B)$ is the \emph{exact tightest} interval enclosure of $\{\mathrm{Clear}_{\Cclr}(Q,P) : (Q,P)\in B\}$ with zero interval inflation, preserves point boxes and box-validity, and commutes soundly across all $K$ cycles of Stages~1--3.
+\end{prop}
+
+When optimising over \emph{all} $2^M$ cleared masks $\Cclr\subseteq T$ jointly, running Branch-and-Bound separately on every canonical mask $\Cclr\in\mathcal{C}_{\mathrm{can}}(T)$ for a weak placement $T$ wastes work. Instead, an outer \code{union\_clear} pre-filter bounds \emph{every} cleared mask $\Cclr\subseteq T$ in a single root pass.
+
+\begin{thm}[\code{union\_clear} hull across all $2^M$ cleared masks]\label{thm:union_clear}
+Let $B=([Q^L,Q^U],[P^L,P^U])$ be box-valid and let $\mathcal{V}$ be the manifold of probability-valid states ($0\le P_k(x)\le\min(Q(x),Q(t_k))\le 1$). Define the \emph{probability-manifold union-clear operator} $\UClr(B)=([Q'^L,Q'^U],[P'^L,P'^U])$ by:
+\begin{equation}\label{eq:union_clear}
+Q'^U(x) = \begin{cases}1,&x\in T,\\ Q^U(x),&x\notin T,\end{cases}
+\qquad
+P_k'^U(x) = Q'^U(x)\quad(\forall\,k\in\{1,\dots,M\},\ x\in\Active),
+\end{equation}
+leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Soundness over all $2^M$ masks)} For every probability-valid state $(Q,P)\in B\cap\mathcal{V}$ and every cleared mask $\Cclr\subseteq T$, $\mathrm{Clear}_{\Cclr}(Q,P)\in\UClr(B)$.
+    \item \emph{(Strict tightening over the uncoupled box hull)} Clamping $P_k'^L(x)\leftarrow\allowbreak\min(P_k^L(x),Q^L(x))$ (and $\min(\cdot,Q^L(t_k))$ for $x\in T$) yields the exact uncoupled Cartesian hull
+    \[
+    \mathrm{Clear}_{\cup}^{\mathrm{box}}(B)=\mathrm{Hull}\!\left(\bigcup_{\Cclr\subseteq T}\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B)\right)\;\supseteq\;\UClr(B).
+    \]
+    On $B\cap\mathcal{V}$, however, clearing is monotonically non-decreasing ($P'_k(x)\ge P_k(x)\ge P_k^L(x)$), so that extra $P^L$ clamp is redundant and dropping it yields a strictly tighter sound hull whenever IBP relaxation produces $Q^L(x)<P_k^L(x)$ or $Q^L(t_k)<P_k^L(t_j)$.
+    \item \emph{(Invariant preservation \& partial \code{union\_clear} under pinned dispensers)} Both $\UClr(B)$ and $\mathrm{Clear}_{\cup}^{\mathrm{box}}(B)$ preserve box-validity, diagonal identity, target-pair symmetry, and every precondition of Stages~1--3 across all $K$ cycles. With pinned dispensers $T_{\mathrm{pin}}=T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup T_{\mathrm{pin}}^{\mathrm{clr}}$ (Section~\ref{subsec:pinned}), applying exact fixed clear $\mathrm{Clear}_{T_{\mathrm{pin}}^{\mathrm{clr}}}^{\mathrm{box}}$ on $T_{\mathrm{pin}}^{\mathrm{clr}}$, leaving $T_{\mathrm{pin}}^{\mathrm{unclr}}$ uninflated, and inflating only $T_{\mathrm{free}}$ ($Q'^U[T_{\mathrm{free}}]=1$, $P_k'^U(x)=\min(Q'^U(x),Q'^U(t_k))$ on $t_k\in T_{\mathrm{free}}$ or $x\in T_{\mathrm{free}}$) yields a strictly tighter sound hull enclosing all $2^{M_{\mathrm{free}}}$ valid masks.
+\end{enumerate}
+\end{thm}
+
+Combining Theorems~\ref{thm:sym_blocked} and~\ref{thm:union_clear} with Proposition~\ref{prop:fixed_clear_box} establishes exactness of the full joint solver.
+
+\begin{thm}[Global optimality over $(T,\Cclr,\pi)$]\label{thm:global_opt_ext}
+Fix $\Blocked\subset\Grid$ ($\Ncell\ge M$) and $K\ge 1$, and evaluate $F(\pi,\Cclr)$ under Pairs $+$ Kirkwood (or Light) with between-cycle clearing. Suppose Branch-and-Bound (i)~enumerates $T\in\Tcan(\Blocked)$, (ii)~optionally filters $T$ at the root via \code{union\_clear} ($U_{\cup}(T)<\Finc$ when $K\ge 2$), (iii)~enumerates canonical masks $\Cclr\in\mathcal{C}_{\mathrm{can}}(T)$ (or a single fixed mask $\Cclr$), and (iv)~branches over $\pi_1\in\mathcal{F}_1(T,\Cclr)$ and subsequent prefixes $\pi_{1:h}$ using the hardened Stages~0--3 cascade with $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ between cycles. Then the returned incumbent satisfies
+\[
+F_{\mathrm{inc},\mathrm{final}} = \max_{\substack{T\subseteq\Active,\ |T|=M\\ \Cclr\subseteq T,\ \pi\in\mathrm{Perm}(T)}} F(\pi,\Cclr)
+\qquad\bigl(\text{or over the fixed mask }\Cclr\bigr).
+\]
+Furthermore, to collect \emph{all} solutions within relative margin $\delta>0$ of $F^*$ (e.g.\ $\delta=0.001$), every pruning gate---including the root \code{union\_clear} filter and all Stages~1--3 checks---must use the relaxed cutoff $(1-\delta)\Finc - 10^{-12}$, followed by final post-filtering against $(1-\delta)F_{\mathrm{inc},\mathrm{final}}$.
+\end{thm}
+
+\subsection{Tightening Exact \texorpdfstring{$2^M$}{2\^{}M} Branch-and-Bound: Target-Decay Exact Bound}\label{subsec:exact_bnb}
+
+When searching directly under the Exact $2^M$ model instead of Pairs $+$ Kirkwood, a simple sound baseline is the \emph{independent-firing bound} $U_{\mathrm{ind}}(T,\Cclr)$, which assumes every dispenser fires with probability $1$ on every cycle: setting $\rho(x):=\prod_{t_d\in T}(1-s_d(x))$ and $q_{\mathrm{ind}}(x;\Cclr):=\rho(x)$ if $x\in\Cclr$ else $\rho(x)^K$, $F_{\mathrm{exact}}(\pi,\Cclr)\le U_{\mathrm{ind}}(T,\Cclr):=\frac19\sum_{x\in\Active}(1-q_{\mathrm{ind}}(x;\Cclr))$. Because uncleared targets actually clog exponentially across cycles, $U_{\mathrm{ind}}$ leaves large slack. Tracking each uncleared target's deterministic self-hit decay $(1-s_0)^c$ tightens the bound substantially in $O(MK\Ncell)$ time.
+
+\begin{prop}[Target-Decay Exact Bound and Exact Fr\'echet-Box IBP]\label{prop:exact_bounds}
+Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subseteq T$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Independent baseline)} $F_{\mathrm{exact}}(\pi,\Cclr)\le U_{\mathrm{ind}}(T,\Cclr)$ for all $\pi\in\mathrm{Perm}(T)$, and $U_{\mathrm{ind}}(T,\varnothing)$ simultaneously upper-bounds all $2^M$ cleared masks $\Cclr\subseteq T$.
+    \item \emph{(Target-Decay Exact Bound $U_{\mathrm{dec}}$, $O(MK\Ncell)$)} Set $Q_0^L(x)=1$ on $\Active$. For each cycle $c=0,\dots,K-1$, set $u_d^{(c)}:=1$ if $t_d\in\Cclr$ (or under \code{union\_clear}) and $u_d^{(c)}:=(1-s_0)^c$ otherwise. For every $x\in\Active$ with $I_x:=\Ind_{x\in T}$, define
+    \begin{align*}
+    q_{\mathrm{excl},d}(x) &= Q_c^L(x)\prod_{t_{d'}\in T\setminus\{t_d\}}\bigl(1-s_{d'}(x)\bigr),\qquad
+    \overline{c}_d(x) = \min\!\Bigl(1,\,\frac{u_d^{(c)}}{q_{\mathrm{excl},d}(x)}\Bigr)\;\;(\text{else }1),\\
+    q_{\mathrm{mul}}(x) &= (1-s_0)^{I_x}Q_c^L(x)\prod_{t_d\in T\setminus\{x\}}\bigl(1-s_d(x)\overline{c}_d(x)\bigr),\\
+    q_{\mathrm{sub}}(x) &= (1-s_0)^{I_x}\!\Bigl(Q_c^L(x)-\sum_{t_d\in T\setminus\{x\}}s_d(x)u_d^{(c)}\Bigr),
+    \end{align*}
+    and $Q_{c+1}^L(x):=\max(q_{\mathrm{mul}}(x),q_{\mathrm{sub}}(x))$, resetting $Q_{c+1}^L(x)\leftarrow 1$ on $\Cclr$ for $c<K-1$ (left unchanged under \code{union\_clear}). Then
+    \[
+    F_{\mathrm{exact}}(\pi,\Cclr) \le U_{\mathrm{dec}}(T,\Cclr) := \frac19\sum_{x\in\Active}\bigl(1-Q_K^L(x)\bigr) \le U_{\mathrm{ind}}(T,\Cclr).
+    \]
+    (Note: under \code{union\_clear}, $u_d^{(c)}\equiv 1$ forces $\overline{c}_d(x)\equiv 1$, so $U_{\mathrm{dec}}$ reduces identically to $U_{\mathrm{ind}}(T,\varnothing)$.)
+    \item \emph{(Exact Fr\'echet-Box IBP)} Replacing Kirkwood $\kappa$ in \eq{eq:kirk_Pe} with pure Fr\'echet bounds $[\mathrm{lo},\mathrm{hi}]$ gives closed-form linear endpoints for $\mathrm{Step}_d$ (Appendix~\ref{app:proof_ext}), yielding a $100\%$ sound Stages~1--3 IBP engine directly for the Exact $2^M$ model (with Stage~1 omitting Kirkwood's $\rho_{\mathrm{safe}}$ pair contraction).
+\end{enumerate}
+\end{prop}
+
+Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ ($\sim 2.7\times$), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
+
+\subsection{Empirical verification and cleared + blocked BnB benchmarks}\label{subsec:cleared_blocked_bench}
+
+We stress-tested the extended theory and C++ solver across three independent verification suites:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Exhaustive componentwise box-enclosure soundness:} Across $44$ $(\Grid,\Blocked,M,K)$ configurations ($4\times 3$, $4\times 4$, $5\times 5$ with unblocked, 1-axis, corner, centre, and $|\Gblk|=1$ asymmetric blocked masks; $9{,}604$ canonical placements total; $M=2\dots 4$, $K=2\dots 5$), checking every canonical placement, cleared mask $\Cclr\subseteq T$, permutation $\pi$, prefix depth $h=0\dots M-2$, and cycle $c=0\dots K-1$ (pre- and post-clear) across Stages~1--3, both fixed-mask and \code{union\_clear}, and both $\Fstand$ and $\Freal$ (Section~\ref{sec:advanced_realism_bnb}), totaled \textbf{5,874,368 box checks} ($\sim 2.5\times 10^9$ scalar inequalities) with \textbf{0 violations}. Dedicated regression tests for Proposition~\ref{prop:compact_engine}---including point-box zero-floor checks at $Q(x)=5\times 10^{-16}$, $20{,}000$ random straddling boxes across $10^{-15}$, and real $3\times 3$ cleared trajectories at $K\in\{15,16,18,20,22\}$ reaching $Q(x)Q(t_e)Q(t_d)=4.82\times 10^{-39}$ ($960$ checks)---likewise recorded \textbf{0 violations}.
+    \item \textbf{Optimum-ranking agreement (Pairs $+$ Kirkwood vs.\ Exact $2^M$):} On $4\times 3$, $M=3$, $K\in\{3,4\}$ across $5$ unblocked/blocked geometries and $4$ objectives ($20$ exhaustive global optima over $1{,}536\text{--}5{,}760$ $(T,\Cclr,\pi)$ configurations each), Pairs $+$ Kirkwood matched Exact $2^M$ on \textbf{20/20 (100\%)} exact global optima, whereas Light picked a suboptimal placement or firing order on \textbf{5/20}.
+    \item \textbf{End-to-end BnB vs.\ Brute Force benchmarks:} Table~\ref{tab:bnb_cleared_blocked} compares three \code{union\_clear} outer-filter modes---Stage-1-only (\code{u1box}), full Stages~1--3 (\code{ufull}), and disabled (\code{no-un})---against exhaustive symmetry-reduced brute force across $13$ blocked + cleared benchmarks. All $13/13$ match exact optima to $\le 4.44\times 10^{-16}$. Notably, \textbf{Stage-1-only \code{union\_clear} (\code{u1box}) captures $93\text{--}99\%$ of full \code{ufull}'s placement pruning on $5\times 4$/$5\times 5$ $\Fstand$} ($33.4\text{--}62.0\%$ of all canonical placements pruned outright; \textbf{$94\text{--}99\%$ capture and $1.24\text{--}3.4\times$ faster across all $5\times 5$ benchmarks}), because running $O(2^M)$ Subset-DP on an inflated $Q^U[T]=1$ box rarely closes enough extra sets to repay its overhead.
+\end{itemize}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Benchmark & $|\Active|,|\Gblk|$ & Sets & $F^*$ & BF ($t$, s) & BnB & Union \texttt{u1}/\texttt{uf} & Time (s) \texttt{u1}/\texttt{uf}/\texttt{no} & $|\Delta|$ \\
+\midrule
+$4{\times}3$ unblk $M{=}3,K{=}4$ [$\Fstand$] & 12,4 & 60 & 1.230019 & 2,720 (0.002) & 94 & 10.0/10.0\% & 0.016/0.015/0.012 & 0 \\
+$4{\times}3$ unblk $M{=}3,K{=}4$ [$\Freal$] & 12,4 & 60 & 1.378510 & 2,720 (0.002) & 26 & 1.7/1.7\% & 0.006/0.008/0.006 & 0 \\
+$4{\times}3$ asym2 $M{=}3,K{=}4$ [$\Fstand$] & 10,1 & 120 & 1.016370 & 5,760 (0.004) & 148 & 8.3/8.3\% & 0.016/0.019/0.016 & 0 \\
+$4{\times}3$ asym2 $M{=}4,K{=}3$ [$\Fstand$] & 10,1 & 210 & 1.009699 & 80,640 (0.042) & 550 & 1.0/1.0\% & 0.370/0.330/0.357 & 0 \\
+$4{\times}3$ asym2 $M{=}4,K{=}3$ [$\Freal$] & 10,1 & 210 & 1.067811 & 80,640 (0.058) & 156 & 0.0/0.0\% & 0.120/0.137/0.144 & 0 \\
+$4{\times}4$ 1ax2 $M{=}4,K{=}3$ [$\Fstand$] & 14,2 & 511 & 1.397129 & 192,192 (0.130) & 950 & 11.5/13.1\% & 0.875/0.882/0.707 & 0 \\
+$4{\times}4$ asym3 $M{=}3,K{=}4$ [$\Fstand$] & 13,1 & 286 & 1.317696 & 13,728 (0.009) & 232 & 24.1/24.5\% & 0.027/0.031/0.026 & 0 \\
+$5{\times}4$ unblk $M{=}4,K{=}3$ [$\Fstand$] & 20,4 & 1,253 & 1.977914 & 466,368 (0.401) & 394 & 33.4/35.8\% & 0.733/0.775/0.707 & 0 \\
+$5{\times}4$ unblk $M{=}4,K{=}3$ [$\Freal$] & 20,4 & 1,253 & 2.043296 & 466,368 (0.366) & 32 & 6.4/7.5\% & \textbf{0.078}/0.182/0.069 & 0 \\
+$5{\times}5$ ctr1 $M{=}4,K{=}4$ [$\Fstand$] & 24,8 & 1,391 & 2.436878 & 513,120 (0.662) & 30 & 62.0/62.8\% & \textbf{0.094}/0.162/0.126 & 0 \\
+$5{\times}5$ ctr1 $M{=}4,K{=}4$ [$\Freal$] & 24,8 & 1,391 & 2.627801 & 513,120 (0.586) & 4 & 43.0/45.4\% & \textbf{0.066}/0.222/0.093 & $4{\cdot}10^{-16}$ \\
+$5{\times}5$ crn1 $M{=}4,K{=}3$ [$\Fstand$] & 24,2 & 5,366 & 2.343157 & 2,043,264 (2.210) & 304 & 53.8/57.0\% & \textbf{1.133}/1.462/1.151 & 0 \\
+$5{\times}5$ ctr1 $M{=}5,K{=}4$ [$\Fstand$] & 24,8 & 5,423 & 2.464522 & $\sim 2.05{\times}10^7$ & 2,880 & 38.6/39.4\% & \textbf{13.84}/17.21/14.79 & eq.$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end blocked $+$ cleared exact BnB vs.\ symmetry-reduced brute force (\code{u1}: Stage-1-only \code{union\_clear}, \code{uf}: full Stages~1--3 \code{union\_clear}, \code{no}: no \code{union\_clear}; ``BnB'' reports BnB leaf evaluations; $^\dagger$\,all three BnB modes match identically on $5\times 5, M=5, K=4$). Blocked masks: \code{asym2}$=\{(0,1),(2,2)\}$, \code{1ax2}$=\{(0,1),(0,2)\}$, \code{asym3}$=\{(0,1),(1,3),(3,0)\}$, \code{ctr1}$=\{(2,2)\}$, \code{crn1}$=\{(0,0)\}$.}\label{tab:bnb_cleared_blocked}
+\end{table}
+
+% =====================================================================
+\section{Bone-meal self-sustainability constraints}\label{sec:bm_constraints}
+
+From Sections~12.1--12.2 of \code{dispenser\_correlation\_error.pdf} (composting credit $\Bcomp$ at collection efficiency $\etacol\in[0,1]$ and Wald's identity $\Bgrow=2.5\Freal$), a crimson layout with wart-block yield ceiling $w_{\max}=\code{wb\_per\_fungus}$ is bone-meal self-sustaining iff its net production bone meal per fungus stays below $\betaBM$:
+\begin{equation}\label{eq:bm_feas}
+\betaBM := \frac{w_{\max}}{137/17} - 2.5,
+\qquad
+\Bprod := \Braw - \Bcomp = \Braw - \frac{\etacol\,C_{\mathrm{comp}}}{133/13},
+\end{equation}
+where $\Braw=\sum_{c=0}^{K-1}\sum_{d=1}^M Q^{(c,d-1)}(\pi_d)$ and $C_{\mathrm{comp}}$ is the expected compostable foliage ($C_{\mathrm{comp}}=8\Fstand$ in Basic clearing; per-cycle $C_{\mathrm{comp}}$ in Section~\ref{sec:advanced_realism_bnb}). Formally, $(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}$ iff
+\begin{equation}\label{eq:bm_pred}
+F > 0 \qquad\text{and}\qquad \frac{\Bprod}{F} < \betaBM.
+\end{equation}
+In Basic clearing ($C_{\mathrm{comp}}=8\Fstand$), \eq{eq:bm_pred} is equivalent to $\Braw < \bigl(\betaBM + \frac{8\etacol}{133/13}\bigr)\Fstand$.
+
+\begin{thm}[Leaf-only BM filtering and optional $O(1)$ BM lower-bound pruning]\label{thm:bm_filter}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Leaf-only filtering)} If Branch-and-Bound runs the fungi upper-bound cascade of Theorem~\ref{thm:global_opt_ext} without pruning internal nodes on bone meal, checks $(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}$ strictly at evaluated leaves, and updates $\Finc$ (initialised at $0$) only at feasible leaves, then it returns $F_{\mathrm{inc},\mathrm{final}}=\max_{(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}} F(\pi,\Cclr)$ whenever $\mathcal{F}_{\mathrm{BM}}\ne\varnothing$ (and no solution otherwise).
+    \item \emph{(Optional $O(1)$ BM lower-bound pruner)} Augment each box with a scalar lower bound $\Braw^L$ (initialised at $0$), updated by $\Braw^L\leftarrow\Braw^L+Q^L(t_d)$ in $\mathrm{Step}_d$, $\min(\Braw^{L,1},\Braw^{L,2})$ in $\mathrm{Join}$, $\Braw^L\leftarrow\Braw^L+\sum_{d\in\mathcal{R}}Q^L(t_d)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(t_d))$ per Stage~1 cycle, and left unchanged across $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ and \code{union\_clear}. Then $\Braw^L\le\Braw(\pi,\Cclr)$ for every completion in the subtree. Whenever
+    \[
+    \Braw^L \;\ge\; \Bigl(\betaBM + \frac{8\etacol}{133/13}\Bigr) U
+    \qquad\Bigl(\text{or }\;\Braw^L - \frac{\etacol}{133/13}\,C_{\mathrm{comp}}^U \;\ge\; \betaBM\,U\;\text{ in Section~\ref{sec:advanced_realism_bnb}}\Bigr),
+    \]
+    no completion in the subtree lies in $\mathcal{F}_{\mathrm{BM}}$, so pruning the node is $100\%$ sound.
+\end{enumerate}
+\end{thm}
+
+\subsection{Optimising over a dispenser-count range (\texorpdfstring{$M\in[M_{\min},M_{\max}]$}{M in [M\_min, M\_max]})}\label{subsec:m_range}
+
+Without a bone-meal cap, adding dispensers up to $M_{\max}$ typically increases yield; under a tight self-sustainability threshold $\betaBM$, however, higher dispenser counts can exceed $\betaBM$ or force suboptimal layouts, so the true optimum $M^*$ often lies strictly inside a user-specified range $[M_{\min},M_{\max}]$ (with $M_{\mathrm{pin}}\le M_{\min}\le M_{\max}\le\Ncell$).
+
+\begin{cor}[Shared-incumbent range search]\label{cor:m_range}
+Let $\mathcal{F}_{\mathrm{BM}}(M)$ denote the BM-feasible schedules of size $M$, and run Branch-and-Bound across every $M\in[M_{\min},M_{\max}]$ sharing a single global BM-feasible incumbent $\Finc$ (initialised by a fast warm-start across all $M\in[M_{\min},M_{\max}]$ keeping only feasible seeds) and pruning any node at any $M$ via Theorem~\ref{thm:bm_filter}. Then the final incumbent satisfies
+\[
+F_{\mathrm{inc},\mathrm{final}} = \max_{M\in[M_{\min},M_{\max}]}\;\max_{(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}(M)} F(\pi,\Cclr)
+\]
+whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnothing$.
+\end{cor}
+
+Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin.
+
+% =====================================================================
+\section{Advanced realism extensions: per-cycle harvest bounds, 3D wart-block replacement, and core-timing outlook}\label{sec:advanced_realism_bnb}
+
+Under the realistic per-cycle clearing model of \code{dispenser\_correlation\_error.pdf} (Sections~12.1--12.2), cleared targets $x\in\Cclr$ contribute inter-cycle grown fungi $\frac{\gamma(x)}{9}(1-Q_{\mathrm{pre}}^{(c)}(x))$ and compostable foliage $\phi_{\mathrm{comp}}(x)(1-Q_{\mathrm{pre}}^{(c)}(x))$ before each clear ($c=0,\dots,K-2$), with $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($\theta\in\{0,1\}$ marking whether unharvested fungi are composted) and final-cycle weights $\gamma_{\mathrm{fin}}(x),\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ (uncleared cells keep standard weights $1$ and $\frac89$). Proposition~\ref{prop:l2a_box} covers the no-jam static-$\gamma$ model ($Q'(t_d)=1$ on $\Cclr$), and Proposition~\ref{prop:jam_box} extends exact Branch-and-Bound to exterior permanent stem jamming (Paper~01, Section~12.2). Restricting $\Gblk$ to symmetries preserving $\gamma,\gamma_{\mathrm{fin}}$ leaves $\Gblk$ unchanged for geometric edge-vs.-interior weights. Branch-and-Bound accommodates no-jam per-cycle objectives with two scalar box accumulators:
+
+\begin{prop}[Cumulative per-cycle harvest and compost box bounds]\label{prop:l2a_box}
+Extend \code{BoxState} with two non-negative scalar upper bounds $(U_{\mathrm{clr}}, C_{\mathrm{clr}}^U)$, initialised to $(0,0)$, updated as follows:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Within-cycle operators)} Unchanged during $\mathrm{Step}_d$ and Stage~1 (\code{fast\_1box\_tail\_tight}).
+    \item \emph{(Subset-DP merge)} In $\mathrm{Join}(B_1,B_2)$, set $U_{\mathrm{clr}}\leftarrow\max(U_{\mathrm{clr}}^{(1)},U_{\mathrm{clr}}^{(2)})$ and $C_{\mathrm{clr}}^U\leftarrow\max(C_{\mathrm{clr}}^{U,(1)},C_{\mathrm{clr}}^{U,(2)})$.
+    \item \emph{(Pre-clear accumulation, $c=0,\dots,K-2$)} Immediately \emph{before} resetting $Q^L$ in $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ (resp.\ \code{union\_clear}), increment
+    \[
+    U_{\mathrm{clr}} \leftarrow U_{\mathrm{clr}} + \sum_{x\in S}\frac{\gamma(x)}{9}\bigl(1-Q^L(x)\bigr),
+    \qquad
+    C_{\mathrm{clr}}^U \leftarrow C_{\mathrm{clr}}^U + \sum_{x\in S}\phi_{\mathrm{comp}}(x)\bigl(1-Q^L(x)\bigr),
+    \]
+    with $S=\Cclr$ for a fixed mask, $S=T$ under full \code{union\_clear}, and $S=T_{\mathrm{pin}}^{\mathrm{clr}}\cup T_{\mathrm{free}}$ under pinned partial \code{union\_clear} (Theorem~\ref{thm:union_clear}(3)).
+    \item \emph{(Final-cycle evaluation, $c=K-1$)} Combine $U_{\mathrm{clr}}$ with final-cycle bounds using weight $1$ on $\Active\setminus\Cclr$ and $\gamma_{\mathrm{fin}}(x)$ on $\Cclr$ for a fixed mask (under full \code{union\_clear}, weight $\max(1,\gamma_{\mathrm{fin}}(x))=1$ on all $x\in\Active$; under pinned partial \code{union\_clear}, keeping $\gamma_{\mathrm{fin}}(x)$ on $T_{\mathrm{pin}}^{\mathrm{clr}}$), and analogously for $C_{\mathrm{comp}}^U$ using $\max(\frac89,\phi_{\mathrm{comp,fin}}(x))$ on free targets.
+\end{enumerate}
+Then $U_{\mathrm{real}}(B_N)\ge\Freal(\pi,\Cclr)$ and $C_{\mathrm{comp}}^U(B_N)\ge C_{\mathrm{comp}}(\pi,\Cclr)$ hold across all of Stages~1--3 (both fixed-mask and \code{union\_clear}), and plugging $C_{\mathrm{comp}}^U$ into Theorem~\ref{thm:bm_filter}(2) yields a sound BM-infeasibility pruner under per-cycle composting.
+\end{prop}
+
+As verified in Section~\ref{subsec:cleared_blocked_bench}, Proposition~\ref{prop:l2a_box} passed all $5{,}874{,}368$ exhaustive checks with $0$ violations. Moreover, Table~\ref{tab:bnb_cleared_blocked} shows a practical pruning bonus: edge-only growth weights ($\gamma=0.4$ vs.\ $0$ interior) separate edge-aligned optima even more sharply than $\Fstand$---collapsing BnB leaves from $394\to 32$ on $5\times 4, M=4, K=3$ ($0.078\,\mathrm{s}$) and from $30\to 4$ on $5\times 5$ centre-blocked $M=4, K=4$ ($0.066\,\mathrm{s}$, $8.9\times$ faster than brute force).
+
+\begin{prop}[Permanent stem-jamming box operator and telescoped objectives]\label{prop:jam_box}
+Under exterior permanent stem jamming (Paper~01, Section~12.2), let $\lambda_d:=\gamma(t_d)/9\in[0,1/9]$ ($\lambda_d=0.4/9$ on 4-connected exterior cleared targets, $\lambda_d=0$ on interior pure-production cleared targets) and $\lambda_{\mathrm{fin},d}:=\gamma_{\mathrm{fin}}(t_d)/9$. Extend the point state with unjammed survival probabilities $a_d\in[0,1]$ ($a_d^{(0)}=1$, $Q(t_d)\le a_d$) and define the symmetric simultaneous clear operator $\mathrm{Clear}_{\Cclr}^{\mathrm{jam}}$ at $c\le K-2$ by $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$ for $t_d\in\Cclr$, $P'_e(t_e)=Q'(t_e)$, and for $x\ne t_e$:
+\begin{equation}\label{eq:jam_pair_clear}
+P'_e(x) = \begin{cases}
+(1-\lambda_e)\max(P_e(x), a_e Q(x)) + \lambda_e P_e(x), & t_e\in\Cclr,\ x\notin\Cclr,\\
+(1-\lambda_d)\max(P_e(x), a_d Q(t_e)) + \lambda_d P_e(x), & t_e\notin\Cclr,\ x=t_d\in\Cclr,\\
+\begin{aligned}[t]
+&(1-\lambda_d)(1-\lambda_e)\max(P_e(x), a_d a_e) \\[-2pt]
+&\quad + (1-\lambda_d)\lambda_e\max(P_e(x), a_d Q(t_e)) \\[-2pt]
+&\quad + \lambda_d(1-\lambda_e)\max(P_e(x), a_e Q(x)) + \lambda_d\lambda_e P_e(x),
+\end{aligned} & t_e\in\Cclr,\ x=t_d\in\Cclr,\\
+P_e(x), & t_e\notin\Cclr,\ x\notin\Cclr.
+\end{cases}
+\end{equation}
+Extend \code{BoxState} with survival intervals $[a_d^L,a_d^U]$ (initialised $[1,1]$, merged via $\min$/$\max$ in $\mathrm{Join}$, unchanged within cycles) and interior-only compost accumulators $C_{\mathrm{int}}^U(d)$ (for $\lambda_d=0$). Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Exact monotone fixed-mask clear)} Evaluating \eq{eq:jam_pair_clear} componentwise on $(Q^L,\allowbreak P^L,a^L)$ and $(Q^U,\allowbreak P^U,a^U)$ preserves $Q^{[L,U]}(t_d)\le a_d^{[L,U]}$, box-validity, diagonal identity, and target-pair symmetry with zero outer clamping and zero interval inflation.
+    \item \emph{(Tightened full and pinned partial \code{union\_clear})} Applying fixed $\mathrm{Clear}_{T_{\mathrm{pin}}^{\mathrm{clr}}}^{\mathrm{jam,box}}$ on $T_{\mathrm{pin}}^{\mathrm{clr}}$ first (giving $\hat{B}$), then on each $t_d\in T_{\mathrm{free}}$ setting $a_d'^L=(1-\lambda_d)\hat{a}_d^L+\lambda_d\hat{Q}^L(t_d)$, $a_d'^U=1$, $Q'^U(t_d)=1-\lambda_d(1-\hat{Q}^U(t_d))$, $Q'^L(t_d)=\hat{Q}^L(t_d)$ (plus $C_{\mathrm{int}}^U(d)\mathrel{+}=\phi_{\mathrm{comp}}(t_d)(1-\hat{Q}^L(t_d))$ if $\lambda_d=0$), leaving $P_k'^L(x):=\hat{P}_k^L(x)$ unclamped, and setting $P_k'^U(x):=\min(Q'^U(x),Q'^U(t_k))$ whenever $t_k\in T_{\mathrm{free}}$ or $x\in T_{\mathrm{free}}$, encloses $\mathrm{Clear}_{C_0\cup C_F}^{\mathrm{jam}}(Q,P,a)$ for every $C_F\subseteq T_{\mathrm{free}}$ and $(Q,P,a)\in B\cap\mathcal{V}_{\mathrm{jam}}$.
+    \item \emph{(Telescoped closed-form bounds on $\Freal^{\mathrm{jam}}$ and $C_{\mathrm{comp}}^{\mathrm{jam}}$)} Because $\sum_{c=0}^{K-2}\lambda_d(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d))=1-a_d^{(K-1)}$ telescopes identically, every cleared target $t_d\in\Cclr$ has exact total grown fungi $(1-\lambda_{\mathrm{fin},d})(1-a_d^{(K-1)})+\lambda_{\mathrm{fin},d}(1-Q_N(t_d))$ and (when $\lambda_d>0$) exact total compost $\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}(1-a_d^{(K-1)})+\phi_{\mathrm{comp,fin}}(t_d)(a_d^{(K-1)}-Q_N(t_d))$, both strictly decreasing in $(a_d^{(K-1)},Q_N(t_d))$. Substituting $(a_d^L,Q_N^L(t_d))$ on fixed cleared targets---and taking $\max$ against uncleared $\frac19(1-Q_N^L(t_d))$ (resp.\ $\frac89(1-Q_N^L(t_d))$) on free targets under \code{union\_clear}---yields $100\%$ sound upper bounds across Stages~1--3 without inter-cycle $a_d$-wrapping or double-counting.
+\end{enumerate}
+\end{prop}
+
+Exhaustive verification of Proposition~\ref{prop:jam_box} in \code{verify\_cleared\_blocked\_bnb} across $1{,}271{,}568$ componentwise box checks ($Q,P,a,\Freal^{\mathrm{jam}},C_{\mathrm{comp}}^{\mathrm{jam}}$ across fixed masks, full \code{union\_clear}, and pinned partial \code{union\_clear}, Stages~1--3) recorded \textbf{0 violations}; on $5\times 5$ centre-blocked $M=4, K=4$, eliminating uncleared+cleared double-counting lifts Stage-1 \code{u1box} placement pruning to \textbf{73.0\%} ($1{,}016/1{,}391$), cutting BnB to just \textbf{8 leaves} ($0.069\,\mathrm{s}$ vs.\ $1.133\,\mathrm{s}$ brute force, $16.4\times$ faster, $0.00\times 10^0$ discrepancy).
+
+\textbf{BnB implications of 3D wart-block replacement and two-stage core timing.}
+For the game mechanics and full probabilistic formulation of the remaining two effects, see Sections~12.3--12.4 of \code{dispenser\_correlation\_error.pdf}; from an interval-bound standpoint they behave very differently:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{3D wart-block replacement (Section~12.3 of \code{dispenser\_correlation\_error.pdf}):} Converting $\Blocked$ into a stochastic, state-dependent dynamic mask $\Blocked^{(c+1)}$ breaks closed 2D interval box propagation; deriving certified bounds around mean-field dynamic blocking (\code{PBLOCK}) or coupled 2D $+$ 3D Monte Carlo remains future work.
+    \item \emph{Two-stage core timing (Section~12.4 of \code{dispenser\_correlation\_error.pdf}):} Replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with deterministic cycle-indexed growth efficiencies $\gamma_c(x)$ drops directly into Proposition~\ref{prop:l2a_box}, because each cycle's deficit $1-Q_{\mathrm{pre}}^{(c)}(x)$ and firing increment $\Delta_{\mathrm{gen}}^{(j)}(x)$ remain upper-bounded directly by $Q^L,Q^U$ inside \code{BoxState} (merged via $\max$ in $\mathrm{Join}$).
 \end{enumerate}
 
 % =====================================================================
 \clearpage
 \section{Glossary of terms and notation}\label{sec:glossary}
 
-\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.20}
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.08}
 \begin{tabular}{@{}l@{\qquad}p{10.6cm}@{}}\toprule
 \textbf{Term} & \textbf{Plain-English Meaning} \\ \midrule
 Nylium / Crimson & Nether floor block being bone-mealed; each draw produces crimson foliage, $1/9$ of which is crimson fungi.\\
@@ -515,7 +786,12 @@ Join / Componentwise Hull & Merging two boxes arriving at the same Subset-DP bit
 Subset-DP cutoff ($R\le 6$) & Threshold disabling $2^R$ bitmask DP at shallow tree depths ($R>6$) so per-node cost stays bounded even when $M\le 12$.\\
 Fr\'echet bounds ($\mathrm{lo},\mathrm{hi}$) & Hard probability limits guaranteeing any joint event $\Prob(A\cap B\cap C)$ stays valid regardless of triple closure approximation.\\
 Pair-Split & Splitting the strongest overlapping pair $(u,v)$ into $(u\prec v)$ and $(v\prec u)$ across all cycles to stop cycle-1 box merging from inflating cycle-2 ceilings.\\
-Tie margin ($\varepsilon$-optimal) & Relaxing the pruning cutoff to $F_{\mathrm{inc}}-\varepsilon$ so Branch-and-Bound collects every distinct exact tie ($\varepsilon=10^{-12}$) or near-optimal solution.\\ \bottomrule
+Tie margin ($\varepsilon$-optimal) & Relaxing the pruning cutoff to $F_{\mathrm{inc}}-\varepsilon$ so Branch-and-Bound collects every distinct exact tie ($\varepsilon=10^{-12}$) or near-optimal solution.\\
+Blocked / Active ($\Blocked,\Active,\Gblk$) & Static obstructed cells $\Blocked\subset\Grid$ ($p_d(b)=0$, no reroll/occlusion), active cells $\Active:=\Grid\setminus\Blocked$, and blocked-preserving symmetries $\Gblk=\{\tau\in\Gsym:\tau(\Blocked)=\Blocked\}$.\\
+Cleared mask ($\Cclr\subseteq T$) & Subset of dispenser targets wiped empty strictly between cycles $c=0,\dots,K-2$ so they fire again at full probability.\\
+\code{union\_clear} hull & Single root box pass ($\UClr$) simultaneously enclosing all $2^M$ cleared masks $\Cclr\subseteq T$ to prune weak layouts before mask enumeration.\\
+Bone-meal cap ($\betaBM$) & Self-sustainability ceiling $\betaBM=\code{wb\_per\_fungus}/(137/17)-2.5$ on net production bone meal per fungus ($\Bprod/F<\betaBM$, collection efficiency $\etacol$).\\
+Per-cycle growth ($\gamma(x),\Freal$) & Position-dependent cleared-cell growth efficiency $\gamma(x),\gamma_{\mathrm{fin}}(x)$ (e.g.\ $0.4$ on edges, $0$ interior), giving realistic grown fungi $\Freal$ and compost pool $C_{\mathrm{comp}}$.\\ \bottomrule
 \end{tabular}
 \end{table}
 
@@ -527,14 +803,14 @@ Tie margin ($\varepsilon$-optimal) & Relaxing the pruning cutoff to $F_{\mathrm{
 We now prove rigorously that every stage of the upper bound $U(\pi_{1:h},R)$ in Section~\ref{sec:bound} never underestimates $\max_{\pi\text{ extending }\pi_{1:h}} F(\pi)$, and that Branch-and-Bound over $\mathcal{T}_{\mathrm{can}}$ returns the exact global optimum (and, with margin $\varepsilon$, every distinct $\varepsilon$-optimal layout and order).
 
 \begin{prop}[Pair-State Probability Invariant]\label{lem:inv}
-At every firing step of \eq{eq:kirk_Q}--\eq{eq:kirk_Pe}, for all cells $x$ and dispensers $e$,
+At every firing step of \eq{eq:kirk_Q}--\eq{eq:kirk_Pe}, for all cells $x$ and dispensers $e,d$,
 \[
-0 < (8/9)^{9N} \le Q(x) \le 1,\qquad 0 \le P_e(x) \le \min\bigl(Q(x),\; Q(t_e)\bigr) \le 1,
+0 < (8/9)^{9N} \le Q(x) \le 1,\qquad 0 \le P_e(x) \le \min\bigl(Q(x),\; Q(t_e)\bigr) \le 1,\qquad P_d(t_e)=P_e(t_d),
 \]
-and both $Q(x)$ and $P_e(x)$ are non-increasing across firings.
+and both $Q(x)$ and $P_e(x)$ are non-increasing across firings (assuming 3-way Fr\'echet consistency $\mathrm{lo}\le\mathrm{hi}$, i.e.\ $P_d(x)+P_e(t_d)-Q(t_d)\le P_e(x)$, along the trajectory).
 \end{prop}
 \begin{proof}
-At initialisation, $P_e(x)=Q(x)=Q(t_e)=1$. By induction, $Q'(x)\ge (1-s_0)Q(x) \ge (8/9)^{9N} > 0$. Assume $0\le P_e(x)\le \min(Q(x),Q(t_e))\le 1$ holds before dispenser $d$ fires. Define $\kappa := \max(\mathrm{lo},\min(\mathrm{hi}, z))$ with $z = \frac{P_e(x)P_d(x)P_e(t_d)}{Q(x)Q(t_e)Q(t_d)} \ge 0$; note $\max(\mathrm{lo},\mathrm{hi}) \le \min(P_e(x), P_d(x), P_e(t_d))$ when $\mathrm{lo}\le\mathrm{hi}$, and more generally $\kappa \le \max(\mathrm{lo},\mathrm{hi})$. Because $p_d\ge 0$ and $\kappa \in [0, P_e(x)]$ along valid trajectories (with $\kappa\ge 0$), each subtraction has a non-negative term and each scaling factor lies in $[0,1]$, so $Q'(x)\le Q(x)$ and $P_e'(x)\le P_e(x)$.
+At initialisation, $P_e(x)=Q(x)=Q(t_e)=1$ and $P_d(t_e)=P_e(t_d)$. Target-pair symmetry $P_d'(t_e)=P_e'(t_d)$ is preserved at every firing $d'$ because $m_{d'}(\{t_d,t_e\})$ and $\kappa(t_d,t_e,t_{d'})$ are symmetric in $(t_d,t_e)$. By induction, $Q'(x)\ge (1-s_0)Q(x) \ge (8/9)^{9N} > 0$. Assume $0\le P_e(x)\le \min(Q(x),Q(t_e))\le 1$ and $\mathrm{lo}\le\mathrm{hi}$ hold before dispenser $d$ fires (note that pairwise bounds alone do not algebraically force $P_d(x)+P_e(t_d)-Q(t_d)\le P_e(x)$ on arbitrary uncoupled states, whereas actual Kirkwood trajectories stay within $\max(\mathrm{lo}-\mathrm{hi})\le 2.22\times 10^{-16}$). Define $\kappa := \max(\mathrm{lo},\min(\mathrm{hi}, z))$ with $z = \frac{P_e(x)P_d(x)P_e(t_d)}{Q(x)Q(t_e)Q(t_d)} \ge 0$; since $\mathrm{lo}\le\mathrm{hi}\le P_e(x)$, we have $\kappa \in [0, P_e(x)]$, so each subtraction has a non-negative term and each scaling factor lies in $[0,1]$, giving $Q'(x)\le Q(x)$ and $P_e'(x)\le P_e(x)$.
 For $x=t_d$: $P_d'(t_d)=Q'(t_d)$, and $P_e'(t_d)=m_d(\{t_d,t_e\})P_e(t_d)\le (1-s_0)Q(t_d)=Q'(t_d)$ since $m_d(\{t_d,t_e\})\le 1-s_0$, while $Q'(t_e)-P_e'(t_d) = (Q(t_e)-P_e(t_d)) + [(1-p_d(t_e))^9 - m_d(\{t_d,t_e\})]P_e(t_d) \ge 0$.
 For $d=e, x\ne t_d$: $Q'(x)-P_d'(x) = (Q(x)-P_d(x)) + [(1-p_d(x))^9 - m_d(\{x,t_d\})]P_d(x)\ge 0$, and $P_d'(x)\le (1-s_0)P_d(x)\le Q'(t_d)$.
 For $e\ne d, x\notin\{t_d,t_e\}$: because $\kappa \ge \mathrm{lo} \ge P_e(x)+P_d(x)-Q(x)$,
@@ -550,37 +826,48 @@ If $B=([Q^L,Q^U],[P^L,P^U])$ encloses state $(Q,P)$, then $\mathrm{Step}_d(B)$ e
 \begin{proof}
 For $x=t_d$, $Q'(t_d)=(1-s_0)Q(t_d)$ is linear and increasing in $Q(t_d)$. For $x\ne t_d$, $Q'(x)=Q(x)-s_d(x)P_d(x)$ gives both $Q'(x)\ge Q^L(x)-s_d(x)P_d^U(x)$ and $Q'(x)\le Q^U(x)-s_d(x)P_d^L(x)$. By Proposition~\ref{lem:inv}, $c_d(x):=P_d(x)/Q(x)$ satisfies $\underline{c}_d(x)\le c_d(x)\le \overline{c}_d(x)\le 1$ (including the guarded boundary cases $Q^L(x)=0$ or $Q^U(x)=0$), and $Q'(x)=Q(x)(1-s_d(x)c_d(x))$, proving \eq{eq:box_qlb}--\eq{eq:box_qub}. Self and target pair contractions \eq{eq:kirk_Pd}--\eq{eq:kirk_Petd} are linear scaling with non-negative constants.
 
-For $P_e'(x)=g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td})$ in \eq{eq:kirk_Pe}: with $\mathrm{clip}(z,\mathrm{lo},\mathrm{hi}) := \max(\mathrm{lo}, \min(\mathrm{hi}, z))$, both the raw ratio $\frac{q_{xe}q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ and all four Fr\'echet bounds $\mathrm{lo},\mathrm{hi}$ in \eq{eq:kappa} are non-decreasing in $(q_{xd}, q_{ed})$ and non-increasing in $(q_x, q_{te}, q_{td})$ even on uncoupled box corners. Since $\alpha=1-m_d(\{x,t_e\})\in [0,1]$, $g$ is non-increasing in $(q_{xd},q_{ed})$ and non-decreasing in $(q_x,q_{te},q_{td})$, fixing those five coordinates at $(q_{xd}^L, q_{ed}^L, q_x^U, q_{te}^U, q_{td}^U)$ for the maximum and $(q_{xd}^U, q_{ed}^U, q_x^L, q_{te}^L, q_{td}^L)$ for the minimum. With those five fixed, let $\rho = \frac{q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ (taking $\kappa=\min(\mathrm{hi}, \max(\mathrm{lo}, \text{or } \mathrm{hi}\text{ if }q_{xd}q_{ed}>0))$ when $q_xq_{te}q_{td}=0$), $c_0=\max(0,q_{xd}+q_{ed}-q_{td})$, $c_1=q_x-q_{xd}$, $c_2=q_{te}-q_{ed}$, and $h_0=\min(q_{xd},q_{ed})$. Then $\kappa(q_{xe}) = \mathrm{clip}(\rho\,q_{xe},\,\max(c_0, q_{xe}-c_1, q_{xe}-c_2),\,\min(q_{xe}, h_0))$ is continuous and piecewise linear in $q_{xe}$ (Figure~\ref{fig:proof_pe_piecewise}). Because $\alpha\in[0,1]$, $g'(q_{xe})\in\{1, 1-\alpha\}\ge 0$ on every clipped piece, so $g$ can decrease only on the unclipped piece $\kappa=\rho\,q_{xe}$ ($\alpha\rho>1$) and attains its exact extrema over $[P_e^L(x),P_e^U(x)]$ at the interval endpoints or at the $\le 4$ intersections where $\rho\,q_{xe}$ meets $\max(c_0, q_{xe}-c_1, q_{xe}-c_2)$ or $\min(q_{xe},h_0)$ (for $\rho\ne 1$, solving $(q_{xd}-q_x)/(\rho-1)$ and $(q_{ed}-q_{te})/(\rho-1)$).
+For $P_e'(x)=g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td})$ in \eq{eq:kirk_Pe}: with $\mathrm{clip}(z,\mathrm{lo},\mathrm{hi}) := \max(\mathrm{lo}, \min(\mathrm{hi}, z))$, both the raw ratio $\frac{q_{xe}q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ and all four Fr\'echet bounds $\mathrm{lo},\mathrm{hi}$ in \eq{eq:kappa} are non-decreasing in $(q_{xd}, q_{ed})$ and non-increasing in $(q_x, q_{te}, q_{td})$ even on uncoupled box corners. Since $\alpha=1-m_d(\{x,t_e\})\in [0,1]$, $g$ is non-increasing in $(q_{xd},q_{ed})$ and non-decreasing in $(q_x,q_{te},q_{td})$, fixing those five coordinates at $(q_{xd}^L, q_{ed}^L, q_x^U, q_{te}^U, q_{td}^U)$ for the maximum and $(q_{xd}^U, q_{ed}^U, q_x^L, q_{te}^L, q_{td}^L)$ for the minimum. With those five fixed, let $\rho = \frac{q_{xd}q_{ed}}{q_xq_{te}q_{td}} \ge 0$ (taking $\kappa=\max(\mathrm{lo},0)$ under the numerical zero-floor when a marginal vanishes), $c_0=\max(0,q_{xd}+q_{ed}-q_{td})$, $c_1=q_x-q_{xd}$, $c_2=q_{te}-q_{ed}$, and $h_0=\min(q_{xd},q_{ed})$. Observe that
+\[
+\min\bigl(\mathrm{hi}(q_{xe}),\,\rho\,q_{xe}\bigr) = \min\bigl(q_{xe},\,h_0,\,\rho\,q_{xe}\bigr) = \min\bigl(\min(1,\rho)\,q_{xe},\,h_0\bigr)
+\]
+has slope in $\{0,\min(1,\rho)\}\subseteq[0,1]$ for \emph{every} $\rho\ge 0$ (in particular, whenever $\alpha\rho>1$, we have $\rho>1/\alpha\ge 1$, so $\rho q_{xe}>q_{xe}\ge\mathrm{hi}(q_{xe})$ and the unclipped ratio is always clipped above by $q_{xe}$). Because $\mathrm{lo}(q_{xe})=\max(c_0,q_{xe}-c_1,q_{xe}-c_2)$ likewise has slope in $\{0,1\}$, their pointwise maximum $\kappa(q_{xe})=\max(\mathrm{lo}(q_{xe}),\min(\mathrm{hi}(q_{xe}),\rho q_{xe}))$ is continuous, piecewise linear, and satisfies $\kappa'(q_{xe})\in[0,1]$ everywhere. Hence
+\[
+g'(q_{xe}) = 1 - \alpha\,\kappa'(q_{xe}) \in [1-\alpha, 1] \subseteq [0, 1]
+\]
+identically on $[P_e^L(x),P_e^U(x)]$ (Figure~\ref{fig:proof_pe_piecewise}). Thus $g$ is globally non-decreasing in $q_{xe}$ and attains its exact minimum at $q_{xe}=P_e^L(x)$ and exact maximum at $q_{xe}=P_e^U(x)$ (evaluating the $\le 4$ clipping breakpoints as well in the C++ implementation includes both endpoints and returns the identical exact bounds).
 \end{proof}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.88,transform shape]
-  % Left: piecewise linear kappa(q_xe) vs g(q_xe)
+  % Left: monotonically non-decreasing piecewise linear g(q_xe)
   \draw[->] (0,0) -- (5.8,0) node[right,font=\scriptsize]{$q_{xe}$};
   \draw[->] (0,0) -- (0,3.6) node[above,font=\scriptsize]{$g(q_{xe})$};
   % Endpoints
   \draw[gray!60,dashed] (0.8,0) node[below,font=\tiny,black]{$P_e^L$} -- (0.8,3.3);
   \draw[gray!60,dashed] (5.3,0) node[below,font=\tiny,black]{$P_e^U$} -- (5.3,3.3);
-  % Piecewise curve g(q_xe) = q_xe - alpha*kappa
+  % Monotone piecewise curve g(q_xe) = q_xe - alpha*kappa with slopes in [1-alpha, 1]
   \draw[blue!75!black,very thick]
-    (0.8,0.85) -- (1.9,1.75) -- (3.1,1.35) -- (4.3,2.35) -- (5.3,2.95);
-  \foreach \x/\y/\lbl in {0.8/0.85/endpoint, 1.9/1.75/kink 1, 3.1/1.35/kink 2 (min), 4.3/2.35/kink 3, 5.3/2.95/endpoint (max)} {
+    (0.8,0.45) -- (1.8,1.25) -- (3.0,1.75) -- (4.1,2.65) -- (5.3,3.05);
+  \foreach \x/\y in {0.8/0.45, 1.8/1.25, 3.0/1.75, 4.1/2.65, 5.3/3.05} {
     \fill[red!75!black] (\x,\y) circle (2.2pt);
   }
-  \node[above,font=\tiny,red!70!black] at (1.9,1.82) {hi clip kink};
-  \node[below,font=\tiny,red!70!black] at (3.1,1.25) {lo clip kink};
-  \node[above left,font=\tiny,blue!75!black] at (5.3,2.95) {$g(q_{xe})=q_{xe}-\alpha\kappa$};
+  \node[below right,font=\tiny,red!70!black] at (0.82,0.52) {min at $P_e^L$};
+  \node[above left,font=\tiny,red!70!black] at (1.85,1.30) {lo kink};
+  \node[below right,font=\tiny,red!70!black] at (3.0,1.72) {ratio kink};
+  \node[above left,font=\tiny,red!70!black] at (4.15,2.70) {hi kink};
+  \node[below,font=\tiny,red!70!black] at (3.45,1.15) {slopes $\in[1{-}\alpha,1]$};
+  \node[above left,font=\tiny,blue!75!black] at (5.3,3.08) {max at $P_e^U$};
 
   % Right: 6D box monotonicity summary
   \node[draw,rounded corners=3pt,fill=gray!6,align=left,font=\scriptsize,text width=6.2cm] at (10.55,1.85) {
     \textbf{Exact Extremisation Over the 6-D Box:}\\[3pt]
     \raggedright
-    $\bullet$ Max of $g$ sets $(q_{xd}, q_{ed})$ at $P^L$ and $(q_x, q_{te}, q_{td})$ at $Q^U, P^U$.\\
-    $\bullet$ Min of $g$ sets $(q_{xd}, q_{ed})$ at $P^U$ and $(q_x, q_{te}, q_{td})$ at $Q^L, P^L$.\\
-    $\bullet$ Along the remaining 1-D coordinate $q_{xe}\in[P_e^L, P_e^U]$, slope only flips across the unclipped ratio piece where $\alpha \rho > 1$, so checking endpoints plus the $\le 4$ clip intersections is exact.
+    $\bullet$ Max of $g$ sets $(q_{xd}, q_{ed})$ at $P^L$ and $(q_x, q_{te}, q_{td})$ at $Q^U$.\\
+    $\bullet$ Min of $g$ sets $(q_{xd}, q_{ed})$ at $P^U$ and $(q_x, q_{te}, q_{td})$ at $Q^L$.\\
+    $\bullet$ Along $q_{xe}\in[P_e^L, P_e^U]$, $\kappa'(q_{xe})\in[0,1]\implies g'(q_{xe})\in[1-\alpha,1]\ge 0$ everywhere, so the exact min sits at $P_e^L$ and the exact max sits at $P_e^U$.
   };
 \end{tikzpicture}
-\caption{Visualising Proposition~\ref{lem:pe_bounds}: holding the 5 monotone coordinates at their worst-case box corners reduces $P_e'(x)=g(q_{xe})$ to a 1-D piecewise-linear function whose exact extremes sit at endpoints or kink points.}
+\caption{Visualising Proposition~\ref{lem:pe_bounds}: holding the 5 monotone coordinates at their worst-case box corners reduces $P_e'(x)=g(q_{xe})$ to a monotonically non-decreasing 1-D piecewise-linear function with slopes in $[1-\alpha,1]$, attaining exact extrema at $P_e^L$ and $P_e^U$.}
 \label{fig:proof_pe_piecewise}
 \end{figure}
 
@@ -588,12 +875,16 @@ For $P_e'(x)=g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td})$ in \eq{eq:k
 Every completion $\pi$ extending $\pi_{1:h}$ has final state enclosed by the Stage~1, Stage~2, and max-Pair-Split boxes, so $F(\pi) \le U(\pi_{1:h}, R)$ across all three stages.
 \end{prop}
 \begin{proof}
-In Stage~1 (1-Box filter), because $Q(x)$ and $P_e(x)$ are non-increasing, values anywhere inside a cycle's unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\prod_{\mathrm{all}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $c_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ ensures $\rho_{\mathrm{safe}}q_{xe}\le \kappa(q_{xe})$ so $q_{xe}-\alpha\rho_{\mathrm{safe}}q_{xe}$ has non-negative derivative with respect to $q_{xe}$, and only applying the contraction when $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ stays safely inside the unclipped/ratio-safe region above every true clipping kink regardless of firing order.
+In Stage~1 (1-Box filter), because $Q(x)$ and $P_e(x)$ are non-increasing, values anywhere inside a cycle's unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\prod_{\mathrm{all}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $c_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and requiring $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ ensures $\min(1,\rho_{\mathrm{safe}})q_{xe}\le \min(q_{xe}, P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d), \rho_{\min} q_{xe})\le \kappa(q_{xe})$ regardless of firing order, yielding $P_e'(x)\le \max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})q_{xe}$ with non-negative slope in $q_{xe}$.
 
 In Stage~2 (Subset-DP), let $\sigma$ be the permutation of remaining dispensers $\mathcal{R}=\{h+1,\dots,M\}$ in any completion $\pi$. By induction on cycle $r=1,\dots,K$, the prefix $(1,\dots,h)$ applies exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ (empty at $r=1$ since already simulated) and $\sigma$ follows the path $\emptyset \to \{\sigma(1)\}\to\dots\to \{1,\dots,R\}$ in the $2^R$ bitmask DAG (Figure~\ref{fig:proof_subset_lattice}). At every bitmask $S$, Proposition~\ref{lem:pe_bounds} ensures $\mathrm{Step}_{\sigma(k)}(B[\text{prev}])$ encloses the true state and $\mathrm{Join}$ preserves enclosure, so $B[\{1,\dots,R\}]$ encloses the true cycle-end state.
 
 In Stage~3 (Pair-Split), every fixed permutation $\pi$ satisfies either $u\prec_\pi v$ across all $K$ cycles or $v\prec_\pi u$ across all $K$ cycles; the path in Figure~\ref{fig:proof_subset_lattice} stays entirely within transitions obeying that constraint in every cycle, so $\max(U_{u\prec v}, U_{v\prec u}) \ge F(\pi)$ (and similarly for the 4-way 2-pair partition at $h=0, R\ge 4$).
 \end{proof}
+
+\begin{rem}[Exact real arithmetic vs.\ floating-point boundary guards at large $K$]
+Propositions~\ref{lem:pe_bounds} and~\ref{lem:subset_dp} hold in exact real arithmetic (and strictly in IEEE-754 double precision across all uncleared $5\times 5$, $K\le 5$ runs, where $(8/9)^{270}\approx 1.55\times 10^{-14}>10^{-15}$ and actual uncleared marginals stay $\gg 10^{-15}$). When long cleared schedules ($K\in[15,22]$) drive individual cell marginals near the $10^{-15}$ numerical underflow guard, Proposition~\ref{prop:compact_engine} and Appendix~\ref{app:proof_ext} supply the matching floating-point denominator and straddle guards that preserve machine-precision soundness.
+\end{rem}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[
@@ -662,5 +953,122 @@ When searching for optimal layouts, using the legacy Stemlight Light solver some
     \item \textbf{Pairs $+$ Kirkwood \& Exact $2^M$ (agree):} both pick $(3,1),(1,2),(0,0)$ with $F_{\mathrm{kirk}}=1.041053$ and $F_{\mathrm{exact}}=1.041956$.
 \end{itemize}
 Because optimal layout rankings depend on relative overlap penalties, all search results in this work use \textbf{Pairs $+$ Kirkwood}. For software implementations such as Stemlight, we recommend exposing separate functions \code{calc\_crimson\_light}, \code{calc\_crimson\_kirkwood} (recommended default, updating $P_d(x)$ across the full platform), and \code{calc\_crimson\_exact} (exact $2^{|T_{\mathrm{comp}}|}$ recursion over connected overlap components $T_{\mathrm{comp}}$).
+
+% =====================================================================
+\section{Formal proofs for blocked, cleared, bone-meal, and per-cycle extensions}\label{app:proof_ext}
+
+This appendix provides complete, self-contained proofs of all results stated in Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym_blocked}]
+\emph{(1)} Every $\tau\in\Gsym$ preserves unordered coordinate offsets $\{|r_x-r_y|,|c_x-c_y|\}$, and $\tau\in\Gblk$ satisfies $\tau(x)\in\Active\iff x\in\Active$. Hence $p_{\tau(d)}(\tau(x))=p_d(x)$, $s_{\tau(d)}(\tau(x))=s_d(x)$, and $m_{\tau(d)}(\tau(S))=m_d(S)$ for all $d$, $x\in\Active$, and $S\subseteq\Active$. Inducting on chronological step index $t$ shows $\widetilde{Q}_t(\tau(x))=Q_t(x)$ (Light), $(\widetilde{Q}_t(\tau(x)),\widetilde{P}_{e,t}(\tau(x)))=(Q_t(x),P_{e,t}(x))$ (Pairs $+$ Kirkwood), and $\widetilde{Q}_t(\tau(S))=Q_t(S)$ (Exact $2^M$): initialisation is identically $1$; firing steps commute with bijection $\tau$ and accumulate identical bone meal $\widetilde{Q}(\tau(t_d))=Q(t_d)$; between-cycle clearing commutes with $\tau$ since $\tau(S)\setminus\tau(\Cclr)=\tau(S\setminus\Cclr)$. Summing over $\Active=\tau(\Active)$ after cycle $K-1$ gives $F(\tau(\pi),\tau(\Cclr))=F(\pi,\Cclr)$ and $\Braw(\tau(\pi),\tau(\Cclr))=\Braw(\pi,\Cclr)$.
+
+\emph{(2)} Because $\le_{\mathrm{lex}}$ on sorted $M$-tuples is a total order, each finite $\Gblk$-orbit on $\binom{\Active}{M}$ has a unique minimum, defining $\Tcan(\Blocked)$. By Burnside's lemma, $|\Tcan(\Blocked)|=\frac{1}{|\Gblk|}\sum_{\tau\in\Gblk}|\mathrm{Fix}(\tau)|$. A subset $T\subseteq\Active$ of size $M$ is fixed by $\tau$ iff $T$ is a union of disjoint cycles of $\tau|_{\Active}$ whose lengths sum to $M$, counted exactly by $[z^M]\prod_{\gamma\in\mathrm{Cyc}(\tau|_{\Active})}(1+z^{|\gamma|})$. Part~(1) ensures every achievable $(F,\Braw)$ occurs at some $T\in\Tcan(\Blocked)$.
+
+\emph{(3)} Given any $(T',\Cclr')$, pick $\tau_0\in\Gblk$ with $\tau_0(T')=T\in\Tcan(\Blocked)$. Any other $\tau\in\Gblk$ with $\tau(T')=T$ satisfies $\tau\tau_0^{-1}\in\mathrm{Stab}_{\Gblk}(T)$, so the masks paired with $T$ in the $\Gblk$-orbit of $(T',\Cclr')$ form the exact orbit $\mathrm{Stab}_{\Gblk}(T)\cdot\tau_0(\Cclr')$, whose unique $\le_{\mathrm{lex}}$-minimum lies in $\mathcal{C}_{\mathrm{can}}(T)$.
+
+\emph{(4)} Let $H:=\mathrm{Stab}_{\Gblk}(T,\Cclr)$. For any $\pi\in\mathrm{Perm}(T)$, let $t^*=\arg\min_{t\in H\cdot\pi_1}\mathrm{idx}(t)$ and choose $\tau\in H$ with $\tau(\pi_1)=t^*$. Every $\sigma\in H$ maps $t^*$ into $H\cdot\pi_1$, so $\mathrm{idx}(\sigma(t^*))\ge\mathrm{idx}(t^*)$ and $t^*\in\mathcal{F}_1(T,\Cclr)$. Since $\tau$ fixes $T$ and $\Cclr$ setwise, $\tau(\pi)\in\mathrm{Perm}(T)$ begins at $t^*$ and achieves the same $(F,\Braw)$ by~(1).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:compact_engine}]
+Because $T\subseteq\Active$ and $p_d(b)=0$ for all $b\in\Blocked$, every blocked cell satisfies $Q(b)\equiv 1$, $P_e(b)\equiv Q(t_e)$, and $1-Q(b)\equiv 0$, and never enters \eq{eq:kirk_Q}--\eq{eq:kappa} for any $x\in\Active$. Since the proofs of Propositions~\ref{lem:inv}--\ref{lem:subset_dp} use only $p_d(x)\ge 0$ and $p_d(x)+p_d(t_e)\le 1$ (never $\sum_x p_d(x)=1$), they hold verbatim on $\Active$.
+
+For the four hardenings: \emph{(1)} By within-cycle monotonicity (Lemma~\ref{lem:box_valid} below), any intermediate pre-firing marginal satisfies $Q^{\mathrm{bef}\;d}(y)\ge Q_{\mathrm{end}}(y)\ge Q'^L(y)$; hence requiring $Q'^L(x),Q'^L(t_e),Q'^L(t_d)>10^{-15}$ and $Q'^L(x)Q'^L(t_e)Q'^L(t_d)>10^{-15}$ guarantees that the exact evaluator stays strictly on its positive-ratio branch throughout the cycle tail, validating the $\rho_{\mathrm{safe}}$ contraction. \emph{(2)} Partitioning a straddling box into $D_0$ (where at least one marginal $\le 10^{-15}$ and $\kappa_{\mathrm{raw}}=0\implies g=q_{xe}-\alpha\,\mathrm{lo}$) and $D_+$ (where all three marginals lie in $[\max(Q^L,10^{-15}),Q^U]$ and the ratio branch applies) covers every feasible point in $B$, so taking $\min$/$\max$ over active branches encloses $P_e'(x)$ without discontinuity loss. \emph{(3)} Prefix/suffix products compute $\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ exactly with no division even if $s_d(x)=1$. \emph{(4)} Pair-Split soundness holds for any chosen pair $(u,v)$, and scoring by $\max(s_{uv},s_{vu})>0$ ensures asymmetric interference is detected in both directions.
+\end{proof}
+
+\begin{lem}[Within-cycle monotonicity and box-validity preservation]\label{lem:box_valid}
+Under interleaved firing \eq{eq:kirk_Q}--\eq{eq:kappa} and between-cycle clearing \eq{eq:clear_point}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item Every reachable state $(Q,P)$ lies in the probability-valid manifold $\mathcal{V}$: $0<(8/9)^{9N}\le Q(x)\le 1$, $0\le P_e(x)\le\min(Q(x),Q(t_e))$, $P_e(t_e)=Q(t_e)$, and $P_e(t_d)=P_d(t_e)$. Within any single cycle $c$, $Q(x)$ and $P_e(x)$ are non-increasing; across $\mathrm{Clear}_{\Cclr}$, $Q'(x)\ge Q(x)$ and $P'_e(x)\ge P_e(x)$ are non-decreasing.
+    \item Every core operator---\code{fresh\_box}, $\mathrm{Step}_d$, $\mathrm{Join}$, and one cycle of Stage~1 (\code{fast\_1box\_tail\_tight})---maps any box-valid $B$ to a box-valid $B'$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+\emph{(1)} Induct over chronological firing and clearing steps. Each firing step preserves $\mathcal{V}$ and decreases $(Q,P)$ by the single-step proof of Proposition~\ref{lem:inv} (which uses only pre-step validity, never prior-cycle monotonicity). Across $\mathrm{Clear}_{\Cclr}$, checking the four cases of \eq{eq:clear_point} using $P_e(x)\le\min(Q(x),Q(t_e))\le 1$ yields $Q'\ge Q\ge(8/9)^{9N}$, $P'_e\ge P_e$, $P'_e(x)\le\min(Q'(x),Q'(t_e))$, $P'_e(t_e)=Q'(t_e)$, and $P'_e(t_d)=P'_d(t_e)$.
+
+\emph{(2)} \code{fresh\_box} ($\equiv 1$) is trivial; $\mathrm{Join}$ preserves diagonal equality and satisfies
+\[
+P_e'^U(x)=\max\bigl(P_{e,1}^U(x),P_{e,2}^U(x)\bigr)\le\min\Bigl(\max\bigl(Q_1^U(x),Q_2^U(x)\bigr),\,\max\bigl(Q_1^U(t_e),Q_2^U(t_e)\bigr)\Bigr);
+\]
+Stage~1 and the off-diagonal rows ($e\ne d$) of $\mathrm{Step}_d$ explicitly clamp $P_e'^U(x)\le\min(Q'^U(x),Q'^U(t_e))$. For the self-row $e=d$, $x\ne t_d$ of $\mathrm{Step}_d$ (where no explicit clamp is needed), box-validity holds automatically by algebraic dominance: first, $P_d'^U(x)=m_d(\{x,t_d\})P_d^U(x)\le (1-s_0)Q^U(t_d)=Q'^U(t_d)$; second, if $x$ lies in $d$'s window, $P_d^L(x)\le P_d^U(x)\le Q^U(x)$ implies
+\begin{align*}
+Q'^U(x) &\ge Q^U(x)-s_d(x)P_d^L(x) \ge P_d^U(x)-s_d(x)P_d^U(x) \\
+        &= (1-p_d(x))^9 P_d^U(x) \ge m_d(\{x,t_d\})P_d^U(x) = P_d'^U(x),
+\end{align*}
+and outside $d$'s window $Q'^U(x)=Q^U(x)\ge P_d^U(x)\ge P_d'^U(x)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fixed_clear_box}]
+Every output coordinate of \eq{eq:clear_point} is either constant $1$ or a single coordinate projection of $Q(x)$, $Q(t_e)$, or $P_e(x)$. On a Cartesian product of closed intervals $B$, the exact min/max of each projection is that same interval (or $[1,1]$), yielding exactness with zero inflation. Checking all four membership cases of $(x,t_e)$ against $\Cclr$ verifies $P_e'^U(x)\le\min(Q'^U(x),Q'^U(t_e))$, $P_e'^{[L,U]}(t_e)=Q'^{[L,U]}(t_e)$, and target-pair symmetry directly from box-validity of $B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:union_clear}]
+Compute the exact componentwise hull over all $\Cclr\subseteq T$ of $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item For $Q'(x)$: if $x\notin T$, always $[Q^L(x),Q^U(x)]$; if $x\in T$, varying $x\notin\Cclr$ vs.\ $x\in\Cclr$ gives $[Q^L(x),1]$.
+    \item For $P_k'(x)$ ($x\notin T$): varying $t_k\notin\Cclr$ vs.\ $t_k\in\Cclr$ gives ceiling $\max(P_k^U(x),Q^U(x))=Q^U(x)=Q'^U(x)$ (by box-validity $P_k^U(x)\le Q^U(x)$) and uncoupled lower bound $\min(P_k^L(x),Q^L(x))$.
+    \item For $P_k'(t_j)$ ($t_j\in T$): if $j=k$, hull is $[Q^L(t_k),1]$; if $j\ne k$, the four subsets of $\{t_k,t_j\}\cap\Cclr$ give upper bound $1=Q'^U(t_j)$ and uncoupled lower bound $\min(P_k^L(t_j),Q^L(t_j),Q^L(t_k))$.
+\end{itemize}
+This proves $\mathrm{Clear}_{\cup}^{\mathrm{box}}(B)=\mathrm{Hull}(\bigcup_{\Cclr\subseteq T}\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B))$. Now let $(Q,P)\in B\cap\mathcal{V}$ and $\Cclr\subseteq T$. By Lemma~\ref{lem:box_valid}(1), clearing is monotonically non-decreasing on $\mathcal{V}$, so $\mathrm{Clear}_{\Cclr}(Q,P)_k(x)\ge P_k(x)\ge P_k^L(x)$ in all four cases (even if $Q^L(x)<P_k^L(x)$ or $Q^L(t_k)<P_k^L(t_j)$, because no point in $B\cap\mathcal{V}$ can satisfy $Q(x)<P_k^L(x)$). Combining this with the upper-bound verification above proves $\mathrm{Clear}_{\Cclr}(Q,P)\in\UClr(B)\subseteq\mathrm{Clear}_{\cup}^{\mathrm{box}}(B)$.
+
+For invariants: since $t_k\in T\implies Q'^U(t_k)=1$, we have $P_k'^U(x)=Q'^U(x)=\min(Q'^U(x),Q'^U(t_k))$; $0\le P_k'^L(x)\le P_k^L(x)\le P_k^U(x)\le Q^U(x)\le Q'^U(x)=P_k'^U(x)$; diagonal $P_k'^{[L,U]}(t_k)=Q'^{[L,U]}(t_k)$; and symmetric target pairs. Neither $\mathrm{Step}_d$ (Proposition~\ref{lem:pe_bounds}), Stage~1 (which requires only cycle-start enclosure and within-cycle monotonicity), nor Stages~2--3 ever require $P_k^L\le Q^L$, so all next-cycle preconditions hold.
+
+Finally, for partial \code{union\_clear} under pinned dispensers $T_{\mathrm{pin}}=T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup T_{\mathrm{pin}}^{\mathrm{clr}}$, any valid mask factors as $\Cclr=C_0\cup C_F$ with $C_0:=T_{\mathrm{pin}}^{\mathrm{clr}}$ fixed and $C_F\subseteq T_{\mathrm{free}}$, so $\mathrm{Clear}_{\Cclr}=\mathrm{Clear}_{C_F}\circ\mathrm{Clear}_{C_0}$. By Proposition~\ref{prop:fixed_clear_box} and Lemma~\ref{lem:box_valid}(1), $(\hat{Q},\hat{P}):=\mathrm{Clear}_{C_0}(Q,P)\in\hat{B}\cap\mathcal{V}$ where $\hat{B}:=\mathrm{Clear}_{C_0}^{\mathrm{box}}(B)$ is box-valid. Applying $\mathrm{Clear}_{C_F}$ to $(\hat{Q},\hat{P})\in\hat{B}\cap\mathcal{V}$ is again non-decreasing on $\mathcal{V}$, preserving lower bounds $(Q'^L,P'^L):=(\hat{Q}^L,\hat{P}^L)$. For upper bounds, $Q'(x)\le 1$ on $T_{\mathrm{free}}$ and $Q'(x)=\hat{Q}(x)\le\hat{Q}^U(x)$ outside $T_{\mathrm{free}}$; for any pair $(k,x)$, if $t_k,x\notin T_{\mathrm{free}}$ then $P_k'(x)=\hat{P}_k(x)\le\hat{P}_k^U(x)$, whereas if $t_k\in T_{\mathrm{free}}$ or $x\in T_{\mathrm{free}}$ then $(Q',P')\in\mathcal{V}$ gives $P_k'(x)\le\min(Q'(x),Q'(t_k))\le\min(Q'^U(x),Q'^U(t_k))$. Checking box-validity, diagonal identity, and target-pair symmetry across $\{T_{\mathrm{pin}}^{\mathrm{clr}},T_{\mathrm{pin}}^{\mathrm{unclr}},T_{\mathrm{free}},\Active\setminus T\}$ confirms all invariants hold while leaving $T_{\mathrm{pin}}^{\mathrm{unclr}}$ uninflated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global_opt_ext}]
+By Theorem~\ref{thm:sym_blocked}, some global maximiser $(T^*,\Cclr^*,\pi^*)$ satisfies $T^*\in\Tcan(\Blocked)$, $\Cclr^*\in\mathcal{C}_{\mathrm{can}}(T^*)$, and $\pi_1^*\in\mathcal{F}_1(T^*,\Cclr^*)$. Inducting over cycles $c=0,\dots,K-1$ using Lemma~\ref{lem:box_valid}, Propositions~\ref{lem:pe_bounds}--\ref{lem:subset_dp} and~\ref{prop:compact_engine} within each cycle, and Proposition~\ref{prop:fixed_clear_box} (or Theorem~\ref{thm:union_clear} for \code{union\_clear}) between cycles proves $F(\pi^*,\Cclr^*)\le U$ at the root \code{union\_clear} check and at every ancestor $(\pi_{1:h}^*,R^*)$ of $\pi^*$. Since $\Finc$ only increases at evaluated feasible schedules, assuming $F_{\mathrm{inc},\mathrm{final}}<F(\pi^*,\Cclr^*)$ yields the contradiction $F(\pi^*,\Cclr^*)\le U<\Finc^{(k)}\le F_{\mathrm{inc},\mathrm{final}}<F(\pi^*,\Cclr^*)$. For relative margin $\delta>0$, every schedule with $F(\pi,\Cclr)\ge(1-\delta)F^*$ satisfies $U\ge F(\pi,\Cclr)\ge(1-\delta)\Finc^{(k)}$ and can never be pruned under cutoff $(1-\delta)\Finc-10^{-12}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bm_filter}]
+\emph{(1)} By Theorem~\ref{thm:sym_blocked}(1), $\mathcal{F}_{\mathrm{BM}}$ is $\Gblk$-invariant, so if $\mathcal{F}_{\mathrm{BM}}\ne\varnothing$ some BM-feasible maximiser $(T^*,\Cclr^*,\pi^*)\in\mathcal{F}_{\mathrm{BM}}$ attaining $F_{\mathrm{BM}}^*$ lies inside the canonical search space. Because $\Finc$ updates only at evaluated feasible leaves, $\Finc^{(k)}\le F_{\mathrm{inc},\mathrm{final}}\le F_{\mathrm{BM}}^*$ at every step $k$. By Theorem~\ref{thm:global_opt_ext}, every ancestor bound satisfies $U\ge F(\pi^*,\Cclr^*)=F_{\mathrm{BM}}^*\ge\Finc^{(k)}$, so $(T^*,\Cclr^*,\pi^*)$ cannot be pruned and reaches a leaf, giving $F_{\mathrm{inc},\mathrm{final}}=F_{\mathrm{BM}}^*$.
+
+\emph{(2)} Inducting over operations shows $\Braw^L\le\Braw$: in $\mathrm{Step}_d$, true bone meal adds $Q(t_d)\ge Q^L(t_d)$; in $\mathrm{Join}$, $\min$ preserves lower enclosure; in Stage~1, within-cycle monotonicity gives $Q_{\mathrm{bef}\;d}(t_d)\ge Q^L(t_d)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(t_d))$ for every $d\in\mathcal{R}$; and between-cycle clearing leaves $\Braw$ unchanged while preserving $Q'^L\le Q'$. Consequently, for every completion $(\pi,\Cclr)$ in the subtree, if $\betaBM\le 0$ then $\mathcal{F}_{\mathrm{BM}}=\varnothing$ unconditionally (since each firing creates at most $9$ foliage blocks, $\Bcomp\le\frac{13}{133}\cdot 9\Braw=\frac{117}{133}\Braw\implies\Bprod\ge\frac{16}{133}\Braw>0$); and for $\betaBM>0$, whenever $\Braw^L\ge(\betaBM+\frac{8\etacol}{133/13})U$ (resp.\ $\Braw^L-\frac{\etacol}{133/13}C_{\mathrm{comp}}^U\ge\betaBM U$), $U\ge F(\pi,\Cclr)$ (and $C_{\mathrm{comp}}^U\ge C_{\mathrm{comp}}(\pi,\Cclr)$) implies $\Bprod(\pi,\Cclr)\ge\betaBM F(\pi,\Cclr)$, violating \eq{eq:bm_pred}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact_bounds}]
+\emph{(1)} At every firing $d$ in Exact $2^M$, $Q'(x)=Q(x)-s_d(x)\Prob(A_x\cap A_{t_d})\ge(1-s_d(x))Q(x)$, so each cycle multiplies $Q(x)$ by at least $\rho(x)$. Inducting over $K$ cycles (with reset to $1$ before cycle $K-1$ if $x\in\Cclr$) gives $Q_N(x)\ge q_{\mathrm{ind}}(x;\Cclr)\ge\rho(x)^K$, proving $F_{\mathrm{exact}}\le U_{\mathrm{ind}}(T,\Cclr)\le U_{\mathrm{ind}}(T,\varnothing)$.
+
+\emph{(2)} For any uncleared $t_d\notin\Cclr$, firing $d$ once in each of the $c$ prior cycles scales $Q(t_d)$ by $1-s_0$ while other firings are non-increasing, so $Q(t_d)\le(1-s_0)^c=u_d^{(c)}$ throughout cycle $c$ (and $Q(t_d)\le 1=u_d^{(c)}$ if $t_d\in\Cclr$). Hence $\Prob(A_x\cap A_{t_d})\le\min(Q(x),u_d^{(c)})$, and before $d$ fires $Q_{\mathrm{bef}\;d}(x)\ge q_{\mathrm{excl},d}(x)$, giving $Q'(x)\ge Q(x)(1-s_d(x)\overline{c}_d(x))$. If $x=t_{d^*}\in T$, any $d$ firing before $d^*$ has its subtraction scaled by $1-s_0$ when $d^*$ fires, while any $d$ firing after $d^*$ satisfies $\Prob(A_x\cap A_{t_d})\le m_{d^*}(\{x,t_d\})\Prob_{\mathrm{bef}\;d^*}(A_x\cap A_{t_d})\le(1-s_0)u_d^{(c)}$; thus both $q_{\mathrm{mul}}(x)$ and $q_{\mathrm{sub}}(x)$ lower-bound cycle-end $Q(x)$. Inducting across cycles proves $Q_K^L(x)\le Q_N(x)$ and $U_{\mathrm{dec}}\le U_{\mathrm{ind}}$. Under \code{union\_clear}, $u_d^{(c)}\equiv 1\ge q_{\mathrm{excl},d}(x)$ forces $\overline{c}_d(x)\equiv 1$, collapsing $U_{\mathrm{dec}}$ to $U_{\mathrm{ind}}(T,\varnothing)$.
+
+\emph{(3)} In Exact $2^M$, \eq{eq:kirk_Q}--\eq{eq:kirk_Petd} are exact and \eq{eq:kirk_Pe} holds with true triple probability $\Prob(A_x\cap A_{t_e}\cap A_{t_d})\in[\mathrm{lo},\mathrm{hi}]$. Since $z\mapsto z-\alpha\min(z,c)$ and $z\mapsto z-\alpha\max(0,z+a,z+b,c)$ both have slopes in $\{1-\alpha,1\}\ge 0$ for $\alpha\in[0,1]$, setting
+\begin{align*}
+P_e'^L(x) &= P_e^L(x)-\alpha\min\bigl(P_e^L(x),\,P_d^U(x),\,P_e^U(t_d)\bigr),\\
+P_e'^U(x) &= \min\Bigl(Q'^U(x),\,Q'^U(t_e),\,P_e^U(x)-\alpha\max\bigl(0,\,P_e^U(x)+P_d^L(x)-Q^U(x),\\
+          &\qquad\qquad P_e^U(x)+P_e^L(t_d)-Q^U(t_e),\,P_d^L(x)+P_e^L(t_d)-Q^U(t_d)\bigr)\Bigr)
+\end{align*}
+encloses Exact $2^M$ on every $\mathrm{Step}_d$, preserving Stages~1--3 (omitting Kirkwood's $\rho_{\mathrm{safe}}$ in Stage~1).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:l2a_box}]
+Induct on cycles $c=0,\dots,K-1$ that $(Q,P)\in B$ and
+\[
+U_{\mathrm{clr}} \;\ge\; F_{\mathrm{clr}}^{(<c)}(\pi,\Cclr) := \sum_{r=0}^{c-1}\sum_{x\in\Cclr}\frac{\gamma(x)}{9}\bigl(1-Q_{\mathrm{pre}}^{(r)}(x)\bigr).
+\]
+Base $c=0$ is $0\ge 0$. Within cycle $c$, neither $F_{\mathrm{clr}}^{(<c)}$ nor $U_{\mathrm{clr}}$ changes during $\mathrm{Step}_d$ or Stage~1, and $\mathrm{Join}(B_1,B_2)$ preserves the upper bound via $\max$. At the end of cycle $c<K-1$ (pre-clear), $Q^L(x)\le Q_{\mathrm{pre}}^{(c)}(x)$ and $\gamma(x)\ge 0$ give
+\[
+\sum_{x\in\Cclr}\frac{\gamma(x)}{9}\bigl(1-Q_{\mathrm{pre}}^{(c)}(x)\bigr)
+\;\le\; \sum_{x\in\Cclr}\frac{\gamma(x)}{9}\bigl(1-Q^L(x)\bigr)
+\;\le\; \sum_{x\in T}\frac{\gamma(x)}{9}\bigl(1-Q^L(x)\bigr),
+\]
+handling both fixed-mask ($S=\Cclr$) and \code{union\_clear} ($S=T$) before the subsequent clear preserves state enclosure into cycle $c+1$. At $c=K-1$, $Q_N(x)\ge Q_N^L(x)$ bounds the final standing terms with weight $1$ on $\Active\setminus\Cclr$ and $\gamma_{\mathrm{fin}}(x)$ on $\Cclr$ (or $\max(1,\gamma_{\mathrm{fin}}(x))=1$ on all $\Active$ under \code{union\_clear}). The proof for $C_{\mathrm{clr}}^U$ and $C_{\mathrm{comp}}^U$ is identical with $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)\ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pinned}]
+Every $\tau\in G_{\Blocked,\mathrm{pin}}\le\Gblk$ fixes both $T_{\mathrm{pin}}^{\mathrm{unclr}}$ and $T_{\mathrm{pin}}^{\mathrm{clr}}$ setwise, so $\tau$ maps any valid pinned schedule $(T_{\mathrm{pin}}\cup T_{\mathrm{free}},\,T_{\mathrm{pin}}^{\mathrm{clr}}\cup\Cclr^{\mathrm{free}},\,\pi)$ to another valid pinned schedule with identical $(F,\Braw)$ by Theorem~\ref{thm:sym_blocked}(1). Applying the exact orbit-transversal and Burnside arguments of Theorem~\ref{thm:sym_blocked}(2)--(4) to the $G_{\Blocked,\mathrm{pin}}$-action on $\binom{\Active_{\mathrm{free}}}{M_{\mathrm{free}}}$, free masks $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{free}}$, and first slot $\pi_1$ establishes the result.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:m_range}]
+Because $\Finc$ only increases at evaluated schedules belonging to $\mathcal{F}:=\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)$, we have $\Finc^{(k)}\le F_{\mathrm{inc},\mathrm{final}}\le F^*:=\max_{\mathcal{F}} F$ throughout. Let $(T^*,\Cclr^*,\pi^*)\in\mathcal{F}_{\mathrm{BM}}(M^*)$ attain $F^*$. When Branch-and-Bound searches size $M^*$, Theorem~\ref{thm:bm_filter} guarantees every ancestor of $(T^*,\Cclr^*,\pi^*)$ satisfies $U\ge F^*\ge\Finc^{(k)}$ and passes any sound BM lower-bound check, so it cannot be pruned and attains $F_{\mathrm{inc},\mathrm{final}}=F^*$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:jam_box}]
+Let $\mathcal{V}_{\mathrm{jam}}$ be the manifold of states $(Q,P,a)\in\mathcal{V}\times[0,1]^M$ satisfying $Q(t_d)\le a_d\le 1$ ($a_d=1$ if $t_d\notin\Cclr$ or $\lambda_d=0$). Within any cycle, $a_d$ is constant while $Q(t_d)$ is non-increasing, preserving $Q(t_d)\le a_d$. Across $\mathrm{Clear}_{\Cclr}^{\mathrm{jam}}$ at $c\le K-2$, $Q(t_d)\le a_d\implies Q(t_d)\le a'_d=Q'(t_d)=(1-\lambda_d)a_d+\lambda_d Q(t_d)\le a_d\le 1$.
+
+\emph{(1)} Every term in \eq{eq:jam_pair_clear} has non-negative weight (summing to $1$) and is non-decreasing in $(P_e(x),\allowbreak Q(x),\allowbreak Q(t_e),\allowbreak a_d,a_e)\ge 0$, so evaluating at lower vs.\ upper box corners yields the exact componentwise enclosure with zero inflation. Because $P_e^U(x)\le\min(Q^U(x),Q^U(t_e))\le\min(a_d^U,a_e^U)\le 1$ on any jam-box-valid $B$, each branch satisfies $P_e'^U(x)\le\min(Q'^U(x),Q'^U(t_e))$ algebraically (for instance, in the double-cleared branch, $\max(P_e^U,a_d^Ua_e^U)\le a_d^U$, $\max(P_e^U,a_d^UQ^U(t_e))\le a_d^U$, and $\max(P_e^U,a_e^UQ^U(t_d))\le Q^U(t_d)$, whose weighted sum is $(1-\lambda_d)a_d^U+\lambda_d Q^U(t_d)=a_d'^U=Q'^U(t_d)$, and symmetrically $\le Q'^U(t_e)$). Symmetry $P'_e(t_d)=P'_d(t_e)$ and diagonal equality hold directly from \eq{eq:jam_pair_clear}.
+
+\emph{(2)} Fix $C_0:=T_{\mathrm{pin}}^{\mathrm{clr}}$, any $C_F\subseteq T_{\mathrm{free}}$, and $(Q,P,a)\in B\cap\mathcal{V}_{\mathrm{jam}}$, and let $(\hat{Q},\hat{P},\hat{a}):=\mathrm{Clear}_{C_0}^{\mathrm{jam}}(Q,P,a)\in\hat{B}\cap\mathcal{V}_{\mathrm{jam}}$ and $(Q',P',a'):=\mathrm{Clear}_{C_0\cup C_F}^{\mathrm{jam}}(Q,P,a)\in\mathcal{V}_{\mathrm{jam}}$. On $t_d\notin T_{\mathrm{free}}$, $a'_d=\hat{a}_d$ and $Q'(t_d)=\hat{Q}(t_d)$. On $t_d\in T_{\mathrm{free}}$, if $t_d\notin C_F$ then $a'_d=1\in[a_d'^L,1]$ and $Q'(t_d)=\hat{Q}(t_d)\le 1-\lambda_d(1-\hat{Q}^U(t_d))=Q'^U(t_d)$; if $t_d\in C_F$ then $Q'(t_d)=a'_d=(1-\lambda_d)\hat{a}_d+\lambda_d\hat{Q}(t_d)\in[a_d'^L,Q'^U(t_d)]$ since $\hat{a}_d\le 1$ and $\hat{Q}(t_d)\ge\hat{Q}^L(t_d)$. For pairs $(k,x)$: if $t_k,x\notin T_{\mathrm{free}}$, then $P'_k(x)=\hat{P}_k(x)\in[\hat{P}_k^L(x),\hat{P}_k^U(x)]$. Otherwise, if $t_k\in T_{\mathrm{free}}$ or $x\in T_{\mathrm{free}}$, upper enclosure $P'_k(x)\le\min(Q'^U(x),Q'^U(t_k))$ follows immediately from $(Q',P',a')\in\mathcal{V}_{\mathrm{jam}}$; for lower enclosure, every term of \eq{eq:jam_pair_clear} dominates $\hat{P}_k(x)$ (specifically, if $t_d\in C_0$ and $t_e\in C_F$, then $a_e\ge Q(t_e)\implies\max(P_e(t_d),a_da_e)\ge\max(P_e(t_d),a_dQ(t_e))$ and $\max(P_e(t_d),a_eQ(t_d))\ge P_e(t_d)$, so $P'_e(t_d)\ge(1-\lambda_d)\max(P_e(t_d),a_dQ(t_e))+\lambda_d P_e(t_d)=\hat{P}_e(t_d)\ge\hat{P}_e^L(t_d)$), keeping $P'_k(x)\ge\hat{P}_k^L(x)$ everywhere with no $P^L$ clamping.
+
+\emph{(3)} Since $a_d^{(c)}-a_d^{(c+1)}=\lambda_d(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d))$ and $a_d^{(0)}=1$, summing over $c=0,\dots,K-2$ telescopes to $\sum_{c=0}^{K-2}\lambda_d(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d))=1-a_d^{(K-1)}$. Adding the final-cycle contribution $\lambda_{\mathrm{fin},d}(a_d^{(K-1)}-Q_N(t_d))$ gives $F_{\mathrm{real}}^{\mathrm{jam}}(t_d)=(1-\lambda_{\mathrm{fin},d})(1-a_d^{(K-1)})+\allowbreak\lambda_{\mathrm{fin},d}(1-Q_N(t_d))$, which has non-positive derivatives in $a_d^{(K-1)}$ ($-(1-\lambda_{\mathrm{fin},d})<0$) and $Q_N(t_d)$ ($-\lambda_{\mathrm{fin},d}\le 0$) and also holds for $\lambda_d=0$ ($a_d^{(K-1)}=1$). For compost when $\lambda_d>0$, dividing by $\lambda_d$ gives $C_{\mathrm{comp}}^{\mathrm{jam}}(t_d)=\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\bigl(\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\phi_{\mathrm{comp,fin}}(t_d)\bigr)a_d^{(K-1)}-\allowbreak\phi_{\mathrm{comp,fin}}(t_d)Q_N(t_d)$; because $\phi_{\mathrm{comp}}(t_d)\ge 8/9$, $\lambda_d\le 1/9$, and $\phi_{\mathrm{comp,fin}}(t_d)\le 1$, the coefficient $\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\phi_{\mathrm{comp,fin}}(t_d)\ge 7>0$, so both derivatives are strictly negative. Substituting $a_d^L\le a_d^{(K-1)}$ and $Q_N^L(t_d)\le Q_N(t_d)$ (and taking $\max$ against uncleared bounds on $T_{\mathrm{free}}$ under \code{union\_clear}) therefore guarantees valid upper bounds across all of Stages~1--3.
+\end{proof}
 
 \end{document}
