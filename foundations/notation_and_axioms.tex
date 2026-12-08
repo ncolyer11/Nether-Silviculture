@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{silviculture_base}
 \usepackage{listings}
+\usepackage{upquote}
 
 \definecolor{codebg}{HTML}{F6F8FA}
 \definecolor{codekw}{HTML}{0550AE}
@@ -16,6 +17,7 @@
     rulecolor=\color{black!15},
     breaklines=true,
     showstringspaces=false,
+    upquote=true,
     aboveskip=0.5em,
     belowskip=0.6em
 }
@@ -35,25 +37,30 @@ This working foundation example outlines candidate symbols, probability spaces, 
 \end{abstract}
 
 \section{Platform Geometry and Game Rules (Java Edition)}
-We model a horizontal nylium platform as a finite rectangular grid $\Grid = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns) with optional blocked cells $\Blocked \subset \Grid$, leaving $\Ncell = LW - |\Blocked|$ active cells. Unless explicitly noted (e.g.\ dynamic piston clearing), platforms are uncleared: foliage generated on a cell persists permanently.
+We model a horizontal nylium platform as a finite rectangular grid $\Grid = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns) with optional static blocked cells $\Blocked \subset \Grid$ (physically equivalent to a solid/glass block directly above the nylium, so draws landing on $\Blocked$ simply fail with no reroll or occlusion), leaving active unblocked set $\Active := \Grid\setminus\Blocked$ of size $\Ncell = |\Active| = LW - |\Blocked|$. Unless explicitly noted (e.g.\ between-cycle clearing pistons over a cleared target subset $\Cclr \subseteq T$), platforms are uncleared: foliage generated on a cell persists permanently.
 
-Each dispenser $d$ aims at a distinct unblocked target block $t_d \in \Grid\setminus\Blocked$. Activating $d$ checks whether $t_d$ is still empty; if so, bone-mealing executes $9$ independent random offset draws $(i,j) = \mathrm{rand}(3)-\mathrm{rand}(3)$ along each axis ($i,j\in\{-2,\dots,2\}$). Thus a single draw strikes cell $x = t_d + (i,j)$ with probability
+Each dispenser $d$ aims at a distinct unblocked target block $t_d \in \Active$. Activating $d$ checks whether $t_d$ is still empty; if so, bone-mealing executes $9$ independent random offset draws $(i,j) = \mathrm{rand}(3)-\mathrm{rand}(3)$ along each axis ($i,j\in\{-2,\dots,2\}$). Thus a single draw strikes cell $x = t_d + (i,j)$ with probability
 \[
-p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2;\ 0\text{ otherwise or if }x\in\Blocked\text{ or }x\notin\Grid).
+p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2\text{ and }x\in\Active;\ 0\text{ otherwise}).
 \]
-For crimson nylium, new foliage becomes a crimson fungus independently with probability $1/9$.
+For crimson nylium, new foliage becomes a crimson fungus independently with probability $11/99 = 1/9$. Warped nylium (which includes sprouts and twisting vines) is deferred to future work.
 
 \section{Candidate Symbol Registry}
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}l@{\qquad}p{10.5cm}@{}}\toprule
+\begin{tabular}{@{}l@{\qquad}>{\raggedright\arraybackslash}p{10.5cm}@{}}\toprule
 Symbol & Working Meaning \\ \midrule
-$\Grid,\ \Blocked,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked$, unblocked count $LW-|\Blocked|$\\
+$\Grid,\ \Blocked,\ \Active,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked\subset\Grid$, active set $\Active:=\Grid\setminus\Blocked$, and active count $\Ncell = |\Active| = LW-|\Blocked|$\\
 $M,\ K,\ N$ & Dispenser count, cycle count, and total firings ($N=MK$) \\
-$T,\ \pi,\ \Tcan$ & Unordered layout $\{t_1,\dots,t_M\}$, cyclic firing permutation, canonical symmetry representatives ($D_4/D_2$) \\
+$T,\ \pi,\ \Gsym,\ \Gblk,\ \Tcan$ & Unordered targets $\{t_1,\dots,t_M\}\subseteq\Active$, cyclic firing order $\pi\in\mathrm{Perm}(T)$, grid isometry group $\Gsym$ ($D_4/D_2$), blocked-preserving subgroup $\Gblk=\{\tau\in\Gsym:\tau(\Blocked)=\Blocked\}$, and $\Gblk$-canonical layouts $\Tcan$ \\
+$T_{\mathrm{pin}},\ G_{\Blocked,\mathrm{pin}}$ & Pinned targets $T_{\mathrm{pin}}=T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup T_{\mathrm{pin}}^{\mathrm{clr}}\subseteq\Active$ (size $M_{\mathrm{pin}}$) and block-and-pin-preserving symmetry subgroup $G_{\Blocked,\mathrm{pin}}\le\Gblk$ \\
+$C,\ \Cclr$ & Arbitrary deterministic cleared subset $C\subseteq\Active$; cleared dispenser target subset $\Cclr\subseteq T$ (cleared strictly between cycles $c=0,\dots,K-2$) \\
 $p_d(x),\ s_d(x),\ s_{ji}$ & Single-draw hit chance, per-firing hit chance $1-(1-p_d(x))^9$, and target-to-target hit weight $s_{d_j}(t_i)$ \\
 $m_d(S),\ s_0$ & Joint miss chance $\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ and self-target hit probability $1-(8/9)^9\approx 0.65356$ \\
 $A_x,\ Q(x),\ P_e(x)$ & Empty-cell event, cell emptiness $\Prob(A_x)$, and pair emptiness $\Prob(A_x\cap A_{t_e})$ \\
-$F(\pi),\ \Finc$ & Expected crimson fungi $\frac19\sum_{x\in\Grid\setminus\Blocked}(1-Q_N(x))$ and current Branch-and-Bound incumbent \\
+$G_{\mathrm{tot}}(x),\ G_{\mathrm{clr}}(x),\ \Phiclr$ & Cell-level expected total generated foliage, cleared foliage, and total inter-cycle cleared foliage $\Phiclr:=\sum_{x\in\Cclr} G_{\mathrm{clr}}^{\mathrm{inter}}(x)$ \\
+$F(\pi),\ \Fstand,\ \Fgen,\ \Freal,\ \Finc$ & Expected crimson fungi: standing $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(x))$, total generated $\Fgen=\frac19\sum_{x\in\Active}G_{\mathrm{tot}}(x)$, realistic grown $\Freal$ (with per-cell growth efficiencies $\gamma(x),\gamma_{\mathrm{fin}}(x)$), and Branch-and-Bound incumbent $\Finc$ \\
+$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},\ \Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit (collection efficiency $\etacol$, default $82.5\%$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) \\
+$\betaBM,\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceiling ($\betaBM = \code{wb\_per\_fungus}\allowbreak/(137/17) - 2.5$), per-cell compostable foliage fractions $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)$, and unjammed survival probability $a_d$ for exterior cleared dispensers \\
 \bottomrule
 \end{tabular}
 \caption{Candidate notation shared across \code{papers/} and \code{thesis/} (subject to revision).}
@@ -64,7 +71,7 @@ To evaluate a candidate dispenser firing order on an uncleared crimson nylium pl
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
     \item \textbf{Uncorrelated single-cell estimate (\code{crimson\_light}):} Keeps only one emptiness probability $Q(x)$ per cell and approximates the joint trigger event by the product $Q(x)\,Q(t_d)$ for $x\ne t_d$. This runs in linear grid time but overestimates multi-cycle crimson fungi by up to $\sim 3.7\%$ when dispenser windows reuse cells, and can pick suboptimal layouts (Paper~01; Paper~02 Appendix~B).
-    \item \textbf{Pairs $+$ Kirkwood estimate (\code{crimson\_kirkwood}):} Tracks cell emptiness $Q(x)$ together with pairwise cell--target emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$, closing three-way terms with the Fr\'echet-clipped Kirkwood product. Across all tested crimson layouts it stays within $0.16\%$ of exact fungi counts while avoiding exponential blow-up, making it the practical default for layout optimisation.
+    \item \textbf{Pairs $+$ Kirkwood estimate (\code{crimson\_kirkwood}):} Tracks cell emptiness $Q(x)$ together with pairwise cell--target emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$, closing three-way terms with the Fr\'echet-clipped Kirkwood product. Across Paper~01's Section~6 benchmark layouts it stays within $0.16\%$ of exact fungi counts ($\le 0.22\%$ across all exhaustive $4\times 3$ uncleared sweeps, shrinking to $\le 0.011\%$ under between-cycle clearing at large $K$) while avoiding exponential blow-up, making it the practical default for layout optimisation.
     \item \textbf{Exact subset-emptiness recursion (\code{crimson\_exact}):} Evolves the full joint emptiness $Q(\{x\}\cup T')$ across every subset $T'\subseteq T$ of dispenser targets ($2^M$ states per cell globally, or $2^{|T_{\mathrm{comp}}|}$ per connected overlap component). It reproduces exact crimson fungi and bone-meal expectations down to floating-point precision, at exponential cost in overlapping dispenser count.
 \end{enumerate}
 

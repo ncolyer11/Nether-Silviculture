@@ -51,13 +51,11 @@ Branches:
 
 ## 5. Where things stand
 
-- Dispenser correlation error paper: done, in `papers/01_dispenser_correlation_error/` (PDF, LaTeX, figures, a runnable code excerpt).
-  Covers crimson only. Warped, clearing pistons and blocked blocks are not covered. The cheap pairs-plus-Kirkwood
-  scheme is not implemented in Stemlight and not timed.
-- Thesis: 11 sections, mostly narrative (`thesis/the_paper.tex`), no formal layer yet.
-- Stemlight's optimiser uses the current closed form as its objective. The note shows that form is off by about
-  -0.4% to +2.8% depending on layout, so the optimiser can favour layouts it over-counts. Switching the objective is
-  an open idea.
+- **Foundations (`foundations/notation_and_axioms.tex`):** Updated with unified notation across crimson foliage, static blocked blocks ($\mathcal{B}, \mathcal{A}, G_{\mathcal{B}}$), between-cycle clearing ($C_{\mathrm{clr}}, \Phi_{\mathrm{clr}}$), composting/edge growth ($F_{\mathrm{real}}, \gamma(x), \eta_{\mathrm{col}}$), and bone-meal self-sustainability ($\beta_{\mathrm{BM}}$).
+- **Paper 01 (`papers/01_dispenser_correlation_error/`):** Complete for crimson nylium, including static blocked blocks, basic between-cycle clearing, per-cycle composting, position-dependent edge growth (Wald's identity), and 3D wart-block replacement formulation (§§10–11), verified by `research/cpp/verify_paper01_correlation.cpp` and `research/cpp/verify_cleared_blocked_model.cpp`. Warped nylium, analytic Kirkwood error bound, coupled 2D+3D wart-block MC validation, and two-stage core timing remain open.
+- **Paper 02 (`papers/02_firing_order_pruning/`):** Complete for exact Branch-and-Bound over crimson placement, firing order, blocked blocks ($G_{\mathcal{B}}$), between-cycle clearing (`union_clear`), bone-meal self-sustainability constraints (§8), and per-cycle harvest/compost bounds (§9), verified by `research/cpp/verify_bounds_soundness.cpp`, `bench_m6_complete.cpp`, and `verify_cleared_blocked_bnb.cpp` (`0` violations across `5,874,368` exhaustive checks + $K\in[15,22]$ regressions).
+- **Thesis (`thesis/the_paper.tex`):** 11 sections, mostly narrative skeleton; formal synthesis layer not yet written.
+- **Stemlight integration:** Deferred while Stemlight is under active development (see `agent_notes/stemlight_deferred_handoff.md` for re-check items once development cools down; Warped planned for Stemlight v1.1.0).
 
 ## 6. Notation: what the foliage note uses now
 
