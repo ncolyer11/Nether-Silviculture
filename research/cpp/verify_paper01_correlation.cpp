@@ -157,8 +157,8 @@ int main(int argc, char** argv) {
              << err_pct << "%" << noshowpos << setprecision(4) << ") mc=" << mc << "\n";
     }
 
-    // 2. Section 4: 4x4 2^16 enumeration vs exact 2^M set recursion
-    cout << "\n=== SECTION 4: 4x4 2^16 ENUMERATION VS EXACT SET RECURSION ===\n" << setprecision(12);
+    // 2. Section 5: 4x4 2^16 enumeration vs exact 2^M set recursion
+    cout << "\n=== SECTION 5: 4x4 2^16 ENUMERATION VS EXACT SET RECURSION ===\n" << setprecision(12);
     struct EnumCase { string name; vector<int> disp; int K; };
     vector<EnumCase> e_cases = {
         {"2 adjacent (2c)", {5, 6}, 2},
@@ -174,8 +174,8 @@ int main(int argc, char** argv) {
              << " |diff|=" << scientific << setprecision(2) << fabs(d_enum - d_rec) << fixed << setprecision(12) << "\n";
     }
 
-    // 3. Section 5 Results Table
-    cout << "\n=== SECTION 5: MULTI-DISPENSER RESULTS TABLE (MC trials=" << mc_2m << ") ===\n" << setprecision(4);
+    // 3. Section 6 Results Table
+    cout << "\n=== SECTION 6: MULTI-DISPENSER RESULTS TABLE (MC trials=" << mc_2m << ") ===\n" << setprecision(4);
     struct BenchCase { string name; int L, W; vector<int> disp; vector<int> ks; bool use_mc; };
     auto coord = [](int r, int c, int W) { return r * W + c; };
     vector<BenchCase> s5 = {
@@ -203,13 +203,15 @@ int main(int argc, char** argv) {
                 cout << "    (2x2 bone meal: exact=" << ex.bone_meal
                      << " light=" << lt.bone_meal << " (" << showpos << setprecision(2)
                      << 100.0 * (lt.bone_meal - ex.bone_meal) / ex.bone_meal << "%)"
-                     << " kirk=" << kw.bone_meal << " (" << 100.0 * (kw.bone_meal - ex.bone_meal) / ex.bone_meal << "%))"
+                     << noshowpos << setprecision(4)
+                     << " kirk=" << kw.bone_meal << " (" << showpos << setprecision(2)
+                     << 100.0 * (kw.bone_meal - ex.bone_meal) / ex.bone_meal << "%))"
                      << noshowpos << setprecision(4) << "\n";
             }
         }
     }
 
-    // 4. Section 7 Worked Example A: 5x5, d1=(2,2), d2=(1,3), K=3
+    // 4. Section 8 Worked Example A: 5x5, d1=(2,2), d2=(1,3), K=3
     cout << "\n=== WORKED EXAMPLE A (5x5, 2 dispensers, K=3, MC=" << mc_4m << ") ===\n";
     vector<int> exA_d = {coord(2,2,5), coord(1,3,5)};
     auto exA_e = eval_exact_grid(5, 5, exA_d.data(), 2, 3);
@@ -221,7 +223,7 @@ int main(int argc, char** argv) {
          << "  kirk =" << exA_k.fungi << " (bm=" << exA_k.bone_meal << ")\n"
          << "  light=" << exA_l.fungi << " (bm=" << exA_l.bone_meal << ")\n";
 
-    // 5. Section 8 Worked Example B: 6x5, d1=(1,1), d2=(2,3), d3=(4,2), K=4
+    // 5. Section 9 Worked Example B: 6x5, d1=(1,1), d2=(2,3), d3=(4,2), K=4
     cout << "\n=== WORKED EXAMPLE B (6x5, 3 dispensers, K=4, MC=" << mc_4m << ") ===\n";
     vector<int> exB_d = {coord(1,1,5), coord(2,3,5), coord(4,2,5)};
     auto exB_e = eval_exact_grid(6, 5, exB_d.data(), 3, 4);

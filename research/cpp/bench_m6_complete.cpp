@@ -105,6 +105,12 @@ void run_bnb(const Grid5x5Engine& eng, int M, int K, int n_threads) {
                             visited_nodes.fetch_add(1);
                             swap(arr[k], arr[j]);
                             auto nxt = st_k;
+                            if (j != k) {
+                                for (int x = 0; x < Grid5x5Engine::N; ++x) {
+                                    swap(nxt.P_lb[k][x], nxt.P_lb[j][x]);
+                                    swap(nxt.P_ub[k][x], nxt.P_ub[j][x]);
+                                }
+                            }
                             eng.exact_step_box(arr, M, k, nxt);
                             double ub;
                             if (k + 1 >= M - 1) {

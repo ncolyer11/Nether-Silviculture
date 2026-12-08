@@ -112,7 +112,7 @@ inline EvalResult eval_kirkwood_grid(int L, int W, const int* order, int M, int 
     return {filled / 9.0, bm};
 }
 
-// Exact 2^M subset-emptiness recursion (Eq. (6) of Paper 01).
+// Exact 2^M subset-emptiness recursion (Eq. (7) of Paper 01).
 inline EvalResult eval_exact_grid(int L, int W, const int* order, int M, int K,
                                   std::vector<double>* final_Q = nullptr) {
     const int N = L * W;
@@ -298,46 +298,56 @@ struct Grid5x5Engine {
         return f / 9.0;
     }
 
-    static inline double eval_g(double alpha, double qxe, double qxd, double qed,
-                                double qx, double qte, double qtd) {
-        double kap;
-        if (qx > 1e-15 && qte > 1e-15 && qtd > 1e-15) {
-            kap = (qxe * qxd * qed) / (qx * qte * qtd);
-        } else {
-            kap = (qxe > 0.0 && qxd > 0.0 && qed > 0.0) ? std::min({qxe, qxd, qed}) : 0.0;
-        }
+    static inline double eval_g_zero(double alpha, double qxe, double qxd, double qed,
+                                     double qx, double qte, double qtd) {
+        double lo = std::max({0.0, qxe + qxd - qx, qxe + qed - qte, qxd + qed - qtd});
+        return qxe - alpha * lo;
+    }
+
+    static inline double eval_g_ratio(double alpha, double qxe, double qxd, double qed,
+                                      double qx, double qte, double qtd) {
+        double kap = (qxe * qxd * qed) / (qx * qte * qtd);
         double lo = std::max({0.0, qxe + qxd - qx, qxe + qed - qte, qxd + qed - qtd});
         double hi = std::min({qxe, qxd, qed});
         return qxe - alpha * std::max(lo, std::min(hi, kap));
     }
 
+    static inline double eval_g(double alpha, double qxe, double qxd, double qed,
+                                double qx, double qte, double qtd) {
+        if (qx > 1e-15 && qte > 1e-15 && qtd > 1e-15) {
+            return eval_g_ratio(alpha, qxe, qxd, qed, qx, qte, qtd);
+        }
+        return eval_g_zero(alpha, qxe, qxd, qed, qx, qte, qtd);
+    }
+
+    // Exact 6-D box bounds for P_e'(x) = g(alpha, qxe, qxd, qed, qx, qte, qtd).
+    // By Paper 02 Prop. A.2, min(hi(qxe), rho*qxe) = min(min(1,rho)*qxe, h0) has slope in [0,1]
+    // for every rho >= 0, so kappa'(qxe) in [0,1] and g'(qxe) = 1 - alpha*kappa'(qxe) in [1-alpha,1] >= 0
+    // everywhere; thus exact extrema over [qxe_l, qxe_u] sit directly at the endpoints qxe_l and qxe_u.
     static inline std::pair<double, double> pe_step_bounds(
         double alpha, double qxe_l, double qxe_u, double qxd_l, double qxd_u,
         double qed_l, double qed_u, double qx_l, double qx_u,
         double qte_l, double qte_u, double qtd_l, double qtd_u) {
-        auto opt_over_qxe = [&](double qxd, double qed, double qx, double qte, double qtd, bool is_max) {
-            double best = eval_g(alpha, qxe_l, qxd, qed, qx, qte, qtd);
-            auto upd = [&](double v) {
-                if (v < qxe_l || v > qxe_u) return;
-                double gv = eval_g(alpha, v, qxd, qed, qx, qte, qtd);
-                best = is_max ? std::max(best, gv) : std::min(best, gv);
-            };
-            upd(qxe_u);
-            if (qx > 1e-15 && qte > 1e-15 && qtd > 1e-15) {
-                double rho = (qxd * qed) / (qx * qte * qtd);
-                if (std::fabs(rho) > 1e-15) {
-                    upd(std::max(0.0, qxd + qed - qtd) / rho);
-                    upd(std::min(qxd, qed) / rho);
-                }
-                if (std::fabs(rho - 1.0) > 1e-12) {
-                    upd((qxd - qx) / (rho - 1.0));
-                    upd((qed - qte) / (rho - 1.0));
-                }
+        const bool has_zero = (qx_l <= 1e-15 || qte_l <= 1e-15 || qtd_l <= 1e-15);
+        const bool has_ratio = (qx_u > 1e-15 && qte_u > 1e-15 && qtd_u > 1e-15);
+
+        double hi_b, lo_b;
+        if (!has_zero) {
+            hi_b = eval_g_ratio(alpha, qxe_u, qxd_l, qed_l, qx_u, qte_u, qtd_u);
+            lo_b = eval_g_ratio(alpha, qxe_l, qxd_u, qed_u, qx_l, qte_l, qtd_l);
+        } else {
+            hi_b = eval_g_zero(alpha, qxe_u, qxd_l, qed_l, qx_u, qte_u, qtd_u);
+            lo_b = eval_g_zero(alpha, qxe_l, qxd_u, qed_u, qx_l, qte_l, qtd_l);
+            if (has_ratio) {
+                double hi_r = eval_g_ratio(alpha, qxe_u, qxd_l, qed_l, qx_u, qte_u, qtd_u);
+                double lo_r = eval_g_ratio(alpha, qxe_l, qxd_u, qed_u,
+                                           std::max(qx_l, 1e-15),
+                                           std::max(qte_l, 1e-15),
+                                           std::max(qtd_l, 1e-15));
+                hi_b = std::max(hi_b, hi_r);
+                lo_b = std::min(lo_b, lo_r);
             }
-            return best;
-        };
-        double hi_b = opt_over_qxe(qxd_l, qed_l, qx_u, qte_u, qtd_u, true);
-        double lo_b = opt_over_qxe(qxd_u, qed_u, qx_l, qte_l, qtd_l, false);
+        }
         lo_b = std::max(0.0, lo_b);
         hi_b = std::min(qxe_u, hi_b);
         return {std::min(lo_b, hi_b), hi_b};
@@ -451,19 +461,28 @@ struct Grid5x5Engine {
                         break;
                     }
                 }
-                double prod_all = 1.0;
-                for (int d = prefix_eff; d < M; ++d) prod_all *= (1.0 - S_CELL[S[d]][x]);
+                int R = M - prefix_eff;
+                double pref[8], suff[8];
+                pref[0] = 1.0;
+                for (int i = 0; i < R - 1; ++i) {
+                    pref[i + 1] = pref[i] * (1.0 - S_CELL[S[prefix_eff + i]][x]);
+                }
+                suff[R - 1] = 1.0;
+                for (int i = R - 1; i > 0; --i) {
+                    suff[i - 1] = suff[i] * (1.0 - S_CELL[S[prefix_eff + i]][x]);
+                }
                 double q_mul = B.Q_lb[x], q_sub = B.Q_lb[x];
                 if (self_d != -1) {
                     double f0 = 1.0 - S_CELL[S[self_d]][x];
                     q_mul *= f0;
                     q_sub *= f0;
                 }
-                for (int d = prefix_eff; d < M; ++d) {
+                for (int i = 0; i < R; ++i) {
+                    int d = prefix_eff + i;
                     if (d == self_d) continue;
                     double s = S_CELL[S[d]][x];
                     if (s == 0.0) continue;
-                    double q_excl_d = B.Q_lb[x] * (prod_all / (1.0 - s));
+                    double q_excl_d = B.Q_lb[x] * (pref[i] * suff[i]);
                     double c_ub = (q_excl_d > 1e-15) ? std::min(1.0, B.P_ub[d][x] / q_excl_d) : 1.0;
                     q_mul *= (1.0 - s * c_ub);
                     q_sub -= s * B.P_ub[d][x];
@@ -497,9 +516,11 @@ struct Grid5x5Engine {
                             double pS = P_CELL[td][x] + P_CELL[td][te];
                             if (pS > 0.0) {
                                 double alpha = 1.0 - p9(1.0 - pS);
-                                double denom = B.Q_ub[x] * B.Q_ub[te] * B.Q_ub[td];
-                                if (denom > 1e-15) {
-                                    double R = (P_end_all_lb[d][x] * P_end_all_lb[e][td]) / denom;
+                                double denom_lb = st.Q_lb[x] * st.Q_lb[te] * st.Q_lb[td];
+                                double denom_ub = B.Q_ub[x] * B.Q_ub[te] * B.Q_ub[td];
+                                if (st.Q_lb[x] > 1e-15 && st.Q_lb[te] > 1e-15 && st.Q_lb[td] > 1e-15 &&
+                                    denom_lb > 1e-15) {
+                                    double R = (P_end_all_lb[d][x] * P_end_all_lb[e][td]) / denom_ub;
                                     double R_safe = std::min(R, 1.0 / std::max(alpha, 1e-15));
                                     if (R_safe * B.P_ub[e][x] <= std::min(P_end_all_lb[d][x], P_end_all_lb[e][td])) {
                                         pu *= std::max(1.0 - alpha, 1.0 - alpha * R_safe);
@@ -582,7 +603,7 @@ struct Grid5x5Engine {
         std::vector<PairE> pe;
         for (int u = prefix_eff; u < M; ++u) {
             for (int v = u + 1; v < M; ++v) {
-                double s = S_CELL[S[u]][S[v]];
+                double s = std::max(S_CELL[S[u]][S[v]], S_CELL[S[v]][S[u]]);
                 if (s > 0.0) pe.push_back({u, v, s});
             }
         }
@@ -617,7 +638,7 @@ struct Grid5x5Engine {
         std::vector<PairE> pe;
         for (int u = prefix_eff; u < M; ++u) {
             for (int v = u + 1; v < M; ++v) {
-                double s = S_CELL[S[u]][S[v]];
+                double s = std::max(S_CELL[S[u]][S[v]], S_CELL[S[v]][S[u]]);
                 if (s > 0.0) pe.push_back({u, v, s});
             }
         }

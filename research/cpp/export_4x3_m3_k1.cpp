@@ -73,35 +73,63 @@ struct BoxState {
     double P_lb[3][12], P_ub[3][12];
 };
 
-inline double eval_g(double alpha, double qxe, double qxd, double qed, double qx, double qte, double qtd) {
-    double kap = (qx > 1e-15 && qte > 1e-15 && qtd > 1e-15) ? (qxe * qxd * qed) / (qx * qte * qtd) : 0.0;
+inline double eval_g_zero(double alpha, double qxe, double qxd, double qed, double qx, double qte, double qtd) {
+    double lo = max({0.0, qxe + qxd - qx, qxe + qed - qte, qxd + qed - qtd});
+    return qxe - alpha * lo;
+}
+
+inline double eval_g_ratio(double alpha, double qxe, double qxd, double qed, double qx, double qte, double qtd) {
+    double kap = (qxe * qxd * qed) / (qx * qte * qtd);
     double lo = max({0.0, qxe + qxd - qx, qxe + qed - qte, qxd + qed - qtd});
     double hi = min({qxe, qxd, qed});
-    kap = max(lo, min(hi, kap));
-    return qxe - alpha * kap;
+    return qxe - alpha * max(lo, min(hi, kap));
+}
+
+inline double eval_g(double alpha, double qxe, double qxd, double qed, double qx, double qte, double qtd) {
+    if (qx > 1e-15 && qte > 1e-15 && qtd > 1e-15) {
+        return eval_g_ratio(alpha, qxe, qxd, qed, qx, qte, qtd);
+    }
+    return eval_g_zero(alpha, qxe, qxd, qed, qx, qte, qtd);
 }
 
 inline pair<double, double> pe_step_bounds(double alpha, double qxe_l, double qxe_u,
                                     double qxd_l, double qxd_u, double qed_l, double qed_u,
                                     double qx_l, double qx_u, double qte_l, double qte_u, double qtd_l, double qtd_u) {
-    auto opt_over_qxe = [&](double qxd, double qed, double qx, double qte, double qtd, bool is_max) {
-        double best = eval_g(alpha, qxe_l, qxd, qed, qx, qte, qtd);
+    auto opt_over_qxe_ratio = [&](double qxd, double qed, double qx, double qte, double qtd, bool is_max) {
+        double best = eval_g_ratio(alpha, qxe_l, qxd, qed, qx, qte, qtd);
         auto upd = [&](double v) {
-            if (v < qxe_l || v > qxe_u) return;
-            double gv = eval_g(alpha, v, qxd, qed, qx, qte, qtd);
+            if (!isfinite(v) || v < qxe_l || v > qxe_u) return;
+            double gv = eval_g_ratio(alpha, v, qxd, qed, qx, qte, qtd);
             best = is_max ? max(best, gv) : min(best, gv);
         };
         upd(qxe_u);
-        double denom = qx * qte * qtd;
-        if (denom > 1e-15) {
-            double R = (qxd * qed) / denom;
-            if (fabs(R) > 1e-15) { upd(0.0); upd(max(0.0, qxd + qed - qtd) / R); upd(min(qxd, qed) / R); }
-            if (fabs(R - 1.0) > 1e-12) { upd((qxd - qx) / (R - 1.0)); upd((qed - qte) / (R - 1.0)); }
+        double rho = (qxd * qed) / (qx * qte * qtd);
+        if (rho > 0.0) {
+            upd(max(0.0, qxd + qed - qtd) / rho);
+            upd(min(qxd, qed) / rho);
+        }
+        if (fabs(rho - 1.0) > 1e-12) {
+            upd((qxd - qx) / (rho - 1.0));
+            upd((qed - qte) / (rho - 1.0));
         }
         return best;
     };
-    double hi_b = opt_over_qxe(qxd_l, qed_l, qx_u, qte_u, qtd_u, true);
-    double lo_b = opt_over_qxe(qxd_u, qed_u, qx_l, qte_l, qtd_l, false);
+    const bool has_zero = (qx_l <= 1e-15 || qte_l <= 1e-15 || qtd_l <= 1e-15);
+    const bool has_ratio = (qx_u > 1e-15 && qte_u > 1e-15 && qtd_u > 1e-15);
+    double hi_b, lo_b;
+    if (!has_zero) {
+        hi_b = opt_over_qxe_ratio(qxd_l, qed_l, qx_u, qte_u, qtd_u, true);
+        lo_b = opt_over_qxe_ratio(qxd_u, qed_u, qx_l, qte_l, qtd_l, false);
+    } else {
+        hi_b = eval_g_zero(alpha, qxe_u, qxd_l, qed_l, qx_u, qte_u, qtd_u);
+        lo_b = eval_g_zero(alpha, qxe_l, qxd_u, qed_u, qx_l, qte_l, qtd_l);
+        if (has_ratio) {
+            double hi_r = opt_over_qxe_ratio(qxd_l, qed_l, qx_u, qte_u, qtd_u, true);
+            double lo_r = opt_over_qxe_ratio(qxd_u, qed_u, max(qx_l, 1e-15), max(qte_l, 1e-15), max(qtd_l, 1e-15), false);
+            hi_b = max(hi_b, hi_r);
+            lo_b = min(lo_b, lo_r);
+        }
+    }
     lo_b = max(0.0, lo_b); hi_b = min(qxe_u, hi_b);
     if (lo_b > hi_b) lo_b = hi_b;
     return {lo_b, hi_b};
@@ -233,6 +261,12 @@ int main(int argc, char** argv) {
             for (int j = k; j < M; ++j) {
                 swap(arr[k], arr[j]);
                 BoxState nxt = st_k;
+                if (j != k) {
+                    for (int x = 0; x < N; ++x) {
+                        swap(nxt.P_lb[k][x], nxt.P_lb[j][x]);
+                        swap(nxt.P_ub[k][x], nxt.P_ub[j][x]);
+                    }
+                }
                 exact_step_box(arr, k, nxt);
                 double ub = (k + 1 >= M - 1) ? eval_kirkwood(arr) : kirkwood_ub_k1(nxt, arr, k + 1);
                 ch.push_back({j, ub, nxt});

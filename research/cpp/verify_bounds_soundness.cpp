@@ -1,7 +1,7 @@
 // Reproduces Paper 02:
-//   1. Figure 1(a) clump 1-Box bound (U = 2.0389...)
-//   2. Table 2 & Figure 5 worked-example bounds (opt6 across h = 0..5)
-//   3. Exhaustive soundness verification (Theorem 1 / Proposition 3) across all
+//   1. Figure 1(a) clump 1-Box bound (U = 2.080038)
+//   2. Table 3 & Figure 5 worked-example bounds (opt6 across h = 0..5)
+//   3. Exhaustive soundness verification (Theorem A.1 / Proposition A.3) across all
 //      canonical sets and permutations for M = 2..5 (K = 5) at every prefix depth.
 // Usage: ./verify_bounds_soundness [--quick]   (--quick checks M = 2..4)
 
