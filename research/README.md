@@ -16,6 +16,18 @@ Every empirical table, bound check, tree trace, and mathematical claim across bo
 - **`bench_m6_complete.cpp`** — Reproduces **Paper 02** Table 3 and Figure 6 Branch-and-Bound benchmarks (`M=3\dots 6`, `K=4,5`, visited nodes, BnB leaves, surviving leaves, seed evals, runtime). Supports optional CLI `M K threads` (e.g. `./bin/bench_m6_complete 5 5 1` for single-core $M=5$).
 - **`verify_remaining_paper.cpp` & `check_optima_agreement.cpp`** — Reproduce **Paper 02 Appendix B** comparing *Light* vs *Pairs $+$ Kirkwood* vs *Exact $2^M$* across $4\times 3$ (including the $M=3, K=4$ counterexample), $4\times 4$, and $5\times 5$.
 - **`export_4x3_m3_k1.cpp`** — Exports the live Branch-and-Bound search tree trace [`python/data/m3_4x3_k1_trace.json`](python/data/m3_4x3_k1_trace.json).
+- **`verify_cleared_blocked_model.cpp`** — Reproduces the **Paper 01** cleared-dispenser and blocked-block extension tables:
+  - Test (a): Exact $2^M$ set recursion vs. full $2^{|\mathcal{A}|}$ state-space Markov chain DP across 12 blocked/cleared configs (`< 5e-14` error) + conservation identity check.
+  - Test (b): Pairs $+$ Kirkwood and Light exactness regimes under clearing (`M=1`, `dist>=3`, `M=2` with $t_1 \in C_{\mathrm{clr}}$, `PRE_FIRE` all).
+  - Test (c): Large-$K$ Kirkwood drift stress test ($K \in \{1,2,3,5,10,20\}$ up to $9\times 9$ 10-dispenser MC).
+  - Test (d): $5\times 4$ cleared-dispenser worked benchmark (`this benefits from a cleared dispenser.yaml`) with Exact $2^M$, MC, Kirkwood, Light, and Level 2a $B_{\mathrm{prod}}$ / $B_{\mathrm{net}}$ (Variants A & B).
+  - Test (e): Exhaustive optimum-ranking agreement on $4\times 3$ ($M=3, K \in \{3,4\}$) across all placements, cleared masks, and firing orders.
+  - Pass `--quick` for fast CI/verification (`make verify` default, `< 5s`).
+- **`verify_cleared_blocked_bnb.cpp`** — Reproduces the **Paper 02** cleared-dispenser and blocked-block BnB soundness & benchmark suite:
+  - Part 1: Dedicated regression suite verifying Bugs C1 (`eval_g` tiny-$Q$ point-box), C2 (`pe_step_bounds` `1e-15` straddle guard), and A4 (`denom_lb` guard in $K \in [15, 22]$ real trajectories) with `0` violations.
+  - Part 2: Exhaustive componentwise box-enclosure and objective soundness across 44 blocked/cleared `(grid, B, M, K)` configs (5.87M checks across Stages 1–3, fixed-mask & `union_clear`, $F_{\mathrm{stand}}$ & Level 2a $F_{\mathrm{real}}$).
+  - Part 3: End-to-end BnB (`u1box`, `ufull`, `no-union`) vs. Brute Force verification and pruning benchmarks.
+  - Pass `--quick` for fast CI/verification (`make verify` default, `< 5s`).
 
 ## Figures & Animations (`python/` & LaTeX TikZ)
 
