@@ -37,6 +37,9 @@
 5. **Mid-cycle clearing (optional future generalization):** Papers 01 & 02 keep clearing strictly between cycles ($c=0,\dots,K-2$). If mid-cycle clearing is ever needed later, see Section 4 below for the referee-verified formulas.
 6. **Overarching thesis ([`thesis/the_paper.tex`](../thesis/the_paper.tex)):** Still a narrative skeleton with placeholder sections; formal synthesis of Papers 01 & 02 into the thesis has not started yet.
 7. **Python reference ([`foundations/crimson_fungi_reference.py`](../foundations/crimson_fungi_reference.py)):** Still models uncleared crimson only (kept minimal so line numbers in `notation_and_axioms.tex` stay intact).
+8. **Corner 2-growth-dispenser practical caveat (Paper 01 §12.2):** Explicitly note that while a corner cell can *theoretically* host $n_g=2$ side growth dispensers ($\gamma=0.64$), in practice it is rarely used because of wiring, bone-meal hopper, observer, and clearing-piston clearance constraints, so default core models assume $n_g\le 1$.
+9. **Empirical benchmarks for Paper 02 Thm. 9.1(2) BM pruner & Prop. 8.2 Exact $2^M$ bound ($U_{\mathrm{dec}}$):** Both are proved and soundness-checked, but still need a systematic timing/pruning benchmark table (like Table 5) across tight BM caps, $M$-ranges, and Exact $2^M$ grids.
+10. **Paper 01 & 02 readability / notation-decluttering pass:** Add plain-English intuition paragraphs before dense theorems, trim redundant stacked sub/superscripts in main-body sections (reserving full formal rigor for Appendices A & C), and add 2–3 visual diagrams to Paper 02 §§7–10 so both papers read cleanly in under a day.
 
 ### B. In `Stemlight` (`/home/nc/dev/Stemlight`)
 - **NOTHING implemented yet** (intentionally untouched while active development is underway). See [`stemlight_deferred_handoff.md`](stemlight_deferred_handoff.md) to re-verify and port once Stemlight cools down.
