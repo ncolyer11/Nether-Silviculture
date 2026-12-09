@@ -531,7 +531,7 @@ Indexing $Q^L,Q^U\in[0,1]^{\Ncell}$ and $P^L,P^U\in[0,1]^{M\times\Ncell}$ over $
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
     \item \emph{(Stage~1 lower-bound denominator guard)} In \code{fast\_1box\_tail\_tight}, gate $\rho_{\mathrm{safe}}$ contraction on end-of-tail \emph{lower} bounds $Q'^L(x),Q'^L(t_e),Q'^L(t_d)>10^{-15}$ and $Q'^L(x)Q'^L(t_e)Q'^L(t_d)>10^{-15}$ rather than $Q^U$.\footnote{Gating on $Q^U(x)Q^U(t_e)Q^U(t_d)>10^{-15}$ permits a real $2.28\times 10^{-8}$ soundness violation at $K\in[15,20]$ under clearing when the true denominator drops below $10^{-15}$ while $Q^U$ remains above it.}
     \item \emph{(Exact-step zero-floor and two-branch straddle guard)} In \code{eval\_g}, match the point evaluator's zero-floor ($\kappa_{\mathrm{raw}}=0\implies \kappa=\mathrm{lo}$) whenever any marginal $\le 10^{-15}$; in \code{pe\_step\_bounds}, when $[Q^L,Q^U]$ straddles $10^{-15}$, partition into $D_0$ ($\kappa_{\mathrm{raw}}=0$) and $D_+$ (clamping lower marginals to $\max(Q^L,10^{-15})$) and envelope both branches.
-    \item \emph{(Division-free prefix/suffix products)} Compute $Q_{\mathrm{excl},d}^L(x)=Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ via $O(R)$ prefix/suffix products instead of dividing by $1-s_d(x)$.
+    \item \emph{(Division-free prefix/suffix products and crimson division bound)} For arbitrary sub-stochastic kernels where $s_d(x)=1$ may occur, compute $Q_{\mathrm{excl},d}^L(x)=Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ via $O(R)$ division-free prefix/suffix products instead of dividing by $1-s_d(x)$. Under the Java Edition crimson nylium kernel, every cell satisfies $1-s_d(x)=(1-p_d(x))^9\ge(8/9)^9\approx 0.34644$, so dividing $\bigl(\prod_{d'\in\mathcal{R}}(1-s_{d'}(x))\bigr)/(1-s_d(x))$ is never singular and introduces relative IEEE-754 double-precision rounding error at most $\gamma_R:=Ru/(1-Ru)$ ($u=2^{-53}\approx 1.11\times 10^{-16}$; $\le 1.34\times 10^{-15}$ for $R\le 12$, within $2u$ of prefix/suffix products), absorbed with $>10\times$ margin by the $10^{-12}$ Branch-and-Bound pruning tolerance.
     \item \emph{(Symmetric Pair-Split score)} Rank interfering pairs in Stage~3 by $\max(s_{uv},s_{vu})>0$.
 \end{enumerate}
 \end{prop}
@@ -1345,6 +1345,15 @@ Extend \code{BoxState} with survival intervals $[a_d^L,a_d^U]$ (initialised $[1,
 
 Exhaustive verification of Proposition~\ref{prop:jam_box} in \code{verify\_cleared\_blocked\_bnb} across $1{,}271{,}568$ componentwise box checks ($Q,P,a,\Freal^{\mathrm{jam}},C_{\mathrm{comp}}^{\mathrm{jam}}$ across fixed masks, full \code{union\_clear}, and pinned partial \code{union\_clear}, Stages~1--3) recorded \textbf{0 violations}; on $5\times 5$ centre-blocked $M=4, K=4$, eliminating uncleared+cleared double-counting lifts Stage-1 \code{u1box} placement pruning to \textbf{73.0\%} ($1{,}016/1{,}391$), cutting BnB to just \textbf{8 leaves} ($0.069\,\mathrm{s}$ vs.\ $1.133\,\mathrm{s}$ brute force, $16.4\times$ faster, $0.00\times 10^0$ discrepancy).
 
+\begin{cor}[Target-Decay Bound $U_{\mathrm{dec}}^{\mathrm{jam}}$ under permanent stem jamming and \code{union\_clear}]\label{cor:udec_jam}
+In the Target-Decay Exact Bound $U_{\mathrm{dec}}$ of Proposition~\ref{prop:exact_bounds}(2), let $C_{\mathrm{fix}}:=\Cclr\setminus T_{\mathrm{var}}$ be the fixed-cleared targets, $T_{\mathrm{var}}\subseteq T$ be the union-inflated targets whose cleared status is free ($T_{\mathrm{var}}=\varnothing$ for a fixed mask), and $F_{\mathrm{act}}:=C_{\mathrm{fix}}\sqcup T_{\mathrm{var}}$. Initialise $Q_0^L(x)=1$ ($x\in\Active$) and $a_d^{(0),L}=1$ ($d=1,\dots,M$). For each cycle $c=0,\dots,K-1$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item Set $u_d^{(c)}:=1$ if $t_d\in F_{\mathrm{act}}$ and $u_d^{(c)}:=(1-s_0)^c$ otherwise, and compute the cycle-end lower bound $Q_{\mathrm{pre}}^{(c),L}(x):=\max(q_{\mathrm{mul}}(x),q_{\mathrm{sub}}(x))$ via Proposition~\ref{prop:exact_bounds}(2).
+    \item If $c<K-1$, for every $t_d\in F_{\mathrm{act}}$ update $a_d^{(c+1),L}:=(1-\lambda_d)a_d^{(c),L}+\lambda_d Q_{\mathrm{pre}}^{(c),L}(t_d)$, reset $Q_{c+1}^L(t_d):=a_d^{(c+1),L}$ strictly on $t_d\in C_{\mathrm{fix}}$, and leave $Q_{c+1}^L(t_d):=Q_{\mathrm{pre}}^{(c),L}(t_d)$ un-reset on $t_d\in T_{\mathrm{var}}$ (and on $x\notin C_{\mathrm{fix}}$).
+\end{enumerate}
+Then under both the Exact $2^M$ and Light foliage models with permanent exterior stem jamming, $Q_K^L(x)\le Q_N(x)$ and $a_d^{(K-1),L}\le a_d^{(K-1)}$ hold for every firing order $\pi\in\mathrm{Perm}(T)$ and every valid mask $C_{\mathrm{fix}}\subseteq\Cclr\subseteq F_{\mathrm{act}}$, so evaluating Proposition~\ref{prop:jam_box}(3) on $(Q_K^L,a^{(K-1),L})$ yields a sound upper bound $U_{\mathrm{dec}}^{\mathrm{jam}}\ge \Freal^{\mathrm{jam}}(\pi,\Cclr)$.
+\end{cor}
+
 \textbf{BnB implications of 3D wart-block replacement and two-stage core timing.}
 For the game mechanics and full probabilistic formulation of the remaining two effects, see~\cite[Sections~10.3--10.4]{colyer2026correlation}; from an interval-bound standpoint they behave very differently:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -1409,6 +1418,42 @@ Because a foliage model only evaluates a given layout rather than choosing one i
     \item \textbf{Optimiser using Pairs $+$ Kirkwood or Exact $2^M$ (agree):} both select $(3,1),(1,2),(0,0)$ with $F_{\mathrm{kirk}}=1.041053$ and $F_{\mathrm{exact}}=1.041956$.
 \end{itemize}
 Because optimal layout rankings depend on relative overlap penalties, all search results in this work evaluate layouts with the \textbf{Pairs $+$ Kirkwood} foliage model. For software implementations such as Stemlight, we recommend exposing separate foliage model functions \code{calc\_crimson\_light}, \code{calc\_crimson\_kirkwood} (recommended default, updating $P_d(x)$ across the full platform), and \code{calc\_crimson\_exact} (exact $2^{|T_{\mathrm{comp}}|}$ recursion over connected overlap components $T_{\mathrm{comp}}$).
+
+When an implementation nevertheless runs Branch-and-Bound directly under the Light foliage model (for speed or legacy comparison), its pair-free interval box operators remain $100\%$ sound with respect to the Light objective:
+
+\begin{prop}[Soundness of Light Interval Bound Propagation, 1-Box tail, and stem-jamming clear]\label{prop:light_box}
+Consider the Light foliage model on $\Active$~\cite[Eq.~(2)]{colyer2026correlation}, where firing dispenser $d$ maps $Q'(x)=Q(x)(1-s_d(x)Q(t_d))$ ($x\ne t_d$) and $Q'(t_d)=(1-s_0)Q(t_d)$, interleaved with between-cycle clearing under permanent exterior stem jamming $a'_d=Q'(t_d)=(1-\lambda_d)a_d+\lambda_d Q(t_d)$ ($t_d\in\Cclr$). Maintain a scalar box $B=([Q^L,Q^U],[a^L,a^U],\Braw^L,C_{\mathrm{int}}^U)$ enclosing $(Q,a,\Braw,C_{\mathrm{int}})$ ($0\le Q^L\le Q\le Q^U\le 1$, $0\le a^L\le a\le a^U\le 1$, $Q(t_d)\le a_d$). Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Exact Light Box-Step $\mathrm{Step}_d^{\mathrm{light}}$)} Updating $\Braw^L\leftarrow\Braw^L+Q^L(t_d)$,
+    \[
+    Q'^L(x)=Q^L(x)\bigl(1-s_d(x)Q^U(t_d)\bigr),\qquad Q'^U(x)=Q^U(x)\bigl(1-s_d(x)Q^L(t_d)\bigr)\quad(x\ne t_d),
+    \]
+    and $Q'^{[L,U]}(t_d)=(1-s_0)Q^{[L,U]}(t_d)$ encloses $(Q',a,\Braw',C_{\mathrm{int}})$ with $0\le Q'^L\le Q'^U\le 1$.
+    \item \emph{(Componentwise $\mathrm{Join}$)} Merging two branches via $\min$ on $(Q^L,\Braw^L)$ and $\max$ on $(Q^U,C_{\mathrm{int}}^U)$ (with $a^L,a^U$ invariant within a cycle) preserves enclosure across Stages~2--3 (Subset-DP and Pair-Split).
+    \item \emph{(Stage~1 Light 1-Box tail)} Across any permutation of the unfixed tail $\mathcal{R}$ within one cycle from start box $(Q^L,Q^U)$, setting
+    \begin{align*}
+    Q'^L(x) &= Q^L(x)\,(1-s_0)^{\Ind_{x\in\mathcal{R}}}\prod_{d\in\mathcal{R}\setminus\{x\}}\bigl(1-s_d(x)Q^U(t_d)\bigr),\\
+    q_{\min,d} &:= \min\!\Bigl(Q^L(t_d),\;\frac{Q'^L(t_d)}{1-s_0}\Bigr),\\
+    Q'^U(x) &= Q^U(x)\,(1-s_0)^{\Ind_{x\in\mathcal{R}}}\prod_{d\in\mathcal{R}\setminus\{x\}}\bigl(1-s_d(x)q_{\min,d}\bigr),\\
+    \Braw^L &\leftarrow \Braw^L + \sum_{d\in\mathcal{R}} Q^L(t_d)\prod_{d'\in\mathcal{R}\setminus\{d\}}\bigl(1-s_{d'}(t_d)\bigr)
+    \end{align*}
+    encloses the cycle-end Light state and raw bone meal for every permutation of $\mathcal{R}$.
+    \item \emph{(Jam clearing, \code{union\_clear}, and telescoped bounds)} Applying the marginal and survival updates of Proposition~\ref{prop:jam_box}(1)--(2) (fixed-mask $a'^{[L,U]}_d=Q'^{[L,U]}(t_d)=(1-\lambda_d)a^{[L,U]}_d+\lambda_d Q^{[L,U]}(t_d)$ on $C_{\mathrm{fix}}$, and partial \code{union\_clear} $a'^L_d=(1-\lambda_d)a^L_d+\lambda_d Q^L(t_d)$, $a'^U_d=1$, $Q'^U(t_d)=1-\lambda_d(1-Q^U(t_d))$ with $Q^L$ unchanged on $T_{\mathrm{var}}$, accumulating $C_{\mathrm{int}}^U(d)\mathrel{+}=1-Q^L(t_d)$ on interior $\lambda_d=0$ targets) preserves enclosure across all $K$ cycles, and evaluating Proposition~\ref{prop:jam_box}(3) yields sound upper bounds $U_{\mathrm{real}}^{\mathrm{jam}}\ge \Freal^{\mathrm{jam}}$ and $C_{\mathrm{comp}}^{U,\mathrm{jam}}\ge C_{\mathrm{comp}}^{\mathrm{jam}}$ for the Light objective.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{(1)} Since $s_d(x)\in[0,1]$ and $Q(x),Q(t_d)\in[0,1]$, the map $(u,v)\mapsto u(1-s_d(x)v)$ is non-decreasing in $u$ and non-increasing in $v$; evaluating at $(Q^L(x),Q^U(t_d))$ and $(Q^U(x),Q^L(t_d))$ yields exact componentwise extrema, while $Q'(t_d)=(1-s_0)Q(t_d)$ is increasing in $Q(t_d)$ and $\Braw'=\Braw+Q(t_d)\ge\Braw^L+Q^L(t_d)$. In particular $Q'(x)\le Q(x)$ within every cycle.
+
+\emph{(2)} Componentwise $\min$/$\max$ preserves scalar interval enclosure; because $a_d$ changes only at cycle boundaries, both merged branches share identical $[a^L,a^U]$.
+
+\emph{(3)} By within-cycle monotonicity, before any $d\in\mathcal{R}$ fires we have $Q_{\mathrm{bef}\,d}(t_d)\le Q_{\mathrm{start}}(t_d)\le Q^U(t_d)$, so each firing $d\in\mathcal{R}$ scales $Q(x)$ ($x\ne t_d$) by at least $1-s_d(x)Q^U(t_d)$ and $Q(t_d)$ by $1-s_0$; commuting scalar products yields $Q_{\mathrm{end}}(x)\ge Q'^L(x)$. Moreover, right before $d$ fires, only a subset of $\mathcal{R}\setminus\{d\}$ has fired, so
+\[
+Q_{\mathrm{bef}\,d}(t_d) \;\ge\; Q^L(t_d)\prod_{d'\in\mathcal{R}\setminus\{d\}}\bigl(1-s_{d'}(t_d)Q^U(t_{d'})\bigr) \;=\; \frac{Q'^L(t_d)}{1-s_0} \;\ge\; q_{\min,d}
+\]
+(and trivially $Q_{\mathrm{bef}\,d}(t_d)\ge Q^L(t_d)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(t_d))$, giving the $\Braw^L$ lower bound). Hence every $d\in\mathcal{R}$ scales $Q(x)$ ($x\ne t_d$) by at most $1-s_d(x)q_{\min,d}$, giving $Q_{\mathrm{end}}(x)\le Q'^U(x)$.
+
+\emph{(4)} The marginal and survival clearing updates in Proposition~\ref{prop:jam_box}(1)--(2) and the telescoped yield/compost ceilings in Proposition~\ref{prop:jam_box}(3) depend solely on $(Q,a)$ and the invariant $Q(t_d)\le a_d\le 1$ (preserved because $Q$ is non-increasing within cycles and $Q'(t_d)=a'_d$ upon clearing), so their proofs in Appendix~\ref{app:proof_ext} apply verbatim to Light without pair arrays. \qedhere
+\end{proof}
 
 % =====================================================================
 \clearpage
@@ -1605,7 +1650,7 @@ This appendix provides complete, self-contained proofs of all results stated in 
     \item \emph{Active-cell isomorphism.} Because $T\subseteq\Active$ and $p_d(b)=0$ for all $b\in\Blocked$, every blocked cell satisfies $Q(b)\equiv 1$, $P_e(b)\equiv Q(t_e)$, and $1-Q(b)\equiv 0$, and never enters \eq{eq:kirk_Q}--\eq{eq:kappa} for any $x\in\Active$. Since the proofs of Propositions~\ref{lem:inv}--\ref{lem:subset_dp} use only $p_d(x)\ge 0$ and $p_d(x)+p_d(t_e)\le 1$ (never $\sum_x p_d(x)=1$), they hold verbatim on $\Active$.
     \item \emph{Hardening~(1) (Stage~1 denominator guard).} By within-cycle monotonicity (Lemma~\ref{lem:box_valid} below), any intermediate pre-firing marginal satisfies $Q^{\mathrm{bef}\;d}(y)\ge Q_{\mathrm{end}}(y)\ge Q'^L(y)$; hence requiring $Q'^L(x),Q'^L(t_e),Q'^L(t_d)>10^{-15}$ and $Q'^L(x)Q'^L(t_e)Q'^L(t_d)>10^{-15}$ guarantees that the exact evaluator stays strictly on its positive-ratio branch throughout the cycle tail, validating the $\rho_{\mathrm{safe}}$ contraction.
     \item \emph{Hardening~(2) (zero-floor \& straddle guard).} Partitioning a straddling box into $D_0$ (where at least one marginal $\le 10^{-15}$ and $\kappa_{\mathrm{raw}}=0\implies g=q_{xe}-\alpha\,\mathrm{lo}$) and $D_+$ (where all three marginals lie in $[\max(Q^L,10^{-15}),Q^U]$ and the ratio branch applies) covers every feasible point in $B$, so taking $\min$/$\max$ over active branches encloses $P_e'(x)$ without discontinuity loss.
-    \item \emph{Hardenings~(3)--(4) (prefix/suffix products \& Pair-Split score).} Prefix/suffix products compute $\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ exactly with no division even if $s_d(x)=1$. Pair-Split soundness holds for any chosen pair $(u,v)$, and scoring by $\max(s_{uv},s_{vu})>0$ ensures asymmetric interference is detected in both directions. \qedhere
+    \item \emph{Hardenings~(3)--(4) (prefix/suffix products, crimson division bound, \& Pair-Split score).} Prefix/suffix products compute $\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ exactly with no division even if $s_d(x)=1$. For the Java Edition crimson nylium kernel, $p_d(x)\le 1/9\implies 1-s_d(x)\ge(8/9)^9\approx 0.34644$, so forming $P_{\mathrm{all}}=\mathrm{fl}\bigl(\prod_{d'\in\mathcal{R}}(1-s_{d'}(x))\bigr)$ ($R-1$ multiplications) and dividing by $1-s_d(x)$ ($1$ division) never underflows or divides by zero; by standard IEEE-754 binary64 rounding analysis ($u=2^{-53}$), the relative error satisfies $|\delta|\le\gamma_R:=Ru/(1-Ru)$ ($\le 1.34\times 10^{-15}$ for $R\le 12$, vs.\ $\gamma_{R-2}$ for prefix/suffix products), inducing at most $O(MK\gamma_R)\ll 10^{-12}$ upward drift in $Q'^L(x)$, absorbed by the $10^{-12}$ pruning margin. Pair-Split soundness holds for any chosen pair $(u,v)$, and scoring by $\max(s_{uv},s_{vu})>0$ ensures asymmetric interference is detected in both directions. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -1823,5 +1868,18 @@ Let $\mathcal{V}_{\mathrm{jam}}$ be the manifold of states $(Q,P,a)\in\mathcal{V
 \end{tikzpicture}
 \caption{Four-branch probability decomposition of the double-cleared stem-jamming operator \eq{eq:jam_pair_clear} (Proposition~\ref{prop:jam_box}(1)). Because all four weights are non-negative and every branch is monotone, evaluating lower and upper corners gives exact zero-inflation box enclosure.}\label{fig:appC_jam_monotone}
 \end{figure}
+
+\begin{proof}[Proof of Corollary~\ref{cor:udec_jam}]
+Induct on cycles $c=0,\dots,K-1$ that $Q_c^L(x)\le Q_{\mathrm{start}}^{(c)}(x)$ for all $x\in\Active$ and $a_d^{(c),L}\le a_d^{(c)}$ for all $d=1,\dots,M$. Base $c=0$ is $1\le 1$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Within cycle $c$.} Every non-cleared target $t_d\notin F_{\mathrm{act}}$ is unclamped and self-clogs by $(1-s_0)$ per cycle, so $Q(t_d)\le(1-s_0)^c=u_d^{(c)}$; every $t_d\in F_{\mathrm{act}}$ satisfies $Q(t_d)\le a_d^{(c)}\le 1=u_d^{(c)}$. For Exact~$2^M$, the within-cycle step of Proposition~\ref{prop:exact_bounds}(2) directly gives $Q_{\mathrm{pre}}^{(c),L}(x)\le Q_{\mathrm{pre}}^{(c)}(x)$. For Light, because $q_{\mathrm{excl},d}(x)\le 1$ implies $\overline{c}_d(x)=\min(1,u_d^{(c)}/q_{\mathrm{excl},d}(x))\ge u_d^{(c)}\ge Q(t_d)$, each firing $d\ne x$ satisfies $Q'(x)=Q(x)(1-s_d(x)Q(t_d))\ge Q(x)(1-s_d(x)\overline{c}_d(x))$ and $Q'(x)\ge Q(x)-s_d(x)u_d^{(c)}$ (with $x=t_{d^*}$ scaled by $(1-s_0)$ on firing $d^*$), again yielding $Q_{\mathrm{pre}}^{(c),L}(x)\le Q_{\mathrm{pre}}^{(c)}(x)$.
+    \item \emph{Cycle boundary $c<K-1$.} For any $t_d\in\Cclr\subseteq F_{\mathrm{act}}$ (actually cleared), monotonicity in $(a_d,Q(t_d))$ gives
+    \[
+    a_d^{(c+1)} = Q_{\mathrm{post}}^{(c)}(t_d) = (1-\lambda_d)a_d^{(c)} + \lambda_d Q_{\mathrm{pre}}^{(c)}(t_d) \;\ge\; (1-\lambda_d)a_d^{(c),L} + \lambda_d Q_{\mathrm{pre}}^{(c),L}(t_d) = a_d^{(c+1),L}.
+    \]
+    Moreover, since $Q_{\mathrm{pre}}^{(c)}(t_d)\le a_d^{(c)}$, clearing is non-decreasing: $Q_{\mathrm{post}}^{(c)}(t_d)\ge Q_{\mathrm{pre}}^{(c)}(t_d)\ge Q_{\mathrm{pre}}^{(c),L}(t_d)$. Hence both resetting $Q_{c+1}^L(t_d):=a_d^{(c+1),L}$ (when $t_d\in C_{\mathrm{fix}}$) and leaving $Q_{c+1}^L(t_d):=Q_{\mathrm{pre}}^{(c),L}(t_d)$ un-reset (when $t_d\in T_{\mathrm{var}}$) preserve $Q_{c+1}^L(t_d)\le Q_{\mathrm{post}}^{(c)}(t_d)$. For any $t_d\in T_{\mathrm{var}}\setminus\Cclr$ (not cleared), $a_d^{(c+1)}=1\ge a_d^{(c+1),L}$ (since $a_d^{(c),L},Q_{\mathrm{pre}}^{(c),L}(t_d)\le 1$) and $Q_{\mathrm{post}}^{(c)}(t_d)=Q_{\mathrm{pre}}^{(c)}(t_d)\ge Q_{\mathrm{pre}}^{(c),L}(t_d)=Q_{c+1}^L(t_d)$.
+\end{enumerate}
+At $c=K-1$, $Q_K^L\le Q_N$ and $a_d^{(K-1),L}\le a_d^{(K-1)}$ hold componentwise, so Proposition~\ref{prop:jam_box}(3) yields $U_{\mathrm{dec}}^{\mathrm{jam}}\ge \Freal^{\mathrm{jam}}(\pi,\Cclr)$. \qedhere
+\end{proof}
 
 \end{document}
