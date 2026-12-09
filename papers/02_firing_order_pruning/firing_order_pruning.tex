@@ -24,7 +24,7 @@
 {\Large\bfseries Guaranteed Optimal Dispenser Placement and\\[0.2em]Firing-Order Pruning for Nether Fungi on Nylium Platforms}\\[0.4em]
 {\normalsize\itshape Architecture evolution, per-layout bounds, benchmarks, and optimality proof}\\[0.75em]
 {\normalsize ncolyer}\\[0.15em]
-{\small\textcolor{black!70}{Working draft --- last updated 8 December 2026}}
+{\small\textcolor{black!70}{Working draft --- last updated 9 December 2026}}
 \end{center}\vspace{0.3em}
 
 \begin{abstract}\noindent
@@ -983,9 +983,58 @@ Bone-meal feasibility can be enforced without breaking optimality: checking it s
     \Braw^L \;\ge\; \Bigl(\betaBM + \frac{8\etacol}{133/13}\Bigr) U
     \qquad\Bigl(\text{or }\;\Braw^L - \frac{\etacol}{133/13}\,C_{\mathrm{comp}}^U \;\ge\; \betaBM\,U\;\text{ in Section~\ref{sec:advanced_realism_bnb}}\Bigr),
     \]
-    no completion in the subtree lies in $\mathcal{F}_{\mathrm{BM}}$, so pruning the node is $100\%$ sound.
+    no completion in the subtree lies in $\mathcal{F}_{\mathrm{BM}}$, so pruning the node is $100\%$ sound (Figure~\ref{fig:bm_halfplane}).
 \end{enumerate}
 \end{thm}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.86,transform shape,>=Stealth]
+  % Panel (a): (F, B_prod) feasibility half-plane and O(1) BM pruner
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.6,3.95) {(a) Self-sustainability half-plane ($F,\Bprod$)};
+    % Feasible cone (green) below B_prod = beta_BM * F
+    \fill[green!12] (0,0) -- (6.8,0) -- (6.8,3.40) -- cycle;
+    % Infeasible region (red) above
+    \fill[red!9] (0,0) -- (0,3.45) -- (6.8,3.45) -- (6.8,3.40) -- cycle;
+    % Axes
+    \draw[->] (0,0) -- (7.2,0) node[right,font=\scriptsize]{$F$};
+    \draw[->] (0,0) -- (0,3.55) node[left=2pt,font=\scriptsize]{$\Bprod$};
+    % Feasibility line (slope 0.50)
+    \draw[black,very thick] (0,0) -- (6.8,3.40);
+    \node[font=\tiny\bfseries,rotate=26.6,below] at (5.35,2.60) {$\Bprod = \betaBM\,F$};
+    \node[font=\tiny\bfseries,green!45!black] at (4.90,0.42) {Feasible $\mathcal{F}_{\mathrm{BM}}$ ($\Bprod/F < \betaBM$)};
+    \node[font=\tiny\bfseries,red!65!black,align=center] at (1.20,1.42) {Infeasible\\(BM-negative)};
+
+    % Incumbent feasible leaf
+    \fill[teal!75!black] (4.5,1.50) circle (3.0pt);
+    \draw[teal!70!black,dashed,thick] (4.5,0) -- (4.5,1.50);
+    \node[font=\tiny\bfseries,teal!60!black,below] at (4.5,-0.02) {$\Finc$};
+    \node[font=\tiny,teal!60!black,right] at (4.58,1.48) {feasible leaf};
+
+    % Pruned subtree box: F <= U (x<=3.10), B_prod >= B_prod^L (y>=2.32)
+    \fill[red!24,draw=red!75!black,thick,dashed] (0.38,2.32) rectangle (3.10,3.34);
+    \fill[red!80!black] (3.10,2.32) circle (2.8pt);
+    \node[font=\tiny\bfseries,red!75!black,align=center] at (1.74,2.83) {Subtree completions\\$F\le U,\ \Bprod\ge \Bprod^L$};
+    \draw[->,red!75!black,thick] (3.16,2.45) -- (3.65,2.92);
+    \node[font=\tiny,red!75!black,fill=white,inner sep=1.5pt,rounded corners=1pt,right] at (3.65,3.02) {$(U,\Bprod^L)$ above line $\Rightarrow$ \textbf{Prune!}};
+  \end{scope}
+
+  % Panel (b): O(1) B_raw^L scalar accumulator & pruning gate
+  \begin{scope}[xshift=9.2cm]
+    \node[font=\scriptsize\bfseries,above] at (3.35,3.95) {(b) $O(1)$ $\Braw^L$ lower-bound update \& gate};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.4cm,inner sep=6pt] at (3.35,1.62) {
+      \textbf{Scalar $\Braw^L$ in \code{BoxState} (initialised at $0$):}\\[3pt]
+      $\bullet$ \textbf{$\mathrm{Step}_d$:} $\Braw^L \leftarrow \Braw^L + Q^L(t_d)$\\[2pt]
+      $\bullet$ \textbf{$\mathrm{Join}(B_1,B_2)$:} $\Braw^L \leftarrow \min(\Braw^{L,1},\,\Braw^{L,2})$\\[2pt]
+      $\bullet$ \textbf{Stage~1:} $\Braw^L \mathrel{+}= \sum_{d\in\mathcal{R}} Q^L(t_d)\prod_{d'\neq d}(1-s_{d'}(t_d))$\\[2pt]
+      $\bullet$ \textbf{Clear / \code{union\_clear}:} unchanged\\[4pt]
+      \textbf{Sound early-prune test:} discard node whenever\\
+      $\Braw^L - \tfrac{\etacol}{133/13} C_{\mathrm{comp}}^U \;\ge\; \betaBM\,U$.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Bone-meal self-sustainability half-plane and $O(1)$ lower-bound pruning gate (Theorem~\ref{thm:bm_filter}). Because every completion in the subtree satisfies $F\le U$ and $\Bprod\ge\Bprod^L$, placing the corner $(U,\Bprod^L)$ on or above $\Bprod=\betaBM F$ certifies BM-infeasibility.}\label{fig:bm_halfplane}
+\end{figure}
 
 \subsection{Optimising over a dispenser-count range (\texorpdfstring{$M\in[M_{\min},M_{\max}]$}{M in [M\_min, M\_max]})}\label{subsec:m_range}
 
@@ -1001,80 +1050,78 @@ F_{\mathrm{inc},\mathrm{final}} = \max_{M\in[M_{\min},M_{\max}]}\;\max_{(T,\Cclr
 whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnothing$.
 \end{cor}
 
-Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:bm_feasibility}).
+Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}).
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
-  % Panel (a): (F, B_prod) feasibility half-plane and O(1) BM pruner
+  % Panel (a): Loose BM cap -> M_max dominates and prunes smaller M
   \begin{scope}[xshift=0cm]
-    \node[font=\scriptsize\bfseries,above] at (3.4,3.88) {(a) Self-sustainability half-plane \& $O(1)$ BM pruner};
-    % Feasible cone (green) below B_prod = beta_BM * F
-    \fill[green!12] (0,0) -- (6.4,0) -- (6.4,3.35) -- cycle;
-    % Infeasible region (red) above
-    \fill[red!9] (0,0) -- (0,3.45) -- (6.4,3.45) -- (6.4,3.35) -- cycle;
-    % Axes
-    \draw[->] (0,0) -- (6.8,0) node[right,font=\scriptsize]{$F$};
-    \draw[->] (0,0) -- (0,3.55) node[left=2pt,font=\scriptsize]{$\Bprod$};
-    % Feasibility line
-    \draw[black,very thick] (0,0) -- (6.4,3.35);
-    \node[font=\tiny\bfseries,rotate=27.6,below] at (5.05,2.56) {$\Bprod = \betaBM\,F$};
-    \node[font=\tiny\bfseries,green!45!black] at (4.70,0.45) {Feasible $\mathcal{F}_{\mathrm{BM}}$ ($\Bprod/F < \betaBM$)};
-    \node[font=\tiny\bfseries,red!65!black,align=center] at (1.15,1.50) {Infeasible\\(BM-negative)};
+    \node[font=\scriptsize\bfseries,above] at (3.5,3.72) {(a) Loose BM cap ($M^*=M_{\max}$)};
+    \draw[->] (0,0) -- (6.9,0) node[right,font=\scriptsize]{dispensers $M$};
+    \draw[->] (0,0) -- (0,3.45) node[left=2pt,font=\scriptsize]{best $F$};
 
-    % Incumbent feasible leaf
-    \fill[teal!75!black] (4.3,1.55) circle (3.0pt);
-    \draw[teal!70!black,dashed,thick] (4.3,0) -- (4.3,1.55);
-    \node[font=\tiny\bfseries,teal!60!black,below] at (4.3,-0.02) {$\Finc$};
-    \node[font=\tiny,teal!60!black,right] at (4.38,1.52) {feasible leaf};
+    \fill[green!24] (0.55,0) rectangle (1.35,1.45);
+    \draw[green!55!black,thick] (0.55,0) rectangle (1.35,1.45);
+    \node[below,font=\tiny] at (0.95,0) {$3$};
 
-    % Pruned subtree box: F <= U (x<=3.10), B_prod >= B_prod^L (y>=2.30)
-    \fill[red!24,draw=red!75!black,thick,dashed] (0.38,2.32) rectangle (3.10,3.34);
-    \fill[red!80!black] (3.10,2.32) circle (2.8pt);
-    \node[font=\tiny\bfseries,red!75!black,align=center] at (1.74,2.83) {Subtree completions\\$F\le U,\ \Bprod\ge \Bprod^L$};
-    \draw[->,red!75!black,thick] (3.16,2.45) -- (3.65,2.92);
-    \node[font=\tiny,red!75!black,fill=white,inner sep=1.5pt,rounded corners=1pt,right] at (3.65,3.02) {$(U,\Bprod^L)$ above line $\Rightarrow$ \textbf{Prune!}};
+    \fill[green!26] (1.80,0) rectangle (2.60,1.95);
+    \draw[green!55!black,thick] (1.80,0) rectangle (2.60,1.95);
+    \node[below,font=\tiny] at (2.20,0) {$4$};
+
+    \fill[green!28] (3.05,0) rectangle (3.85,2.40);
+    \draw[green!55!black,thick] (3.05,0) rectangle (3.85,2.40);
+    \node[below,font=\tiny] at (3.45,0) {$5$};
+
+    \fill[green!30] (4.30,0) rectangle (5.10,2.72);
+    \draw[green!55!black,thick] (4.30,0) rectangle (5.10,2.72);
+    \node[below,font=\tiny] at (4.70,0) {$6$};
+
+    \fill[teal!40] (5.55,0) rectangle (6.35,3.02);
+    \draw[teal!75!black,very thick] (5.55,0) rectangle (6.35,3.02);
+    \node[below,font=\tiny\bfseries,teal!65!black] at (5.95,0) {$7\ (M^*)$};
+
+    \draw[teal!75!black,very thick,dashed] (0,3.02) -- (6.65,3.02);
+    \node[font=\tiny\bfseries,teal!65!black,above left] at (4.65,3.04) {shared $\Finc$ from $M_{\max}$ seeds};
+    \node[font=\tiny,teal!60!black,below] at (3.45,-0.40) {High $M_{\max}$ incumbent prunes smaller-$M$ roots immediately};
   \end{scope}
 
-  % Panel (b): Shared-incumbent M-range search under tight BM cap
+  % Panel (b): Tight BM cap -> interior M* wins, larger M turns BM-infeasible
   \begin{scope}[xshift=9.0cm]
-    \node[font=\scriptsize\bfseries,above] at (3.5,3.88) {(b) Shared-incumbent $M$-range search (tight $\betaBM$)};
+    \node[font=\scriptsize\bfseries,above] at (3.5,3.72) {(b) Tight BM cap (interior $M^*$)};
     \draw[->] (0,0) -- (6.9,0) node[right,font=\scriptsize]{dispensers $M$};
-    \draw[->] (0,0) -- (0,3.55) node[left=2pt,font=\scriptsize]{best $F$};
+    \draw[->] (0,0) -- (0,3.45) node[left=2pt,font=\scriptsize]{best $F$};
 
-    % Bars for M=3,4,5 (feasible) and M=6,7 (infeasible under tight cap)
-    % M=3: F=1.55 -> h=1.55
     \fill[green!28] (0.55,0) rectangle (1.35,1.55);
     \draw[green!55!black,thick] (0.55,0) rectangle (1.35,1.55);
     \node[below,font=\tiny] at (0.95,0) {$3$};
-    % M=4: F=2.10 -> h=2.10
+
     \fill[green!32] (1.80,0) rectangle (2.60,2.10);
     \draw[green!55!black,thick] (1.80,0) rectangle (2.60,2.10);
     \node[below,font=\tiny] at (2.20,0) {$4$};
-    % M=5: F*=2.55 -> h=2.55 (optimum!)
+
     \fill[teal!40] (3.05,0) rectangle (3.85,2.55);
     \draw[teal!75!black,very thick] (3.05,0) rectangle (3.85,2.55);
     \node[below,font=\tiny\bfseries,teal!65!black] at (3.45,0) {$5\ (M^*)$};
-    % M=6: unconstrained 2.85 (red hatched infeasible) + feasible sub-bar 2.30
+
     \fill[red!18] (4.30,0) rectangle (5.10,2.90);
     \fill[pattern=north east lines,pattern color=red!65!black] (4.30,2.25) rectangle (5.10,2.90);
     \fill[green!22] (4.30,0) rectangle (5.10,2.25);
     \draw[red!70!black,thick] (4.30,0) rectangle (5.10,2.90);
     \node[below,font=\tiny] at (4.70,0) {$6$};
-    % M=7: mostly infeasible
+
     \fill[red!18] (5.55,0) rectangle (6.35,3.05);
     \fill[pattern=north east lines,pattern color=red!65!black] (5.55,1.95) rectangle (6.35,3.05);
     \fill[green!22] (5.55,0) rectangle (6.35,1.95);
     \draw[red!70!black,thick] (5.55,0) rectangle (6.35,3.05);
     \node[below,font=\tiny] at (5.95,0) {$7$};
 
-    % Shared global F_inc line at y=2.55
     \draw[teal!75!black,very thick,dashed] (0,2.55) -- (6.65,2.55);
     \node[font=\tiny\bfseries,teal!65!black,above left] at (3.15,2.56) {shared $\Finc$};
     \node[font=\tiny,red!70!black,above,align=center] at (5.35,3.08) {hatched: BM-infeasible\\(filtered / pruned)};
-    \node[font=\tiny,teal!60!black,below] at (3.45,-0.40) {One global $\Finc$ prunes weak subtrees at \emph{all} $M\in[M_{\min},M_{\max}]$};
+    \node[font=\tiny,teal!60!black,below] at (3.45,-0.40) {Feasible $M^*$ lifts $\Finc$ before larger-$M$ trees expand};
   \end{scope}
 \end{tikzpicture}
-\caption{Bone-meal self-sustainability geometry (Theorem~\ref{thm:bm_filter}) and shared-incumbent $M$-range search (Corollary~\ref{cor:m_range}).}\label{fig:bm_feasibility}
+\caption{Shared-incumbent range search across $M\in[M_{\min},M_{\max}]$ (Corollary~\ref{cor:m_range}): (a)~under a loose cap, $M_{\max}$ prunes weaker smaller-$M$ layouts; (b)~under a tight cap, an interior count $M^*$ wins while excess dispensers turn BM-infeasible.}\label{fig:m_range_search}
 \end{figure}
 
 % =====================================================================
