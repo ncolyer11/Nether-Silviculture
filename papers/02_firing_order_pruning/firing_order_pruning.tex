@@ -955,8 +955,130 @@ $5{\times}5$ crn1 $M{=}4,K{=}3$ [$\Fstand$] & 24,2 & 5,366 & 2.343157 & 2,043,26
 $5{\times}5$ ctr1 $M{=}5,K{=}4$ [$\Fstand$] & 24,8 & 5,423 & 2.464522 & $\sim 2.05{\times}10^7$ & 2,880 & 38.6/39.4\% & \textbf{13.84}/17.21/14.79 & eq.$^\dagger$ \\
 \bottomrule
 \end{tabular}
-\caption{End-to-end blocked $+$ cleared exact BnB vs.\ symmetry-reduced brute force (\code{u1}: Stage-1-only \code{union\_clear}, \code{uf}: full Stages~1--3 \code{union\_clear}, \code{no}: no \code{union\_clear}; ``BnB'' reports BnB leaf evaluations; $^\dagger$\,all three BnB modes match identically on $5\times 5, M=5, K=4$). Blocked masks: \code{asym2}$=\{(0,1),(2,2)\}$, \code{1ax2}$=\{(0,1),(0,2)\}$, \code{asym3}$=\{(0,1),(1,3),(3,0)\}$, \code{ctr1}$=\{(2,2)\}$, \code{crn1}$=\{(0,0)\}$.}\label{tab:bnb_cleared_blocked}
+\caption{End-to-end blocked $+$ cleared exact BnB vs.\ symmetry-reduced brute force (\code{u1}: Stage-1-only \code{union\_clear}, \code{uf}: full Stages~1--3 \code{union\_clear}, \code{no}: no \code{union\_clear}; ``BnB'' reports BnB leaf evaluations; $^\dagger$\,all three BnB modes match identically on $5\times 5, M=5, K=4$). Blocked masks: \code{asym2}$=\{(0,1),(2,2)\}$, \code{1ax2}$=\{(0,1),(0,2)\}$, \code{asym3}$=\{(0,1),(1,3),(3,0)\}$, \code{ctr1}$=\{(2,2)\}$, \code{crn1}$=\{(0,0)\}$. Figure~\ref{fig:bnb_cleared_blocked_visual} highlights the headline scaling trends from these benchmarks.}\label{tab:bnb_cleared_blocked}
 \end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.83,transform shape]
+  % Panel (a): Log-scale Brute Force vs BnB leaf evaluations on the 6 larger benchmarks
+  \begin{axis}[
+    name=axA,
+    at={(0,0)},
+    width=8.2cm, height=5.5cm,
+    xbar,
+    xmode=log,
+    bar width=5.2pt,
+    xmin=1, xmax=2.4e8,
+    xtick={1, 100, 10000, 1000000, 100000000},
+    xticklabels={$1$, $10^2$, $10^4$, $10^6$, $10^8$},
+    xlabel={Evaluated schedules (log scale)},
+    symbolic y coords={
+      {5x5 ctr1 M5 [Fs]},
+      {5x5 crn1 M4 [Fs]},
+      {5x5 ctr1 M4 [Fr]},
+      {5x5 ctr1 M4 [Fs]},
+      {5x4 unblk M4 [Fr]},
+      {5x4 unblk M4 [Fs]}
+    },
+    ytick=data,
+    yticklabels={
+      {$5{\times}5$ ctr1 $M5$ [$\Fstand$]},
+      {$5{\times}5$ crn1 $M4$ [$\Fstand$]},
+      {$5{\times}5$ ctr1 $M4$ [$\Freal$]},
+      {$5{\times}5$ ctr1 $M4$ [$\Fstand$]},
+      {$5{\times}4$ unblk $M4$ [$\Freal$]},
+      {$5{\times}4$ unblk $M4$ [$\Fstand$]}
+    },
+    y tick label style={font=\tiny},
+    x tick label style={font=\tiny},
+    xlabel style={font=\scriptsize},
+    title={(a) Leaf evaluations: Brute Force vs.\ BnB},
+    title style={font=\scriptsize\bfseries, yshift=-3pt},
+    xmajorgrids=true,
+    grid style={gray!22},
+    enlarge y limits=0.14,
+    legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2, font=\tiny, draw=none, /tikz/every even column/.append style={column sep=6pt}},
+  ]
+    \addplot[fill=red!45, draw=red!75!black] coordinates {
+      (20500000,{5x5 ctr1 M5 [Fs]})
+      (2043264,{5x5 crn1 M4 [Fs]})
+      (513120,{5x5 ctr1 M4 [Fr]})
+      (513120,{5x5 ctr1 M4 [Fs]})
+      (466368,{5x4 unblk M4 [Fr]})
+      (466368,{5x4 unblk M4 [Fs]})
+    };
+    \addplot[fill=teal!65, draw=teal!80!black] coordinates {
+      (2880,{5x5 ctr1 M5 [Fs]})
+      (304,{5x5 crn1 M4 [Fs]})
+      (4,{5x5 ctr1 M4 [Fr]})
+      (30,{5x5 ctr1 M4 [Fs]})
+      (32,{5x4 unblk M4 [Fr]})
+      (394,{5x4 unblk M4 [Fs]})
+    };
+    \legend{Brute Force (symmetry-reduced), Exact BnB leaves}
+    % Reduction labels aligned dead-centre with each upper teal BnB bar
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:3300,{5x5 ctr1 M5 [Fs]}) {$7.1\text{k}\times$ fewer};
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:380,{5x5 crn1 M4 [Fs]}) {$6.7\text{k}\times$ fewer};
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:5.5,{5x5 ctr1 M4 [Fr]}) {$128\text{k}\times$ fewer};
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:38,{5x5 ctr1 M4 [Fs]}) {$17.1\text{k}\times$ fewer};
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:42,{5x4 unblk M4 [Fr]}) {$14.6\text{k}\times$ fewer};
+    \node[font=\tiny\bfseries, teal!65!black, anchor=west, yshift=3.6pt] at (axis cs:480,{5x4 unblk M4 [Fs]}) {$1.2\text{k}\times$ fewer};
+  \end{axis}
+
+  % Panel (b): Stage-1 u1box vs Full ufull placement pruning (%) + runtime speedup on 5x5
+  \begin{axis}[
+    name=axB,
+    at={(9.5cm,0)},
+    width=7.4cm, height=5.5cm,
+    ybar,
+    bar width=9pt,
+    ymin=0, ymax=82,
+    ylabel={Placements pruned at root (\%)},
+    symbolic x coords={
+      {ctr1 M4 Fs},
+      {ctr1 M4 Fr},
+      {crn1 M4 Fs},
+      {ctr1 M5 Fs}
+    },
+    xtick=data,
+    xticklabels={
+      {\shortstack{$5{\times}5$ ctr1\\$M4$ [$\Fstand$]}},
+      {\shortstack{$5{\times}5$ ctr1\\$M4$ [$\Freal$]}},
+      {\shortstack{$5{\times}5$ crn1\\$M4$ [$\Fstand$]}},
+      {\shortstack{$5{\times}5$ ctr1\\$M5$ [$\Fstand$]}}
+    },
+    x tick label style={font=\tiny},
+    y tick label style={font=\tiny},
+    ylabel style={font=\scriptsize},
+    title={(b) $5{\times}5$ \code{u1box} vs.\ \code{ufull} pruning \& speedup},
+    title style={font=\scriptsize\bfseries, yshift=-3pt},
+    ymajorgrids=true,
+    grid style={gray!22},
+    enlarge x limits=0.24,
+    legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2, font=\tiny, draw=none, /tikz/every even column/.append style={column sep=6pt}},
+  ]
+    \addplot[fill=blue!55, draw=blue!80!black] coordinates {
+      ({ctr1 M4 Fs},62.0)
+      ({ctr1 M4 Fr},43.0)
+      ({crn1 M4 Fs},53.8)
+      ({ctr1 M5 Fs},38.6)
+    };
+    \addplot[fill=orange!55, draw=orange!80!black] coordinates {
+      ({ctr1 M4 Fs},62.8)
+      ({ctr1 M4 Fr},45.4)
+      ({crn1 M4 Fs},57.0)
+      ({ctr1 M5 Fs},39.4)
+    };
+    \legend{\code{u1box} (Stage 1 only), \code{ufull} (Stages 1--3)}
+    % Wall-time speedup callouts above each pair
+    \node[font=\tiny\bfseries, blue!70!black, above] at (axis cs:{ctr1 M4 Fs},64.5) {$1.72\times$ faster};
+    \node[font=\tiny\bfseries, blue!70!black, above] at (axis cs:{ctr1 M4 Fr},47.0) {$3.36\times$ faster};
+    \node[font=\tiny\bfseries, blue!70!black, above] at (axis cs:{crn1 M4 Fs},58.5) {$1.29\times$ faster};
+    \node[font=\tiny\bfseries, blue!70!black, above] at (axis cs:{ctr1 M5 Fs},41.0) {$1.24\times$ faster};
+  \end{axis}
+\end{tikzpicture}
+\caption{Visual summary of the key scaling trends in Table~\ref{tab:bnb_cleared_blocked}. (a)~On $5\times 4$ and $5\times 5$ blocked $+$ cleared benchmarks, Exact BnB cuts leaf evaluations by $1{,}200\times$ to $128{,}000\times$ below symmetry-reduced brute force (with $|\Delta|\le 4\times 10^{-16}$). (b)~On all four $5\times 5$ benchmarks, Stage-1-only \code{union\_clear} (\code{u1box}) captures $94\text{--}99\%$ of full \code{ufull}'s placement pruning while running $1.24\text{--}3.36\times$ faster.}\label{fig:bnb_cleared_blocked_visual}
+\end{figure}
 
 % =====================================================================
 \section{Bone-meal self-sustainability constraints}\label{sec:bm_constraints}
@@ -1034,7 +1156,7 @@ Bone-meal feasibility can be enforced without breaking optimality: checking it s
     };
   \end{scope}
 \end{tikzpicture}
-\caption{Bone-meal self-sustainability half-plane and $O(1)$ lower-bound pruning gate (Theorem~\ref{thm:bm_filter}). Because every completion in the subtree satisfies $F\le U$ and $\Bprod\ge\Bprod^L$, placing the corner $(U,\Bprod^L)$ on or above $\Bprod=\betaBM F$ certifies BM-infeasibility.}\label{fig:bm_halfplane}
+\caption{Bone-meal self-sustainability half-plane and $O(1)$ lower-bound pruning gate (Theorem~\ref{thm:bm_filter}). (a)~Geometric feasibility cone in the $(F,\Bprod)$ plane: because every completion in a subtree satisfies $F\le U$ and $\Bprod\ge\Bprod^L$, placing the lower-right corner $(U,\Bprod^L)$ on or above the line $\Bprod=\betaBM F$ certifies that no completion can be bone-meal self-sustaining. (b)~The four $O(1)$ update rules maintaining the scalar raw bone-meal lower bound $\Braw^L$ inside \code{BoxState}---adding each dispenser's minimum firing probability $Q^L(t_d)$ in $\mathrm{Step}_d$, taking $\min$ across merged branches in $\mathrm{Join}$, summing worst-case cycle firing floors across unfixed dispensers in Stage~1, and leaving $\Braw^L$ unchanged across clears---which combine with $C_{\mathrm{comp}}^U$ and $U$ in the early-prune gate $\Braw^L-\frac{\etacol}{133/13}C_{\mathrm{comp}}^U\ge\betaBM U$ (for $\betaBM>0$).}\label{fig:bm_halfplane}
 \end{figure}
 
 \subsection{Optimising over a dispenser-count range (\texorpdfstring{$M\in[M_{\min},M_{\max}]$}{M in [M\_min, M\_max]})}\label{subsec:m_range}
