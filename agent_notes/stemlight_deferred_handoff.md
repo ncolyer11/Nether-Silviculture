@@ -8,12 +8,12 @@
 
 Once Stemlight is ready to un-gate **blocked blocks** and **cleared dispensers** for Crimson Pairs + Kirkwood and Exact $2^M$ BnB:
 
-1. **Blocked blocks & pinned dispensers in BnB (`Exact_BnB_Optimiser.py`) — Paper 02 §7 & App. C:**
-   - Compact `_KirkwoodGridEngine` and `_LightGridEngine` to active cells $\mathcal{A}=\mathcal{G}\setminus\mathcal{B}$ ($N_{\mathrm{cell}}=LW-|\mathcal{B}|$), using `_blocked_symmetry_maps` ($G_{\mathcal{B}}$, extended to $G_{\mathcal{B},\mathrm{pin}}$ for pinned dispensers per Cor. 7.1).
+1. **Blocked blocks & three-state pinned dispensers in BnB (`Exact_BnB_Optimiser.py`) — Paper 02 §7 & App. C:**
+   - Compact `_KirkwoodGridEngine` and `_LightGridEngine` to active cells $\mathcal{A}=\mathcal{G}\setminus\mathcal{B}$ ($N_{\mathrm{cell}}=LW-|\mathcal{B}|$), using `_blocked_symmetry_maps` ($G_{\mathcal{B}}$, extended to $G_{\mathcal{B},\mathrm{pin}}$ for three-state pinned dispensers $T_{\mathrm{pin}}=T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup T_{\mathrm{pin}}^{\mathrm{clr}}\sqcup T_{\mathrm{pin}}^{\mathrm{pos}}$ with variable-type set $T_{\mathrm{var}}=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$ per Cor. 7.1).
    - Update `_most_spread_first` and `_warm_start_subsets` to accept `blocked_blocks` and `pinned`.
 2. **Basic between-cycle clearing & tightened `union_clear` (`Exact_BnB_Optimiser.py`) — Paper 02 §8 & App. C:**
    - Fixed-mask `apply_cycle_clear_box` and `union_clear` are formally proved sound (once Bug S1 below is fixed).
-   - **Tightening (Theorem 8.1):** Lines `866–867` in `union_clear` (`p_lb` clamping against `q_lb`) can be dropped for a strictly tighter hull (now directly verified with 0 violations in `research/cpp/verify_cleared_blocked_bnb.cpp`); with pinned dispensers, apply partial `union_clear` only over free dispensers.
+   - **Tightening (Theorem 8.1):** Lines `866–867` in `union_clear` (`p_lb` clamping against `q_lb`) can be dropped for a strictly tighter hull (now directly verified with 0 violations in `research/cpp/verify_cleared_blocked_bnb.cpp`); with three-state pinned dispensers, apply partial `union_clear` over $T_{\mathrm{var}}=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$.
    - **Free `pe_step_bounds` speedup (Paper 02 Prop. A.2):** Because $\min(\mathrm{hi}(q_{xe}), \rho q_{xe}) = \min(\min(1,\rho) q_{xe}, h_0)$ has derivative in $[0,1]$ for every $\rho\ge 0$, $g'(q_{xe}) = 1 - \alpha\kappa'(q_{xe}) \in [1-\alpha, 1] \ge 0$ everywhere! Thus `pe_step_bounds` in `Exact_BnB_Optimiser.py` does not need to compute or test the 4 interior kink candidates — evaluating directly at `qxe_l` (for `lo_b`) and `qxe_u` (for `hi_b`) is exact and strictly faster (the 4-kink code remains 100% sound if kept).
    - **Performance option (Paper 02 Table 5):** Stage-1-only `run_1box_ub` for the `union_clear` outer filter captured 93–99% of placement pruning on $5\times 4$/$5\times 5$ $\Fstand$ (**94–99% capture and 1.24–3.4× faster** across all $5\times 5$ benchmarks) in C++ — re-benchmark in Python/NumPy before adopting.
 3. **Bone-meal self-sustainability & $M$-range pruning — Paper 02 §9 & App. C:**
