@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns}
 \usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
 
@@ -354,6 +356,8 @@ with active window $W_d(\Blocked):=W_d(\varnothing)\cap\Active$ and miss chance 
 Blocked cells never hold foliage ($f_b\equiv 0$) and cannot host active dispensers ($T\subseteq\Active$; a dispenser under $b\in\Blocked$ fails the air check, spends $0$ bone meal, and drops out of $\pi$).
 Let $G_{\mathrm{win}}(\Blocked)$ connect dispensers $d,e$ iff $W_d(\Blocked)\cap W_e(\Blocked)\neq\varnothing$, with components $D_\ell$, targets $T_\ell$, and disjoint window unions $U_\ell=\bigcup_{d\in D_\ell}W_d(\Blocked)$.
 
+\noindent\textbf{Plain-English takeaway.} Because blocked cells simply swallow any bone-meal draw aimed at them without rerolling or casting shadows, active cells evolve \emph{identically} to an unblocked board---we simply drop $\Blocked$ from the state and sum yields over $\Active$ (Figure~\ref{fig:blocked_clear_mech}(a)).
+
 \begin{prop}[Blocked-cell decoupling, invariance, and component splitting]\label{prop:blocked_inv}
 For any static $\Blocked\subset\Grid$ ($T\subseteq\Active$) and any schedule interleaving $\mathrm{FIRE}(d)$ and deterministic $\mathrm{CLEAR}(C)$ ($C\subseteq\Active$):
 \begin{enumerate}\setlength\itemsep{2pt}
@@ -370,10 +374,64 @@ Q_j^{\Blocked}(S)=Q_j^{\varnothing}(S),\qquad \Braw^{\Blocked}=\Braw^{\varnothin
 Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offset draws at every firing. Since $T\subseteq\Active$ and draws hitting $\Blocked$ alter only coordinates in $\Blocked$ of the unblocked board, induction on step $j$ shows active coordinates match identically, giving \eq{eq:blocked_decouple} and invariance of \eq{eq:master}. In Pairs $+$ Kirkwood \eq{eq:c1}--\eq{eq:kirk}, every RHS for $x\in\Active$ reads only active cells $x,t_d,t_e\in\Active$ where $p_d^{\Blocked}=p_d^{\varnothing}$, preserving all active iterates identically. Disjoint $U_\ell$ imply independent draw $\sigma$-algebras across components; finally, $W_d(\varnothing)\cap W_e(\varnothing)\neq\varnothing$ iff $\|t_d-t_e\|_\infty\le 4$, and for $\|t_d-t_e\|_\infty\le 2$ we have $t_e\in\Active\cap W_d(\varnothing)\cap W_e(\varnothing)\neq\varnothing$, leaving $\|t_d-t_e\|_\infty\in\{3,4\}$ as the exact splitting regime.
 \end{proof}
 
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth]
+  % Panel (a): Static blocked cells (scale=0.56 on grid only)
+  \begin{scope}[xshift=0cm,scale=0.56]
+    \node[above,font=\small\bfseries] at (2.5,5.20) {(a) Static blocked cells ($\Blocked \subset \Grid$)};
+    \foreach \r in {0,...,4} {
+      \foreach \c in {0,...,4} {
+        \fill[gray!8] (\c,4-\r) rectangle (\c+1,5-\r);
+      }
+    }
+    \fill[blue!7] (0,0) rectangle (5,5);
+    \foreach \r/\c in {0/1, 2/3, 4/4} {
+      \fill[gray!55] (\c,4-\r) rectangle (\c+1,5-\r);
+      \draw[gray!80!black,thick] (\c,4-\r) rectangle (\c+1,5-\r);
+      \node[font=\scriptsize\bfseries,white] at (\c+0.5,4.5-\r) {$\mathcal{B}$};
+    }
+    \fill[teal!24] (2,2) rectangle (3,3);
+    \draw[teal!70!black,thick] (2,2) rectangle (3,3);
+    \node[font=\footnotesize\bfseries,teal!60!black] at (2.5,2.5) {$t_d$};
+    \draw[->,red!75!black,thick,dashed] (2.8,2.5) -- (3.25,2.5);
+    \draw[->,blue!65!black,thick] (2.2,2.8) -- (1.45,3.55);
+    \draw[step=1cm,gray!55,thin] (0,0) grid (5,5);
+    \draw[black,thick] (0,0) rectangle (5,5);
+    \node[below,font=\scriptsize,align=center] at (2.5,-0.30)
+      {Draws on $\Blocked$ are lost ($p_d(b)=0$, no reroll);\\
+       active cells $\Active=\Grid\setminus\Blocked$ evolve identically.};
+  \end{scope}
+
+  % Panel (b): Between-cycle clearing timeline (unscaled cm)
+  \begin{scope}[xshift=4.35cm,yshift=0.05cm]
+    \node[above,font=\small\bfseries] at (5.05,2.85) {(b) Between-cycle clearing schedule ($K$ cycles)};
+    \tikzset{
+      cbox/.style={draw=teal!65!black,fill=teal!10,rounded corners=3pt,minimum width=1.95cm,minimum height=1.18cm,align=center,font=\scriptsize,inner sep=3pt},
+      pbox/.style={draw=orange!75!black,fill=orange!12,rounded corners=3pt,minimum width=1.52cm,minimum height=1.08cm,align=center,font=\scriptsize,inner sep=3pt},
+      hbox/.style={draw=blue!65!black,fill=blue!10,rounded corners=3pt,minimum width=1.95cm,minimum height=1.18cm,align=center,font=\scriptsize,inner sep=3pt}
+    }
+    \node[cbox] (c0)  at (1.05,1.65) {\textbf{Cycle 0}\\Fire $\pi_1\dots\pi_M$\\{\tiny no clears inside}};
+    \node[pbox] (cl0) at (3.40,1.65) {\textbf{Clear $\Cclr$}\\$Q'\leftarrow 1$\\{\tiny ($c=0$)}};
+    \node[cbox] (c1)  at (5.75,1.65) {\textbf{Cycle 1}\\Fire $\pi_1\dots\pi_M$\\{\tiny $\cdots$}};
+    \node[hbox] (ck)  at (9.10,1.65) {\textbf{Cycle $K{-}1$}\\Fire $\pi_1\dots\pi_M$\\{\tiny \textbf{no final clear}}};
+    \draw[->,thick] (c0) -- (cl0);
+    \draw[->,thick] (cl0) -- (c1);
+    \draw[->,thick,dashed] (c1) -- node[above=2pt,font=\tiny]{$K{-}1$ clears} (ck);
+    \node[below,font=\scriptsize,align=center] at (5.05,0.68)
+      {Cleared targets reset strictly between cycles $c=0,\dots,K-2$\\
+       so final-cycle growth on $\Cclr$ is never wiped before harvest.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Physical semantics of static blocked blocks (Section~\ref{sec:blocked}) and basic between-cycle clearing (Section~\ref{sec:clearing}).}
+\label{fig:blocked_clear_mech}
+\end{figure}
+
 % =====================================================================
 \section{Basic between-cycle clearing}\label{sec:clearing}
 A clearing piston wiping a deterministic set $C\subseteq\Active$ resets $A'_x=\Omega$ (empty with probability $1$) for $x\in C$ while leaving $x\notin C$ unchanged.
 Under \emph{basic between-cycle clearing}, a target subset $\Cclr\subseteq T$ is wiped strictly between cycles ($c=0,\dots,K-2$; never after cycle $K-1$, so $K=1$ coincides with the uncleared model), reading out standing final fungi $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(\{x\}))$ and raw bone meal $\Braw=\sum_{j=1}^N Q_{j-1}(\{t_{d(j)}\})$.
+
+\noindent\textbf{Plain-English takeaway.} Wiping a set $C$ forces every cell in $C$ to be empty with probability $1$, so asking whether ``every cell in $S$ is empty'' reduces to asking whether ``every cell in $S\setminus C$ was empty right before the clear.'' In Exact $2^M$, clearing is just dropping bits from the subset mask; in Pairs $+$ Kirkwood (Proposition~\ref{prop:clear_kw}), it copies marginals cleanly with zero closure error.
 
 \begin{prop}[Exact clear map, $2^{|T_\ell|}$ closure, and $2^M\to 2^{M_u}$ mask reduction]\label{prop:clear_exact}
 For any deterministic $\mathrm{Clear}_C$ ($C\subseteq\Active$):
@@ -542,6 +600,8 @@ Basic clearing (Section~\ref{sec:clearing}) discards foliage wiped in cycles $c=
 In real playerless crimson farms, broken foliage from every cycle enters the composter, edge cleared cells can receive a side growth dispenser before clearing while interior cleared cells cannot, and huge fungi grown mid-harvest place 3D wart blocks at foliage height that replace nearby foliage and interact with later cycles (followed in Section~\ref{subsec:future_timing} by two-stage core reset timing).
 
 \subsection{Per-cycle foliage conservation and composting}\label{subsec:compost}
+\noindent\textbf{Plain-English takeaway.} Every foliage block ever created on cell $x$ is either still standing at harvest or was wiped by an earlier clearing piston---so we can count all generated and composted foliage exactly by simply recording $1-Q_{\mathrm{pre}}^{(c)}(x)$ right before each clear, with zero extra Markov state.
+
 \begin{prop}[Exact foliage conservation and zero-extra-state accounting]\label{prop:conservation}
 Let $\mathcal{E}=(e_1,\dots,e_{T_{\mathrm{steps}}})$ be any schedule interleaving firing steps $\mathcal{J}_{\mathrm{fire}}$ and deterministic clearing steps $\mathcal{J}_{\mathrm{clear}}$ ($C_r\subseteq\Active$ at step $r$), starting from $Q_0\equiv 1$. For every $x\in\Active$:
 \begin{enumerate}\setlength\itemsep{2pt}
@@ -585,8 +645,80 @@ yielding compost bone-meal credit and net production bone meal
 \end{equation}
 
 \subsection{Position-dependent edge growth and Wald's identity}\label{subsec:edge_growth}
-On an \emph{edge} cleared cell $x\in\Cclr$ (lying on the outer boundary of $\Grid$), a horizontal side growth dispenser can fire at $x$ immediately before the downward clearing piston wipes it: with single-bonemeal growth probability $p_g=0.4$, $n_g(x)=1$ attempt yields growth efficiency $\gamma(x)=0.4$ (or $\gamma(x)=1-(1-p_g)^2=0.64$ for $n_g(x)=2$ on a corner with two side dispensers).
-On an \emph{interior} cleared cell, there is no room for both a downward clearing piston and a growth dispenser, so $\gamma(x)=0$; static blocked blocks adjacent to an interior cell are not counted as hosting growth dispensers.
+On an \emph{edge} cleared cell $x\in\Cclr$ (lying on the outer boundary of $\Grid$), a horizontal side growth dispenser can fire at $x$ immediately before the downward clearing piston wipes it: with single-bonemeal growth probability $p_g=0.4$, $n_g(x)=1$ attempt yields growth efficiency $\gamma(x)=0.4$.
+(Theoretically, a corner cell could host $n_g(x)=2$ side growth dispensers for $\gamma(x)=1-(1-p_g)^2=0.64$, but this is rarely used in practice because bone-meal hoppers, redstone wiring, observers, and clearing pistons compete for the surrounding space; default core models therefore assume $n_g(x)\le 1$.)
+On an \emph{interior} cleared cell, there is no room for both a downward clearing piston and a growth dispenser, so $\gamma(x)=0$; static blocked blocks adjacent to an interior cell are not counted as hosting growth dispensers (Figure~\ref{fig:edge_vs_interior}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth]
+  % Left: Exterior 4-connected cleared cell (cross-section)
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (2.8,3.65) {(a) Exterior cleared cell (edge of $\Grid$)};
+    % Nylium + immovable dispenser below
+    \fill[red!30!brown!45] (1.6,1.0) rectangle (3.2,1.8);
+    \draw[thick] (1.6,1.0) rectangle (3.2,1.8);
+    \node[font=\tiny\bfseries] at (2.4,1.4) {Nylium};
+    \fill[gray!45] (1.45,0.15) rectangle (3.35,1.0);
+    \draw[thick] (1.45,0.15) rectangle (3.35,1.0);
+    \node[font=\tiny\bfseries] at (2.4,0.58) {Dispenser};
+    \node[below,font=\tiny,red!70!black] at (2.4,0.12) {(immovable)};
+    % Foliage / stem cell
+    \fill[red!18] (1.6,1.8) rectangle (3.2,2.6);
+    \draw[red!65!black,thick,dashed] (1.6,1.8) rectangle (3.2,2.6);
+    \node[font=\tiny\bfseries,red!65!black,align=center] at (2.4,2.2) {Foliage\\or Stem};
+    % Downward clearing piston above
+    \fill[orange!25] (1.6,2.85) rectangle (3.2,3.55);
+    \draw[orange!75!black,thick] (1.6,2.85) rectangle (3.2,3.55);
+    \node[font=\tiny\bfseries] at (2.4,3.2) {Piston $\downarrow$};
+    \draw[->,orange!80!black,very thick] (2.4,2.85) -- (2.4,2.6);
+    % Side growth dispenser outside platform
+    \fill[teal!22] (-1.20,1.8) rectangle (1.15,2.6);
+    \draw[teal!70!black,thick] (-1.20,1.8) rectangle (1.15,2.6);
+    \node[font=\tiny\bfseries,align=center] at (-0.025,2.2) {Side Growth\\($p_g=0.4$)};
+    \draw[->,teal!70!black,very thick] (1.15,2.2) -- (1.6,2.2);
+    % Outcome note
+    \node[right,font=\tiny,align=left] at (3.45,2.05) {
+      $\bullet$ Non-fungus / ungrown:\\
+      \quad cleared $\to$ compost\\
+      $\bullet$ Grown stem ($\lambda_d=\frac{0.4}{9}$):\\
+      \quad \textcolor{red!70!black}{\textbf{permanently jams}}!
+    };
+  \end{scope}
+
+  % Right: Interior cleared cell (pure production)
+  \begin{scope}[xshift=10.5cm]
+    \node[above,font=\small\bfseries] at (2.7,3.65) {(b) Interior cleared cell (pure production)};
+    % Neighbouring nylium on both sides
+    \fill[red!20!brown!30] (0.0,1.0) rectangle (1.6,1.8);
+    \draw[gray!60,thick] (0.0,1.0) rectangle (1.6,1.8);
+    \node[font=\tiny] at (0.8,1.4) {Nylium};
+    \fill[red!30!brown!45] (1.6,1.0) rectangle (3.2,1.8);
+    \draw[thick] (1.6,1.0) rectangle (3.2,1.8);
+    \node[font=\tiny\bfseries] at (2.4,1.4) {Nylium};
+    \fill[red!20!brown!30] (3.2,1.0) rectangle (4.8,1.8);
+    \draw[gray!60,thick] (3.2,1.0) rectangle (4.8,1.8);
+    \node[font=\tiny] at (4.0,1.4) {Nylium};
+    % Production dispenser below
+    \fill[gray!45] (1.45,0.15) rectangle (3.35,1.0);
+    \draw[thick] (1.45,0.15) rectangle (3.35,1.0);
+    \node[font=\tiny\bfseries] at (2.4,0.58) {Dispenser};
+    % Foliage above
+    \fill[green!12] (1.6,1.8) rectangle (3.2,2.6);
+    \draw[green!55!black,thick,dashed] (1.6,1.8) rectangle (3.2,2.6);
+    \node[font=\tiny\bfseries,green!45!black,align=center] at (2.4,2.2) {Foliage\\($\gamma=0$)};
+    % Downward piston
+    \fill[orange!25] (1.6,2.85) rectangle (3.2,3.55);
+    \draw[orange!75!black,thick] (1.6,2.85) rectangle (3.2,3.55);
+    \node[font=\tiny\bfseries] at (2.4,3.2) {Piston $\downarrow$};
+    \draw[->,orange!80!black,very thick] (2.4,2.85) -- (2.4,2.6);
+    \node[below,font=\tiny,align=center] at (2.4,-0.02)
+      {No side dispenser room $\implies \gamma=\gamma_{\mathrm{fin}}=0$,\\
+       $0\%$ self-jam, $100\%$ foliage composted.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Cross-section of cleared dispenser mechanics (Section~\ref{subsec:edge_growth}). (a)~Exterior 4-connected cells fit a side growth dispenser ($p_g=0.4$) but permanently jam if a stem grows before clearing; (b)~interior cells stay pure production ($\gamma=0$, $0\%$ jam, $100\%$ composted).}
+\label{fig:edge_vs_interior}
+\end{figure}
 
 Assigning symbolic inter-cycle growth efficiency $\gamma(x)\in[0,1]$ ($x\in\Cclr$) and final-cycle efficiency $\gamma_{\mathrm{fin}}(x)\in[0,1]$ (with $\gamma_{\mathrm{fin}}(x)=1$ on uncleared cells $x\in\Active\setminus\Cclr$), expected grown crimson fungi are
 \begin{equation}\label{eq:freal}
@@ -595,6 +727,8 @@ Assigning symbolic inter-cycle growth efficiency $\gamma(x)\in[0,1]$ ($x\in\Cclr
 \end{equation}
 Under the homogeneous-cycle real-game default $\gamma_{\mathrm{fin}}(x)=\gamma(x)$ on $\Cclr$, \eq{eq:freal} simplifies via Proposition~\ref{prop:conservation} to $\Freal=\frac19\sum_{x\in\Active\setminus\Cclr}f_{\mathrm{stand}}(x)+\frac19\sum_{x\in\Cclr}\gamma(x)\,G_{\mathrm{tot}}(x)$; setting $\gamma(x)=0$ and $\gamma_{\mathrm{fin}}(x)=1$ recovers Basic clearing $\Fstand$.
 Correspondingly, \eq{eq:compost} decomposes per cell via compostable foliage fractions $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($c\le K-2$) and $\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ ($c=K-1$), which equal $1-\gamma(x)/9$ for $\theta=1$ and $8/9$ for $\theta=0$.
+
+\noindent\textbf{Plain-English takeaway.} Regardless of whether a fungus receives $1$, $2$, or unlimited growth attempts, each successful growth costs exactly $1/p_g = 2.5$ growth bone meal on average (Wald's identity), so total growth bone meal is always $2.5\,\Freal$.
 
 \begin{prop}[Wald's identity for growth bone meal]\label{prop:wald}
 Suppose each crimson fungus at $(x,c)$ receives up to $n_g(x)\in\{0,1,2,\dots,\infty\}$ sequential bone-meal growth attempts, each independently succeeding with probability $p_g=0.4$ and stopping immediately upon growth (while non-fungus foliage consumes $0$ growth bone meal). Then for any spatial mix of attempt counts $n_g(x)$,
