@@ -722,7 +722,7 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
   % Top mini-legend across figure
-  \node[font=\tiny,fill=gray!6,draw=gray!45,rounded corners=2pt,inner sep=3pt] at (8.25,4.78) {
+  \node[font=\tiny,fill=gray!6,draw=gray!45,rounded corners=2pt,inner sep=3pt] at (8.25,5.08) {
     \textcolor{gray!65}{\rule[0.5pt]{0.42cm}{2.4pt}}\; pre-clear box $B=[Q^L,Q^U]$ \qquad
     \textcolor{orange!85!black}{\rule[0.5pt]{0.42cm}{2.4pt}} / \textcolor{red!75!black}{\rule[0.5pt]{0.42cm}{2.4pt}} / \textcolor{violet!75!black}{\rule[0.5pt]{0.42cm}{2.4pt}}\; post-clear box $B'$ \qquad
     \textbf{\texttt{|}}\; lower bound stays pinned ($Q'^L=Q^L,\ P'^L=P^L$)
@@ -730,8 +730,8 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 
   % Panel (a): Fixed-mask clear
   \begin{scope}[xshift=0cm]
-    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.35);
-    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.23) {(a) Fixed-mask clear ($\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$)};
+    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.65);
+    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.53) {(a) Fixed-mask clear ($\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$)};
     \draw[->,gray!70] (1.55,0.88) -- (4.88,0.88);
     \node[font=\tiny,gray!70!black] at (1.55,0.66) {$0$};
     \node[font=\tiny,gray!70!black] at (4.68,0.66) {$1$};
@@ -758,8 +758,8 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 
   % Panel (b): Full union_clear
   \begin{scope}[xshift=5.65cm]
-    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.35);
-    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.23) {(b) Full \code{union\_clear} ($\UClr$)};
+    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.65);
+    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.53) {(b) Full \code{union\_clear} ($\UClr$)};
     \draw[->,gray!70] (1.55,0.88) -- (4.88,0.88);
     \node[font=\tiny,gray!70!black] at (1.55,0.66) {$0$};
     \node[font=\tiny,gray!70!black] at (4.68,0.66) {$1$};
@@ -770,7 +770,7 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
     \draw[->,red!70!black,thick] (3.05,3.34) -- (4.62,3.34);
     \draw[red!70!black,line width=2.8pt] (2.15,3.12) -- (4.68,3.12);
     \draw[black,very thick] (2.15,3.00) -- (2.15,3.44);
-    \node[font=\tiny,red!70!black,above] at (3.85,3.36) {$Q'^U\to 1$};
+    \node[font=\tiny,red!70!black,above] at (3.85,3.38) {$Q'^U\to 1$};
     % Row 2: P_k(x) -> stretches right to Q'^U, P^L stays pinned!
     \node[font=\tiny,anchor=east] at (1.48,2.30) {$P_k(x)$};
     \draw[gray!55,line width=2.0pt] (2.05,2.42) -- (2.95,2.42);
@@ -788,8 +788,8 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 
   % Panel (c): Pinned partial union_clear
   \begin{scope}[xshift=11.30cm]
-    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.35);
-    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.23) {(c) Pinned partial \code{union\_clear}};
+    \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.65);
+    \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.53) {(c) Pinned partial \code{union\_clear}};
     \draw[->,gray!70] (1.55,0.88) -- (4.88,0.88);
     \node[font=\tiny,gray!70!black] at (1.55,0.66) {$0$};
     \node[font=\tiny,gray!70!black] at (4.68,0.66) {$1$};
