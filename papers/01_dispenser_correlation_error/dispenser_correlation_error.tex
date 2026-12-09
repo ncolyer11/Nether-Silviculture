@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float,array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,patterns}
-\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
 
 % ---------- notation (shared single source of truth) ----------
@@ -259,10 +259,7 @@ Light \eq{eq:stem} & 1 number & $\approx5$ per cell & up to $\approx3.7\%$ off (
 pairs $+$ Kirkwood (\S\ref{sec:cheap}) & $1$ marginal + $M$ pair arrays & $\approx25$ per cell per nearby dispenser & within $0.16\%$ in \S\ref{sec:cheap} ($\le 0.22\%$ exhaustive)\\
 exact sets \eq{eq:master} & $2^M$ numbers & $\approx25\cdot2^M$ per cell & exact\\ \bottomrule
 \end{tabular}\end{center}
-
-\medskip\noindent\fcolorbox{blue!35!black}{blue!4}{%
-\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
-\textbf{Want to consolidate with worked numbers before moving on?} Appendices~\ref{sec:exA} and~\ref{sec:exB} step through two complete unblocked, uncleared examples by hand---two overlapping dispensers over $3$ cycles (Appendix~\ref{sec:exA}) and a three-dispenser chain over $4$ cycles (Appendix~\ref{sec:exB})---including cell-by-cell fill-error heatmaps comparing Exact~$2^M$, Pairs $+$ Kirkwood, and Light. Readers already comfortable with \eq{eq:master} and \eq{eq:c1}--\eq{eq:kirk} can continue straight to Section~\ref{sec:blocked}.}}
+Hand-worked numerical examples for two overlapping dispensers ($K=3$) and a three-dispenser chain ($K=4$) are given in Appendices~\ref{sec:exA} and~\ref{sec:exB}.
 
 % =====================================================================
 \section{Static blocked blocks}\label{sec:blocked}
@@ -278,7 +275,7 @@ with active window $W_d(\Blocked):=W_d(\varnothing)\cap\Active$ and miss chance 
 Blocked cells never hold foliage ($f_b\equiv 0$) and cannot host active dispensers ($T\subseteq\Active$; a dispenser under $b\in\Blocked$ fails the air check, spends $0$ bone meal, and drops out of $\pi$).
 Let $G_{\mathrm{win}}(\Blocked)$ connect dispensers $d,e$ iff $W_d(\Blocked)\cap W_e(\Blocked)\neq\varnothing$, with components $D_\ell$, targets $T_\ell$, and disjoint window unions $U_\ell=\bigcup_{d\in D_\ell}W_d(\Blocked)$.
 
-\noindent\textbf{Plain-English takeaway.} Because blocked cells simply swallow any bone-meal draw aimed at them without rerolling or casting shadows, active cells evolve \emph{identically} to an unblocked board---we simply drop $\Blocked$ from the state and sum yields over $\Active$ (Figure~\ref{fig:blocked_clear_mech}(a)).
+Because blocked cells simply absorb any bone-meal draw aimed at them without rerolling or casting shadows, active cells evolve identically to an unblocked board---we drop $\Blocked$ from the state and sum yields over $\Active$ (Figure~\ref{fig:blocked_mech}).
 
 \begin{prop}[Blocked-cell decoupling, invariance, and component splitting]\label{prop:blocked_inv}
 For any static $\Blocked\subset\Grid$ ($T\subseteq\Active$) and any schedule interleaving $\mathrm{FIRE}(d)$ and deterministic $\mathrm{CLEAR}(C)$ ($C\subseteq\Active$):
@@ -296,16 +293,11 @@ Q_j^{\Blocked}(S)=Q_j^{\varnothing}(S),\qquad \Braw^{\Blocked}=\Braw^{\varnothin
 Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offset draws at every firing. Since $T\subseteq\Active$ and draws hitting $\Blocked$ alter only coordinates in $\Blocked$ of the unblocked board, induction on step $j$ shows active coordinates match identically, giving \eq{eq:blocked_decouple} and invariance of \eq{eq:master}. In Pairs $+$ Kirkwood \eq{eq:c1}--\eq{eq:kirk}, every RHS for $x\in\Active$ reads only active cells $x,t_d,t_e\in\Active$ where $p_d^{\Blocked}=p_d^{\varnothing}$, preserving all active iterates identically. Disjoint $U_\ell$ imply independent draw $\sigma$-algebras across components; finally, $W_d(\varnothing)\cap W_e(\varnothing)\neq\varnothing$ iff $\|t_d-t_e\|_\infty\le 4$, and for $\|t_d-t_e\|_\infty\le 2$ we have $t_e\in\Active\cap W_d(\varnothing)\cap W_e(\varnothing)\neq\varnothing$, leaving $\|t_d-t_e\|_\infty\in\{3,4\}$ as the exact splitting regime.
 \end{proof}
 
-\begin{figure}[ht]\centering
+\begin{figure}[H]\centering
 \begin{tikzpicture}[>=Stealth]
-  % Panel (a): Static blocked cells (scale=0.56 on grid only)
+  % Panel (a): Lost-draw decoupling on B subset G
   \begin{scope}[xshift=0cm,scale=0.56]
-    \node[above,font=\small\bfseries] at (2.5,5.20) {(a) Static blocked cells ($\Blocked \subset \Grid$)};
-    \foreach \r in {0,...,4} {
-      \foreach \c in {0,...,4} {
-        \fill[gray!8] (\c,4-\r) rectangle (\c+1,5-\r);
-      }
-    }
+    \node[above,font=\small\bfseries] at (2.5,5.20) {(a) Lost-draw decoupling ($\Blocked\subset\Grid$)};
     \fill[blue!7] (0,0) rectangle (5,5);
     \foreach \r/\c in {0/1, 2/3, 4/4} {
       \fill[gray!55] (\c,4-\r) rectangle (\c+1,5-\r);
@@ -324,28 +316,33 @@ Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offse
        active cells $\Active=\Grid\setminus\Blocked$ evolve identically.};
   \end{scope}
 
-  % Panel (b): Between-cycle clearing timeline (unscaled cm)
-  \begin{scope}[xshift=4.35cm,yshift=0.05cm]
-    \node[above,font=\small\bfseries] at (5.05,2.85) {(b) Between-cycle clearing schedule ($K$ cycles)};
-    \tikzset{
-      cbox/.style={draw=teal!65!black,fill=teal!10,rounded corners=3pt,minimum width=1.95cm,minimum height=1.18cm,align=center,font=\scriptsize,inner sep=3pt},
-      pbox/.style={draw=orange!75!black,fill=orange!12,rounded corners=3pt,minimum width=1.52cm,minimum height=1.08cm,align=center,font=\scriptsize,inner sep=3pt},
-      hbox/.style={draw=blue!65!black,fill=blue!10,rounded corners=3pt,minimum width=1.95cm,minimum height=1.18cm,align=center,font=\scriptsize,inner sep=3pt}
+  % Panel (b): Component splitting when ||t_1 - t_2||_inf in {3,4}
+  \begin{scope}[xshift=6.8cm,scale=0.56]
+    \node[above,font=\small\bfseries] at (4.5,5.20) {(b) Component splitting ($\|t_1-t_2\|_\infty=4$)};
+    % 5x9 board: t_1 at (2,2), t_2 at (2,6) -> windows overlap on column c=4!
+    \fill[teal!10] (0,0) rectangle (5,5);
+    \fill[blue!10] (4,0) rectangle (9,5);
+    % Blocked column c=4 disconnects W_1 and W_2 completely
+    \foreach \r in {0,...,4} {
+      \fill[gray!55] (4,\r) rectangle (5,\r+1);
+      \draw[gray!80!black,thick] (4,\r) rectangle (5,\r+1);
+      \node[font=\scriptsize\bfseries,white] at (4.5,\r+0.5) {$\mathcal{B}$};
     }
-    \node[cbox] (c0)  at (1.05,1.65) {\textbf{Cycle 0}\\Fire $\pi_1\dots\pi_M$\\{\tiny no clears inside}};
-    \node[pbox] (cl0) at (3.40,1.65) {\textbf{Clear $\Cclr$}\\$Q'\leftarrow 1$\\{\tiny ($c=0$)}};
-    \node[cbox] (c1)  at (5.75,1.65) {\textbf{Cycle 1}\\Fire $\pi_1\dots\pi_M$\\{\tiny $\cdots$}};
-    \node[hbox] (ck)  at (9.10,1.65) {\textbf{Cycle $K{-}1$}\\Fire $\pi_1\dots\pi_M$\\{\tiny \textbf{no final clear}}};
-    \draw[->,thick] (c0) -- (cl0);
-    \draw[->,thick] (cl0) -- (c1);
-    \draw[->,thick,dashed] (c1) -- node[above=2pt,font=\tiny]{$K{-}1$ clears} (ck);
-    \node[below,font=\scriptsize,align=center] at (5.05,0.68)
-      {Cleared targets reset strictly between cycles $c=0,\dots,K-2$\\
-       so final-cycle growth on $\Cclr$ is never wiped before harvest.};
+    \fill[teal!28] (2,2) rectangle (3,3);
+    \draw[teal!70!black,thick] (2,2) rectangle (3,3);
+    \node[font=\footnotesize\bfseries,teal!60!black] at (2.5,2.5) {$t_1$};
+    \fill[blue!24] (6,2) rectangle (7,3);
+    \draw[blue!70!black,thick] (6,2) rectangle (7,3);
+    \node[font=\footnotesize\bfseries,blue!65!black] at (6.5,2.5) {$t_2$};
+    \draw[step=1cm,gray!55,thin] (0,0) grid (9,5);
+    \draw[black,thick] (0,0) rectangle (9,5);
+    \node[below,font=\scriptsize,align=center] at (4.5,-0.30)
+      {Blocking $W_1(\varnothing)\cap W_2(\varnothing)$ disconnects $G_{\mathrm{win}}(\Blocked)$:\\
+       Exact~$2^M$ splits into independent $2^{|T_\ell|}$ subproblems.};
   \end{scope}
 \end{tikzpicture}
-\caption{Physical semantics of static blocked blocks (Section~\ref{sec:blocked}) and basic between-cycle clearing (Section~\ref{sec:clearing}).}
-\label{fig:blocked_clear_mech}
+\caption{Physical semantics of static blocked blocks (Proposition~\ref{prop:blocked_inv}): (a)~lost-draw decoupling leaves active occupancy unchanged; (b)~blocking the shared window overlap splits $G_{\mathrm{win}}(\Blocked)$ into independent components.}
+\label{fig:blocked_mech}
 \end{figure}
 
 % =====================================================================
@@ -353,7 +350,44 @@ Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offse
 A clearing piston wiping a deterministic set $C\subseteq\Active$ resets $A'_x=\Omega$ (empty with probability $1$) for $x\in C$ while leaving $x\notin C$ unchanged.
 Under \emph{basic between-cycle clearing}, a target subset $\Cclr\subseteq T$ is wiped strictly between cycles ($c=0,\dots,K-2$; never after cycle $K-1$, so $K=1$ coincides with the uncleared model), reading out standing final fungi $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(\{x\}))$ and raw bone meal $\Braw=\sum_{j=1}^N Q_{j-1}(\{t_{d(j)}\})$.
 
-\noindent\textbf{Plain-English takeaway.} Wiping a set $C$ forces every cell in $C$ to be empty with probability $1$, so asking whether ``every cell in $S$ is empty'' reduces to asking whether ``every cell in $S\setminus C$ was empty right before the clear.'' In Exact $2^M$, clearing is just dropping bits from the subset mask; in Pairs $+$ Kirkwood (Proposition~\ref{prop:clear_kw}), it copies marginals cleanly with zero closure error.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.86,transform shape,>=Stealth]
+  % Left: Between-cycle clearing timeline
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (5.00,2.85) {(a) Between-cycle clearing schedule ($K$ cycles)};
+    \tikzset{
+      cbox/.style={draw=teal!65!black,fill=teal!10,rounded corners=3pt,minimum width=1.90cm,minimum height=1.12cm,align=center,font=\scriptsize,inner sep=3pt},
+      pbox/.style={draw=orange!75!black,fill=orange!12,rounded corners=3pt,minimum width=1.45cm,minimum height=1.02cm,align=center,font=\scriptsize,inner sep=3pt},
+      hbox/.style={draw=blue!65!black,fill=blue!10,rounded corners=3pt,minimum width=1.90cm,minimum height=1.12cm,align=center,font=\scriptsize,inner sep=3pt}
+    }
+    \node[cbox] (c0)  at (0.98,1.50) {\textbf{Cycle 0}\\Fire $\pi_1\dots\pi_M$\\{\tiny no clears inside}};
+    \node[pbox] (cl0) at (3.22,1.50) {\textbf{Clear $\Cclr$}\\$Q'\leftarrow 1$\\{\tiny ($c=0$)}};
+    \node[cbox] (c1)  at (5.46,1.50) {\textbf{Cycle 1}\\Fire $\pi_1\dots\pi_M$\\{\tiny $\cdots$}};
+    \node[hbox] (ck)  at (9.05,1.50) {\textbf{Cycle $K{-}1$}\\Fire $\pi_1\dots\pi_M$\\{\tiny \textbf{no final clear}}};
+    \draw[->,thick] (c0) -- (cl0);
+    \draw[->,thick] (cl0) -- (c1);
+    \draw[->,thick,dashed] (c1) -- node[above=3pt,font=\tiny]{$K{-}1$ clears} (ck);
+    \node[below,font=\scriptsize,align=center] at (5.00,0.60)
+      {Cleared targets reset strictly between cycles $c=0,\dots,K-2$\\
+       so final-cycle growth on $\Cclr$ is never wiped before harvest.};
+  \end{scope}
+
+  % Right: Bitmask projection & mask reduction (Prop. 5)
+  \begin{scope}[xshift=10.85cm]
+    \node[above,font=\small\bfseries] at (3.30,2.85) {(b) Bitmask projection ($2^M\to 2^{M_u}$)};
+    \node[draw,rounded corners=3pt,fill=gray!6,align=flush left,font=\scriptsize,text width=6.3cm,inner sep=6pt] at (3.30,1.28) {
+      \textbf{Exact clear map \eq{eq:clear_map}:} $Q'(S) = Q(S\setminus\Cclr)$\\[4pt]
+      $\bullet$ Dropping bits $S\cap\Cclr$ keeps the $2^{|T_\ell|}$ table closed.\\[3pt]
+      $\bullet$ Any $t_d\in T_{\mathrm{always}}$ ($Q(t_d)=1$ pre-fire) acts unconditionally: $Q'(S)=m_d^{\Blocked}(S)\,Q(S)$.\\[3pt]
+      $\bullet$ Clearing $t_1$ ($K\ge 2$) guarantees $t_1\in T_{\mathrm{always}}$, halving the exact table ($2^M\to 2^{M-1}$).
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Basic between-cycle clearing timeline and exact bitmask projection (Proposition~\ref{prop:clear_exact}).}
+\label{fig:clearing_schedule}
+\end{figure}
+
+Wiping a deterministic set $C$ forces every cell in $C$ to be empty with probability $1$, so the joint event that every cell in $S$ is empty reduces directly to the pre-clear event on $S\setminus C$. In Exact $2^M$, clearing is therefore pure bitmask projection; in Pairs $+$ Kirkwood (Proposition~\ref{prop:clear_kw}), it copies marginals cleanly with zero closure error.
 
 \begin{prop}[Exact clear map, $2^{|T_\ell|}$ closure, and $2^M\to 2^{M_u}$ mask reduction]\label{prop:clear_exact}
 For any deterministic $\mathrm{Clear}_C$ ($C\subseteq\Active$):
@@ -478,7 +512,53 @@ In addition, in an exhaustive global optimisation sweep over all placements, cle
 
 \textbf{Large-$K$ drift test ($K=1\dots 20$).}
 Table~\ref{tab:largeK} compares relative errors in $\Fstand$ (and $K=20$ $\Braw$) across overlapping layouts up to $10$ dispensers on $9\times 9$ (benchmarked against Exact $2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo for $M=10$).
-Whereas uncleared Kirkwood saturates near $-0.10\%$ to $-0.16\%$ by $K=10\text{--}20$, between-cycle clearing \emph{shrinks} Kirkwood bias by $10\text{--}50\times$ down to $|\text{err}|\le 0.011\%$ at $K=20$ (and post-fire clearing similarly stays within $0.011\%$ at $K=20$).
+Whereas uncleared Kirkwood saturates near $-0.10\%$ to $-0.16\%$ by $K=10\text{--}20$, between-cycle clearing \emph{shrinks} Kirkwood bias by $10\text{--}50\times$ down to $|\text{err}|\le 0.011\%$ at $K=20$ (Figure~\ref{fig:clearing_bias_collapse}; post-fire clearing similarly stays within $0.011\%$ at $K=20$).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+  % Left panel: Kirkwood |rel err| vs K (uncleared vs cleared, 2x2 block on 7x7 from Table tab:largeK)
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\scriptsize\bfseries] at (3.6,3.55) {(a) Kirkwood $|\text{rel.\ error}|$ in $\Fstand$ ($2{\times}2$ block, $7{\times}7$)};
+    \draw[->] (0,0) -- (7.0,0) node[right,font=\scriptsize]{cycles $K$};
+    \draw[->] (0,0) -- (0,3.10) node[left=2pt,font=\scriptsize]{$|\text{err}|$};
+    % y-scale: 0.20% -> 2.70 (1% -> 13.5; 0.10% -> 1.35; 0.15% -> 2.025)
+    \foreach \v/\y in {0\%/0, 0.05\%/0.675, 0.10\%/1.35, 0.15\%/2.025, 0.20\%/2.70} {
+      \draw (0,\y) -- (-0.08,\y) node[left,font=\tiny]{\v};
+    }
+    \draw[gray!30,dotted] (0,1.35) -- (6.5,1.35);
+    \draw[gray!30,dotted] (0,2.70) -- (6.5,2.70);
+    % x coords for K=1,3,5,10,20 -> 0.5, 1.8, 3.1, 4.7, 6.4
+    \foreach \k/\x in {1/0.5, 3/1.8, 5/3.1, 10/4.7, 20/6.4} {
+      \draw (\x,0) -- (\x,-0.08) node[below,font=\tiny]{\k};
+    }
+    % Uncleared 2x2: K=1 (0.04%), K=3 (0.14%), K=5 (0.15%), K=10 (0.15%), K=20 (0.15%)
+    \draw[red!75!black,very thick] (0.5,0.54) -- (1.8,1.89) -- (3.1,2.03) -- (4.7,2.03) -- (6.4,2.03);
+    \foreach \x/\y in {0.5/0.54, 1.8/1.89, 3.1/2.03, 4.7/2.03, 6.4/2.03} {\fill[red!75!black] (\x,\y) circle (2.1pt);}
+    \node[font=\tiny\bfseries,red!75!black,above] at (4.4,2.08) {Uncleared ($\sim 0.15\%$ saturation)};
+
+    % Cleared 2x2: K=1 (0.04%), K=3 (0.02%), K=5 (0.01%), K=10 (0.005%), K=20 (0.003%)
+    \draw[teal!70!black,very thick] (0.5,0.54) -- (1.8,0.27) -- (3.1,0.14) -- (4.7,0.07) -- (6.4,0.04);
+    \foreach \x/\y in {0.5/0.54, 1.8/0.27, 3.1/0.14, 4.7/0.07, 6.4/0.04} {\fill[teal!70!black] (\x,\y) circle (2.1pt);}
+    \node[font=\tiny\bfseries,teal!65!black,above] at (3.55,0.34) {Between-cycle cleared ($\le 0.011\%$ at $K{=}20$)};
+
+    % Reduction arrow at K=20 cleanly clear of labels
+    \draw[<->,blue!70!black,thick] (6.30,0.14) -- (6.30,1.94) node[midway,left,font=\tiny\bfseries]{$10\text{--}50\times$};
+  \end{scope}
+
+  % Right panel: Why clearing wipes pair error every cycle
+  \begin{scope}[xshift=9.2cm]
+    \node[above,font=\scriptsize\bfseries] at (3.45,3.55) {(b) Cycle-boundary pair-error reset};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.6cm,inner sep=7pt] at (3.45,1.52) {
+      \textbf{Three mechanisms suppressing bias:}\\[4pt]
+      1.~\textbf{Hard pair wipe:} At each clear, $P'_e(x)\leftarrow Q'(x)$ for $t_e\in\Cclr$ erases accumulated pair error before cycle $c+1$.\\[3pt]
+      2.~\textbf{Depth-1 local defect:} $\mathrm{FIRE}(1)$ is exact (Prop.~\ref{prop:kw_exact}(3)); triple error is purely $O(p^3)$ within one cycle before reset.\\[3pt]
+      3.~\textbf{Faster saturation:} Cleared dispensers drive $Q_{\mathrm{start}}(x)\to 0$ rapidly, shrinking later-cycle triple error proportionally.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Why between-cycle clearing suppresses Kirkwood bias by $10\text{--}50\times$ across large $K$ (Section~\ref{subsec:clear_verify} and Table~\ref{tab:largeK}).}
+\label{fig:clearing_bias_collapse}
+\end{figure}
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}llccccc@{}}\toprule
@@ -522,7 +602,7 @@ Basic clearing (Section~\ref{sec:clearing}) discards foliage wiped in cycles $c=
 In real playerless crimson farms, broken foliage from every cycle enters the composter, edge cleared cells can receive a side growth dispenser before clearing while interior cleared cells cannot, and huge fungi grown mid-harvest place 3D wart blocks at foliage height that replace nearby foliage and interact with later cycles (followed in Section~\ref{subsec:future_timing} by two-stage core reset timing).
 
 \subsection{Per-cycle foliage conservation and composting}\label{subsec:compost}
-\noindent\textbf{Plain-English takeaway.} Every foliage block ever created on cell $x$ is either still standing at harvest or was wiped by an earlier clearing piston---so we can count all generated and composted foliage exactly by simply recording $1-Q_{\mathrm{pre}}^{(c)}(x)$ right before each clear, with zero extra Markov state.
+Every foliage block ever created on cell $x$ is either still standing at harvest or was wiped by an earlier clearing piston, so all generated and composted foliage can be tracked exactly by recording $1-Q_{\mathrm{pre}}^{(c)}(x)$ right before each clear, with zero extra Markov state.
 
 \begin{prop}[Exact foliage conservation and zero-extra-state accounting]\label{prop:conservation}
 Let $\mathcal{E}=(e_1,\dots,e_{T_{\mathrm{steps}}})$ be any schedule interleaving firing steps $\mathcal{J}_{\mathrm{fire}}$ and deterministic clearing steps $\mathcal{J}_{\mathrm{clear}}$ ($C_r\subseteq\Active$ at step $r$), starting from $Q_0\equiv 1$. For every $x\in\Active$:
@@ -550,7 +630,7 @@ Because telescoping uses only the step definitions and $Q_0(\{x\})=1$, it holds 
 \end{proof}
 
 \textbf{Composting rule.}
-In a real playerless platform, \emph{any} broken foliage on the nylium---including foliage wiped by clearing pistons in cycles $c=0,\dots,K-2$ as well as any ungrown or piston-broken crimson fungi---drops as an item and enters the composter after collection efficiency $\etacol\in[0,1]$ is applied (default $\etacol=82.5\%$, configurable in Stemlight, at $133/13$ foliage items per bone meal).
+In a real playerless platform, \emph{any} broken foliage on the nylium---including foliage wiped by clearing pistons in cycles $c=0,\dots,K-2$ as well as any ungrown or piston-broken crimson fungi---drops as an item and enters the composter after collection efficiency $\etacol\in[0,1]$ is applied (taking $\etacol=82.5\%$ as an empirically standard baseline, adjusted for specific farm environments and collection geometries, at $133/13$ foliage items per bone meal).
 Let $G_{\mathrm{tot}}:=\sum_{x\in\Active}G_{\mathrm{tot}}(x)$ and let $\Freal$ be expected grown crimson fungi (Section~\ref{subsec:edge_growth}).
 Every generated foliage block either grows into a huge fungus ($\Freal$, removed from compost) or is broken into a compostable drop ($G_{\mathrm{tot}}-\Freal$).
 Introducing a policy switch $\theta\in\{0,1\}$ gives the exact foliage-partition compost pool ($\theta=1$, physical default) alongside a conservative non-fungus-only comparison ($\theta=0$):
@@ -650,7 +730,7 @@ Assigning symbolic inter-cycle growth efficiency $\gamma(x)\in[0,1]$ ($x\in\Cclr
 Under the homogeneous-cycle real-game default $\gamma_{\mathrm{fin}}(x)=\gamma(x)$ on $\Cclr$, \eq{eq:freal} simplifies via Proposition~\ref{prop:conservation} to $\Freal=\frac19\sum_{x\in\Active\setminus\Cclr}f_{\mathrm{stand}}(x)+\frac19\sum_{x\in\Cclr}\gamma(x)\,G_{\mathrm{tot}}(x)$; setting $\gamma(x)=0$ and $\gamma_{\mathrm{fin}}(x)=1$ recovers Basic clearing $\Fstand$.
 Correspondingly, \eq{eq:compost} decomposes per cell via compostable foliage fractions $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($c\le K-2$) and $\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ ($c=K-1$), which equal $1-\gamma(x)/9$ for $\theta=1$ and $8/9$ for $\theta=0$.
 
-\noindent\textbf{Plain-English takeaway.} Regardless of whether a fungus receives $1$, $2$, or unlimited growth attempts, each successful growth costs exactly $1/p_g = 2.5$ growth bone meal on average (Wald's identity), so total growth bone meal is always $2.5\,\Freal$.
+Regardless of whether a fungus receives $1$, $2$, or unlimited sequential growth attempts, each successful growth costs exactly $1/p_g = 2.5$ growth bone meal on average (Wald's identity), so total growth bone meal is always $2.5\,\Freal$.
 
 \begin{prop}[Wald's identity for growth bone meal]\label{prop:wald}
 Suppose each crimson fungus at $(x,c)$ receives up to $n_g(x)\in\{0,1,2,\dots,\infty\}$ sequential bone-meal growth attempts, each independently succeeding with probability $p_g=0.4$ and stopping immediately upon growth (while non-fungus foliage consumes $0$ growth bone meal). Then for any spatial mix of attempt counts $n_g(x)$,
@@ -706,7 +786,87 @@ The blocked set then becomes a random, state-dependent, monotone dynamic mask,
 \Blocked^{(0)}=\Blocked,\qquad \Blocked^{(c+1)}=\Blocked^{(c)}\cup\bigcup_{u}W_u^{(c)}\qquad (c=0,\dots,K-2).
 \end{equation}
 Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$ while $t_e$ holds air or replaceable non-fungus foliage (i.e.\ neither a fungus nor a moving piston, \code{block 36}), the wart block cannot be pushed into the immovable dispenser below, permanently jamming dispenser $e$ for all remaining cycles---\emph{even if $t_e$ is an interior pure-production cleared dispenser} with no growth dispenser of its own.
-This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$).
+This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$); Figure~\ref{fig:wart_replacement} illustrates the vertical replacement mechanics and the $y_{\mathrm{plat}}+1$ footprint.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.80,transform shape,>=Stealth]
+  % Left panel: 3D vertical cross-section at y_plat, y_plat+1, y_plat+2
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (4.5,4.15) {(a) Vertical cross-section ($y_{\mathrm{plat}}$ to $y_{\mathrm{plat}}{+}2$)};
+    % Height labels on left
+    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,0.45) {$y_{\mathrm{plat}}{-}1$};
+    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,1.25) {$y_{\mathrm{plat}}$};
+    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,2.10) {$y_{\mathrm{plat}}{+}1$};
+    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,2.95) {$y_{\mathrm{plat}}{+}2$};
+
+    % Nylium row (5 blocks x=0..9, width 1.8 each)
+    \foreach \i in {0,1,2,3,4} {
+      \fill[red!28!brown!40] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
+      \draw[thick] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
+      \node[font=\tiny] at (\i*1.8+0.9,1.25) {Nylium};
+    }
+    % Dispenser under cell 3 (x=5.4..7.2) -> interior cleared dispenser!
+    \fill[gray!45] (5.4,0.05) rectangle (7.2,0.85);
+    \draw[thick] (5.4,0.05) rectangle (7.2,0.85);
+    \node[font=\tiny\bfseries] at (6.3,0.45) {Dispenser};
+    \node[below,font=\tiny,gray!70!black] at (2.7,0.75) {Nylium at $y_{\mathrm{plat}}$ prevents base-layer VRM};
+
+    % Cell 1 (x=1.8..3.6): Grown crimson stem at y_plat+1 and y_plat+2
+    \fill[purple!45!black!70] (1.8,1.65) rectangle (3.6,3.45);
+    \draw[thick] (1.8,1.65) rectangle (3.6,3.45);
+    \node[font=\tiny\bfseries,white,align=center] at (2.7,2.55) {Huge\\Stem\\($u$)};
+
+    % Canopy wart blocks at y_plat+2 (spanning x=0..7.2)
+    \foreach \i in {0,2,3} {
+      \fill[red!65!black!75] (\i*1.8,2.55) rectangle (\i*1.8+1.8,3.35);
+      \draw[thick] (\i*1.8,2.55) rectangle (\i*1.8+1.8,3.35);
+      \node[font=\tiny\bfseries,white] at (\i*1.8+0.9,2.95) {Wart};
+    }
+    % Cell 0 (x=0..1.8) at y_plat+1: Crimson/Warped fungus (PROTECTED!)
+    \fill[green!20] (0.0,1.65) rectangle (1.8,2.50);
+    \draw[green!55!black,thick] (0.0,1.65) rectangle (1.8,2.50);
+    \node[font=\tiny\bfseries,green!45!black,align=center] at (0.9,2.08) {Fungus\\(protected)};
+
+    % Cell 2 (x=3.6..5.4) at y_plat+1: Wart replaces crimson roots -> popped to compost
+    \fill[red!55!black!65] (3.6,1.65) rectangle (5.4,2.50);
+    \draw[thick] (3.6,1.65) rectangle (5.4,2.50);
+    \node[font=\tiny\bfseries,white,align=center] at (4.5,2.08) {Wart\\(pops roots)};
+
+    % Cell 3 (x=5.4..7.2) at y_plat+1: Wart lands over interior cleared dispenser -> JAMS!
+    \fill[red!70!black!80] (5.4,1.65) rectangle (7.2,2.50);
+    \draw[orange!90!black,very thick] (5.4,1.65) rectangle (7.2,2.50);
+    \node[font=\tiny\bfseries,white,align=center] at (6.3,2.08) {Wart\\(jams $t_e$!)};
+    \draw[->,orange!85!black,very thick] (6.3,3.85) -- (6.3,3.38);
+    \node[above,font=\tiny\bfseries,orange!80!black] at (6.3,3.82) {Piston blocked};
+
+    % Cell 4 (x=7.2..9.0) at y_plat+1: Air / unaffected
+    \fill[gray!8] (7.2,1.65) rectangle (9.0,2.50);
+    \draw[gray!50,dashed] (7.2,1.65) rectangle (9.0,2.50);
+    \node[font=\tiny,gray!65!black] at (8.1,2.08) {Air};
+  \end{scope}
+
+  % Right panel: 5x5 top-down y_plat+1 wart probability footprint pi_u(y)
+  \begin{scope}[xshift=11.4cm,yshift=0.35cm,scale=0.66]
+    \node[above,font=\large\bfseries] at (2.5,5.35) {(b) $y_{\mathrm{plat}}{+}1$ footprint $\pi_u(y)$};
+    % Outer ring (|dx|,|dy|<=2) light red, inner ring medium red, centre u purple
+    \fill[red!12] (0,0) rectangle (5,5);
+    \fill[red!26] (1,1) rectangle (4,4);
+    \fill[purple!50] (2,2) rectangle (3,3);
+    \node[font=\scriptsize\bfseries,white] at (2.5,2.5) {$u$};
+    \node[font=\tiny,red!70!black] at (2.5,3.5) {$\pi_u$};
+    \node[font=\tiny,red!70!black] at (3.5,2.5) {$\pi_u$};
+    \node[font=\tiny,red!70!black] at (1.5,2.5) {$\pi_u$};
+    \node[font=\tiny,red!70!black] at (2.5,1.5) {$\pi_u$};
+    \draw[step=1cm,gray!55,thin] (0,0) grid (5,5);
+    \draw[black,thick] (0,0) rectangle (5,5);
+    \node[below,font=\scriptsize,align=center] at (2.5,-0.25)
+      {$\sum_y \pi_u(y)\approx 0.660,\ \max_y\pi_u(y)\approx 0.0413$\\
+       Feeds escape factor $\sigma^{(c)}(y)$ in \code{PBLOCK}.};
+  \end{scope}
+\end{tikzpicture}
+\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ (Section~\ref{subsec:wart_replacement}). (a)~Generated wart blocks pop replaceable crimson roots ($87/99$), leave fungi ($12/99$) protected, and can jam even interior cleared dispensers; (b)~top-down $y_{\mathrm{plat}}+1$ single-tree heatmap probabilities $\pi_u(y)$ feeding \code{PBLOCK}.}
+\label{fig:wart_replacement}
+\end{figure}
 
 A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
@@ -738,6 +898,7 @@ Accounting for this replaces the static single-factor assumption $\gamma_{\mathr
 \end{itemize}
 
 \clearpage
+\pdfbookmark[0]{Appendices}{app:root}
 \appendix
 \section{Worked example A: two dispensers, three cycles}\label{sec:exA}
 \textbf{Setup.} A $5\times5$ platform (rows and columns numbered from~0). Dispenser $d_1$ has target $t_1=(2,2)$, the

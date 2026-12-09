@@ -6,7 +6,7 @@
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,patterns}
-\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.52em}
 
 % ---------- notation (shared single source of truth) ----------
@@ -60,10 +60,6 @@ To motivate each layer of the architecture, consider constructing the exact prun
     \item \textbf{Step 4 --- Subset-DP cycle lattice (Subset-Box-IBP):} Evaluating unfixed dispensers in a single unordered bag still overestimates emptiness. Stepping across the $2^R$ bitmask lattice of subsets of the unfixed dispensers $\mathcal{R}$ within each cycle---joining intervals only at shared subsets---tightens bounds substantially while preserving exactness.
     \item \textbf{Step 5 --- Strongest-pair ordering split (Pair-Split):} Merging all $R!$ orders into one cycle-end box forgets that if dispenser $u$ precedes $v$, it does so across \emph{every} cycle $1,\dots,K$. Branching on the strongest overlapping pair $(u,v)$ as $(u\prec v)$ vs.\ $(v\prec u)$ eliminates cross-cycle box inflation at the root.
 \end{enumerate}
-
-\noindent\fcolorbox{blue!35!black}{blue!4}{%
-\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
-\textbf{How to read this paper:} Sections~\ref{sec:model}--\ref{sec:advanced_realism_bnb} give the complete intuition, visual diagrams, interval bounds, and benchmark results; Section~\ref{sec:glossary} is a one-page plain-English glossary. Appendices~\ref{app:proof} and~\ref{app:proof_ext} are formal verification certificates---feel free to skip them on a first read and consult them only when checking a specific proof step.}}
 
 % =====================================================================
 \section{Why a single global gap threshold fails at larger \texorpdfstring{$M$}{M}}\label{sec:gap}
@@ -386,7 +382,7 @@ Once the prefix reaches $h=2$ (fixing isolated $t_1$ and high-degree hub $t_2=(3
 % =====================================================================
 \section{Benchmarks, algorithmic complexity, and scaling}\label{sec:solvers}
 
-\textbf{Branch-and-Bound benchmarks.} Table~\ref{tab:bnb} summarises instrumented C++ Branch-and-Bound runs seeded by one lexicographic evaluation per canonical set plus a 2-opt swap pass over the top 100 sets. Exhaustive verification across every canonical set ($M=2,3,4,5$ at $K=5$, $8{,}848$ total sets and $859{,}676$ permutations) recorded \textbf{0 violations} ($\min(U-F_{\max}) \ge 0$). Notably, separating in-tree leaf evaluations (``BnB leaves'') from incumbent-surviving leaves explains why only $6\text{--}24$ leaves survive the $F_{\mathrm{inc}}$ check: at $M=6, K=5$, the search visits $422{,}675$ tree nodes and evaluates $1{,}736$ exact schedules inside BnB (of which all $12$ tied optimal schedules achieve $F_{\mathrm{inc}}$), on top of $25{,}835$ warm-start seed evaluations ($27{,}571$ total exact simulations vs.\ $16{,}182{,}000$ brute force---a $9.32\times 10^3\times$ inside-tree leaf reduction and $587\times$ overall simulation reduction, illustrated on a logarithmic scale in Figure~\ref{fig:bnb_scale}).\footnote{All benchmark numbers reflect the hardened C++ solver after fixing a depth-$k\ge 1$ DFS pair-row swap omission (swapping \code{P\_lb[k]}$\leftrightarrow$\code{P\_lb[j]} and \code{P\_ub[k]}$\leftrightarrow$\code{P\_ub[j]} whenever \code{arr[k]} and \code{arr[j]} swap) and applying the floating-point $10^{-15}$ denominator/straddle guards of Proposition~\ref{prop:compact_engine}, matching the formal proof down to machine precision.}
+\textbf{Branch-and-Bound benchmarks.} Table~\ref{tab:bnb} summarises instrumented C++ Branch-and-Bound runs seeded by one lexicographic evaluation per canonical set plus a 2-opt swap pass over the top 100 sets. Exhaustive verification across every canonical set ($M=2,3,4,5$ at $K=5$, $8{,}848$ total sets and $859{,}676$ permutations) recorded \textbf{0 violations} ($\min(U-F_{\max}) \ge 0$). Notably, separating in-tree leaf evaluations (``BnB leaves'') from incumbent-surviving leaves explains why only $6\text{--}24$ leaves survive the $F_{\mathrm{inc}}$ check: at $M=6, K=5$, the search visits $422{,}675$ tree nodes and evaluates $1{,}736$ exact schedules inside BnB (of which all $12$ tied optimal schedules achieve $F_{\mathrm{inc}}$), on top of $25{,}835$ warm-start seed evaluations ($27{,}571$ total exact simulations vs.\ $16{,}182{,}000$ brute force---a $9.32\times 10^3\times$ inside-tree leaf reduction and $587\times$ overall simulation reduction, illustrated on a logarithmic scale in Figure~\ref{fig:bnb_scale}).\footnote{All benchmark numbers reflect the hardened C++ Branch-and-Bound optimiser after fixing a depth-$k\ge 1$ DFS pair-row swap omission (swapping \code{P\_lb[k]}$\leftrightarrow$\code{P\_lb[j]} and \code{P\_ub[k]}$\leftrightarrow$\code{P\_ub[j]} whenever \code{arr[k]} and \code{arr[j]} swap) and applying the floating-point $10^{-15}$ denominator/straddle guards of Proposition~\ref{prop:compact_engine}, matching the formal proof down to machine precision.}
 
 \begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}rrrrrrrrr@{}}
@@ -511,7 +507,7 @@ Following Section~8 of \code{dispenser\_correlation\_error.pdf}, static blocked 
 \]
 with stabilisers $\mathrm{Stab}_{\Gblk}(T):=\{\tau\in\Gblk : \tau(T)=T\}$ and $\mathrm{Stab}_{\Gblk}(T,\Cclr):=\{\tau\in\mathrm{Stab}_{\Gblk}(T) : \tau(\Cclr)=\Cclr\}$, and row-major cell order $\mathrm{idx}(r,c)=rW+c$.
 
-\emph{Intuition.} Only rotations and flips that map the blocked cells $\Blocked$ back onto themselves preserve the platform's yield; within that smaller symmetry group $\Gblk$, we keep one canonical representative for the placement $T$, one for the cleared mask $\Cclr$, and one canonical starting slot $\pi_1$.
+Only rotations and flips that map the blocked cells $\Blocked$ back onto themselves preserve the platform's yield; within that smaller symmetry group $\Gblk$, we keep one canonical representative for the placement $T$, one for the cleared mask $\Cclr$, and one canonical starting slot $\pi_1$.
 
 \begin{thm}[Restricted symmetry canonicalisation and stabilisers]\label{thm:sym_blocked}
 Let $\Blocked\subset\Grid$ with $\Ncell=|\Active|\ge M$. Under all three crimson models (Light, Pairs $+$ Kirkwood, and Exact $2^M$):
@@ -552,7 +548,7 @@ T_{\mathrm{var}} := T_{\mathrm{pin}}^{\mathrm{pos}} \sqcup T_{\mathrm{free}}
 \]
 All pinned dispensers keep their fixed coordinates (and fixed cleared status on $T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup T_{\mathrm{pin}}^{\mathrm{clr}}$) while all $M$ positions in the cyclic firing order $\pi\in\mathrm{Perm}(T)$ remain freely optimised.
 
-\emph{Intuition.} Each pinned subset acts like a coloured landmark on the board: a grid symmetry stays valid only if it maps locked-uncleared, locked-cleared, and position-locked cells back onto themselves, shrinking both the placement count and the mask space automatically.
+Each pinned subset acts as a distinct landmark on the platform: a grid symmetry remains valid only if it maps locked-uncleared, locked-cleared, and position-locked cells back onto themselves, shrinking both the placement count and the cleared-mask space automatically.
 
 \begin{cor}[Three-state pinned-dispenser symmetry reduction]\label{cor:pinned}
 Define the block-and-pin-preserving symmetry subgroup
@@ -613,8 +609,8 @@ Enumerating $G_{\Blocked,\mathrm{pin}}$-canonical unlocked subsets $T_{\mathrm{f
       \textcolor{gray!55!black}{\rule{0.28cm}{0.22cm}}\; \textbf{Blocked $\mathcal{B}$:} Cannot hold dispensers; symmetries must fix $\mathcal{B}$.\\[2.5pt]
       \textcolor{orange!80!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{pin}}^{\mathrm{clr}}$ (CLR locked):} Position \emph{and} cleared status fixed; exact clear in \code{union\_clear}.\\[2.5pt]
       \textcolor{blue!75!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{pin}}^{\mathrm{unclr}}$ (UNC locked):} Position \emph{and} uncleared status fixed; never inflated.\\[2.5pt]
-      \textcolor{violet!75!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{pin}}^{\mathrm{pos}}$ (POS locked):} Position fixed, cleared/uncleared type chosen by solver.\\[2.5pt]
-      \textcolor{teal!70!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{free}}$ (Unlocked):} Solver chooses both positions (from $\Active_{\mathrm{free}}$) and types.\\[5pt]
+      \textcolor{violet!75!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{pin}}^{\mathrm{pos}}$ (POS locked):} Position fixed, cleared/uncleared type chosen by optimiser.\\[2.5pt]
+      \textcolor{teal!70!black}{\rule{0.28cm}{0.22cm}}\; \textbf{$T_{\mathrm{free}}$ (Unlocked):} Optimiser chooses both positions (from $\Active_{\mathrm{free}}$) and types.\\[5pt]
       \textbf{Key sets:} $T_{\mathrm{var}} := T_{\mathrm{pin}}^{\mathrm{pos}} \sqcup T_{\mathrm{free}}$ (cells whose cleared status may vary);\\
       firing order $\pi\in\mathrm{Perm}(T)$ remains freely optimised over all $M$ targets.
     };
@@ -701,7 +697,7 @@ For any fixed $\Cclr\subseteq T$ and box-valid $B$, define $\mathrm{Clear}_{\Ccl
 
 When optimising over \emph{all} $2^M$ cleared masks $\Cclr\subseteq T$ jointly, running Branch-and-Bound separately on every canonical mask $\Cclr\in\mathcal{C}_{\mathrm{can}}(T)$ for a weak placement $T$ wastes work. Instead, an outer \code{union\_clear} pre-filter bounds \emph{every} cleared mask $\Cclr\subseteq T$ in a single root pass.
 
-\emph{Intuition.} Clearing can only \emph{increase} emptiness probabilities, never decrease them. Therefore, to enclose every cleared mask in one pass, we only push the \emph{upper} bounds up to $1$ on targets that might be cleared, while keeping every lower bound $Q^L,P^L$ completely untouched---giving a strictly tighter hull than naive interval union.
+Because clearing can only increase emptiness probabilities and never decrease them, enclosing every cleared mask in a single pass only requires pushing upper bounds up to $1$ on targets that might be cleared while leaving every lower bound $Q^L,P^L$ untouched---giving a strictly tighter hull than naive interval union.
 
 \begin{thm}[\code{union\_clear} hull across all $2^M$ cleared masks]\label{thm:union_clear}
 Let $B=([Q^L,Q^U],[P^L,P^U])$ be box-valid and let $\mathcal{V}$ be the manifold of probability-valid states ($0\le P_k(x)\le\min(Q(x),Q(t_k))\le 1$). Define the \emph{probability-manifold union-clear operator} $\UClr(B)=([Q'^L,Q'^U],[P'^L,P'^U])$ by:
@@ -821,7 +817,7 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 \caption{Pre-clear (grey) vs.\ post-clear (coloured) interval boxes across the three clearing modes of Proposition~\ref{prop:fixed_clear_box} and Theorem~\ref{thm:union_clear}. Fixed clearing moves $\Cclr$ cleanly to $[1,1]$; \code{union\_clear} stretches only upper endpoints while pinning every lower bound in place; pinned partial \code{union\_clear} restricts widening strictly to $T_{\mathrm{var}}$.}\label{fig:union_clear_modes}
 \end{figure}
 
-Combining Theorems~\ref{thm:sym_blocked} and~\ref{thm:union_clear} with Proposition~\ref{prop:fixed_clear_box} establishes exactness of the full joint solver.
+Combining Theorems~\ref{thm:sym_blocked} and~\ref{thm:union_clear} with Proposition~\ref{prop:fixed_clear_box} establishes exactness of the full joint optimiser.
 
 \begin{thm}[Global optimality over $(T,\Cclr,\pi)$]\label{thm:global_opt_ext}
 Fix $\Blocked\subset\Grid$ ($\Ncell\ge M$) and $K\ge 1$, and evaluate $F(\pi,\Cclr)$ under Pairs $+$ Kirkwood (or Light) with between-cycle clearing. Suppose Branch-and-Bound (i)~enumerates $T\in\Tcan(\Blocked)$, (ii)~optionally filters $T$ at the root via \code{union\_clear} ($U_{\cup}(T)<\Finc$ when $K\ge 2$), (iii)~enumerates canonical masks $\Cclr\in\mathcal{C}_{\mathrm{can}}(T)$ (or a single fixed mask $\Cclr$), and (iv)~branches over $\pi_1\in\mathcal{F}_1(T,\Cclr)$ and subsequent prefixes $\pi_{1:h}$ using the hardened Stages~0--3 cascade with $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ between cycles. Then the returned incumbent satisfies
@@ -836,7 +832,7 @@ Furthermore, to collect \emph{all} solutions within relative margin $\delta>0$ o
 
 When searching directly under the Exact $2^M$ model instead of Pairs $+$ Kirkwood, a simple sound baseline is the \emph{independent-firing bound} $U_{\mathrm{ind}}(T,\Cclr)$, which assumes every dispenser fires with probability $1$ on every cycle: setting $\rho(x):=\prod_{t_d\in T}(1-s_d(x))$ and $q_{\mathrm{ind}}(x;\Cclr):=\rho(x)$ if $x\in\Cclr$ else $\rho(x)^K$, $F_{\mathrm{exact}}(\pi,\Cclr)\le U_{\mathrm{ind}}(T,\Cclr):=\frac19\sum_{x\in\Active}(1-q_{\mathrm{ind}}(x;\Cclr))$. Because uncleared targets actually clog exponentially across cycles, $U_{\mathrm{ind}}$ leaves large slack. Tracking each uncleared target's deterministic self-hit decay $(1-s_0)^c$ tightens the bound substantially in $O(MK\Ncell)$ time.
 
-\emph{Intuition.} Even without simulating $2^M$ joint states, we know an uncleared target $t_d$ hits itself at least once per cycle, so its chance of still firing in cycle $c$ cannot exceed $(1-s_0)^c$. Plugging that simple ceiling into a fast $O(MK\Ncell)$ loop cuts the slack of the naive independent bound by nearly $3\times$.
+Even without simulating $2^M$ joint states, an uncleared target $t_d$ hits itself at least once per cycle, so its firing probability in cycle $c$ cannot exceed $(1-s_0)^c$. Substituting that ceiling into an $O(MK\Ncell)$ pass cuts the slack of the naive independent bound by nearly $3\times$.
 
 \begin{prop}[Target-Decay Exact Bound and Exact Fr\'echet-Box IBP]\label{prop:exact_bounds}
 Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subseteq T$:
@@ -931,7 +927,7 @@ Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),
 
 \subsection{Empirical verification and cleared + blocked BnB benchmarks}\label{subsec:cleared_blocked_bench}
 
-We stress-tested the extended theory and C++ solver across three independent verification suites:
+We stress-tested the extended theory and C++ Branch-and-Bound optimiser across three independent verification suites:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
     \item \textbf{Exhaustive componentwise box-enclosure soundness:} Across $44$ $(\Grid,\Blocked,M,K)$ configurations ($4\times 3$, $4\times 4$, $5\times 5$ with unblocked, 1-axis, corner, centre, and $|\Gblk|=1$ asymmetric blocked masks; $9{,}604$ canonical placements total; $M=2\dots 4$, $K=2\dots 5$), checking every canonical placement, cleared mask $\Cclr\subseteq T$, permutation $\pi$, prefix depth $h=0\dots M-2$, and cycle $c=0\dots K-1$ (pre- and post-clear) across Stages~1--3, both fixed-mask and \code{union\_clear}, and both $\Fstand$ and $\Freal$ (Section~\ref{sec:advanced_realism_bnb}), totaled \textbf{5,874,368 box checks} ($\sim 2.5\times 10^9$ scalar inequalities) with \textbf{0 violations}. Dedicated regression tests for Proposition~\ref{prop:compact_engine}---including point-box zero-floor checks at $Q(x)=5\times 10^{-16}$, $20{,}000$ random straddling boxes across $10^{-15}$, and real $3\times 3$ cleared trajectories at $K\in\{15,16,18,20,22\}$ reaching $Q(x)Q(t_e)Q(t_d)=4.82\times 10^{-39}$ ($960$ checks)---likewise recorded \textbf{0 violations}.
     \item \textbf{Optimum-ranking agreement (Pairs $+$ Kirkwood vs.\ Exact $2^M$):} On $4\times 3$, $M=3$, $K\in\{3,4\}$ across $5$ unblocked/blocked geometries and $4$ objectives ($20$ exhaustive global optima over $1{,}536\text{--}5{,}760$ $(T,\Cclr,\pi)$ configurations each), Pairs $+$ Kirkwood matched Exact $2^M$ on \textbf{20/20 (100\%)} exact global optima, whereas Light picked a suboptimal placement or firing order on \textbf{5/20}.
@@ -976,7 +972,7 @@ F > 0 \qquad\text{and}\qquad \frac{\Bprod}{F} < \betaBM.
 \end{equation}
 In Basic clearing ($C_{\mathrm{comp}}=8\Fstand$), \eq{eq:bm_pred} is equivalent to $\Braw < \bigl(\betaBM + \frac{8\etacol}{133/13}\bigr)\Fstand$.
 
-\emph{Intuition.} Bone-meal feasibility is easy to enforce without breaking optimality: checking it only at leaves is always exact, and tracking a running lower bound $\Braw^L$ on bone meal already spent lets us prune a subtree early whenever even its best possible fungi ceiling $U$ cannot pay for that bone meal.
+Bone-meal feasibility can be enforced without breaking optimality: checking it strictly at leaves is always exact, and tracking a running lower bound $\Braw^L$ on bone meal already spent allows early pruning whenever even a subtree's fungi ceiling $U$ cannot satisfy $\betaBM$.
 
 \begin{thm}[Leaf-only BM filtering and optional $O(1)$ BM lower-bound pruning]\label{thm:bm_filter}
 \leavevmode
@@ -995,7 +991,7 @@ In Basic clearing ($C_{\mathrm{comp}}=8\Fstand$), \eq{eq:bm_pred} is equivalent 
 
 Without a bone-meal cap, adding dispensers up to $M_{\max}$ typically increases yield; under a tight self-sustainability threshold $\betaBM$, however, higher dispenser counts can exceed $\betaBM$ or force suboptimal layouts, so the true optimum $M^*$ often lies strictly inside a user-specified range $[M_{\min},M_{\max}]$ (with $M_{\mathrm{pin}}\le M_{\min}\le M_{\max}\le\Ncell$).
 
-\emph{Intuition.} Searching every dispenser count $M\in[M_{\min},M_{\max}]$ against one shared global incumbent $\Finc$ lets strong feasible layouts at any count immediately prune weaker subtrees at every other count.
+Searching every dispenser count $M\in[M_{\min},M_{\max}]$ against one shared global incumbent $\Finc$ lets strong feasible layouts at any count immediately prune weaker subtrees at every other count.
 
 \begin{cor}[Shared-incumbent range search]\label{cor:m_range}
 Let $\mathcal{F}_{\mathrm{BM}}(M)$ denote the BM-feasible schedules of size $M$, and run Branch-and-Bound across every $M\in[M_{\min},M_{\max}]$ sharing a single global BM-feasible incumbent $\Finc$ (initialised by a fast warm-start across all $M\in[M_{\min},M_{\max}]$ keeping only feasible seeds) and pruning any node at any $M$ via Theorem~\ref{thm:bm_filter}. Then the final incumbent satisfies
@@ -1105,7 +1101,7 @@ Then $U_{\mathrm{real}}(B_N)\ge\Freal(\pi,\Cclr)$ and $C_{\mathrm{comp}}^U(B_N)\
 
 As verified in Section~\ref{subsec:cleared_blocked_bench}, Proposition~\ref{prop:l2a_box} passed all $5{,}874{,}368$ exhaustive checks with $0$ violations. Moreover, Table~\ref{tab:bnb_cleared_blocked} shows a practical pruning bonus: edge-only growth weights ($\gamma=0.4$ vs.\ $0$ interior) separate edge-aligned optima even more sharply than $\Fstand$---collapsing BnB leaves from $394\to 32$ on $5\times 4, M=4, K=3$ ($0.078\,\mathrm{s}$) and from $30\to 4$ on $5\times 5$ centre-blocked $M=4, K=4$ ($0.066\,\mathrm{s}$, $8.9\times$ faster than brute force).
 
-\emph{Intuition.} With permanent stem jamming, tracking an unjammed survival interval $[a_d^L,a_d^U]$ alongside $[Q^L,Q^U]$ keeps fixed-mask clearing completely monotone. Even better, every cycle's harvest on a jammed target equals that cycle's \emph{drop} in $a_d$, so the per-cycle harvests telescope cleanly into $1-a_d^{(K-1)}$ at the very end---avoiding cumulative interval drift across cycles.
+Under permanent stem jamming, tracking an unjammed survival interval $[a_d^L,a_d^U]$ alongside $[Q^L,Q^U]$ keeps fixed-mask clearing completely monotone. Moreover, each cycle's harvest on a jammed target equals that cycle's drop in $a_d$, so the per-cycle harvests telescope directly into $1-a_d^{(K-1)}$ at the end---avoiding cumulative interval drift across cycles.
 
 \begin{prop}[Permanent stem-jamming box operator and telescoped objectives]\label{prop:jam_box}
 Under exterior permanent stem jamming (Paper~01, Section~10.2), let $\lambda_d:=\gamma(t_d)/9\in[0,1/9]$ ($\lambda_d=0.4/9$ on 4-connected exterior cleared targets, $\lambda_d=0$ on interior pure-production cleared targets) and $\lambda_{\mathrm{fin},d}:=\gamma_{\mathrm{fin}}(t_d)/9$. Extend the point state with unjammed survival probabilities $a_d\in[0,1]$ ($a_d^{(0)}=1$, $Q(t_d)\le a_d$) and define the symmetric simultaneous clear operator $\mathrm{Clear}_{\Cclr}^{\mathrm{jam}}$ at $c\le K-2$ by $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$ for $t_d\in\Cclr$, $P'_e(t_e)=Q'(t_e)$, and for $x\ne t_e$:
@@ -1224,10 +1220,24 @@ Per-cycle growth ($\gamma(x),\Freal$) & Position-dependent cleared-cell growth e
 
 % =====================================================================
 \clearpage
+\pdfbookmark[0]{Appendices}{app:root}
 \appendix
+\section{Implementation note: why optimising over the legacy Light foliage model can select suboptimal layouts}\label{app:light_note}
+
+Earlier versions of Stemlight evaluated candidate layouts using a fast closed-form foliage model (\code{fast\_calc\_fung\_dist}, referred to as the \emph{Light} foliage model in \code{dispenser\_correlation\_error.pdf}) that tracks only single-cell marginals $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$. As analysed in \code{dispenser\_correlation\_error.pdf}, neglecting dispenser--dispenser correlations overestimates multi-cycle yields by up to $\sim 3.7\%$ when dispenser windows overlap.
+
+Because a foliage model only evaluates a given layout rather than choosing one itself, the practical risk arises when an \emph{optimiser} ranks candidate layouts using Light's biased yield estimates. Sometimes the optimiser still lands on the same optimal dispenser set as under the correlated foliage models (for instance, exhaustive checks at $K=4$ agree on $4\times 4, M=4$ and $5\times 5, M=4,5$, merely overestimating yield by $1.7\text{--}2.3\%$). However, agreement is not guaranteed: on $4\times 3$, $M=3$, $K=4$ ($60$ canonical sets), an optimiser maximising the legacy Light foliage model selects a suboptimal true layout:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Optimiser using Light foliage model (biased):} selects $(1,2),(0,0),(3,0)$ with $F_{\mathrm{light}}=1.061145$, whose true exact fungi yield is only $1.040326$;
+    \item \textbf{Optimiser using Pairs $+$ Kirkwood or Exact $2^M$ (agree):} both select $(3,1),(1,2),(0,0)$ with $F_{\mathrm{kirk}}=1.041053$ and $F_{\mathrm{exact}}=1.041956$.
+\end{itemize}
+Because optimal layout rankings depend on relative overlap penalties, all search results in this work evaluate layouts with the \textbf{Pairs $+$ Kirkwood} foliage model. For software implementations such as Stemlight, we recommend exposing separate foliage model functions \code{calc\_crimson\_light}, \code{calc\_crimson\_kirkwood} (recommended default, updating $P_d(x)$ across the full platform), and \code{calc\_crimson\_exact} (exact $2^{|T_{\mathrm{comp}}|}$ recursion over connected overlap components $T_{\mathrm{comp}}$).
+
+% =====================================================================
+\clearpage
 \section{Mathematical proof of global optimality}\label{app:proof}
 
-We now prove rigorously that every stage of the upper bound $U(\pi_{1:h},R)$ in Section~\ref{sec:bound} never underestimates $\max_{\pi\text{ extending }\pi_{1:h}} F(\pi)$, and that Branch-and-Bound over $\mathcal{T}_{\mathrm{can}}$ returns the exact global optimum (and, with margin $\varepsilon$, every distinct $\varepsilon$-optimal layout and order). \emph{Reader's guide:} each proof below is structured into short numbered steps so you can check individual invariants (monotonicity, single-step box enclosure, Subset-DP induction, and global contradiction) independently.
+We now prove rigorously that every stage of the upper bound $U(\pi_{1:h},R)$ in Section~\ref{sec:bound} never underestimates $\max_{\pi\text{ extending }\pi_{1:h}} F(\pi)$, and that Branch-and-Bound over $\mathcal{T}_{\mathrm{can}}$ returns the exact global optimum (and, with margin $\varepsilon$, every distinct $\varepsilon$-optimal layout and order).
 
 \begin{prop}[Pair-State Probability Invariant]\label{lem:inv}
 At every firing step of \eq{eq:kirk_Q}--\eq{eq:kirk_Pe}, for all cells $x$ and dispensers $e,d$,
@@ -1382,21 +1392,9 @@ If we relax the pruning cutoff to $U(\pi_{1:h},R) < F_{\mathrm{inc}}-\varepsilon
 \end{rem}
 
 % =====================================================================
-\section{Implementation note: why the legacy Stemlight Light solver can pick wrong layouts}\label{app:light_note}
-
-Earlier versions of Stemlight used a fast closed-form evaluator (\code{fast\_calc\_fung\_dist}, referred to as \emph{Light} in \code{dispenser\_correlation\_error.pdf}) that tracks only single-cell marginals $Q(x)$ and approximates $\Prob(A_x\cap A_{t_d}) \approx Q(x)Q(t_d)$. As analysed in \code{dispenser\_correlation\_error.pdf}, neglecting dispenser--dispenser correlations overestimates multi-cycle yields by up to $\sim 3.7\%$ when dispenser windows overlap.
-
-When searching for optimal layouts, using the legacy Stemlight Light solver sometimes lands on the same optimal dispenser set as the correlated models (for instance, exhaustive checks at $K=4$ agree on $4\times 4, M=4$ and $5\times 5, M=4,5$, merely overestimating yield by $1.7\text{--}2.3\%$). However, agreement is not guaranteed: on $4\times 3$, $M=3$, $K=4$ ($60$ canonical sets), the legacy Light solver selects a suboptimal layout:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-    \item \textbf{Old Stemlight Light (biased):} picks $(1,2),(0,0),(3,0)$ with $F_{\mathrm{light}}=1.061145$, whose true exact fungi yield is only $1.040326$;
-    \item \textbf{Pairs $+$ Kirkwood \& Exact $2^M$ (agree):} both pick $(3,1),(1,2),(0,0)$ with $F_{\mathrm{kirk}}=1.041053$ and $F_{\mathrm{exact}}=1.041956$.
-\end{itemize}
-Because optimal layout rankings depend on relative overlap penalties, all search results in this work use \textbf{Pairs $+$ Kirkwood}. For software implementations such as Stemlight, we recommend exposing separate functions \code{calc\_crimson\_light}, \code{calc\_crimson\_kirkwood} (recommended default, updating $P_d(x)$ across the full platform), and \code{calc\_crimson\_exact} (exact $2^{|T_{\mathrm{comp}}|}$ recursion over connected overlap components $T_{\mathrm{comp}}$).
-
-% =====================================================================
 \section{Formal proofs for blocked, cleared, bone-meal, and per-cycle extensions}\label{app:proof_ext}
 
-This appendix provides complete, self-contained proofs of all results stated in Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb}. \emph{Reader's guide:} proofs appear in the same order as Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb} and are broken into labelled sub-parts matching the numbered clauses of each theorem or proposition.
+This appendix provides complete, self-contained proofs of all results stated in Sections~\ref{sec:blocked_pinned}--\ref{sec:advanced_realism_bnb}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:sym_blocked}]
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
