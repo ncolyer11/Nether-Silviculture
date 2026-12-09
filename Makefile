@@ -18,9 +18,9 @@ CPP_SRCS := \
 	$(CPP_DIR)/verify_cleared_blocked_bnb.cpp
 CPP_BINS := $(patsubst $(CPP_DIR)/%.cpp,$(BIN_DIR)/%,$(CPP_SRCS))
 
-.PHONY: all foundations paper01 paper02 thesis research verify trace-4x3 clean
+.PHONY: all foundations paper01 paper02 thesis vrm-note research verify trace-4x3 clean
 
-all: foundations paper01 paper02 thesis
+all: foundations paper01 paper02 thesis vrm-note
 
 foundations:
 	cd foundations && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null
@@ -30,6 +30,9 @@ paper01:
 
 paper02:
 	cd papers/02_firing_order_pruning && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null
+
+vrm-note:
+	cd notes/optimal_vrm_placements && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_vrm_placements.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_vrm_placements.tex >/dev/null
 
 thesis:
 	cd thesis && $(PDFLATEX) the_paper.tex >/dev/null && $(PDFLATEX) the_paper.tex >/dev/null

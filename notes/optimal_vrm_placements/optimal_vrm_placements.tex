@@ -1,0 +1,195 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{silviculture_base}
+\geometry{margin=1.55cm,top=1.35cm,bottom=1.35cm}
+\setlength{\parskip}{0.26em}
+\setlength{\intextsep}{6pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{3.5pt}\setlength{\belowdisplayskip}{3.5pt}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Optimal Pre-Placed Wart-Block Layouts for Vines Region Manipulation}\\[0.25em]
+{\normalsize\itshape Exact column separability and 8-state dynamic programming under Java Edition huge-fungus generation}\\[0.5em]
+{\normalsize ncolyer \quad$\cdot$\quad \textcolor{black!70}{\small Technical note --- 9 December 2026}}
+\end{center}\vspace{-0.15em}
+
+\section{Problem formulation and Java Edition mechanics}
+Following the platform conventions and notation of~\cite{colyer2026foundations}, consider a single bone-meal grown huge crimson or warped fungus planted at $(0,0,0)$ directly above valid nylium at $(0,0,-1)$ (floor level $y_{\mathrm{plat}}$). We use chart height $Y := \Delta y + 1 \in \{0,1,\dots,27\}$, so $Y=0$ ($\Delta y=-1$) is the floor level and $Y\in\{1,\dots,27\}$ ($\Delta y\in\{0,\dots,26\}$) spans the full canopy footprint $(dx,dz)\in\{-3,\dots,3\}^2$.
+
+In Java Edition \code{HugeFungusFeature.java} (\code{planted = true}, always a $1\times 1$ stem of height $h_{\mathrm{tot}}$ with $h_{\mathrm{tot}}=h_0$ w.p.\ $11/120$ and $2h_0$ w.p.\ $1/120$ for $h_0\in\{4,\dots,13\}$, hat height $h_{\mathrm{hat}}=\min(5+\mathrm{Unif}\{0,\dots,\lfloor h_{\mathrm{tot}}/3\rfloor\},h_{\mathrm{tot}})$, and hat base $y_{\mathrm{start}}:=h_{\mathrm{tot}}-h_{\mathrm{hat}}$), the hat loop sweeps upward from $\Delta y=y_{\mathrm{start}}$ to $h_{\mathrm{tot}}$ with independent per-layer radius $r_{\Delta y}\in\{1,2,3\}$. At any cell $(dx,dz,\Delta y)$ inside the hat:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+    \item A solid pre-placed \code{NETHER\_WART\_BLOCK} fails \code{isReplaceable(..., false)}, so it is never overwritten and contributes $0$ \emph{newly generated} wart blocks at that cell (forfeiting whatever natural wart block would have generated there).
+    \item On the bottom three hat layers (\code{isHatBottom}: $\Delta y < y_{\mathrm{start}}+3$) and outside the interior (\code{!inside}, the \emph{vines region}), \code{placeHatDropBlock} places a wart block with probability $1$ if the block directly below $(dx,dz,\Delta y-1)$ is a wart block, and with probability $0.15$ otherwise. This is \emph{Vines Region Manipulation} (VRM).
+    \item Above the bottom three layers ($\Delta y \ge y_{\mathrm{start}}+3$), \code{placeHatBlock} places wart blocks with region probability $p_{\mathrm{w}}\in\{0.18,0.693,0.97951\}$ (internal, corners, external) independently of the block directly below.
+\end{itemize}
+Given a set $S\subseteq\{-3,\dots,3\}^2\times\{-1,0,\dots,26\}$ of pre-placed wart blocks with $(0,0,-1)\notin S$ (nylium required beneath the fungus) and $(0,0,\Delta y)\notin S$ ($\Delta y\ge 0$, stem column), we maximise expected \emph{newly generated} wart blocks per grown fungus, $\Exp[\mathrm{Warts}(S)]$, over all $2^{49\times 28}=2^{1372}$ subsets $S$.
+
+\section{Exact global optimality via column separability and 8-state DP}
+Rather than relying on heuristics or single-block marginal heatmaps (which ignore vertical cascade overlap between multiple pre-placed blocks), the exact structure of \code{HugeFungusFeature} admits a closed, provably optimal decomposition.
+
+\begin{prop}[Exact column separability]\label{prop:vrm_sep}
+For any pre-placed wart-block set $S$ under Java Edition's huge-fungus generator (\code{planted = true}), let $S_{dx,dz}:=\{\Delta y\in\{-1,\dots,26\}:(dx,dz,\Delta y)\in S\}$. Then
+\[
+\Exp\bigl[\mathrm{Warts}(S)\bigr] \;=\; \sum_{dx=-3}^{3}\sum_{dz=-3}^{3} W_{dx,dz}\bigl(S_{dx,dz}\bigr),
+\]
+where $W_{dx,dz}(S_{dx,dz})$ depends solely on column $(dx,dz)$. Consequently, $S^*$ is globally optimal over all $2^{1372}$ 3D layouts iff every column $S^*_{dx,dz}$ independently maximises $W_{dx,dz}$ over all $2^{28}$ subsets of $\{-1,\dots,26\}$.
+\end{prop}
+\begin{proof}
+For any fixed tree draw $(h_{\mathrm{tot}},h_{\mathrm{hat}},\{r_{\Delta y}\})$, \code{isReplaceable} reads only $(dx,dz,\Delta y)$, \code{placeHatDropBlock} reads only $(dx,dz,\Delta y-1)$, \code{placeHatBlock} reads no neighbour, and \code{tryPlaceWeepingVines} writes strictly downward in the same column without altering wart-block state above it. Hence the wart-block indicator at $(dx,dz,\Delta y)$ is completely independent of $S_{dx',dz'}$ for $(dx',dz')\ne(dx,dz)$; linearity of expectation yields the exact sum.
+\end{proof}
+
+\begin{prop}[3-layer Markov width and exact 8-state dynamic program]\label{prop:vrm_dp}
+Fix column $(dx,dz)$ and let $I_{\Delta y}:=\Ind[\Delta y\in S_{dx,dz}]\in\{0,1\}$. For every $\Delta y\in\{0,\dots,26\}$, the expected newly generated wart block at $(dx,dz,\Delta y)$ depends strictly on the $4$-bit window $(I_{\Delta y-3},I_{\Delta y-2},I_{\Delta y-1},I_{\Delta y})\in\{0,1\}^4$ (with $I_y:=0$ for $y<-1$):
+\[
+W_{dx,dz}(S_{dx,dz}) \;=\; \sum_{\Delta y=0}^{26} E_{dx,dz}\bigl(\Delta y;\; I_{\Delta y-3}, I_{\Delta y-2}, I_{\Delta y-1}, I_{\Delta y}\bigr).
+\]
+Hence forward dynamic programming over the $2^3=8$ trailing states $m_3=(I_{\Delta y-3},I_{\Delta y-2},I_{\Delta y-1})\in\{0,\dots,7\}$ from $\Delta y=-1$ to $26$ finds the exact global optimum $S^*_{dx,dz}$ in $O(28\cdot 8\cdot 2)$ operations.
+\end{prop}
+\begin{proof}
+Condition on $(h_{\mathrm{tot}},h_{\mathrm{hat}})$ and fix $\Delta y\in\{y_{\mathrm{start}},\dots,h_{\mathrm{tot}}\}$. If $I_{\Delta y}=1$, generation at $\Delta y$ is $0$. If $I_{\Delta y}=0$ and $\Delta y\ge y_{\mathrm{start}}+3$, \code{placeHatBlock} ignores lower layers, so its contribution depends only on $I_{\Delta y}$. If $I_{\Delta y}=0$ and $\Delta y=y_{\mathrm{start}}+k$ ($k\in\{0,1,2\}$), no hat blocks exist below $y_{\mathrm{start}}$, so the probability that $\Delta y-1$ holds a wart block (pre-placed or cascaded through earlier vines layers) depends exclusively on the $k+1\le 3$ preceding pre-placed indicators $(I_{\Delta y-k-1},\dots,I_{\Delta y-1})$. Averaging over all $(h_{\mathrm{tot}},h_{\mathrm{hat}})$ preserves this $4$-bit locality; Bellman optimality over the $8$-state trailing mask $m_3$ then guarantees the exact global maximum over all $2^{28}$ subsets.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.78,transform shape,>=Stealth]
+  % Panel (a): 3-layer VRM cascade & 4-bit DP window
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.65,3.72) {(a) 3-layer \code{isHatBottom} cascade \& 4-bit DP window};
+    % Vertical stack of 5 cells in one column: dy-3, dy-2, dy-1, dy, dy+1
+    \fill[green!22]  (1.35,0.15) rectangle (4.55,0.77); \draw[black!70,thick] (1.35,0.15) rectangle (4.55,0.77);
+    \node[font=\tiny\bfseries,anchor=east] at (1.25,0.46) {$\Delta y{-}3$};
+    \node[font=\tiny,align=center] at (2.95,0.46) {Pre-placed $I_{\Delta y-3}$\\[-1pt]{\tiny starts $k{=}0$ cascade}};
+
+    \fill[blue!14]   (1.35,0.85) rectangle (4.55,1.47); \draw[black!70,thick] (1.35,0.85) rectangle (4.55,1.47);
+    \node[font=\tiny\bfseries,anchor=east] at (1.25,1.16) {$\Delta y{-}2$};
+    \node[font=\tiny,align=center] at (2.95,1.16) {Vines $k{=}0$ ($y_{\mathrm{start}}$)\\[-1pt]{\tiny checks $\Delta y{-}3$}};
+
+    \fill[blue!18]   (1.35,1.55) rectangle (4.55,2.17); \draw[black!70,thick] (1.35,1.55) rectangle (4.55,2.17);
+    \node[font=\tiny\bfseries,anchor=east] at (1.25,1.86) {$\Delta y{-}1$};
+    \node[font=\tiny,align=center] at (2.95,1.86) {Vines $k{=}1$ ($y_{\mathrm{start}}{+}1$)\\[-1pt]{\tiny checks $\Delta y{-}2$}};
+
+    \fill[blue!24]   (1.35,2.25) rectangle (4.55,2.87); \draw[black!70,thick] (1.35,2.25) rectangle (4.55,2.87);
+    \node[font=\tiny\bfseries,anchor=east] at (1.25,2.56) {$\Delta y$};
+    \node[font=\tiny,align=center] at (2.95,2.56) {Vines $k{=}2$ ($y_{\mathrm{start}}{+}2$)\\[-1pt]{\tiny checks $\Delta y{-}1$}};
+
+    \fill[orange!16] (1.35,2.95) rectangle (4.55,3.57); \draw[black!70,thick] (1.35,2.95) rectangle (4.55,3.57);
+    \node[font=\tiny\bfseries,anchor=east] at (1.25,3.26) {$\Delta y{+}1$};
+    \node[font=\tiny,align=center] at (2.95,3.26) {\code{placeHatBlock}\\[-1pt]{\tiny ignores below!}};
+    % Upward cascade arrows (3 steps max)
+    \draw[->,teal!70!black,very thick] (4.72,0.46) -- (4.72,1.16);
+    \draw[->,teal!70!black,very thick] (4.72,1.16) -- (4.72,1.86);
+    \draw[->,teal!70!black,very thick] (4.72,1.86) -- (4.72,2.56);
+    % Break bar above dy
+    \draw[red!75!black,very thick,dashed] (1.15,2.91) -- (5.55,2.91);
+    \node[font=\tiny\bfseries,red!75!black,right,align=left] at (4.85,3.26) {Coupling breaks\\[-1pt]at $y_{\mathrm{start}}{+}3$};
+    \node[font=\tiny\bfseries,teal!65!black,right,align=left] at (4.85,1.52) {Max 3-layer\\[-1pt]Markov span\\[-1pt]$\Rightarrow 2^3{=}8$ states};
+  \end{scope}
+
+  % Panel (b): Why Ring 2 splits into [0,3] on edges vs [0,4] on corners
+  \begin{scope}[xshift=9.1cm]
+    \node[font=\scriptsize\bfseries,above] at (3.7,3.72) {(b) Why Ring~2 splits: edges $Y{=}[0,3]$ vs.\ corners $Y{=}[0,4]$};
+    % Two mini column stacks: Left = Ring 2 edge (0,2), Right = Ring 2 corner (2,2)
+    \node[font=\tiny\bfseries] at (1.65,3.38) {Ring~2 edge $(0,2)$};
+    \node[font=\tiny\bfseries] at (5.55,3.38) {Ring~2 corner $(2,2)$};
+
+    % Edge column Y=0..5
+    \foreach \idx/\yl/\col/\txt in {
+      0/0*/green!45/{\textbf{Pre-placed}},
+      1/1/teal!18/{VRM $\uparrow$},
+      2/2/teal!18/{VRM $\uparrow$},
+      3/3/teal!45/{\textbf{Pre-placed}},
+      4/4/red!25/{Ext.\ wall $98.0\%$},
+      5/5/teal!18/{VRM $\uparrow$}
+    }{
+      \fill[\col] (0.75,0.15+\idx*0.50) rectangle (2.55,0.61+\idx*0.50);
+      \draw[black!65] (0.75,0.15+\idx*0.50) rectangle (2.55,0.61+\idx*0.50);
+      \node[font=\tiny,anchor=east] at (0.68,0.38+\idx*0.50) {$Y{=}\yl$};
+      \node[font=\tiny] at (1.65,0.38+\idx*0.50) {\txt};
+    }
+    \node[font=\tiny\bfseries,teal!65!black,below] at (1.65,0.12) {$+0.7381$/col (avoids $Y{=}4$)};
+
+    % Corner column Y=0..5
+    \foreach \idx/\yl/\col/\txt in {
+      0/0*/green!45/{\textbf{Pre-placed}},
+      1/1/teal!18/{VRM $\uparrow$},
+      2/2/teal!18/{VRM $\uparrow$},
+      3/3/teal!18/{VRM $\uparrow$ (full!)},
+      4/4/teal!45/{\textbf{Pre-placed} ($69\%$)},
+      5/5/teal!18/{VRM $\uparrow$}
+    }{
+      \fill[\col] (4.55,0.15+\idx*0.50) rectangle (6.75,0.61+\idx*0.50);
+      \draw[black!65] (4.55,0.15+\idx*0.50) rectangle (6.75,0.61+\idx*0.50);
+      \node[font=\tiny,anchor=east] at (4.48,0.38+\idx*0.50) {$Y{=}\yl$};
+      \node[font=\tiny] at (5.65,0.38+\idx*0.50) {\txt};
+    }
+    \node[font=\tiny\bfseries,teal!65!black,below] at (5.65,0.12) {$+0.7701$/col (zero overlap!)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Structure of the exact VRM optimisation. (a)~Vertical coupling in \code{HugeFungusFeature.java} spans at most three \code{isHatBottom} layers, yielding an exact $8$-state DP per column. (b)~On Ring~2 edges, obstructing the $98.0\%$ external wall at $Y{=}4$ is too costly so $[0,3]$ wins; on Ring~2 corners, the $69.3\%$ corner wall at $Y{=}4$ leaves $Y{=}0$'s full $Y{=}1\text{--}3$ cascade intact, so $[0,4]$ wins.}\label{fig:vrm_mechanics}
+\end{figure}
+
+\section{Globally optimal layout, orbit breakdown, and practical tiers}
+Evaluating Proposition~\ref{prop:vrm_dp} across all $49$ columns lifts expected newly generated wart blocks from the baseline \textbf{62.9676} to the exact global maximum \textbf{76.9566} (\textbf{+13.9890}, \textbf{+22.22\%}) using $136$ pre-placed wart blocks, while sacrificing only \textbf{0.0076} shroomlights ($-0.37\%$ of the $2.0335$ baseline). Exhaustive $2^{12}$ brute force over $Y\in\{0,\dots,11\}$ matched the DP with $0.00$ discrepancy on every orbit, and $120{,}000$-trial Java-exact Monte Carlo simulation independently confirmed both the baseline ($63.08$) and the global optimum ($76.94$). If a flat nylium floor forbids floor placements ($Y\ge 1$ only), the exact DP shifts Ring~2 to $Y=[1,5]$ on all $16$ columns (retaining Ring~1 $Y=[2]$ and Ring~3 $Y=[4,9,12,15]$), achieving \textbf{75.6229} (\textbf{+12.6554}, $+20.10\%$; MC $75.62$, shroomlight loss $0.0099$).
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Symmetry orbit (cols) & Opt.\ $Y$ ($Y{\ge}0$) & Col gain & Orbit total & Shroom & Leave-one-out marginal / block & Opt.\ $Y$ ($Y{\ge}1$)\\ \midrule
+Centre $(0,0)$ (1) & $\varnothing$ & $0.0000$ & $0.0000$ & $0.0000$ & stem / nylium base & $\varnothing$\\
+\textbf{Ring~2 edges} $(0,2),(1,2)$ (12) & $\mathbf{[0, 3]}$ & $\mathbf{+0.7381}$ & $\mathbf{+8.8568}$ & $0.0000$ & $Y{=}0\colon {+}0.432$ (${+}0.583$ solo),\ $Y{=}3\colon {+}0.156$ & $[1, 5]$\\
+\textbf{Ring~2 corners} $(2,2)$ (4) & $\mathbf{[0, 4]}$ & $\mathbf{+0.7701}$ & $\mathbf{+3.0803}$ & $0.0073$ & $Y{=}0\colon {+}0.583$ (no overlap),\ $Y{=}4\colon {+}0.188$ & $[1, 5]$\\
+\textbf{Ring~3 edges} $(0..2,3)$ (20) & $[4, 9, 12, 15]$ & $+0.0766$ & $+1.5311$ & $0.0001$ & $Y{=}4\colon {+}0.064$;\ $9,12,15\colon {+}0.002\text{--}0.004$ & $[4, 9, 12, 15]$\\
+\textbf{Ring~3 corners} $(3,3)$ (4) & $[4, 9, 12, 15]$ & $+0.0783$ & $+0.3131$ & $0.0002$ & $Y{=}4\colon {+}0.064$;\ $9,12,15\colon {+}0.003\text{--}0.004$ & $[4, 9, 12, 15]$\\
+Ring~1 $(0,1),(1,1)$ (8) & $[2]$ & $+0.0260$ & $+0.2078$ & $0.0000$ & $Y{=}2\colon {+}0.026$ ($0$ loss; $r{=}1$ at $Y{=}3$) & $[2]$\\ \midrule
+\textbf{Total (136 blocks)} & --- & --- & $\mathbf{+13.9890}$ & $\mathbf{0.0076}$ & \textbf{Baseline $62.9676 \to 76.9566$ ($+22.22\%$)} & $\mathbf{+12.6554}$\\ \bottomrule
+\end{tabular}
+\caption{Exact symmetry-orbit breakdown of the provably optimal multi-block VRM layout ($Y=\Delta y+1$, with $Y=0$ floor level; ``Shroom'' is expected shroomlight loss).}\label{tab:vrm_orbits}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.49\linewidth}\centering
+\begin{tikzpicture}[scale=0.84,transform shape]
+\begin{axis}[
+    width=8.6cm, height=4.8cm,
+    xlabel={Pre-placed VRM wart blocks (by tier)},
+    ylabel={Net wart gain / fungus},
+    xmin=0, xmax=148,
+    ymin=0, ymax=15.8,
+    xtick={0,16,32,56,64,136},
+    xticklabels={0,16,32,56,,136},
+    ytick={0,3,6,9,12,14},
+    grid=both, grid style={gray!22},
+    label style={font=\scriptsize},
+    tick label style={font=\tiny},
+    title={Cumulative gain vs.\ block count},
+    title style={font=\scriptsize\bfseries, yshift=-3pt},
+]
+\addplot[teal!75!black, very thick, mark=*, mark size=2.2pt] coordinates {
+    (0,0.0) (16,9.3209) (32,11.9371) (56,13.4688) (64,13.6766) (136,13.9890)
+};
+\draw[red!70!black, dashed, thick] (axis cs:0,13.9890) -- (axis cs:148,13.9890);
+\node[font=\tiny\bfseries, green!45!black, right, align=left] at (axis cs:20,6.6) {\textbf{16 blk:} Ring~2 floor ($+9.32$, $66.6\%$)};
+\draw[->,green!45!black,thin] (axis cs:20,7.25) -- (axis cs:16.8,9.10);
+\node[font=\tiny\bfseries, teal!65!black, right, align=left] at (axis cs:38,9.4) {\textbf{32 blk:} Ring~2 full ($+11.94$, $85.3\%$)};
+\draw[->,teal!65!black,thin] (axis cs:38,9.95) -- (axis cs:32.8,11.78);
+\node[font=\tiny\bfseries, blue!70!black, right, align=left] at (axis cs:68,11.9) {\textbf{56 blk:} $+$ Ring~3 $Y{=}4$\\[-1.5pt]$+13.47$ ($96.3\%$)};
+\draw[->,blue!70!black,thin] (axis cs:68,12.5) -- (axis cs:57.2,13.38);
+\node[font=\tiny\bfseries, red!70!black, above left] at (axis cs:146,14.10) {Global max $+13.99$ (136 blk)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.15em}
+
+\begin{minipage}{0.96\linewidth}\scriptsize
+\textbf{Practical farm design takeaway:} Gains are overwhelmingly front-loaded. Placing just the \textbf{16 Ring~2 floor blocks ($Y{=}0$)} already captures \textbf{66.6\%} of the theoretical global maximum ($+9.32$ warts/fungus) while staying completely flush with the floor, adding zero piston obstruction and $0.0000$ shroomlight loss. Adding the $16$ Ring~2 upper blocks ($Y{=}3/4$) reaches \textbf{85.3\%} ($+11.94$), and adding the $24$ Ring~3 base blocks ($Y{=}4$) reaches \textbf{96.3\%} ($+13.47$); the remaining $80$ blocks ($Y{=}2$ on Ring~1 and $Y{=}9,12,15$ on Ring~3) contribute only $+0.52$ warts combined.
+\end{minipage}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}\centering
+\includegraphics[width=\linewidth]{vrm_optimal_layout_3d.png}
+\end{minipage}
+\caption{Left: sharply diminishing marginal returns across the five optimal VRM tiers. Right: 3D visualised slice view of all $136$ pre-placed wart blocks in the provably globally optimal layout ($Y=0\dots 27$), colour-coded by tier.}\label{fig:vrm_final}
+\end{figure}
+
+\vspace{-0.6em}
+\begin{thebibliography}{9}\scriptsize
+\bibitem{colyer2026foundations}
+ncolyer, \emph{Foundations of Nether Silviculture: Core Axioms, Foliage Mechanics, and Canonical Notation}, Nether Silviculture working paper series, 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\end{thebibliography}
+
+\end{document}
