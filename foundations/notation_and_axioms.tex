@@ -25,7 +25,9 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries Foundations of Nether Silviculture:\\[0.25em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.4em]
-{\normalsize Candidate Reference Standard for Research Papers and Thesis}
+{\normalsize\itshape Candidate Reference Standard for Research Papers and Thesis}\\[0.6em]
+{\normalsize ncolyer}\\[0.15em]
+{\small\textcolor{black!70}{Working draft --- last updated 9 December 2026}}
 \end{center}\vspace{0.4em}
 
 \noindent\fcolorbox{orange!70!black}{orange!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small
@@ -43,7 +45,44 @@ Each dispenser $d$ aims at a distinct unblocked target block $t_d \in \Active$. 
 \[
 p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2\text{ and }x\in\Active;\ 0\text{ otherwise}).
 \]
-For crimson nylium, new foliage becomes a crimson fungus independently with probability $11/99 = 1/9$. Warped nylium (which includes sprouts and twisting vines) is deferred to future work.
+For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson roots ($87/99$), crimson fungi ($11/99 = 1/9$), or warped fungi ($1/99$) independently per newly filled cell. Warped nylium (which includes sprouts and twisting vines) is deferred to future work.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.64,transform shape,>=Stealth]
+  % Left: 5x5 bone-meal single-draw kernel weights k/81
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (2.5,5.18) {(a) $5{\times}5$ draw kernel ($k/81$)};
+    \foreach \r/\ri in {0/2, 1/1, 2/0, 3/1, 4/2} {
+      \foreach \c/\ci in {0/2, 1/1, 2/0, 3/1, 4/2} {
+        \pgfmathtruncatemacro{\k}{(3-\ri)*(3-\ci)}
+        \pgfmathtruncatemacro{\sh}{\k*4+6}
+        \fill[teal!\sh] (\c,4-\r) rectangle (\c+1,5-\r);
+        \node[font=\scriptsize\bfseries] at (\c+0.5,4.5-\r) {$\k$};
+      }
+    }
+    \draw[teal!80!black,very thick] (2,2) rectangle (3,3);
+    \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
+    \draw[black,thick] (0,0) rectangle (5,5);
+    \node[below,font=\scriptsize,align=center] at (2.5,-0.22)
+      {Centre target $t_d$ has $9/81=1/9$;\\
+       $9$ i.i.d.\ draws per firing ($s_0=1-(8/9)^9$).};
+  \end{scope}
+
+  % Right: Crimson foliage distribution & blocked draw rule
+  \begin{scope}[xshift=7.4cm,yshift=0.35cm]
+    \node[above,font=\small\bfseries] at (4.5,4.83) {(b) Per-firing trigger, blocked draws, and foliage mix};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=8.6cm,inner sep=7pt] at (4.5,2.25) {
+      \textbf{1. Target air check:} Dispenser $d$ fires iff its target $t_d\in\Active$ is empty; otherwise $0$ bone meal is spent and $0$ draws occur.\\[4pt]
+      \textbf{2. Lost-draw semantics on $\Blocked$:} Any draw landing off $\Grid$ or on a static blocked cell $b\in\Blocked$ fails silently ($p_d(b)=0$, no reroll).\\[4pt]
+      \textbf{3. Crimson foliage weights (out of $99$):}\\
+      \quad $\bullet$ Crimson roots: $87/99$ (compostable; replaceable by huge-fungus canopies)\\
+      \quad $\bullet$ Crimson fungus: $11/99 = 1/9$ (protected; grows with $p_g=0.4$)\\
+      \quad $\bullet$ Warped fungus: $1/99$ (protected; non-target species on crimson nylium)
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Java Edition crimson nylium bone-meal kernel and firing mechanics.}\label{fig:foundations_kernel}
+\end{figure}
 
 \section{Candidate Symbol Registry}
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.24}
@@ -59,7 +98,7 @@ $m_d(S),\ s_0$ & Joint miss chance $\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ and sel
 $A_x,\ Q(x),\ P_e(x)$ & Empty-cell event, cell emptiness $\Prob(A_x)$, and pair emptiness $\Prob(A_x\cap A_{t_e})$ \\
 $G_{\mathrm{tot}}(x),\ G_{\mathrm{clr}}(x),\ \Phiclr$ & Cell-level expected total generated foliage, cleared foliage, and total inter-cycle cleared foliage $\Phiclr:=\sum_{x\in\Cclr} G_{\mathrm{clr}}^{\mathrm{inter}}(x)$ \\
 $F(\pi),\ \Fstand,\ \Fgen,\ \Freal,\ \Finc$ & Expected crimson fungi: standing $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(x))$, total generated $\Fgen=\frac19\sum_{x\in\Active}G_{\mathrm{tot}}(x)$, realistic grown $\Freal$ (with per-cell growth efficiencies $\gamma(x),\gamma_{\mathrm{fin}}(x)$), and Branch-and-Bound incumbent $\Finc$ \\
-$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},\ \Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit (collection efficiency $\etacol$, default $82.5\%$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) \\
+$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},\ \Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit (collection efficiency $\etacol$, baseline $82.5\%$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) \\
 $\betaBM,\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceiling ($\betaBM = \code{wb\_per\_fungus}\allowbreak/(137/17) - 2.5$), per-cell compostable foliage fractions $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)$, and unjammed survival probability $a_d$ for exterior cleared dispensers \\
 \bottomrule
 \end{tabular}
@@ -70,8 +109,8 @@ $\betaBM,\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceilin
 To evaluate a candidate dispenser firing order on an uncleared crimson nylium platform, three progressively more accurate probability models compute expected crimson fungi per harvest $F$ and expected bone meal spent $B$ (all runnable standalone from \code{crimson\_fungi\_reference.py}):
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
-    \item \textbf{Uncorrelated single-cell estimate (\code{crimson\_light}):} Keeps only one emptiness probability $Q(x)$ per cell and approximates the joint trigger event by the product $Q(x)\,Q(t_d)$ for $x\ne t_d$. This runs in linear grid time but overestimates multi-cycle crimson fungi by up to $\sim 3.7\%$ when dispenser windows reuse cells, which can cause an optimiser evaluating layouts with it to select suboptimal true layouts (Paper~01; Paper~02 Appendix~A).
-    \item \textbf{Pairs $+$ Kirkwood estimate (\code{crimson\_kirkwood}):} Tracks cell emptiness $Q(x)$ together with pairwise cell--target emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$, closing three-way terms with the Fr\'echet-clipped Kirkwood product. Across Paper~01's Section~6 benchmark layouts it stays within $0.16\%$ of exact fungi counts ($\le 0.22\%$ across all exhaustive $4\times 3$ uncleared sweeps, shrinking to $\le 0.011\%$ under between-cycle clearing at large $K$) while avoiding exponential blow-up, making it the practical default for layout optimisation.
+    \item \textbf{Uncorrelated single-cell estimate (\code{crimson\_light}):} Keeps only one emptiness probability $Q(x)$ per cell and approximates the joint trigger event by the product $Q(x)\,Q(t_d)$ for $x\ne t_d$. This runs in linear grid time but overestimates multi-cycle crimson fungi by up to $\sim 3.7\%$ when dispenser windows reuse cells, which can cause an optimiser evaluating layouts with it to select suboptimal true layouts~\cite{colyer2026correlation,colyer2026pruning}.
+    \item \textbf{Pairs $+$ Kirkwood estimate (\code{crimson\_kirkwood}):} Tracks cell emptiness $Q(x)$ together with pairwise cell--target emptiness $P_e(x)=\Prob(A_x\cap A_{t_e})$, closing three-way terms with the Fr\'echet-clipped Kirkwood product. Across the benchmark layouts of~\cite[Section~6]{colyer2026correlation} it stays within $0.16\%$ of exact fungi counts ($\le 0.22\%$ across all exhaustive $4\times 3$ uncleared sweeps, shrinking to $\le 0.011\%$ under between-cycle clearing at large $K$) while avoiding exponential blow-up, making it the practical default for layout optimisation.
     \item \textbf{Exact subset-emptiness recursion (\code{crimson\_exact}):} Evolves the full joint emptiness $Q(\{x\}\cup T')$ across every subset $T'\subseteq T$ of dispenser targets ($2^M$ states per cell globally, or $2^{|T_{\mathrm{comp}}|}$ per connected overlap component). It reproduces exact crimson fungi and bone-meal expectations down to floating-point precision, at exponential cost in overlapping dispenser count.
 \end{enumerate}
 
@@ -87,5 +126,12 @@ To evaluate a candidate dispenser firing order on an uncleared crimson nylium pl
 
 \textbf{3. Minimal exact $2^M$ subset-emptiness crimson model (\code{crimson\_exact}):}
 \lstinputlisting[firstline=69,lastline=90]{crimson_fungi_reference.py}
+
+\begin{thebibliography}{9}\small
+\bibitem{colyer2026correlation}
+ncolyer, \emph{Why the Product Approximation Fails for Multiple Dispensers on Crimson Nylium: Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\bibitem{colyer2026pruning}
+ncolyer, \emph{Guaranteed Optimal Dispenser Placement and Firing-Order Pruning for Nether Fungi on Nylium Platforms}, Nether Silviculture working paper series (Paper~02), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\end{thebibliography}
 
 \end{document}

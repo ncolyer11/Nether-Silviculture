@@ -8,7 +8,7 @@ Chronological record of mathematical formulations, theorems, algorithmic optimis
 
 ### Unified Foundations & Shared Macros
 - Created single-source-of-truth LaTeX macros in `shared/tex/notation_macros.tex` (`\Grid, \Blocked, \Active, \Ncell, \Gsym, \Gblk, \Tcan, \Cclr, \Fstand, \Fgen, \Freal, \Phiclr, \Braw, \Bcomp, \Bprod, \Bgrow, \Bnet, \etacol, \betaBM, \UClr`) wired through `Makefile` (`TEXINPUTS`).
-- Synced `foundations/notation_and_axioms.tex` (4 pp.) and `foundations/research_roadmap.md` with all new symbols (`T_pin`, `G_{B,pin}`, `C_comp^{(theta)}`, `phi_comp`, `a_d`, `beta_BM`) and updated Paper 01/02 cross-references.
+- Synced `foundations/notation_and_axioms.tex` (5 pp., dated 9 Dec 2026) and `foundations/research_roadmap.md` with all new symbols (`T_pin`, `G_{B,pin}`, `C_comp^{(theta)}`, `phi_comp`, `a_d`, `beta_BM`), added Fig. 1 ($5\times 5$ draw-weight kernel & crimson foliage weights $87/11/1$), and converted all raw `.pdf` filename cross-references across Foundations, Paper 01, and Paper 02 to standard numbered `\cite{...}` bibliographic references with `References` sections.
 
 ### Paper 01 — Dispenser Correlation Error (`dispenser_correlation_error.tex`, 19 pp.)
 - **Subtitle & Scope Polish:** Added subtitle (*Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting*), standardised legacy uncorrelated model naming to `Light`, and clarified crimson fungi probability (`11/99 = 1/9`).

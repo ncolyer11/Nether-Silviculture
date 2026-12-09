@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,float,array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,patterns}
-\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
 
 % ---------- notation (shared single source of truth) ----------
@@ -26,7 +26,7 @@
 {\Large\bfseries Dispenser Correlation Error, Marginal Factorisation Bias,\\[0.3em]and Kirkwood Moment Closure for Crimson Nylium Platforms}\\[0.35em]
 {\normalsize\itshape Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}\\[0.75em]
 {\normalsize ncolyer}\\[0.15em]
-{\small\textcolor{black!70}{Working draft --- last updated 8 December 2026}}
+{\small\textcolor{black!70}{Working draft --- last updated 9 December 2026}}
 \end{center}\vspace{0.35em}
 
 \begin{abstract}\noindent
@@ -44,7 +44,7 @@ Sections~\ref{sec:model}--\ref{sec:together} treat unblocked, uncleared platform
 
 % =====================================================================
 \section{Model and notation}\label{sec:model}
-Following the shared platform axioms and symbol registry of \code{foundations/notation\_and\_axioms.pdf}, a platform is a grid of cells~$x$. A \emph{dispenser}~$d$ bone-meals one nylium block, its \emph{target}~$t_d$.
+Following the platform axioms and canonical notation of~\cite{colyer2026foundations}, a platform is a grid of cells~$x$. A \emph{dispenser}~$d$ bone-meals one nylium block, its \emph{target}~$t_d$.
 There are $M$ dispensers, fired in a fixed order $t_1,\dots,t_M$ once per \emph{cycle}, for $K$ cycles, so there are
 $N=MK$ firings in total. The platform starts empty.
 
@@ -263,7 +263,7 @@ Hand-worked numerical examples for two overlapping dispensers ($K=3$) and a thre
 
 % =====================================================================
 \section{Static blocked blocks}\label{sec:blocked}
-Following the unified notation of \code{foundations/notation\_and\_axioms.pdf}, let the platform be $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$ with an optional set of \emph{static blocked cells} $\Blocked\subset\Grid$ (physically like a glass or solid block directly above the nylium), leaving the active set $\Active:=\Grid\setminus\Blocked$ of size $\Ncell=|\Active|=LW-|\Blocked|$.
+Following the unified notation of~\cite{colyer2026foundations}, let the platform be $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$ with an optional set of \emph{static blocked cells} $\Blocked\subset\Grid$ (physically like a glass or solid block directly above the nylium), leaving the active set $\Active:=\Grid\setminus\Blocked$ of size $\Ncell=|\Active|=LW-|\Blocked|$.
 Under Java Edition's lost-draw semantics, any draw landing off $\Grid$ or on $\Blocked$ simply fails with no reroll, renormalisation, or occlusion:
 \begin{equation}\label{eq:p_blocked}
 p_d^{\Blocked}(x) = \begin{cases}
@@ -790,87 +790,99 @@ This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, sin
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.80,transform shape,>=Stealth]
-  % Left panel: 3D vertical cross-section at y_plat, y_plat+1, y_plat+2
+  % Left panel: 3D vertical cross-section (1x1 short huge fungus, ring 1 vs ring 2 at y_plat+1, y_plat+2)
   \begin{scope}[xshift=0cm]
-    \node[above,font=\small\bfseries] at (4.5,4.15) {(a) Vertical cross-section ($y_{\mathrm{plat}}$ to $y_{\mathrm{plat}}{+}2$)};
-    % Height labels on left
-    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,0.45) {$y_{\mathrm{plat}}{-}1$};
-    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,1.25) {$y_{\mathrm{plat}}$};
-    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,2.10) {$y_{\mathrm{plat}}{+}1$};
-    \node[left,font=\tiny\bfseries,gray!70!black] at (0.0,2.95) {$y_{\mathrm{plat}}{+}2$};
+    \node[above,font=\small\bfseries] at (4.5,4.18) {(a) Vertical cross-section ($1{\times}1$ stem, $y_{\mathrm{plat}}$ to $y_{\mathrm{plat}}{+}2$)};
+    % High-contrast height labels on left
+    \node[left,font=\scriptsize\bfseries,black] at (-0.05,0.45) {$y_{\mathrm{plat}}{-}1$};
+    \node[left,font=\scriptsize\bfseries,black] at (-0.05,1.25) {$y_{\mathrm{plat}}$};
+    \node[left,font=\scriptsize\bfseries,black] at (-0.05,2.10) {$y_{\mathrm{plat}}{+}1$};
+    \node[left,font=\scriptsize\bfseries,black] at (-0.05,2.95) {$y_{\mathrm{plat}}{+}2$};
 
-    % Nylium row (5 blocks x=0..9, width 1.8 each)
+    % Nylium row (5 blocks x=0..9: dx = -2, -1, 0, +1, +2) with high-contrast fill
     \foreach \i in {0,1,2,3,4} {
-      \fill[red!28!brown!40] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
-      \draw[thick] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
-      \node[font=\tiny] at (\i*1.8+0.9,1.25) {Nylium};
+      \fill[red!36!brown!52] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
+      \draw[black,thick] (\i*1.8,0.85) rectangle (\i*1.8+1.8,1.65);
+      \node[font=\tiny\bfseries,black] at (\i*1.8+0.9,1.25) {Nylium};
     }
-    % Dispenser under cell 3 (x=5.4..7.2) -> interior cleared dispenser!
-    \fill[gray!45] (5.4,0.05) rectangle (7.2,0.85);
-    \draw[thick] (5.4,0.05) rectangle (7.2,0.85);
-    \node[font=\tiny\bfseries] at (6.3,0.45) {Dispenser};
-    \node[below,font=\tiny,gray!70!black] at (2.7,0.75) {Nylium at $y_{\mathrm{plat}}$ prevents base-layer VRM};
+    % Dispenser under dx = +2 (x=7.2..9.0) -> interior cleared dispenser t_e!
+    \fill[gray!50] (7.2,0.05) rectangle (9.0,0.85);
+    \draw[black,thick] (7.2,0.05) rectangle (9.0,0.85);
+    \node[font=\tiny\bfseries,black] at (8.1,0.45) {Dispenser};
+    \node[below,font=\tiny,black!80] at (3.6,0.72) {Nylium at $y_{\mathrm{plat}}$ prevents base-layer VRM};
 
-    % Cell 1 (x=1.8..3.6): Grown crimson stem at y_plat+1 and y_plat+2
-    \fill[purple!45!black!70] (1.8,1.65) rectangle (3.6,3.45);
-    \draw[thick] (1.8,1.65) rectangle (3.6,3.45);
-    \node[font=\tiny\bfseries,white,align=center] at (2.7,2.55) {Huge\\Stem\\($u$)};
-
-    % Canopy wart blocks at y_plat+2 (spanning x=0..7.2)
-    \foreach \i in {0,2,3} {
-      \fill[red!65!black!75] (\i*1.8,2.55) rectangle (\i*1.8+1.8,3.35);
-      \draw[thick] (\i*1.8,2.55) rectangle (\i*1.8+1.8,3.35);
-      \node[font=\tiny\bfseries,white] at (\i*1.8+0.9,2.95) {Wart};
-    }
-    % Cell 0 (x=0..1.8) at y_plat+1: Crimson/Warped fungus (PROTECTED!)
-    \fill[green!20] (0.0,1.65) rectangle (1.8,2.50);
+    % dx = -2 (ring 2, x=0..1.8): Fungus (protected) at y_plat+1; Wart at y_plat+2
+    \fill[green!22] (0.0,1.65) rectangle (1.8,2.50);
     \draw[green!55!black,thick] (0.0,1.65) rectangle (1.8,2.50);
-    \node[font=\tiny\bfseries,green!45!black,align=center] at (0.9,2.08) {Fungus\\(protected)};
+    \node[font=\tiny\bfseries,green!40!black,align=center] at (0.9,2.08) {Fungus\\(protected)};
+    \fill[red!65!black!78] (0.0,2.55) rectangle (1.8,3.35);
+    \draw[black,thick] (0.0,2.55) rectangle (1.8,3.35);
+    \node[font=\tiny\bfseries,white,align=center] at (0.9,2.95) {Wart\\(ring 2)};
 
-    % Cell 2 (x=3.6..5.4) at y_plat+1: Wart replaces crimson roots -> popped to compost
-    \fill[red!55!black!65] (3.6,1.65) rectangle (5.4,2.50);
-    \draw[thick] (3.6,1.65) rectangle (5.4,2.50);
-    \node[font=\tiny\bfseries,white,align=center] at (4.5,2.08) {Wart\\(pops roots)};
+    % dx = -1 (ring 1, x=1.8..3.6): Air (pops roots, 0 hat wart) at y_plat+1 and y_plat+2
+    \fill[cyan!12] (1.8,1.65) rectangle (3.6,2.50);
+    \draw[cyan!60!black,thick,dashed] (1.8,1.65) rectangle (3.6,2.50);
+    \node[font=\tiny\bfseries,cyan!45!black,align=center] at (2.7,2.08) {Air (ring 1)\\pops roots};
+    \fill[cyan!8] (1.8,2.55) rectangle (3.6,3.35);
+    \draw[cyan!50!black,dashed] (1.8,2.55) rectangle (3.6,3.35);
+    \node[font=\tiny,cyan!45!black,align=center] at (2.7,2.95) {Air\\(0 hat wart)};
 
-    % Cell 3 (x=5.4..7.2) at y_plat+1: Wart lands over interior cleared dispenser -> JAMS!
-    \fill[red!70!black!80] (5.4,1.65) rectangle (7.2,2.50);
-    \draw[orange!90!black,very thick] (5.4,1.65) rectangle (7.2,2.50);
-    \node[font=\tiny\bfseries,white,align=center] at (6.3,2.08) {Wart\\(jams $t_e$!)};
-    \draw[->,orange!85!black,very thick] (6.3,3.85) -- (6.3,3.38);
-    \node[above,font=\tiny\bfseries,orange!80!black] at (6.3,3.82) {Piston blocked};
+    % dx = 0 (stem u, x=3.6..5.4): Huge stem spanning y_plat+1 and y_plat+2
+    \fill[purple!50!black!78] (3.6,1.65) rectangle (5.4,3.45);
+    \draw[black,thick] (3.6,1.65) rectangle (5.4,3.45);
+    \node[font=\tiny\bfseries,white,align=center] at (4.5,2.55) {Huge\\Stem\\($u$)};
 
-    % Cell 4 (x=7.2..9.0) at y_plat+1: Air / unaffected
-    \fill[gray!8] (7.2,1.65) rectangle (9.0,2.50);
-    \draw[gray!50,dashed] (7.2,1.65) rectangle (9.0,2.50);
-    \node[font=\tiny,gray!65!black] at (8.1,2.08) {Air};
+    % dx = +1 (ring 1, x=5.4..7.2): Air (pops roots, 0 hat wart) at y_plat+1 and y_plat+2
+    \fill[cyan!12] (5.4,1.65) rectangle (7.2,2.50);
+    \draw[cyan!60!black,thick,dashed] (5.4,1.65) rectangle (7.2,2.50);
+    \node[font=\tiny\bfseries,cyan!45!black,align=center] at (6.3,2.08) {Air (ring 1)\\pops roots};
+    \fill[cyan!8] (5.4,2.55) rectangle (7.2,3.35);
+    \draw[cyan!50!black,dashed] (5.4,2.55) rectangle (7.2,3.35);
+    \node[font=\tiny,cyan!45!black,align=center] at (6.3,2.95) {Air\\(0 hat wart)};
+
+    % dx = +2 (ring 2, x=7.2..9.0): Wart at y_plat+1 jams t_e; Downward clearing piston at y_plat+2!
+    \fill[red!70!black!82] (7.2,1.65) rectangle (9.0,2.50);
+    \draw[orange!90!black,very thick] (7.2,1.65) rectangle (9.0,2.50);
+    \node[font=\tiny\bfseries,white,align=center] at (8.1,2.08) {Wart (ring 2)\\jams $t_e$!};
+    \fill[orange!28] (7.2,2.65) rectangle (9.0,3.40);
+    \draw[orange!75!black,thick] (7.2,2.65) rectangle (9.0,3.40);
+    \node[font=\tiny\bfseries,black] at (8.1,3.02) {Piston $\downarrow$};
+    \draw[->,red!75!black,very thick] (8.1,2.65) -- (8.1,2.50);
+    \node[above,font=\tiny\bfseries,red!75!black] at (8.1,3.42) {Piston blocked!};
   \end{scope}
 
-  % Right panel: 5x5 top-down y_plat+1 wart probability footprint pi_u(y)
-  \begin{scope}[xshift=11.4cm,yshift=0.35cm,scale=0.66]
-    \node[above,font=\large\bfseries] at (2.5,5.35) {(b) $y_{\mathrm{plat}}{+}1$ footprint $\pi_u(y)$};
-    % Outer ring (|dx|,|dy|<=2) light red, inner ring medium red, centre u purple
-    \fill[red!12] (0,0) rectangle (5,5);
-    \fill[red!26] (1,1) rectangle (4,4);
-    \fill[purple!50] (2,2) rectangle (3,3);
-    \node[font=\scriptsize\bfseries,white] at (2.5,2.5) {$u$};
-    \node[font=\tiny,red!70!black] at (2.5,3.5) {$\pi_u$};
-    \node[font=\tiny,red!70!black] at (3.5,2.5) {$\pi_u$};
-    \node[font=\tiny,red!70!black] at (1.5,2.5) {$\pi_u$};
-    \node[font=\tiny,red!70!black] at (2.5,1.5) {$\pi_u$};
-    \draw[step=1cm,gray!55,thin] (0,0) grid (5,5);
+  % Right panel: 5x5 top-down y_plat+1 footprint around 1x1 stem u (larger legible symbols!)
+  \begin{scope}[xshift=10.8cm,yshift=0.30cm,scale=0.72]
+    \node[above,font=\normalsize\bfseries] at (2.5,5.25) {(b) $y_{\mathrm{plat}}{+}1$ footprint ($1{\times}1$ stem)};
+    % Outer ring 2 (|dx|=2 or |dz|=2): hat wart blocks (pi_u > 0)
+    \fill[red!24] (0,0) rectangle (5,5);
+    % Inner ring 1 (|dx|,|dz|<=1): 0 hat wart (pops roots only)
+    \fill[cyan!14] (1,1) rectangle (4,4);
+    % Centre stem u
+    \fill[purple!58!black!82] (2,2) rectangle (3,3);
+    \node[font=\normalsize\bfseries,white] at (2.5,2.5) {$u$};
+    % Ring 1 labels: 0 (large & crisp)
+    \foreach \x/\y in {2.5/3.5, 3.5/2.5, 1.5/2.5, 2.5/1.5} {
+      \node[font=\small\bfseries,cyan!45!black] at (\x,\y) {$0$};
+    }
+    % Ring 2 labels: pi_u (large & crisp)
+    \foreach \x/\y in {2.5/4.5, 4.5/2.5, 0.5/2.5, 2.5/0.5} {
+      \node[font=\small\bfseries,red!75!black] at (\x,\y) {$\pi_u$};
+    }
+    \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
     \draw[black,thick] (0,0) rectangle (5,5);
-    \node[below,font=\scriptsize,align=center] at (2.5,-0.25)
-      {$\sum_y \pi_u(y)\approx 0.660,\ \max_y\pi_u(y)\approx 0.0413$\\
-       Feeds escape factor $\sigma^{(c)}(y)$ in \code{PBLOCK}.};
+    \node[below,font=\footnotesize,align=center] at (2.5,-0.18)
+      {\textcolor{cyan!45!black}{\textbf{Ring 1:}} $0$ hat wart (pops roots); \textcolor{red!75!black}{\textbf{Ring 2:}} $\pi_u>0$\\
+       $\sum_y \pi_u(y)\approx 0.660,\ \max_y\pi_u(y)\approx 0.0413$ (\code{PBLOCK}).};
   \end{scope}
 \end{tikzpicture}
-\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ (Section~\ref{subsec:wart_replacement}). (a)~Generated wart blocks pop replaceable crimson roots ($87/99$), leave fungi ($12/99$) protected, and can jam even interior cleared dispensers; (b)~top-down $y_{\mathrm{plat}}+1$ single-tree heatmap probabilities $\pi_u(y)$ feeding \code{PBLOCK}.}
+\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a $1\times 1$ huge crimson fungus (Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero hat wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\pi_u(y)$ feeding \code{PBLOCK} (rare $3\times 3$ huge stems can also place stem blocks into ring~1).}
 \label{fig:wart_replacement}
 \end{figure}
 
 A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Extract the exact analytical $y_{\mathrm{plat}}+1$ wart-occupancy marginal $\pi_u(y)=\Prob(y\in W_u\mid I_u=1)$ directly from the precomputed single-tree 3D heatmap (\code{Nether-Tree-Index-and-Heatmaps}, which yields $\sum_y\pi_u(y)\approx 0.660$ and $\max_y\pi_u(y)\approx 0.0413$ at $y_{\mathrm{plat}}+1$; base-layer Vines Region Manipulation does not apply on nylium platforms because nylium occupies $y_{\mathrm{plat}}$), and form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
+\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Extract the exact analytical $y_{\mathrm{plat}}+1$ wart-occupancy marginal $\pi_u(y)=\Prob(y\in W_u\mid I_u=1)$ directly from the precomputed single-tree 3D heatmaps~\cite{colyer2026heatmaps} (which yield $\sum_y\pi_u(y)\approx 0.660$ and $\max_y\pi_u(y)\approx 0.0413$ at $y_{\mathrm{plat}}+1$; base-layer Vines Region Manipulation does not apply on nylium platforms because nylium occupies $y_{\mathrm{plat}}$), and form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
 \[
 \sigma^{(c)}(y)=\prod_{u\in\Cclr}\Bigl(1-\frac19\gamma(u)\,\Delta_{\mathrm{clr}}^{(c)}(u)\,\pi_u(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
@@ -896,6 +908,15 @@ Accounting for this replaces the static single-factor assumption $\gamma_{\mathr
 \item \textbf{Warped nylium.} Sprouts and twisting vines add further passes (lines 100--123 of Stemlight's full \code{Fast\_Dispenser\_Distribution.py}), so the same set-emptiness framework applies in principle but has not yet been derived or checked.
 \item \textbf{3D wart-block simulation and two-stage core timing.} Static blocked blocks, basic between-cycle clearing, per-cycle composting, position-dependent edge growth, and the 3D wart-block replacement formulation are now established (Sections~\ref{sec:blocked}--\ref{subsec:wart_replacement}); implementing coupled 2D $+$ 3D Monte Carlo validation of \code{PBLOCK} and incorporating cycle-dependent Stage-1/Stage-2 growth probabilities remains future work (Sections~\ref{subsec:wart_replacement}--\ref{subsec:future_timing}).
 \end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem{colyer2026foundations}
+ncolyer, \emph{Foundations of Nether Silviculture: Core Axioms, Foliage Mechanics, and Canonical Notation}, Nether Silviculture working paper series, 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\bibitem{colyer2026pruning}
+ncolyer, \emph{Guaranteed Optimal Dispenser Placement and Firing-Order Pruning for Nether Fungi on Nylium Platforms}, Nether Silviculture working paper series (Paper~02), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\bibitem{colyer2026heatmaps}
+ncolyer, \emph{Nether Tree Index and Heatmaps}: analytical 3D huge-fungus occupancy heatmaps for Minecraft Java Edition, 2026. Available at \url{https://github.com/ncolyer11/Nether-Tree-Index-and-Heatmaps}.
+\end{thebibliography}
 
 \clearpage
 \pdfbookmark[0]{Appendices}{app:root}
