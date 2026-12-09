@@ -60,5 +60,5 @@ def expected_fungi(length, width, disp_coords, cycles):
 if __name__ == "__main__":
     # Example A of the note: 5x5, targets (2,2) then (1,3), 3 cycles -> 1.3322 fungi
     print(expected_fungi(5, 5, [Disp(2, 2), Disp(1, 3)], 3))
-    # Example B: 6x5, targets (1,1), (2,3), (4,2), 4 cycles -> 1.9429 fungi
-    print(expected_fungi(6, 5, [Disp(1, 1), Disp(2, 3), Disp(4, 2)], 4))
+    # Example B: 6x5, targets (0,1), (2,3), (4,2), 4 cycles -> 1.8950 fungi
+    print(expected_fungi(6, 5, [Disp(0, 1), Disp(2, 3), Disp(4, 2)], 4))

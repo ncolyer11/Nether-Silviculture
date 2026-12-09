@@ -36,7 +36,7 @@ The result is a bias of up to a few percent once cells are reused (several cycle
 This note shows where in the code the assumption sits (Sections~\ref{sec:code} and~\ref{sec:why}),
 derives the exact answer for one dispenser (Section~\ref{sec:one}),
 gives an exact rule for several dispensers and a cheap approximation to it (Sections~\ref{sec:multi} and~\ref{sec:cheap}),
-and works three examples end to end (Appendices~\ref{sec:exA}--\ref{sec:exB} and Sections~\ref{subsec:clear_verify}--\ref{subsec:edge_growth}).
+and works three examples end to end (Appendices~\ref{sec:exA}--\ref{sec:exC}, alongside the $5\times 4$ benchmark in Sections~\ref{subsec:clear_verify} and~\ref{subsec:edge_growth}).
 The formulas were checked against exhaustive enumeration on small grids, and the results against large simulations.
 Stemlight also estimates warped fungi, but this note covers crimson only: it has a single growth stage, with no second-stage foliage or later twisting-vines generation to model.
 Sections~\ref{sec:model}--\ref{sec:together} treat unblocked, uncleared platforms (with hand-worked numerical walkthroughs in Appendices~\ref{sec:exA}--\ref{sec:exB}); Sections~\ref{sec:blocked}--\ref{sec:advanced_realism} extend the crimson theory to static blocked blocks, basic between-cycle clearing pistons, and realistic per-cycle composting, edge-growth accounting, stem jamming, and 3D wart-block replacement.
@@ -580,7 +580,7 @@ $2{\times}2$ ($7{\times}7$) & BC-all & $-0.041\%$ & $-0.165$/$-0.015\%$ & $-0.01
 \caption{Relative error in standing fungi $\Fstand$ (Light / Pairs $+$ Kirkwood, in \%) and $K=20$ Kirkwood raw bone meal $\Braw$ up to $K=20$ cycles. Reference is Exact $2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo ($\pm 0.02\%$) for the $9\times 9$ 10-dispenser layout.}\label{tab:largeK}
 \end{table}
 
-\textbf{Worked example C ($5\times 4$, $M=4$, $K=3$, single cleared dispenser).}
+\textbf{Benchmark example ($5\times 4$, $M=4$, $K=3$, single cleared dispenser).}
 Consider an unblocked $5\times 4$ platform with firing order $t_1=(3,3)\to t_2=(0,3)\to t_3=(4,0)\to t_4=(1,1)$ over $K=3$ cycles, comparing $\Cclr=\varnothing$ against $\Cclr=\{(3,3)\}$.
 Clearing $(3,3)$ between cycles sacrifices $-0.306638$ standing foliage on $(3,3)$ itself (plus $-0.022$ in row $0$ and column $0$, rows $0$--$3$, from mild target suppression) in exchange for firing $(3,3)$ unconditionally in cycles $1$ and $2$ ($+1.5407$ raw bone meal), which adds $+1.337274$ standing foliage across the other $19$ cells---a net gain of $+1.030636$ standing foliage, lifting Exact $\Fstand$ by $+7.12\%$ ($1.607962$ to $1.722477$):
 \begin{center}\small\begin{tabular}{llrrrr}\toprule
@@ -756,7 +756,7 @@ Proposition~\ref{prop:wald} depends critically on stop-on-grow semantics: if $n_
 In Minecraft Java Edition, however, even two dispensers triggered on the same redstone tick execute sequentially in tile-tick order; once the first succeeds, the crimson fungus is immediately replaced by a huge-fungus stem/wart structure on which the second dispenser fails to bone-meal (consuming $0$ bone meal), so $\Bgrow=2.5\,\Freal$ holds exactly under Java Edition tick-ordering semantics.
 \end{rem}
 
-\textbf{Worked example C revisited (realistic per-cycle accounting).}
+\textbf{The $5\times 4$ benchmark revisited (realistic per-cycle accounting).}
 In the $5\times 4$ benchmark of Section~\ref{subsec:clear_verify}, $(3,3)$ lies on the right boundary of $\Grid$, so it accepts one side growth dispenser ($\gamma((3,3))=\gamma_{\mathrm{fin}}((3,3))=0.4$, $\etacol=0.825$).
 Under Exact $2^M$ with the exact foliage-partition compost rule ($\theta=1$, composting both non-fungus foliage and ungrown crimson fungi on $(3,3)$ across all three cycles):
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -771,16 +771,18 @@ Pairs $+$ Kirkwood matches Exact $2^M$ on all seven cleared metrics to within $0
 In-game, a standard downward-facing clearing piston pushes \code{piston} $\to$ \code{foliage/stem} $\to$ \code{nylium} $\to$ \code{dispenser}. Because a dispenser is an immovable block entity, if an exterior (4-connected to the outer boundary of $\Grid$) cleared target $t_d\in\Cclr$ grows a crimson fungus via an adjacent side growth dispenser at the end of cycle $c\le K-2$ (conditional probability $\lambda_d:=\gamma(t_d)/9\approx 4.44\%$ given occupied, or $\approx 2.90\%$ per cycle on a lone dispenser), the resulting stem \emph{permanently jams} dispenser $d$ for all remaining cycles $c+1,\dots,K-1$.
 Tracking a single unjammed survival probability $a_d:=\Prob(\text{$d$ unjammed})$ (initialised at $1$; exact in $2^M$ via one jam bit per growing cleared target, and accurate to $+0.069\%$ on $\Freal$ and $-0.0005\%$ on $\Braw$ in Pairs $+$ Kirkwood using the pair update $P'_d(x)=\mathrm{clip}(P_d(x)+(1-\lambda_d)(\mathrm{clip}(a_d Q(x),P_d(x),Q(x))-P_d(x)),\,0,\,\min(Q(x),a'_d))$, mirrored to $P'_e(t_d)$) replaces \eq{eq:clear_map} on cycle $c\le K-2$ by: clearable occupancy $a_d-Q(t_d)$, grown fungi $\lambda_d(a_d-Q(t_d))$, broken compostable foliage $(1-\lambda_d)(a_d-Q(t_d))$, and updated survival/emptiness $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$.
 
-On Worked Example~C above ($5\times 4, M=4, K=3$, $(3,3)$ cleared), exact $2^M\times 2$ (and $2^{20}\times 2$ Markov DP) evaluation with permanent stem jamming ($5.87\%$ total jam chance) yields $\Freal^{\mathrm{jam}}=1.727645$, $\Braw=6.764934$, and $\Bprod^{(1)}=5.556645$ ($\Bprod^{(1)}/\Freal^{\mathrm{jam}}=3.2163$)---still decisively beating both a pure-production cleared dispenser ($\gamma=\gamma_{\mathrm{fin}}=0$: $\Freal=1.64960$, $\Bprod^{(1)}/\Freal=3.4112$) and final-cycle-only growth ($\gamma=0,\gamma_{\mathrm{fin}}=0.4$: $\Freal=1.67875$, $3.3534$), while staying within $-0.61\%$ of no-jam $\Freal=1.738329$ and actually improving bone-meal efficiency because jammed cycles spend $0$ bone meal (trading $\approx -0.14$ lost marginal fungi on the other $19$ cells for $+1.00$ guaranteed grown fungus whenever a jam occurs).
+On the $5\times 4$ benchmark above ($M=4, K=3$, $(3,3)$ cleared), exact $2^M\times 2$ (and $2^{20}\times 2$ Markov DP) evaluation with permanent stem jamming ($5.87\%$ total jam chance) yields $\Freal^{\mathrm{jam}}=1.727645$, $\Braw=6.764934$, and $\Bprod^{(1)}=5.556645$ ($\Bprod^{(1)}/\Freal^{\mathrm{jam}}=3.2163$)---still decisively beating both a pure-production cleared dispenser ($\gamma=\gamma_{\mathrm{fin}}=0$: $\Freal=1.64960$, $\Bprod^{(1)}/\Freal=3.4112$) and final-cycle-only growth ($\gamma=0,\gamma_{\mathrm{fin}}=0.4$: $\Freal=1.67875$, $3.3534$), while staying within $-0.61\%$ of no-jam $\Freal=1.738329$ and actually improving bone-meal efficiency because jammed cycles spend $0$ bone meal (trading $\approx -0.14$ lost marginal fungi on the other $19$ cells for $+1.00$ guaranteed grown fungus whenever a jam occurs).
 By contrast, \emph{interior} cleared dispensers (not 4-connected to the outer edge) should remain \emph{pure production} ($\gamma=\gamma_{\mathrm{fin}}=0$, $0\%$ jam, $100\%$ composted): reaching two blocks inward with a double piston extender disrupts the intermediate nylium cell for roughly two-thirds of the harvest (losing $\approx 0.06\text{--}0.07$ fungi every harvest to recover a $3\text{--}6\%$ jam or $+0.029$ single growth attempt---a decisive net loss), and sacrificing an active cell as a blocked block purely to host a side growth dispenser likewise loses $\approx 0.08\text{--}0.10$ fungi every harvest.
 \end{rem}
 
+A complete side-by-side comparison combining an exterior edge cleared dispenser, an interior pure-production cleared dispenser, per-cycle composting, Wald's identity, and permanent stem jamming on the $6\times 5$ three-dispenser chain is worked out in Appendix~\ref{sec:exC}.
+
 \subsection{3D wart-block replacement and cross-cycle coupling}\label{subsec:wart_replacement}
-When a huge crimson fungus grows on a cleared (or uncleared) cell during the growth stage, its canopy can place wart blocks (and stem blocks) at foliage height $y_{\mathrm{plat}}+1$.
+When a huge crimson fungus grows on a cleared (or uncleared) cell during the growth stage, its canopy can place wart blocks at foliage height $y_{\mathrm{plat}}+1$ (in Java Edition, bone-meal grown huge fungi always have a $1\times 1$ stem; $3\times 3$ huge stems occur exclusively during natural world generation).
 In Java Edition, generated wart blocks \emph{cannot replace any fungi}---neither crimson fungi ($11/99$) nor the opposite-type warped fungi ($1/99\approx 1.01\%$) generated by \code{crimson\_forest\_vegetation\_bonemeal} (weights $87$ crimson roots, $11$ crimson fungi, $1$ warped fungus, total $99$; analogously on warped nylium, weights $85$ warped roots, $13$ warped fungi, $1$ crimson roots, $1$ crimson fungus give a $1/100=1\%$ opposite-fungus chance).
 Thus only non-fungus foliage (on crimson nylium, the $87/99$ crimson roots, via \code{\#minecraft:replaceable\_by\_trees}) can be replaced by wart blocks; where \code{HugeFungusFeature} destroys rather than silently overwrites replaced roots (which varies across placement helpers and Java versions, cf.\ \code{MC-170858}, and should be verified in the target version before 3D simulation), popped roots add a slight boost to the composted foliage pool, whereas the protected $12/99$ fungus pool cannot be replaced, and \emph{wart blocks themselves must not be counted toward the foliage self-sustainability compost count} (they belong strictly to the wart-block harvest total).
 
-Formally, let $I_u^{(c)}\in\{0,1\}$ indicate a huge fungus growing at cell $u$ in cycle $c$ and let $W_u^{(c)}\subseteq\Active$ be its random 2D wart/stem footprint at height $y_{\mathrm{plat}}+1$ ($W_u^{(c)}=\varnothing$ if $I_u^{(c)}=0$).
+Formally, let $I_u^{(c)}\in\{0,1\}$ indicate a huge fungus growing at cell $u$ in cycle $c$ and let $W_u^{(c)}\subseteq\Active$ be its random 2D wart-block footprint at height $y_{\mathrm{plat}}+1$ ($W_u^{(c)}=\varnothing$ if $I_u^{(c)}=0$).
 The blocked set then becomes a random, state-dependent, monotone dynamic mask,
 \begin{equation}\label{eq:dyn_block}
 \Blocked^{(0)}=\Blocked,\qquad \Blocked^{(c+1)}=\Blocked^{(c)}\cup\bigcup_{u}W_u^{(c)}\qquad (c=0,\dots,K-2).
@@ -876,7 +878,7 @@ This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, sin
        $\sum_y \pi_u(y)\approx 0.660,\ \max_y\pi_u(y)\approx 0.0413$ (\code{PBLOCK}).};
   \end{scope}
 \end{tikzpicture}
-\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a $1\times 1$ huge crimson fungus (Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero hat wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\pi_u(y)$ feeding \code{PBLOCK} (rare $3\times 3$ huge stems can also place stem blocks into ring~1).}
+\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a bone-meal grown huge crimson fungus (always a $1\times 1$ stem; Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\pi_u(y)$ feeding \code{PBLOCK}.}
 \label{fig:wart_replacement}
 \end{figure}
 
@@ -971,42 +973,77 @@ probability), and the pair scheme's errors are below $0.0011$ everywhere.
 fill probability $f_c$ $(\times10^{-3})$ for the Light evaluator and for pairs $+$ Kirkwood, on a common colour scale.}\label{fig:exA}\end{figure}
 
 % =====================================================================
-\section{Worked example B: three dispensers, four cycles}\label{sec:exB}
-\textbf{Setup.} A $6\times5$ platform (6 rows, 5 columns). Three dispensers with targets $t_1=(1,1)$, $t_2=(2,3)$ and
-$t_3=(4,2)$, fired in that order each cycle for $K=4$ cycles ($N=12$ firings). The targets form a chain: $t_2$ lies in
-the windows of both $t_1$ (at offset $(1,2)$ from $t_1$) and $t_3$ (at offset $(-2,1)$ from $t_3$), but $t_1$ and $t_3$ are three rows apart and do not
-see each other's targets. Per cell the exact method now tracks eight numbers $Q(\{c\}\cup T')$ for $T'\subseteq\{t_1,t_2,t_3\}$,
-following exactly the same rule~\eq{eq:master} as in Example A, just with one more target.
+\section{Worked example B: three dispensers, four cycles (uncleared)}\label{sec:exB}
+\textbf{Setup.} A $6\times5$ platform (6 rows, 5 columns). Three dispensers with targets $t_1=(0,1)$ (on the top edge), $t_2=(2,3)$ (interior), and
+$t_3=(4,2)$ (interior), fired in that order each cycle for $K=4$ cycles ($N=12$ firings). The targets form a chain: $t_2$ lies in
+the windows of both $t_1$ (at offset $(2,2)$ from $t_1$) and $t_3$ (at offset $(-2,1)$ from $t_3$), while $t_1$ and $t_3$ are four rows apart and do not
+see each other's targets. Per cell the exact method tracks eight numbers $Q(\{c\}\cup T')$ for $T'\subseteq\{t_1,t_2,t_3\}$,
+following the exact same rule~\eq{eq:master} as in Example~A, just with one more target.
 
 \textbf{One cell through the cycles.} For $c=(3,2)$, the table gives $Q(c)$ after each full cycle from the exact method,
 from pairs $+$ Kirkwood, and from Light:
 \begin{center}\small\begin{tabular}{rccc}\toprule
 cycles done & exact & pairs $+$ Kirkwood & Light\\ \midrule
-1 & 0.3257 & 0.3257 & 0.3281\\
-2 & 0.2503 & 0.2512 & 0.2449\\
-3 & 0.2367 & 0.2379 & 0.2230\\
-4 & 0.2339 & 0.2351 & 0.2160\\ \bottomrule
+1 & 0.3962 & 0.3962 & 0.3971\\
+2 & 0.3214 & 0.3224 & 0.3121\\
+3 & 0.3086 & 0.3099 & 0.2889\\
+4 & 0.3063 & 0.3076 & 0.2815\\ \bottomrule
 \end{tabular}\end{center}
-After one cycle the pair scheme is exact here: the only triple it has to estimate, $Q(\{x,t_3,t_2\})$ after $d_1$ has fired, involves $t_3$, which lies outside $d_1$'s window, so the Kirkwood product is exact for it. Light's error grows in size each cycle and changes sign after the first:
-by cycle 4 it says this cell is filled with probability $0.784$, against the true $0.766$.
+After one cycle the pair scheme is exact here: the only triple it has to estimate, $Q(\{x,t_3,t_2\})$ after $d_1$ has fired, involves $t_3$, which lies outside $d_1$'s window, so the Kirkwood product is exact for it. Light's error grows each cycle and changes sign after the first:
+by cycle~4 it reports this cell as filled with probability $0.719$, against the true $0.694$.
 
 \textbf{Totals.}
 \begin{center}\small\begin{tabular}{lrrr}\toprule
  & fungi per harvest & vs exact & bone meal\\ \midrule
-exact (sets) & 1.8905 & --- & 3.7893\\
-simulation (4M, fills$/9$) & $1.8903\pm0.0002$ & $-0.01\%$ & ---\\
-pairs $+$ Kirkwood & 1.8890 & $-0.08\%$ & 3.7894\\
-Light & 1.9429 & $+2.78\%$ & 3.7725\\ \bottomrule
+exact (sets) & 1.8405 & --- & 3.9329\\
+simulation (4M, fills$/9$) & $1.8406\pm0.0002$ & $+0.01\%$ & ---\\
+pairs $+$ Kirkwood & 1.8393 & $-0.07\%$ & 3.9330\\
+Light & 1.8950 & $+2.96\%$ & 3.9216\\ \bottomrule
 \end{tabular}\end{center}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_exB.pdf}
-\caption{Example B, same layout as Figure~\ref{fig:exA}. Light over-counts everywhere (up to $0.037$ in fill
-probability); the pair scheme is within $0.0017$ everywhere.}\label{fig:exB}\end{figure}
+\begin{figure}[H]\centering
+\input{fig_exB_tikz.tex}
+\caption{Example B ($6\times 5$, $t_1=(0,1)$, $t_2=(2,3)$, $t_3=(4,2)$, $K=4$, uncleared), same layout as Figure~\ref{fig:exA}. Light over-counts everywhere (up to $+0.0374$ in fill
+probability); the pair scheme stays within $0.0015$ everywhere.}\label{fig:exB}\end{figure}
+
+% =====================================================================
+\section{Worked example C: edge and interior clearing, composting, and stem jamming}\label{sec:exC}
+\textbf{Setup.} Keep the exact $6\times 5$ platform, targets $t_1=(0,1)\to t_2=(2,3)\to t_3=(4,2)$, and $K=4$ cycles of Example~B, but add between-cycle clearing pistons to $\Cclr=\{t_1,t_2\}$ ($c=0,1,2$):
+\begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{$t_1=(0,1)$ (exterior edge cleared):} sits on the top boundary ($r=0$), so it accepts one side growth dispenser ($\gamma(t_1)=\gamma_{\mathrm{fin}}(t_1)=0.4$) and is subject to permanent stem jamming ($\lambda_1=0.4/9\approx 4.44\%$ per occupied pre-clear state, Section~\ref{subsec:edge_growth}).
+    \item \textbf{$t_2=(2,3)$ (interior pure-production cleared):} strictly interior, so it has no side growth dispenser ($\gamma(t_2)=\gamma_{\mathrm{fin}}(t_2)=0$, $0\%$ self-jam, $100\%$ of its generated foliage routed to compost).
+    \item \textbf{$t_3=(4,2)$ (uncleared):} left uncleared ($\gamma_{\mathrm{fin}}(t_3)=1$).
+\end{itemize}
+All bone-meal metrics below use the baseline collection efficiency $\etacol=82.5\%$ ($133/13$ foliage items per bone meal), exact foliage-partition composting ($\theta=1$), and Wald's identity $\Bgrow=2.5\,\Freal$ (Section~\ref{sec:advanced_realism}).
+
+\textbf{Side-by-side results (Example~B uncleared vs.\ Example~C cleared).}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.8pt}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+configuration / model & $\Freal$ & $\Phiclr$ & $\Braw$ & $\Bcomp^{(1)}$ & $\Bprod^{(1)}$ & $\Bgrow$ & $\Bnet^{(1)}$ & $\Bprod^{(1)}/\Freal$\\ \midrule
+Ex.~B uncleared (Exact $2^M$) & 1.8405 & 0.0000 & 3.9329 & 1.1874 & 2.7456 & 4.6013 & 7.3469 & 1.4917\\ \midrule
+Ex.~C no-jam (Exact $2^M$) & 2.3487 & 4.1943 & 8.7145 & 1.8760 & 6.8385 & 5.8717 & 12.7102 & 2.9116\\
+Ex.~C no-jam (Pairs $+$ Kirkwood) & 2.3487 & 4.1943 & 8.7145 & 1.8760 & 6.8385 & 5.8717 & 12.7102 & 2.9116\\
+Ex.~C no-jam (Light) & 2.3657 & 4.1994 & 8.7145 & 1.8874 & 6.8271 & 5.9143 & 12.7415 & 2.8858\\ \midrule
+Ex.~C stem jam (Exact $2^M{\times}2$) & \textbf{2.3335} & 4.0273 & 8.5538 & 1.8597 & 6.6941 & 5.8338 & 12.5279 & \textbf{2.8687}\\
+Ex.~C stem jam (4M MC sim.) & $2.3337{\pm}0.0002$ & --- & 8.5531 & 1.8595 & 6.6935 & 5.8341 & 12.5277 & 2.8683\\
+Ex.~C stem jam (Pairs $+$ Kirkwood) & 2.3369 & --- & 8.5538 & 1.8619 & 6.6919 & 5.8423 & 12.5342 & 2.8636\\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{figure}[H]\centering
+\input{fig_exC_tikz.tex}
+\caption{Example~C ($6\times 5$, same chain as Figure~\ref{fig:exB}, with $\Cclr=\{t_1,t_2\}$: orange solid~$1=$ edge cleared with stem jamming, blue dashed~$2=$ interior pure-production cleared, red solid~$3=$ uncleared). (a)~Exact jammed grown fungi per cell ($\times 10^{-3}$); (b)~per-cell gain relative to uncleared Example~B; (c)~Light fill-probability error on no-jam Example~C (Pairs $+$ Kirkwood has $0.0$ error everywhere).}\label{fig:exC}\end{figure}
+
+\textbf{What this comparison grounds from Sections~\ref{sec:clearing}--\ref{sec:advanced_realism}:}
+\begin{enumerate}\setlength\itemsep{2pt}
+    \item \emph{Exactness regime and state halving (Propositions~\ref{prop:clear_exact}(2) and~\ref{prop:kw_exact}(6)):} Because $t_1\in\Cclr$ fires first, $t_1\in T_{\mathrm{always}}$ halves Exact $2^M$'s state space ($2^3\to 2^2$). Moreover, since $t_1$ and $t_3$ do not see each other's targets and $\{t_1,t_2\}=\Cclr$, \textbf{Pairs $+$ Kirkwood is $100\%$ exact ($0.0000\%$ error on every cell and metric)} under no-jam clearing---whereas uncleared Example~B had $-0.07\%$ Kirkwood error, and Light still over-counts cleared Example~C by $+0.72\%$ (up to $+0.0297$ around uncleared $t_3$, Figure~\ref{fig:exC}(c)).
+    \item \emph{Edge growth + stem jamming vs.\ interior pure production (Section~\ref{subsec:edge_growth}):} Clearing $\{t_1,t_2\}$ lifts realistic grown fungi by \textbf{$+26.8\%$} over Example~B ($1.8405\to 2.3335$). Interior target $t_2=(2,3)$ sacrifices all $0.110$ of its own standing fungi ($-110.0$ in Figure~\ref{fig:exC}(b)) to lift surrounding cells by $+21$ to $+44.6\times 10^{-3}$ while pumping $2.8216$ foliage blocks directly into compost ($0\%$ self-jam). Edge target $t_1=(0,1)$ grows $0.1165$ fungi directly across the four cycles with an $8.87\%$ cumulative jam chance ($a_1^{(3)}=0.91131$): jamming trims total yield by only $-0.65\%$ ($2.3487\to 2.3335$) and actually \emph{improves} bone-meal efficiency ($2.9116\to 2.8687$) because jammed cycles spend $0$ bone meal. Notice also the faint negative ripple ($-1.2$ to $-1.5\times 10^{-3}$) on row~$5$: clearing $t_2$ makes it fire more often and mildly suppresses uncleared $t_3$.
+    \item \emph{Composting, Wald's identity, and the rate-vs.-efficiency trade-off (Section~\ref{subsec:compost}--\ref{subsec:edge_growth}):} Per-cycle composting recovers $1.8597$~BM under exact foliage partitioning $\theta=1$ (compared with $1.8203$~BM under non-fungus-only $\theta=0$, an extra $+0.0394$~BM from composting ungrown/interior fungi on $t_1,t_2$), cutting net production BM from $8.5538$ to $6.6941$. Growth BM is exactly $2.5\times 2.3335=5.8338$~BM by Wald's identity. Crucially, the $+26.8\%$ fungi jump nearly doubles $\Bprod^{(1)}/\Freal$ from $1.4917$ (Example~B) to $2.8687$ (Example~C): under a typical wart yield $w_{\max}=50$ ($\betaBM=3.7044$), Example~C stays comfortably self-sustaining, whereas under a tight cap ($w_{\max}=42$, $\betaBM=2.7117$) an optimiser must step back from clearing both targets.
+    \item \emph{Kirkwood accuracy under stem jamming:} Even with permanent stem jamming on $t_1$, Pairs $+$ Kirkwood reproduces Exact $2^M\times 2$ to within $+0.145\%$ on $\Freal^{\mathrm{jam}}$ ($2.3369$ vs.\ $2.3335$), $0.0000\%$ on $a_1^{(3)}$ ($0.911310$), and $-0.00003\%$ on $\Braw$ ($8.553781$ vs.\ $8.553784$).
+\end{enumerate}
 
 % =====================================================================
 \section{The code, stripped down}\label{app:code}
 This is the part of \code{Fast\_Dispenser\_Distribution.py} that implements the Light evaluator, with the blocked-block masking, the
 clearing pistons, the window cache and warped removed. It runs on its own (it needs only \code{numpy}) and gives the Light
-rows of Examples A and B (fungi $1.3322$ and $1.9429$, bone meal $2.2502$ and $3.7725$), identical to the repository code on those inputs.
+rows of Examples A and B (fungi $1.3322$ and $1.8950$, bone meal $2.2502$ and $3.9216$), identical to the repository code on those inputs.
 The lines of Section~\ref{sec:code} are marked with their line numbers in the repository file. The file is also saved as
 \code{stemlight\_crimson\_excerpt.py} beside this note.
 \par\medskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{onebg}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}\color{onefg}\fontsize{7.5}{8.6}\selectfont
