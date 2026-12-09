@@ -197,7 +197,7 @@ Proposition~\ref{prop:one}.
 
 \textbf{Exact tracking.} To update $Q(\{c\})$ you need $Q(\{c,t_d\})$ for each $d$; to update that you need
 $Q(\{c,t_d,t_e\})$ for each other dispenser $e$ (with target $t_e$), and so on (Figure~\ref{fig:sets}(b)). So per cell you track $Q(\{c\}\cup T')$ for every set $T'$ of
-targets: $2^M$ numbers, four for two dispensers and eight for three. Only targets reachable from $c$ through a chain of overlapping windows count, so $M$ here can be the size of a local cluster. This is exact and is fine for small clusters of
+targets: $2^M$ numbers, four for two dispensers and eight for three. Only targets reachable from $c$ through the target-reachability chain (dispensers whose $5\times 5$ window contains $c$ or an already-included target, i.e.\ $\|\Delta\|_\infty\le 2$) count, so $M$ here can be the size of a local cluster. This is exact and is fine for small clusters of
 overlapping dispensers (up to roughly ten, not timed here), but too slow for a large connected layout. As a check, on a $4\times4$ platform this recursion
 matched enumeration of all $2^{16}$ fill patterns to $\le 3\times 10^{-14}$ for two adjacent dispensers, three in a row and a triangle
 (two cycles each), and two adjacent dispensers over three cycles.
@@ -237,7 +237,7 @@ $2{\times}2$ block & 3 & $+0.14\%$ & $-0.14\%$\\
 10 dispensers, $9{\times}9$ & 1 / 2 / 3 & $-0.32\%$ / $+0.44\%$ / $+1.20\%$ & $0.00\%$ / $-0.11\%$ / $-0.14\%$\\
 8 tight dispensers, $9{\times}9$ & 3 & $+1.07\%$ & $-0.11\%$\\ \bottomrule
 \end{tabular}\end{center}
-{\sloppy\raggedright\small Layouts (row, column; firing order as listed, repeated each cycle): 2 adjacent $(2,2)$, $(2,3)$ on $6{\times}6$; 3 in a row $(2,2)$, $(2,3)$, $(2,4)$ on $6{\times}7$; triangle $(2,2)$, $(3,3)$, $(2,3)$ on $6{\times}6$; $2{\times}2$ block $(3,3)$, $(3,4)$, $(4,3)$, $(4,4)$ on $7{\times}7$; 2 apart $(2,2)$, $(2,5)$ on $6{\times}9$; 3 apart $(2,2)$, $(2,5)$, $(5,3)$ on $8{\times}9$; 10 dispensers $(2,2)$, $(2,4)$, $(2,6)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,7)$, $(6,2)$, $(6,4)$, $(6,6)$ and 8 tight $(3,3)$, $(3,4)$, $(4,3)$, $(4,5)$, $(5,4)$, $(5,5)$, $(2,5)$, $(6,3)$, both on $9{\times}9$.\par}
+{\sloppy\raggedright\small Layouts (row, column; firing order as listed, repeated each cycle): 2 adjacent $(2,2)$, $(2,3)$ on $6{\times}6$; 3 in a row $(2,2)$, $(2,3)$, $(2,4)$ on $6{\times}7$; triangle $(2,2)$, $(3,3)$, $(2,3)$ on $6{\times}6$; $2{\times}2$ block $(3,3)$, $(3,4)$, $(4,3)$, $(4,4)$ on $7{\times}7$; 2 targets $\ge 3$ apart $(2,2)$, $(2,5)$ on $6{\times}9$; 3 targets $\ge 3$ apart $(2,2)$, $(2,5)$, $(5,3)$ on $8{\times}9$; 10 dispensers $(2,2)$, $(2,4)$, $(2,6)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,7)$, $(6,2)$, $(6,4)$, $(6,6)$ and 8 tight $(3,3)$, $(3,4)$, $(4,3)$, $(4,5)$, $(5,4)$, $(5,5)$, $(2,5)$, $(6,3)$, both on $9{\times}9$.\par}
 
 The remaining error is a small, consistent under-count of about $0.1$--$0.16\%$. Bone meal improves too: for the
 $2{\times}2$ block over 3 cycles Light is $2.3\%$ low and the scheme is $0.16\%$ high.
@@ -263,7 +263,7 @@ Hand-worked numerical examples for two overlapping dispensers ($K=3$) and a thre
 
 % =====================================================================
 \section{Static blocked blocks}\label{sec:blocked}
-Following the unified notation of~\cite{colyer2026foundations}, let the platform be $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$ with an optional set of \emph{static blocked cells} $\Blocked\subset\Grid$ (physically like a glass or solid block directly above the nylium), leaving the active set $\Active:=\Grid\setminus\Blocked$ of size $\Ncell=|\Active|=LW-|\Blocked|$.
+Following the unified notation of~\cite{colyer2026foundations}, from this section onward we denote cells by $x\in\Active$ and cycles by $c\in\{0,\dots,K-1\}$ (replacing the single-symbol cell index $c$ of Sections~1--\ref{sec:together}). Let the platform be $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$ with an optional set of \emph{static blocked cells} $\Blocked\subset\Grid$ (physically like a glass or solid block directly above the nylium), leaving the active set $\Active:=\Grid\setminus\Blocked$ of size $\Ncell=|\Active|=LW-|\Blocked|$.
 Under Java Edition's lost-draw semantics, any draw landing off $\Grid$ or on $\Blocked$ simply fails with no reroll, renormalisation, or occlusion:
 \begin{equation}\label{eq:p_blocked}
 p_d^{\Blocked}(x) = \begin{cases}
@@ -497,18 +497,18 @@ Counterintuitively, even though clearing keeps dispensers firing at high probabi
 \begin{enumerate}\setlength\itemsep{2pt}
 \item \emph{Cycle-boundary reset of pair errors:} whenever $t_e\in\Cclr$, \eq{eq:clear_kw} sets $P'_e(x)\leftarrow Q'(x)$, wiping all accumulated pair-level discrepancy in $P_e(x)$ before the next cycle begins.
 \item \emph{Single-cycle correlation depth ($O(p^3)$ local defect):} starting each cycle with cleared targets independent of $A_x$, $\mathrm{FIRE}(1)$ is exact (Proposition~\ref{prop:kw_exact}(3)), and the Kirkwood ratio on $\mathrm{FIRE}(2)$ is purely a single-firing third-order defect,
-\[
+\begin{align*}
 \frac{\kappa_{\mathrm{raw}}(x,t_1,t_2)}{Q_1(\{x,t_1,t_2\})}
-=\left[\frac{(1-p_x-p_1)(1-p_x-p_2)(1-p_1-p_2)}{(1-p_x-p_1-p_2)(1-p_x)(1-p_1)(1-p_2)}\right]^9
-=\bigl(1+2p_xp_1p_2+O(p^4)\bigr)^9 > 1,
-\]
-where $p_x=p_1(x)$, $p_1=p_1(t_1)$, $p_2=p_1(t_2)$ (at maximum adjacent weights, $2p_xp_1p_2\approx 1.2\times 10^{-3}$; note $\kappa_{\mathrm{raw}}>Q_1$ over-subtracts in \eq{eq:c4}, leaving $P'_e(x)$ slightly small and explaining Kirkwood's systematic negative bias on $F$), compounding only across the remaining $M-2$ firings of that single cycle before being wiped.
+&=\left[\frac{(1-w_x-w_1)(1-w_x-w_2)(1-w_1-w_2)}{(1-w_x-w_1-w_2)(1-w_x)(1-w_1)(1-w_2)}\right]^9\\
+&=\bigl(1+2w_xw_1w_2+O(w^4)\bigr)^9 > 1,
+\end{align*}
+where $w_x=p_1(x)$, $w_1=p_1(t_1)$, $w_2=p_1(t_2)$ (at maximum adjacent weights, $2w_xw_1w_2\approx 1.2\times 10^{-3}$; note $\kappa_{\mathrm{raw}}>Q_1$ over-subtracts in \eq{eq:c4}, leaving $P'_e(x)$ slightly small and explaining Kirkwood's systematic negative bias on $F$), compounding only across the remaining $M-2$ firings of that single cycle before being wiped.
 \item \emph{Faster non-target saturation:} each cycle's triple error scales with pre-cycle emptiness $Q_{\mathrm{start}}(x)$, which cleared dispensers drive toward $0$ far faster than uncleared ones.
 \end{enumerate}
 
 \textbf{Exact Markov DP check.}
 Across $12$ blocked and cleared configurations on $4\times 4$ and $4\times 3$ grids (unblocked, symmetric, asymmetric, and component-splitting blocked sets; between-cycle, pre-fire, and post-fire clearing), the exact $2^M$ recursion of Propositions~\ref{prop:blocked_inv}--\ref{prop:clear_exact} matched exhaustive $2^{|\Active|}$-state Markov chain DP to $\le 4.8\times 10^{-14}$ across $\Fstand$, $\Fgen$, $\Phiclr$, $\Freal$, $\Braw$, and every cell marginal $Q_N(x)$, and every exactness regime of Proposition~\ref{prop:kw_exact} verified to machine zero.
-In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$, $K\in\{3,4\}$, unblocked, centre-blocked, and asymmetric-blocked; $20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact $2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$.
+In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$) across $5$ $(\Blocked,K)$ cases spanning $3$ geometries (unblocked and asymmetric-blocked at $K\in\{3,4\}$, centre-blocked at $K=4$) $\times$ $4$ objectives ($20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact $2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$.
 
 \textbf{Large-$K$ drift test ($K=1\dots 20$).}
 Table~\ref{tab:largeK} compares relative errors in $\Fstand$ (and $K=20$ $\Braw$) across overlapping layouts up to $10$ dispensers on $9\times 9$ (benchmarked against Exact $2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo for $M=10$).
@@ -577,7 +577,7 @@ $2{\times}2$ ($7{\times}7$) & BC-all & $-0.041\%$ & $-0.165$/$-0.015\%$ & $-0.01
 10 disp ($9{\times}9$, MC) & BC (5) & $+0.025\%$ & $+0.233$/$-0.010\%$ & $+0.146$/$-0.004\%$ & $+0.110$/$-0.003\%$ & $+0.003\%$\\
 10 disp ($9{\times}9$, MC) & BC-all & $+0.025\%$ & $-0.038$/$+0.002\%$ & $+0.067$/$0.000\%$ & $+0.068$/$0.000\%$ & $-0.001\%$\\ \bottomrule
 \end{tabular}
-\caption{Relative error in standing fungi $\Fstand$ (Light / Pairs $+$ Kirkwood, in \%) and $K=20$ Kirkwood raw bone meal $\Braw$ up to $K=20$ cycles. Reference is Exact $2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo ($\pm 0.02\%$) for the $9\times 9$ 10-dispenser layout.}\label{tab:largeK}
+\caption{Relative error in standing fungi $\Fstand$ (Light / Pairs $+$ Kirkwood, in \%) and $K=20$ Kirkwood raw bone meal $\Braw$ up to $K=20$ cycles. Here \emph{5-clump} ($5{\times}5$) places targets at $(1,1),(1,2),(2,1),(2,2),(2,3)$; all other layouts match Section~\ref{sec:cheap}. Reference is Exact $2^M$ for $M\le 5$ and an independent $2\times 10^6$-trial Monte Carlo run ($\pm 0.02\%$, differing within MC noise from Section~\ref{sec:cheap} at $K=3$) for the $9\times 9$ 10-dispenser layout.}\label{tab:largeK}
 \end{table}
 
 \textbf{Benchmark example ($5\times 4$, $M=4$, $K=3$, single cleared dispenser).}
@@ -738,12 +738,12 @@ Suppose each crimson fungus at $(x,c)$ receives up to $n_g(x)\in\{0,1,2,\dots,\i
 \Bgrow = \frac{1}{p_g}\,\Freal = 2.5\,\Freal,\qquad
 \Bnet^{(\theta)} = \Bprod^{(\theta)}+\Bgrow = \Braw+2.5\,\Freal-\frac{13}{133}\,\etacol\,C_{\mathrm{comp}}^{(\theta)},
 \end{equation}
-and bone-meal self-sustainability with wart yield $w_{\max}=\code{wb\_per\_fungus}$ ($137/17$ wart blocks per bone meal) holds iff $\Freal>0$ and $\Bprod^{(\theta)}/\Freal < \betaBM:=w_{\max}/(137/17)-2.5$.
+and bone-meal self-sustainability with wart yield $w_{\max}=\code{wb\_per\_fungus}$ wart blocks per fungus (composted at $137/17$ wart blocks per bone meal) holds iff $\Freal>0$ and $\Bprod^{(\theta)}/\Freal < \betaBM:=w_{\max}/(137/17)-2.5$.
 \end{prop}
 \begin{proof}
-Let $\tau\sim\mathrm{Geom}(p_g)$ on $\{1,2,\dots\}$ be the index of the first successful attempt on a crimson fungus.
-With at most $n\in\{0,1,2,\dots,\infty\}$ sequential stop-on-grow attempts, the bone meal consumed is the bounded stopping time $N_n=\min(\tau,n)$, and growth succeeds iff $\tau\le n$ (probability $\gamma_n=1-(1-p_g)^n$).
-Direct summation (Wald's identity) gives
+Let $X_1,X_2,\dots\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Bern}(p_g)$ be the attempt outcomes and $\tau=\inf\{k\ge 1:X_k=1\}\sim\mathrm{Geom}(p_g)$ be the index of the first successful attempt on a crimson fungus.
+With at most $n\in\{0,1,2,\dots,\infty\}$ sequential stop-on-grow attempts, the bone meal consumed is the stopping time $N_n=\min(\tau,n)$ ($\Exp[N_n]\le\Exp[\tau]=1/p_g<\infty$), and growth succeeds iff $\sum_{k=1}^{N_n}X_k=\Ind_{\tau\le n}=1$ (probability $\gamma_n=1-(1-p_g)^n$).
+By Wald's identity, $\gamma_n=\Exp\bigl[\sum_{k=1}^{N_n}X_k\bigr]=p_g\,\Exp[N_n]$ (equivalently, by direct tail summation), giving
 \[
 \Exp[N_n]=\sum_{k=0}^{n-1}\Prob(\tau>k)=\sum_{k=0}^{n-1}(1-p_g)^k=\frac{1-(1-p_g)^n}{p_g}=\frac{\gamma_n}{p_g}=2.5\,\gamma_n.
 \]
@@ -771,7 +771,7 @@ Pairs $+$ Kirkwood matches Exact $2^M$ on all seven cleared metrics to within $0
 In-game, a standard downward-facing clearing piston pushes \code{piston} $\to$ \code{foliage/stem} $\to$ \code{nylium} $\to$ \code{dispenser}. Because a dispenser is an immovable block entity, if an exterior (4-connected to the outer boundary of $\Grid$) cleared target $t_d\in\Cclr$ grows a crimson fungus via an adjacent side growth dispenser at the end of cycle $c\le K-2$ (conditional probability $\lambda_d:=\gamma(t_d)/9\approx 4.44\%$ given occupied, or $\approx 2.90\%$ per cycle on a lone dispenser), the resulting stem \emph{permanently jams} dispenser $d$ for all remaining cycles $c+1,\dots,K-1$.
 Tracking a single unjammed survival probability $a_d:=\Prob(\text{$d$ unjammed})$ (initialised at $1$; exact in $2^M$ via one jam bit per growing cleared target, and accurate to $+0.069\%$ on $\Freal$ and $-0.0005\%$ on $\Braw$ in Pairs $+$ Kirkwood using the pair update $P'_d(x)=\mathrm{clip}(P_d(x)+(1-\lambda_d)(\mathrm{clip}(a_d Q(x),P_d(x),Q(x))-P_d(x)),\,0,\,\min(Q(x),a'_d))$, mirrored to $P'_e(t_d)$) replaces \eq{eq:clear_map} on cycle $c\le K-2$ by: clearable occupancy $a_d-Q(t_d)$, grown fungi $\lambda_d(a_d-Q(t_d))$, broken compostable foliage $(1-\lambda_d)(a_d-Q(t_d))$, and updated survival/emptiness $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$.
 
-On the $5\times 4$ benchmark above ($M=4, K=3$, $(3,3)$ cleared), exact $2^M\times 2$ (and $2^{20}\times 2$ Markov DP) evaluation with permanent stem jamming ($5.87\%$ total jam chance) yields $\Freal^{\mathrm{jam}}=1.727645$, $\Braw=6.764934$, and $\Bprod^{(1)}=5.556645$ ($\Bprod^{(1)}/\Freal^{\mathrm{jam}}=3.2163$)---still decisively beating both a pure-production cleared dispenser ($\gamma=\gamma_{\mathrm{fin}}=0$: $\Freal=1.64960$, $\Bprod^{(1)}/\Freal=3.4112$) and final-cycle-only growth ($\gamma=0,\gamma_{\mathrm{fin}}=0.4$: $\Freal=1.67875$, $3.3534$), while staying within $-0.61\%$ of no-jam $\Freal=1.738329$ and actually improving bone-meal efficiency because jammed cycles spend $0$ bone meal (trading $\approx -0.14$ lost marginal fungi on the other $19$ cells for $+1.00$ guaranteed grown fungus whenever a jam occurs).
+On the $5\times 4$ benchmark above ($M=4, K=3$, $(3,3)$ cleared), exact $2^M\times 2$ (and $2^{20}\times 2$ Markov DP) evaluation with permanent stem jamming ($5.87\%$ total jam chance) yields $\Freal^{\mathrm{jam}}=1.727645$, $\Braw=6.764934$, and $\Bprod^{(1)}=5.556645$ ($\Bprod^{(1)}/\Freal^{\mathrm{jam}}=3.2163$)---still decisively beating both a pure-production cleared dispenser ($\gamma=\gamma_{\mathrm{fin}}=0$: $\Freal=1.64960$, $\Bprod^{(1)}/\Freal=3.4112$) and final-cycle-only growth ($\gamma=0,\gamma_{\mathrm{fin}}=0.4$: $\Freal=1.67875$, $3.3534$), while staying within $-0.61\%$ of no-jam $\Freal=1.738329$ and actually improving bone-meal efficiency because jammed cycles spend $0$ bone meal (since the jamming fungus is already counted in the no-jam model, jamming lowers $\Freal$ by $-0.0107$, or $\approx -0.18$ expected later-cycle fungi per jam, while saving bone meal on jammed cycles and improving $\Bprod^{(1)}/\Freal$ from $3.241$ to $3.216$).
 By contrast, \emph{interior} cleared dispensers (not 4-connected to the outer edge) should remain \emph{pure production} ($\gamma=\gamma_{\mathrm{fin}}=0$, $0\%$ jam, $100\%$ composted): reaching two blocks inward with a double piston extender disrupts the intermediate nylium cell for roughly two-thirds of the harvest (losing $\approx 0.06\text{--}0.07$ fungi every harvest to recover a $3\text{--}6\%$ jam or $+0.029$ single growth attempt---a decisive net loss), and sacrificing an active cell as a blocked block purely to host a side growth dispenser likewise loses $\approx 0.08\text{--}0.10$ fungi every harvest.
 \end{rem}
 
@@ -799,7 +799,7 @@ p_{\mathrm{low}} := \Prob(\mathrm{hatStartY}=0)
 Whenever $\mathrm{hatStartY}=0$, the hat has radius~$2$ ($5\times 5$ footprint) at $y_{\mathrm{plat}}+1$, and \emph{before} deciding whether to place a wart block, \code{placeHat} calls \code{destroyBlock} on every cell in the $5\times 5$ footprint holding replaceable non-fungus foliage (the $87/99$ crimson roots, never the protected $12/99$ fungi).
 Crucially, because the lower hat layers ($\Delta y<\mathrm{hatStartY}+3$) skip wart placement on interior ring-1 cells ($\max(|dx|,|dz|)=1$) and place outer ring-2 drop blocks ($\max(|dx|,|dz|)=2$) with independent probability $0.15$ (no base-layer Vines Region Manipulation since nylium occupies $y_{\mathrm{plat}}$):
 \begin{itemize}\setlength\itemsep{2pt}
-    \item \emph{Ring-2 wart blocking ($\pi_u$):} Each of the $16$ ring-2 cells receives a wart block with exact probability $\pi_u(y) = p_{\mathrm{low}}\times 0.15 = \frac{33}{800} = 0.04125$ ($\pi_u(y)=0$ on all $8$ ring-1 cells), giving $\sum_y \pi_u(y) = 16\times\frac{33}{800} = \frac{33}{50} = 0.660$ expected wart blocks at $y_{\mathrm{plat}}+1$ and $\Prob(|W_u|\ge 1) = \frac{11}{40}(1-0.85^{16})\approx 25.46\%$ chance that at least one wart block lands at $y_{\mathrm{plat}}+1$.
+    \item \emph{Ring-2 wart blocking ($\psi_u$):} Each of the $16$ ring-2 cells receives a wart block with exact probability $\psi_u(y) = p_{\mathrm{low}}\times 0.15 = \frac{33}{800} = 0.04125$ ($\psi_u(y)=0$ on all $8$ ring-1 cells), giving $\sum_y \psi_u(y) = 16\times\frac{33}{800} = \frac{33}{50} = 0.660$ expected wart blocks at $y_{\mathrm{plat}}+1$ and $\Prob(|W_u|\ge 1) = \frac{11}{40}(1-0.85^{16})\approx 25.46\%$ chance that at least one wart block lands at $y_{\mathrm{plat}}+1$.
     \item \emph{Air-space root thinning (freeing nylium for new fungi):} Even where \emph{no} wart block is generated---all $8$ ring-1 cells ($p_{\mathrm{low}}=27.5\%$) and any ring-2 cell that rolls air ($p_{\mathrm{low}}\times 0.85 = \frac{187}{800} = 23.375\%$)---the huge fungus still pops crimson roots off the nylium into the compost pool and leaves the cell \emph{empty}. Across an unconstrained $5\times 5$ neighbourhood, a grown fungus sweeps an expected $24\times 0.275=6.60$ cells of roots, leaving $8(0.275)+16(0.23375)=5.94$ newly emptied active nylium cells available for subsequent bone-meal firings to produce additional desired crimson fungi (while keeping all existing fungi intact).
 \end{itemize}
 Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition---$0.660$ expected blocking wart blocks (plus occasional weeping vines hanging from $y_{\mathrm{plat}}+2$ onto empty air) versus up to $5.94$ root-thinned newly empty nylium cells---whose full multi-layer and multi-fungus analysis is deferred to a dedicated companion paper (Paper~03). Figure~\ref{fig:wart_replacement} illustrates the vertical replacement mechanics and the $y_{\mathrm{plat}}+1$ footprint.
@@ -870,7 +870,7 @@ Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition---$0
   % Right panel: 5x5 top-down y_plat+1 footprint around 1x1 stem u (larger legible symbols!)
   \begin{scope}[xshift=10.8cm,yshift=0.30cm,scale=0.72]
     \node[above,font=\normalsize\bfseries] at (2.5,5.25) {(b) $y_{\mathrm{plat}}{+}1$ footprint ($1{\times}1$ stem)};
-    % Outer ring 2 (|dx|=2 or |dz|=2): hat wart blocks (pi_u > 0)
+    % Outer ring 2 (|dx|=2 or |dz|=2): hat wart blocks (psi_u > 0)
     \fill[red!24] (0,0) rectangle (5,5);
     % Inner ring 1 (|dx|,|dz|<=1): 0 hat wart (pops roots only)
     \fill[cyan!14] (1,1) rectangle (4,4);
@@ -881,26 +881,26 @@ Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition---$0
     \foreach \x/\y in {2.5/3.5, 3.5/2.5, 1.5/2.5, 2.5/1.5} {
       \node[font=\small\bfseries,cyan!45!black] at (\x,\y) {$0$};
     }
-    % Ring 2 labels: pi_u (large & crisp)
+    % Ring 2 labels: psi_u (large & crisp)
     \foreach \x/\y in {2.5/4.5, 4.5/2.5, 0.5/2.5, 2.5/0.5} {
-      \node[font=\small\bfseries,red!75!black] at (\x,\y) {$\pi_u$};
+      \node[font=\small\bfseries,red!75!black] at (\x,\y) {$\psi_u$};
     }
     \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
     \draw[black,thick] (0,0) rectangle (5,5);
     \node[below,font=\footnotesize,align=center] at (2.5,-0.18)
-      {\textcolor{cyan!45!black}{\textbf{Ring 1:}} $0$ hat wart (pops roots); \textcolor{red!75!black}{\textbf{Ring 2:}} $\pi_u>0$\\
-       $\sum_y \pi_u(y)=0.660,\ \pi_u=\tfrac{33}{800}=0.04125$ (\code{PBLOCK}).};
+      {\textcolor{cyan!45!black}{\textbf{Ring 1:}} $0$ hat wart (pops roots); \textcolor{red!75!black}{\textbf{Ring 2:}} $\psi_u>0$\\
+       $\sum_y \psi_u(y)=0.660,\ \psi_u=\tfrac{33}{800}=0.04125$ (\code{PBLOCK}).};
   \end{scope}
 \end{tikzpicture}
-\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a bone-meal grown huge crimson fungus (always a $1\times 1$ stem; Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\pi_u(y)$ feeding \code{PBLOCK}.}
+\caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a bone-meal grown huge crimson fungus (always a $1\times 1$ stem; Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\psi_u(y)$ feeding \code{PBLOCK}.}
 \label{fig:wart_replacement}
 \end{figure}
 
 A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Using the exact $y_{\mathrm{plat}}+1$ wart-occupancy marginal derived above ($\pi_u(y)=\frac{33}{800}=0.04125$ on ring~2, $\sum_y\pi_u(y)=0.660$, matching~\cite{colyer2026heatmaps}), form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
+\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Using the exact $y_{\mathrm{plat}}+1$ wart-occupancy marginal derived above ($\psi_u(y)=\frac{33}{800}=0.04125$ on ring~2, $\sum_y\psi_u(y)=0.660$, matching~\cite{colyer2026heatmaps}), form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
 \[
-\sigma^{(c)}(y)=\prod_{u\in\Cclr}\Bigl(1-\frac19\gamma(u)\,\Delta_{\mathrm{clr}}^{(c)}(u)\,\pi_u(y)\Bigr),\qquad
+\sigma^{(c)}(y)=\prod_{u\in\Cclr}\Bigl(1-\frac19\gamma(u)\,\Delta_{\mathrm{clr}}^{(c)}(u)\,\psi_u(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
 \]
 which in Pairs $+$ Kirkwood becomes $Q'(x)=\sigma^{(c)}(x)\,Q(x)$ and $P'_e(x)=\sigma^{(c)}(x)\sigma^{(c)}(t_e)\,P_e(x)$ for $x\neq t_e$ (preserving invariants (I1)--(I4); when combining with stem jamming, $y=u$ should use unjammed occupancy $a_u-Q_{\mathrm{pre}}^{(c)}(u)$ rather than $\Delta_{\mathrm{clr}}^{(c)}(u)$ to avoid double-counting self-jams).
