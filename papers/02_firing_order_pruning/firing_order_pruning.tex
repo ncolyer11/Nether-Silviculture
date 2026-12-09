@@ -505,7 +505,7 @@ We now extend exact Branch-and-Bound to static blocked blocks and pinned dispens
 
 \subsection{Blocked-preserving symmetry (\texorpdfstring{$\Gblk$}{G\_B}) and compacted active-cell engine}\label{subsec:blocked_sym}
 
-Following Section~10 of \code{dispenser\_correlation\_error.pdf}, static blocked cells $b\in\Blocked$ absorb draws with $p_d(b)=0$ (no reroll or occlusion), decouple from $\Active$, and cannot host targets ($T\subseteq\Active$). Because an arbitrary grid isometry in $\Gsym$ ($D_4$ of order $8$ if $L=W$; $D_2$ of order $4$ if $L\ne W$) can map active cells onto $\Blocked$, symmetry reduction restricts to the \emph{blocked-preserving subgroup}
+Following Section~8 of \code{dispenser\_correlation\_error.pdf}, static blocked cells $b\in\Blocked$ absorb draws with $p_d(b)=0$ (no reroll or occlusion), decouple from $\Active$, and cannot host targets ($T\subseteq\Active$). Because an arbitrary grid isometry in $\Gsym$ ($D_4$ of order $8$ if $L=W$; $D_2$ of order $4$ if $L\ne W$) can map active cells onto $\Blocked$, symmetry reduction restricts to the \emph{blocked-preserving subgroup}
 \[
 \Gblk := \bigl\{\tau\in\Gsym : \tau(\Blocked)=\Blocked\bigr\},
 \]
@@ -628,7 +628,7 @@ Pinning shrinks the raw placement space from $\binom{\Ncell}{M}$ to $\binom{\Nce
 % =====================================================================
 \section{Basic between-cycle clearing}\label{sec:clearing_bnb}
 
-Under \emph{basic between-cycle clearing} (Section~11 of \code{dispenser\_correlation\_error.pdf}), a target subset $\Cclr\subseteq T$ is wiped empty strictly between cycles $c$ and $c+1$ ($c\in\{0,\dots,K-2\}$), acting on Pairs $+$ Kirkwood with zero closure error via
+Under \emph{basic between-cycle clearing} (Section~9 of \code{dispenser\_correlation\_error.pdf}), a target subset $\Cclr\subseteq T$ is wiped empty strictly between cycles $c$ and $c+1$ ($c\in\{0,\dots,K-2\}$), acting on Pairs $+$ Kirkwood with zero closure error via
 \begin{equation}\label{eq:clear_point}
 Q'(x)=\begin{cases}1,&x\in\Cclr,\\ Q(x),&x\notin\Cclr,\end{cases}
 \qquad
@@ -641,8 +641,57 @@ P_e(x), & x\notin\Cclr,\ t_e\notin\Cclr.
 \end{equation}
 A subtle structural dichotomy governs why our pruning pipeline survives clearing intact:
 \begin{quote}\small\itshape
-\textbf{Within-cycle vs.\ cross-cycle monotonicity:} Across a between-cycle clear \eq{eq:clear_point}, every coordinate $Q'(x)\ge Q(x)$ and $P'_e(x)\ge P_e(x)$ jumps \emph{upward}, breaking global cross-cycle monotonicity whenever $\Cclr\ne\varnothing$ and $K\ge 2$. Yet \emph{within} each individual cycle $c\in\{0,\dots,K-1\}$, no clears occur, so $Q(x)$ and $P_e(x)$ remain monotonically non-increasing across all $M$ firings $\pi_1,\dots,\pi_M$. Because Stage~1 (\code{fast\_1box\_tail\_tight}) relies on monotonicity only inside a single cycle's tail $\mathcal{R}$, its inner cycle body requires zero algorithmic modification!
+\textbf{Within-cycle vs.\ cross-cycle monotonicity:} Across a between-cycle clear \eq{eq:clear_point}, every coordinate $Q'(x)\ge Q(x)$ and $P'_e(x)\ge P_e(x)$ jumps \emph{upward}, breaking global cross-cycle monotonicity whenever $\Cclr\ne\varnothing$ and $K\ge 2$. Yet \emph{within} each individual cycle $c\in\{0,\dots,K-1\}$, no clears occur, so $Q(x)$ and $P_e(x)$ remain monotonically non-increasing across all $M$ firings $\pi_1,\dots,\pi_M$. Because Stage~1 (\code{fast\_1box\_tail\_tight}) relies on monotonicity only inside a single cycle's tail $\mathcal{R}$, its inner cycle body requires zero algorithmic modification (Figure~\ref{fig:within_vs_cross_mono})!
 \end{quote}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+  % Shaded cycle bands
+  \fill[teal!7] (0.3,0) rectangle (2.7,3.3);
+  \fill[blue!6] (3.1,0) rectangle (5.5,3.3);
+  \fill[teal!7] (5.9,0) rectangle (8.3,3.3);
+  \node[font=\tiny\bfseries,teal!60!black,anchor=north] at (1.5,3.26) {Cycle 0};
+  \node[font=\tiny\bfseries,blue!65!black,anchor=north] at (4.3,3.26) {Cycle 1};
+  \node[font=\tiny\bfseries,teal!60!black,anchor=north] at (7.1,3.26) {Cycle 2};
+
+  % Axes
+  \draw[->] (0,0) -- (8.8,0) node[right,font=\scriptsize]{step};
+  \draw[->] (0,0) -- (0,3.55) node[above,font=\scriptsize]{$Q(t_d)$};
+  \draw[gray!45,dashed] (0,2.75) -- (8.4,2.75);
+  \node[left,font=\tiny] at (0,2.75) {$1$};
+  \node[left,font=\tiny] at (0,0) {$0$};
+
+  % Cycle 0 decreasing curve
+  \draw[blue!75!black,very thick] (0.4,2.75) -- (1.1,2.25) -- (1.8,1.55) -- (2.6,1.15);
+  \foreach \x/\y in {0.4/2.75, 1.1/2.25, 1.8/1.55, 2.6/1.15} {\fill[blue!75!black] (\x,\y) circle (1.8pt);}
+  % Upward clear jump 0 -> 1
+  \draw[->,orange!85!black,very thick,dashed] (2.65,1.18) -- (3.15,2.72);
+  \node[font=\tiny\bfseries,orange!75!black,fill=white,inner sep=1pt] at (2.90,1.98) {Clear};
+
+  % Cycle 1 decreasing curve
+  \draw[blue!75!black,very thick] (3.2,2.75) -- (3.9,2.10) -- (4.6,1.42) -- (5.4,1.02);
+  \foreach \x/\y in {3.2/2.75, 3.9/2.10, 4.6/1.42, 5.4/1.02} {\fill[blue!75!black] (\x,\y) circle (1.8pt);}
+  % Upward clear jump 1 -> 2
+  \draw[->,orange!85!black,very thick,dashed] (5.45,1.05) -- (5.95,2.72);
+  \node[font=\tiny\bfseries,orange!75!black,fill=white,inner sep=1pt] at (5.70,1.98) {Clear};
+
+  % Cycle 2 decreasing curve (no final clear!)
+  \draw[blue!75!black,very thick] (6.0,2.75) -- (6.7,2.05) -- (7.4,1.35) -- (8.2,0.95);
+  \foreach \x/\y in {6.0/2.75, 6.7/2.05, 7.4/1.35, 8.2/0.95} {\fill[blue!75!black] (\x,\y) circle (1.8pt);}
+  \node[below,font=\tiny,teal!60!black] at (1.5,0) {monotone $\downarrow$};
+  \node[below,font=\tiny,blue!65!black] at (4.3,0) {monotone $\downarrow$};
+  \node[below,font=\tiny,teal!60!black] at (7.1,0) {monotone $\downarrow$ (harvest)};
+
+  % Right takeaway box
+  \node[draw,rounded corners=3pt,fill=gray!5,align=left,font=\scriptsize,text width=6.1cm] at (13.3,1.72) {
+    \textbf{Why Stage~1 survives clearing unchanged:}\\[4pt]
+    $\bullet$ \textbf{Between cycles:} $\mathrm{Clear}_{\Cclr}$ resets $Q(t_d)\to 1$ (orange upward jumps), breaking global monotonicity across cycles.\\[3pt]
+    $\bullet$ \textbf{Within each cycle:} No clears occur inside any shaded band, so $Q,P_e$ only decrease.\\[3pt]
+    $\bullet$ Stage~1 bounds one cycle tail $\mathcal{R}$ at a time, then applies the clear operator \emph{between} bands.
+  };
+\end{tikzpicture}
+\caption{Within-cycle monotonicity vs.\ cross-cycle upward clear jumps (Section~\ref{sec:clearing_bnb}). Stage~1's inner loop requires monotonicity only inside each shaded cycle band.}\label{fig:within_vs_cross_mono}
+\end{figure}
 
 We call a box $B=([Q^L,Q^U],[P^L,P^U])$ \emph{box-valid} if $0\le Q^L(x)\le Q^U(x)\le 1$, $0\le P_e^L(x)\le P_e^U(x)\le\min(Q^U(x),Q^U(t_e))$, and $P_e^{[L,U]}(t_e)=Q^{[L,U]}(t_e)$ for all $x\in\Active$ and $e\in\{1,\dots,M\}$ (note that $P_e^L(x)\le Q^L(x)$ is \emph{not} required). Lemma~\ref{lem:box_valid} in Appendix~\ref{app:proof_ext} shows that $\mathrm{Step}_d$, $\mathrm{Join}$, and Stage~1 all preserve box-validity.
 
@@ -675,30 +724,38 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
-  % Helper macro-like panels: 3 columns of width 5.2cm
+  % Top mini-legend across figure
+  \node[font=\tiny,fill=gray!6,draw=gray!45,rounded corners=2pt,inner sep=3pt] at (8.25,4.78) {
+    \textcolor{gray!65}{\rule[0.5pt]{0.42cm}{2.4pt}}\; pre-clear box $B=[Q^L,Q^U]$ \qquad
+    \textcolor{orange!85!black}{\rule[0.5pt]{0.42cm}{2.4pt}} / \textcolor{red!75!black}{\rule[0.5pt]{0.42cm}{2.4pt}} / \textcolor{violet!75!black}{\rule[0.5pt]{0.42cm}{2.4pt}}\; post-clear box $B'$ \qquad
+    \textbf{\texttt{|}}\; lower bound stays pinned ($Q'^L=Q^L,\ P'^L=P^L$)
+  };
+
   % Panel (a): Fixed-mask clear
   \begin{scope}[xshift=0cm]
     \draw[rounded corners=3pt,fill=gray!4,draw=gray!50] (0,0) rectangle (5.2,4.35);
     \node[font=\scriptsize\bfseries,anchor=north] at (2.6,4.23) {(a) Fixed-mask clear ($\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$)};
-    % Axis 0..1
     \draw[->,gray!70] (1.55,0.88) -- (4.88,0.88);
     \node[font=\tiny,gray!70!black] at (1.55,0.66) {$0$};
     \node[font=\tiny,gray!70!black] at (4.68,0.66) {$1$};
     \draw[gray!40,dashed] (4.68,0.88) -- (4.68,3.62);
-    % Row 1: x in C_clr -> collapses to [1,1]
+    % Row 1: x in C_clr -> collapses from pre-clear grey to [1,1]
     \node[font=\tiny,anchor=east] at (1.48,3.22) {$x\in\Cclr$};
-    \draw[gray!50,line width=2.2pt] (2.2,3.22) -- (3.05,3.22);
-    \draw[->,orange!80!black,thick] (3.13,3.22) -- (4.53,3.22);
-    \fill[orange!80!black] (4.68,3.22) circle (2.6pt);
-    \node[font=\tiny,orange!70!black,above] at (3.88,3.24) {$[1,1]$};
+    \draw[gray!55,line width=2.4pt] (2.15,3.22) -- (3.00,3.22);
+    \node[font=\tiny,gray!65!black,below] at (2.58,3.18) {pre};
+    \draw[->,orange!80!black,thick] (3.08,3.22) -- (4.53,3.22);
+    \fill[orange!80!black] (4.68,3.22) circle (2.8pt);
+    \node[font=\tiny,orange!70!black,above] at (3.85,3.25) {jumps to $[1,1]$};
     % Row 2: x in T \ C_clr -> unchanged
-    \node[font=\tiny,anchor=east] at (1.48,2.35) {$T{\setminus}\Cclr$};
-    \draw[blue!75!black,line width=3.0pt] (2.25,2.35) -- (3.25,2.35);
-    \node[font=\tiny,blue!75!black,right] at (3.32,2.35) {unchanged};
+    \node[font=\tiny,anchor=east] at (1.48,2.30) {$T{\setminus}\Cclr$};
+    \draw[gray!55,line width=2.0pt] (2.25,2.40) -- (3.25,2.40);
+    \draw[blue!75!black,line width=2.8pt] (2.25,2.22) -- (3.25,2.22);
+    \node[font=\tiny,blue!75!black,right] at (3.32,2.28) {identical};
     % Row 3: x not in T -> unchanged
-    \node[font=\tiny,anchor=east] at (1.48,1.48) {$x\notin T$};
-    \draw[teal!70!black,line width=3.0pt] (2.55,1.48) -- (3.55,1.48);
-    \node[font=\tiny,teal!65!black,right] at (3.62,1.48) {unchanged};
+    \node[font=\tiny,anchor=east] at (1.48,1.45) {$x\notin T$};
+    \draw[gray!55,line width=2.0pt] (2.55,1.55) -- (3.55,1.55);
+    \draw[teal!70!black,line width=2.8pt] (2.55,1.37) -- (3.55,1.37);
+    \node[font=\tiny,teal!65!black,right] at (3.62,1.43) {identical};
     \node[font=\tiny\itshape,align=center,anchor=south] at (2.6,0.08) {Exact on one mask $\Cclr$ (zero inflation)};
   \end{scope}
 
@@ -710,20 +767,25 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
     \node[font=\tiny,gray!70!black] at (1.55,0.66) {$0$};
     \node[font=\tiny,gray!70!black] at (4.68,0.66) {$1$};
     \draw[gray!40,dashed] (4.68,0.88) -- (4.68,3.62);
-    % Row 1: all x in T -> Q^U -> 1, Q^L kept
+    % Row 1: all x in T -> pre grey, stretches right to 1
     \node[font=\tiny,anchor=east] at (1.48,3.22) {all $x\in T$};
-    \draw[red!70!black,line width=3.0pt] (2.2,3.22) -- (4.68,3.22);
-    \draw[black,very thick] (2.2,3.09) -- (2.2,3.35);
-    \node[font=\tiny,red!70!black,above] at (3.48,3.25) {$Q'^U\leftarrow 1$};
-    % Row 2: P_k(x) -> P^U -> Q'^U, P^L unclamped
-    \node[font=\tiny,anchor=east] at (1.48,2.35) {$P_k(x)$};
-    \draw[violet!75!black,line width=3.0pt] (2.05,2.35) -- (4.10,2.35);
-    \draw[black,very thick] (2.05,2.22) -- (2.05,2.48);
-    \node[font=\tiny,violet!75!black,above] at (3.12,2.38) {$P^L$ kept unclamped!};
+    \draw[gray!55,line width=2.0pt] (2.15,3.34) -- (3.00,3.34);
+    \draw[->,red!70!black,thick] (3.05,3.34) -- (4.62,3.34);
+    \draw[red!70!black,line width=2.8pt] (2.15,3.12) -- (4.68,3.12);
+    \draw[black,very thick] (2.15,3.00) -- (2.15,3.44);
+    \node[font=\tiny,red!70!black,above] at (3.85,3.36) {$Q'^U\to 1$};
+    % Row 2: P_k(x) -> stretches right to Q'^U, P^L stays pinned!
+    \node[font=\tiny,anchor=east] at (1.48,2.30) {$P_k(x)$};
+    \draw[gray!55,line width=2.0pt] (2.05,2.42) -- (2.95,2.42);
+    \draw[->,violet!75!black,thick] (3.00,2.42) -- (4.05,2.42);
+    \draw[violet!75!black,line width=2.8pt] (2.05,2.20) -- (4.10,2.20);
+    \draw[black,very thick] (2.05,2.08) -- (2.05,2.52);
+    \node[font=\tiny,violet!75!black,below] at (3.12,2.14) {$P^L$ pinned (unclamped)};
     % Row 3: x not in T -> unchanged
-    \node[font=\tiny,anchor=east] at (1.48,1.48) {$x\notin T$};
-    \draw[teal!70!black,line width=3.0pt] (2.55,1.48) -- (3.55,1.48);
-    \node[font=\tiny,teal!65!black,right] at (3.62,1.48) {unchanged};
+    \node[font=\tiny,anchor=east] at (1.48,1.45) {$x\notin T$};
+    \draw[gray!55,line width=2.0pt] (2.55,1.55) -- (3.55,1.55);
+    \draw[teal!70!black,line width=2.8pt] (2.55,1.37) -- (3.55,1.37);
+    \node[font=\tiny,teal!65!black,right] at (3.62,1.43) {identical};
     \node[font=\tiny\itshape,align=center,anchor=south] at (2.6,0.08) {Encloses all $2^M$ masks in one root pass};
   \end{scope}
 
@@ -737,23 +799,26 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
     \draw[gray!40,dashed] (4.68,0.88) -- (4.68,3.62);
     % Row 1: T_pin^clr -> exact [1,1]
     \node[font=\tiny,anchor=east] at (1.48,3.22) {$T_{\mathrm{pin}}^{\mathrm{clr}}$};
-    \draw[gray!50,line width=2.2pt] (2.2,3.22) -- (3.05,3.22);
-    \draw[->,orange!80!black,thick] (3.13,3.22) -- (4.53,3.22);
-    \fill[orange!80!black] (4.68,3.22) circle (2.6pt);
-    \node[font=\tiny,orange!70!black,above] at (3.88,3.24) {exact $[1,1]$};
-    % Row 2: T_pin^unclr -> uninflated
-    \node[font=\tiny,anchor=east] at (1.48,2.35) {$T_{\mathrm{pin}}^{\mathrm{unclr}}$};
-    \draw[blue!75!black,line width=3.0pt] (2.25,2.35) -- (3.25,2.35);
-    \node[font=\tiny,blue!75!black,right] at (3.32,2.35) {no inflation};
-    % Row 3: T_var -> only these inflate
-    \node[font=\tiny,anchor=east] at (1.48,1.48) {$T_{\mathrm{var}}$};
-    \draw[violet!75!black,line width=3.0pt] (2.2,1.48) -- (4.68,1.48);
-    \draw[black,very thick] (2.2,1.35) -- (2.2,1.61);
-    \node[font=\tiny,violet!75!black,above] at (3.44,1.51) {only $T_{\mathrm{var}}$ inflates};
+    \draw[gray!55,line width=2.4pt] (2.15,3.22) -- (3.00,3.22);
+    \draw[->,orange!80!black,thick] (3.08,3.22) -- (4.53,3.22);
+    \fill[orange!80!black] (4.68,3.22) circle (2.8pt);
+    \node[font=\tiny,orange!70!black,above] at (3.85,3.25) {exact $[1,1]$};
+    % Row 2: T_pin^unclr -> no inflation
+    \node[font=\tiny,anchor=east] at (1.48,2.30) {$T_{\mathrm{pin}}^{\mathrm{unclr}}$};
+    \draw[gray!55,line width=2.0pt] (2.25,2.40) -- (3.25,2.40);
+    \draw[blue!75!black,line width=2.8pt] (2.25,2.22) -- (3.25,2.22);
+    \node[font=\tiny,blue!75!black,right] at (3.32,2.28) {no inflation};
+    % Row 3: T_var -> only these stretch right to 1
+    \node[font=\tiny,anchor=east] at (1.48,1.45) {$T_{\mathrm{var}}$};
+    \draw[gray!55,line width=2.0pt] (2.15,1.57) -- (3.00,1.57);
+    \draw[->,violet!75!black,thick] (3.05,1.57) -- (4.62,1.57);
+    \draw[violet!75!black,line width=2.8pt] (2.15,1.35) -- (4.68,1.35);
+    \draw[black,very thick] (2.15,1.23) -- (2.15,1.67);
+    \node[font=\tiny,violet!75!black,above] at (3.85,1.59) {only $T_{\mathrm{var}}$ widens};
     \node[font=\tiny\itshape,align=center,anchor=south] at (2.6,0.08) {Tighter hull over $2^{|T_{\mathrm{var}}|}$ valid masks};
   \end{scope}
 \end{tikzpicture}
-\caption{How between-cycle clearing transforms interval bounds $[Q^L,Q^U]$ and $[P^L,P^U]$ under Proposition~\ref{prop:fixed_clear_box} and Theorem~\ref{thm:union_clear}. Because clearing never decreases probabilities on $\mathcal{V}$, all lower endpoints remain unclamped in~(b) and~(c).}\label{fig:union_clear_modes}
+\caption{Pre-clear (grey) vs.\ post-clear (coloured) interval boxes across the three clearing modes of Proposition~\ref{prop:fixed_clear_box} and Theorem~\ref{thm:union_clear}. Fixed clearing moves $\Cclr$ cleanly to $[1,1]$; \code{union\_clear} stretches only upper endpoints while pinning every lower bound in place; pinned partial \code{union\_clear} restricts widening strictly to $T_{\mathrm{var}}$.}\label{fig:union_clear_modes}
 \end{figure}
 
 Combining Theorems~\ref{thm:sym_blocked} and~\ref{thm:union_clear} with Proposition~\ref{prop:fixed_clear_box} establishes exactness of the full joint solver.
@@ -793,7 +858,76 @@ Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subs
 \end{enumerate}
 \end{prop}
 
-Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ ($\sim 2.7\times$), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
+Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ ($\sim 2.7\times$, Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+  % Panel (a): Firing ceiling u_d^(c) across cycles c=0..4
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.62) {(a) Assumed firing probability $u_d^{(c)}$ per cycle};
+    \draw[->] (0,0) -- (6.7,0) node[right,font=\scriptsize]{cycle $c$};
+    \draw[->] (0,0) -- (0,3.30) node[left=2pt,font=\scriptsize]{$u_d^{(c)}$};
+    % y-scale: 1.0 -> 2.75
+    \node[left,font=\tiny] at (0,2.75) {$1.0$};
+    \node[left,font=\tiny] at (0,1.375) {$0.5$};
+    \node[left,font=\tiny] at (0,0) {$0$};
+    \draw[gray!35,dotted] (0,1.375) -- (6.2,1.375);
+
+    \foreach \c/\x in {0/0.5, 1/1.9, 2/3.3, 3/4.7, 4/6.1} {
+      \draw (\x,0) -- (\x,-0.08) node[below,font=\tiny]{\c};
+    }
+
+    \draw[red!75!black,very thick,dashed] (0.5,2.75) -- (6.1,2.75);
+    \node[font=\tiny\bfseries,red!75!black,above] at (3.5,2.78) {$U_{\mathrm{ind}}$ (assumes $u_d^{(c)}\equiv 1$ every cycle)};
+
+    \fill[blue!10] (0.5,2.75) -- (1.9,0.95) -- (3.3,0.33) -- (4.7,0.115) -- (6.1,0.039) -- (6.1,2.75) -- cycle;
+    \node[font=\tiny\itshape,blue!55!black] at (3.9,1.82) {excess slack removed by $U_{\mathrm{dec}}$};
+
+    \draw[blue!75!black,very thick] (0.5,2.75) -- (1.9,0.95) -- (3.3,0.33) -- (4.7,0.115) -- (6.1,0.039);
+    \foreach \x/\y in {0.5/2.75, 1.9/0.95, 3.3/0.33, 4.7/0.115, 6.1/0.039} {
+      \fill[blue!75!black] (\x,\y) circle (2.2pt);
+    }
+    \node[font=\tiny,blue!75!black,below left] at (1.88,0.93) {$0.35$};
+    \node[font=\tiny,blue!75!black,above right] at (3.30,0.35) {$0.12$};
+    \node[font=\tiny,blue!75!black,above] at (4.75,0.17) {$0.04$};
+    \node[font=\tiny\bfseries,blue!75!black,below] at (4.3,1.20) {$U_{\mathrm{dec}}$: $(1-s_0)^c$ (uncleared)};
+  \end{scope}
+
+  % Panel (b): Benchmark slack bar comparison
+  \begin{scope}[xshift=8.5cm]
+    \node[font=\scriptsize\bfseries,above] at (3.9,3.62) {(b) $5{\times}5$ centre-blocked ($M{=}4, K{=}5$)};
+    \draw[->] (0.2,0) -- (7.7,0) node[right,font=\scriptsize]{fungi $F$};
+    % scale: x = 0.2 + 2.15 * F (F=2.53 -> x=5.64, plenty of right label room!)
+    \foreach \v/\x in {0/0.2, 1/2.35, 2/4.50} {
+      \draw (\x,0) -- (\x,-0.08) node[below,font=\tiny]{\v};
+    }
+    % Exact F = 1.6578 -> x = 3.764
+    \draw[teal!70!black,thick,dashed] (3.764,0) -- (3.764,3.20);
+
+    % Bar 1: Exact F = 1.6578
+    \fill[teal!40] (0.2,2.50) rectangle (3.764,2.98);
+    \draw[teal!75!black,thick] (0.2,2.50) rectangle (3.764,2.98);
+    \node[font=\tiny\bfseries,teal!60!black,right] at (3.84,2.74) {Exact $1.658$};
+
+    % Bar 2: U_dec = 1.9737 -> x = 4.443 (slack = +0.316)
+    \fill[blue!22] (0.2,1.55) rectangle (3.764,2.03);
+    \fill[blue!45] (3.764,1.55) rectangle (4.443,2.03);
+    \draw[blue!75!black,thick] (0.2,1.55) rectangle (4.443,2.03);
+    \node[font=\tiny\bfseries,blue!75!black,right] at (4.52,1.79) {$U_{\mathrm{dec}}\ 1.974\ (+0.316)$};
+
+    % Bar 3: U_ind = 2.5294 -> x = 5.638 (slack = +0.872)
+    \fill[red!18] (0.2,0.45) rectangle (3.764,0.93);
+    \fill[red!42] (3.764,0.45) rectangle (5.638,0.93);
+    \draw[red!75!black,thick] (0.2,0.45) rectangle (5.638,0.93);
+    \node[font=\tiny\bfseries,red!75!black,right] at (5.71,0.69) {$U_{\mathrm{ind}}\ 2.529\ (+0.872)$};
+
+    % Slack reduction callout cleanly in gap between bars 2 and 3
+    \draw[<->,orange!80!black,very thick] (4.45,1.24) -- (5.63,1.24);
+    \node[font=\tiny\bfseries,orange!75!black,right] at (5.71,1.24) {$2.76\times$ less slack!};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why Target-Decay Exact Bound $U_{\mathrm{dec}}$ outperforms the naive independent bound $U_{\mathrm{ind}}$ (Proposition~\ref{prop:exact_bounds}). Tracking self-clogging decay $(1-s_0)^c$ on uncleared targets removes $64\%$ of the bound slack in $O(MK\Ncell)$ time.}\label{fig:target_decay_exact}
+\end{figure}
 
 \subsection{Empirical verification and cleared + blocked BnB benchmarks}\label{subsec:cleared_blocked_bench}
 
@@ -830,7 +964,7 @@ $5{\times}5$ ctr1 $M{=}5,K{=}4$ [$\Fstand$] & 24,8 & 5,423 & 2.464522 & $\sim 2.
 % =====================================================================
 \section{Bone-meal self-sustainability constraints}\label{sec:bm_constraints}
 
-From Sections~12.1--12.2 of \code{dispenser\_correlation\_error.pdf} (composting credit $\Bcomp$ at collection efficiency $\etacol\in[0,1]$ and Wald's identity $\Bgrow=2.5\Freal$), a crimson layout with wart-block yield ceiling $w_{\max}=\code{wb\_per\_fungus}$ is bone-meal self-sustaining iff its net production bone meal per fungus stays below $\betaBM$:
+From Sections~10.1--10.2 of \code{dispenser\_correlation\_error.pdf} (composting credit $\Bcomp$ at collection efficiency $\etacol\in[0,1]$ and Wald's identity $\Bgrow=2.5\Freal$), a crimson layout with wart-block yield ceiling $w_{\max}=\code{wb\_per\_fungus}$ is bone-meal self-sustaining iff its net production bone meal per fungus stays below $\betaBM$:
 \begin{equation}\label{eq:bm_feas}
 \betaBM := \frac{w_{\max}}{137/17} - 2.5,
 \qquad
@@ -871,12 +1005,86 @@ F_{\mathrm{inc},\mathrm{final}} = \max_{M\in[M_{\min},M_{\max}]}\;\max_{(T,\Cclr
 whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnothing$.
 \end{cor}
 
-Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin.
+Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:bm_feasibility}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+  % Panel (a): (F, B_prod) feasibility half-plane and O(1) BM pruner
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.88) {(a) Self-sustainability half-plane \& $O(1)$ BM pruner};
+    % Feasible cone (green) below B_prod = beta_BM * F
+    \fill[green!12] (0,0) -- (6.4,0) -- (6.4,3.35) -- cycle;
+    % Infeasible region (red) above
+    \fill[red!9] (0,0) -- (0,3.45) -- (6.4,3.45) -- (6.4,3.35) -- cycle;
+    % Axes
+    \draw[->] (0,0) -- (6.8,0) node[right,font=\scriptsize]{$F$};
+    \draw[->] (0,0) -- (0,3.55) node[left=2pt,font=\scriptsize]{$\Bprod$};
+    % Feasibility line
+    \draw[black,very thick] (0,0) -- (6.4,3.35);
+    \node[font=\tiny\bfseries,rotate=27.6,below] at (5.05,2.56) {$\Bprod = \betaBM\,F$};
+    \node[font=\tiny\bfseries,green!45!black] at (4.70,0.45) {Feasible $\mathcal{F}_{\mathrm{BM}}$ ($\Bprod/F < \betaBM$)};
+    \node[font=\tiny\bfseries,red!65!black,align=center] at (1.15,1.50) {Infeasible\\(BM-negative)};
+
+    % Incumbent feasible leaf
+    \fill[teal!75!black] (4.3,1.55) circle (3.0pt);
+    \draw[teal!70!black,dashed,thick] (4.3,0) -- (4.3,1.55);
+    \node[font=\tiny\bfseries,teal!60!black,below] at (4.3,-0.02) {$\Finc$};
+    \node[font=\tiny,teal!60!black,right] at (4.38,1.52) {feasible leaf};
+
+    % Pruned subtree box: F <= U (x<=3.10), B_prod >= B_prod^L (y>=2.30)
+    \fill[red!24,draw=red!75!black,thick,dashed] (0.38,2.32) rectangle (3.10,3.34);
+    \fill[red!80!black] (3.10,2.32) circle (2.8pt);
+    \node[font=\tiny\bfseries,red!75!black,align=center] at (1.74,2.83) {Subtree completions\\$F\le U,\ \Bprod\ge \Bprod^L$};
+    \draw[->,red!75!black,thick] (3.16,2.45) -- (3.65,2.92);
+    \node[font=\tiny,red!75!black,fill=white,inner sep=1.5pt,rounded corners=1pt,right] at (3.65,3.02) {$(U,\Bprod^L)$ above line $\Rightarrow$ \textbf{Prune!}};
+  \end{scope}
+
+  % Panel (b): Shared-incumbent M-range search under tight BM cap
+  \begin{scope}[xshift=9.0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.5,3.88) {(b) Shared-incumbent $M$-range search (tight $\betaBM$)};
+    \draw[->] (0,0) -- (6.9,0) node[right,font=\scriptsize]{dispensers $M$};
+    \draw[->] (0,0) -- (0,3.55) node[left=2pt,font=\scriptsize]{best $F$};
+
+    % Bars for M=3,4,5 (feasible) and M=6,7 (infeasible under tight cap)
+    % M=3: F=1.55 -> h=1.55
+    \fill[green!28] (0.55,0) rectangle (1.35,1.55);
+    \draw[green!55!black,thick] (0.55,0) rectangle (1.35,1.55);
+    \node[below,font=\tiny] at (0.95,0) {$3$};
+    % M=4: F=2.10 -> h=2.10
+    \fill[green!32] (1.80,0) rectangle (2.60,2.10);
+    \draw[green!55!black,thick] (1.80,0) rectangle (2.60,2.10);
+    \node[below,font=\tiny] at (2.20,0) {$4$};
+    % M=5: F*=2.55 -> h=2.55 (optimum!)
+    \fill[teal!40] (3.05,0) rectangle (3.85,2.55);
+    \draw[teal!75!black,very thick] (3.05,0) rectangle (3.85,2.55);
+    \node[below,font=\tiny\bfseries,teal!65!black] at (3.45,0) {$5\ (M^*)$};
+    % M=6: unconstrained 2.85 (red hatched infeasible) + feasible sub-bar 2.30
+    \fill[red!18] (4.30,0) rectangle (5.10,2.90);
+    \fill[pattern=north east lines,pattern color=red!65!black] (4.30,2.25) rectangle (5.10,2.90);
+    \fill[green!22] (4.30,0) rectangle (5.10,2.25);
+    \draw[red!70!black,thick] (4.30,0) rectangle (5.10,2.90);
+    \node[below,font=\tiny] at (4.70,0) {$6$};
+    % M=7: mostly infeasible
+    \fill[red!18] (5.55,0) rectangle (6.35,3.05);
+    \fill[pattern=north east lines,pattern color=red!65!black] (5.55,1.95) rectangle (6.35,3.05);
+    \fill[green!22] (5.55,0) rectangle (6.35,1.95);
+    \draw[red!70!black,thick] (5.55,0) rectangle (6.35,3.05);
+    \node[below,font=\tiny] at (5.95,0) {$7$};
+
+    % Shared global F_inc line at y=2.55
+    \draw[teal!75!black,very thick,dashed] (0,2.55) -- (6.65,2.55);
+    \node[font=\tiny\bfseries,teal!65!black,above left] at (3.15,2.56) {shared $\Finc$};
+    \node[font=\tiny,red!70!black,above,align=center] at (5.35,3.08) {hatched: BM-infeasible\\(filtered / pruned)};
+    \node[font=\tiny,teal!60!black,below] at (3.45,-0.40) {One global $\Finc$ prunes weak subtrees at \emph{all} $M\in[M_{\min},M_{\max}]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Bone-meal self-sustainability geometry (Theorem~\ref{thm:bm_filter}) and shared-incumbent $M$-range search (Corollary~\ref{cor:m_range}).}\label{fig:bm_feasibility}
+\end{figure}
 
 % =====================================================================
 \section{Advanced realism extensions: per-cycle harvest bounds, 3D wart-block replacement, and core-timing outlook}\label{sec:advanced_realism_bnb}
 
-Under the realistic per-cycle clearing model of \code{dispenser\_correlation\_error.pdf} (Sections~12.1--12.2), cleared targets $x\in\Cclr$ contribute inter-cycle grown fungi $\frac{\gamma(x)}{9}(1-Q_{\mathrm{pre}}^{(c)}(x))$ and compostable foliage $\phi_{\mathrm{comp}}(x)(1-Q_{\mathrm{pre}}^{(c)}(x))$ before each clear ($c=0,\dots,K-2$), with $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($\theta\in\{0,1\}$ marking whether unharvested fungi are composted) and final-cycle weights $\gamma_{\mathrm{fin}}(x),\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ (uncleared cells keep standard weights $1$ and $\frac89$). Proposition~\ref{prop:l2a_box} covers the no-jam static-$\gamma$ model ($Q'(t_d)=1$ on $\Cclr$), and Proposition~\ref{prop:jam_box} extends exact Branch-and-Bound to exterior permanent stem jamming (Paper~01, Section~12.2). Restricting $\Gblk$ to symmetries preserving $\gamma,\gamma_{\mathrm{fin}}$ leaves $\Gblk$ unchanged for geometric edge-vs.-interior weights. Branch-and-Bound accommodates no-jam per-cycle objectives with two scalar box accumulators:
+Under the realistic per-cycle clearing model of \code{dispenser\_correlation\_error.pdf} (Sections~10.1--10.2), cleared targets $x\in\Cclr$ contribute inter-cycle grown fungi $\frac{\gamma(x)}{9}(1-Q_{\mathrm{pre}}^{(c)}(x))$ and compostable foliage $\phi_{\mathrm{comp}}(x)(1-Q_{\mathrm{pre}}^{(c)}(x))$ before each clear ($c=0,\dots,K-2$), with $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($\theta\in\{0,1\}$ marking whether unharvested fungi are composted) and final-cycle weights $\gamma_{\mathrm{fin}}(x),\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ (uncleared cells keep standard weights $1$ and $\frac89$). Proposition~\ref{prop:l2a_box} covers the no-jam static-$\gamma$ model ($Q'(t_d)=1$ on $\Cclr$), and Proposition~\ref{prop:jam_box} extends exact Branch-and-Bound to exterior permanent stem jamming (Paper~01, Section~10.2). Restricting $\Gblk$ to symmetries preserving $\gamma,\gamma_{\mathrm{fin}}$ leaves $\Gblk$ unchanged for geometric edge-vs.-interior weights. Branch-and-Bound accommodates no-jam per-cycle objectives with two scalar box accumulators:
 
 \begin{prop}[Cumulative per-cycle harvest and compost box bounds]\label{prop:l2a_box}
 Extend \code{BoxState} with two non-negative scalar upper bounds $(U_{\mathrm{clr}}, C_{\mathrm{clr}}^U)$, initialised to $(0,0)$, updated as follows:
@@ -900,7 +1108,7 @@ As verified in Section~\ref{subsec:cleared_blocked_bench}, Proposition~\ref{prop
 \emph{Intuition.} With permanent stem jamming, tracking an unjammed survival interval $[a_d^L,a_d^U]$ alongside $[Q^L,Q^U]$ keeps fixed-mask clearing completely monotone. Even better, every cycle's harvest on a jammed target equals that cycle's \emph{drop} in $a_d$, so the per-cycle harvests telescope cleanly into $1-a_d^{(K-1)}$ at the very end---avoiding cumulative interval drift across cycles.
 
 \begin{prop}[Permanent stem-jamming box operator and telescoped objectives]\label{prop:jam_box}
-Under exterior permanent stem jamming (Paper~01, Section~12.2), let $\lambda_d:=\gamma(t_d)/9\in[0,1/9]$ ($\lambda_d=0.4/9$ on 4-connected exterior cleared targets, $\lambda_d=0$ on interior pure-production cleared targets) and $\lambda_{\mathrm{fin},d}:=\gamma_{\mathrm{fin}}(t_d)/9$. Extend the point state with unjammed survival probabilities $a_d\in[0,1]$ ($a_d^{(0)}=1$, $Q(t_d)\le a_d$) and define the symmetric simultaneous clear operator $\mathrm{Clear}_{\Cclr}^{\mathrm{jam}}$ at $c\le K-2$ by $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$ for $t_d\in\Cclr$, $P'_e(t_e)=Q'(t_e)$, and for $x\ne t_e$:
+Under exterior permanent stem jamming (Paper~01, Section~10.2), let $\lambda_d:=\gamma(t_d)/9\in[0,1/9]$ ($\lambda_d=0.4/9$ on 4-connected exterior cleared targets, $\lambda_d=0$ on interior pure-production cleared targets) and $\lambda_{\mathrm{fin},d}:=\gamma_{\mathrm{fin}}(t_d)/9$. Extend the point state with unjammed survival probabilities $a_d\in[0,1]$ ($a_d^{(0)}=1$, $Q(t_d)\le a_d$) and define the symmetric simultaneous clear operator $\mathrm{Clear}_{\Cclr}^{\mathrm{jam}}$ at $c\le K-2$ by $Q'(t_d)=a'_d=(1-\lambda_d)a_d+\lambda_d Q(t_d)$ for $t_d\in\Cclr$, $P'_e(t_e)=Q'(t_e)$, and for $x\ne t_e$:
 \begin{equation}\label{eq:jam_pair_clear}
 P'_e(x) = \begin{cases}
 (1-\lambda_e)\max(P_e(x), a_e Q(x)) + \lambda_e P_e(x), & t_e\in\Cclr,\ x\notin\Cclr,\\
@@ -972,10 +1180,10 @@ Extend \code{BoxState} with survival intervals $[a_d^L,a_d^U]$ (initialised $[1,
 Exhaustive verification of Proposition~\ref{prop:jam_box} in \code{verify\_cleared\_blocked\_bnb} across $1{,}271{,}568$ componentwise box checks ($Q,P,a,\Freal^{\mathrm{jam}},C_{\mathrm{comp}}^{\mathrm{jam}}$ across fixed masks, full \code{union\_clear}, and pinned partial \code{union\_clear}, Stages~1--3) recorded \textbf{0 violations}; on $5\times 5$ centre-blocked $M=4, K=4$, eliminating uncleared+cleared double-counting lifts Stage-1 \code{u1box} placement pruning to \textbf{73.0\%} ($1{,}016/1{,}391$), cutting BnB to just \textbf{8 leaves} ($0.069\,\mathrm{s}$ vs.\ $1.133\,\mathrm{s}$ brute force, $16.4\times$ faster, $0.00\times 10^0$ discrepancy).
 
 \textbf{BnB implications of 3D wart-block replacement and two-stage core timing.}
-For the game mechanics and full probabilistic formulation of the remaining two effects, see Sections~12.3--12.4 of \code{dispenser\_correlation\_error.pdf}; from an interval-bound standpoint they behave very differently:
+For the game mechanics and full probabilistic formulation of the remaining two effects, see Sections~10.3--10.4 of \code{dispenser\_correlation\_error.pdf}; from an interval-bound standpoint they behave very differently:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item \emph{3D wart-block replacement (Section~12.3 of \code{dispenser\_correlation\_error.pdf}):} Converting $\Blocked$ into a stochastic, state-dependent dynamic mask $\Blocked^{(c+1)}$ breaks closed 2D interval box propagation; deriving certified bounds around mean-field dynamic blocking (\code{PBLOCK}) or coupled 2D $+$ 3D Monte Carlo remains future work.
-    \item \emph{Two-stage core timing (Section~12.4 of \code{dispenser\_correlation\_error.pdf}):} Replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with deterministic cycle-indexed growth efficiencies $\gamma_c(x)$ drops directly into Proposition~\ref{prop:l2a_box}, because each cycle's deficit $1-Q_{\mathrm{pre}}^{(c)}(x)$ and firing increment $\Delta_{\mathrm{gen}}^{(j)}(x)$ remain upper-bounded directly by $Q^L,Q^U$ inside \code{BoxState} (merged via $\max$ in $\mathrm{Join}$).
+    \item \emph{3D wart-block replacement (Section~10.3 of \code{dispenser\_correlation\_error.pdf}):} Converting $\Blocked$ into a stochastic, state-dependent dynamic mask $\Blocked^{(c+1)}$ breaks closed 2D interval box propagation; deriving certified bounds around mean-field dynamic blocking (\code{PBLOCK}) or coupled 2D $+$ 3D Monte Carlo remains future work.
+    \item \emph{Two-stage core timing (Section~10.4 of \code{dispenser\_correlation\_error.pdf}):} Replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with deterministic cycle-indexed growth efficiencies $\gamma_c(x)$ drops directly into Proposition~\ref{prop:l2a_box}, because each cycle's deficit $1-Q_{\mathrm{pre}}^{(c)}(x)$ and firing increment $\Delta_{\mathrm{gen}}^{(j)}(x)$ remain upper-bounded directly by $Q^L,Q^U$ inside \code{BoxState} (merged via $\max$ in $\mathrm{Join}$).
 \end{enumerate}
 
 % =====================================================================
@@ -1199,6 +1407,24 @@ This appendix provides complete, self-contained proofs of all results stated in 
 \end{enumerate}
 \end{proof}
 
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.83,transform shape,>=Stealth,
+  bnode/.style={draw,rounded corners=3pt,align=center,font=\scriptsize,inner sep=5pt,minimum height=1.35cm}]
+  \node[bnode,fill=gray!8,draw=gray!60] (g1) at (0,0)
+    {\textbf{Full group $\Gsym$}\\$D_4$ ($8$) or $D_2$ ($4$)\\{\tiny raw grid symmetries}};
+  \node[bnode,fill=blue!8,draw=blue!65!black] (g2) at (4.35,0)
+    {\textbf{Blocked subgroup $\Gblk$}\\$\tau(\Blocked)=\Blocked$\\{\tiny preserves $p_d^{\Blocked}, F, \Braw$}};
+  \node[bnode,fill=teal!10,draw=teal!65!black] (g3) at (9.35,0)
+    {\textbf{Canonical $T\in\Tcan(\Blocked)$}\\unique $\le_{\mathrm{lex}}$-min per orbit\\{\tiny Burnside exact count}};
+  \node[bnode,fill=orange!12,draw=orange!75!black] (g4) at (14.40,0)
+    {\textbf{Stabiliser collapse}\\$\Cclr\in\mathcal{C}_{\mathrm{can}}(T)$\\$\pi_1\in\mathcal{F}_1(T,\Cclr)$};
+  \draw[->,thick] (g1) -- node[above=1pt,font=\tiny]{fix $\Blocked$} (g2);
+  \draw[->,thick] (g2) -- node[above=1pt,font=\tiny]{$\bmod\Gblk$} (g3);
+  \draw[->,thick] (g3) -- node[above=1pt,font=\tiny]{$\mathrm{Stab}_{\Gblk}$} (g4);
+\end{tikzpicture}
+\caption{Three-level symmetry quotient in the proof of Theorem~\ref{thm:sym_blocked}: restricting $\Gsym$ to $\Gblk$ collapses placements, cleared masks, and starting slots cleanly without dropping any achievable $(F,\Braw)$ pair.}\label{fig:appC_sym_orbit}
+\end{figure}
+
 \begin{proof}[Proof of Proposition~\ref{prop:compact_engine}]
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
     \item \emph{Active-cell isomorphism.} Because $T\subseteq\Active$ and $p_d(b)=0$ for all $b\in\Blocked$, every blocked cell satisfies $Q(b)\equiv 1$, $P_e(b)\equiv Q(t_e)$, and $1-Q(b)\equiv 0$, and never enters \eq{eq:kirk_Q}--\eq{eq:kappa} for any $x\in\Active$. Since the proofs of Propositions~\ref{lem:inv}--\ref{lem:subset_dp} use only $p_d(x)\ge 0$ and $p_d(x)+p_d(t_e)\le 1$ (never $\sum_x p_d(x)=1$), they hold verbatim on $\Active$.
@@ -1207,6 +1433,39 @@ This appendix provides complete, self-contained proofs of all results stated in 
     \item \emph{Hardenings~(3)--(4) (prefix/suffix products \& Pair-Split score).} Prefix/suffix products compute $\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$ exactly with no division even if $s_d(x)=1$. Pair-Split soundness holds for any chosen pair $(u,v)$, and scoring by $\max(s_{uv},s_{vu})>0$ ensures asymmetric interference is detected in both directions. \qedhere
 \end{itemize}
 \end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.86,transform shape,>=Stealth]
+  % Left: 2D box straddling Q = 10^-15 threshold
+  \draw[->] (0,0) -- (6.6,0) node[right,font=\scriptsize]{marginal $Q(y)$};
+  \draw[->] (0,0) -- (0,3.1) node[above,font=\scriptsize]{other marginals};
+  % Threshold vertical line at x=2.6
+  \draw[red!75!black,very thick,dashed] (2.6,0) -- (2.6,2.95);
+  \node[below,font=\tiny\bfseries,red!75!black] at (2.6,-0.04) {$10^{-15}$};
+
+  % Straddling box [Q^L, Q^U] from x=1.0 to x=5.6, y=0.6 to y=2.5
+  % D_0 piece (x=1.0..2.6)
+  \fill[orange!22] (1.0,0.6) rectangle (2.6,2.5);
+  % D_+ piece (x=2.6..5.6)
+  \fill[blue!15] (2.6,0.6) rectangle (5.6,2.5);
+  \draw[black,thick] (1.0,0.6) rectangle (5.6,2.5);
+  \node[below,font=\tiny] at (1.0,0.55) {$Q^L$};
+  \node[below,font=\tiny] at (5.6,0.55) {$Q^U$};
+
+  \node[font=\scriptsize\bfseries,orange!75!black,align=center] at (1.8,1.55) {$D_0$\\{\tiny $\kappa_{\mathrm{raw}}=0$}\\{\tiny $g=q_{xe}-\alpha\mathrm{lo}$}};
+  \node[font=\scriptsize\bfseries,blue!75!black,align=center] at (4.1,1.55) {$D_+$\\{\tiny clamped $\ge 10^{-15}$}\\{\tiny Kirkwood ratio}};
+
+  % Arrow to envelope box on right
+  \draw[->,very thick,teal!70!black] (5.8,1.55) -- (7.6,1.55);
+  \node[draw,rounded corners=3pt,fill=teal!8,draw=teal!65!black,align=left,font=\scriptsize,text width=6.5cm] at (11.2,1.55) {
+    \textbf{Envelope over both branches ($D_0\cup D_+$):}\\[3pt]
+    $P_e'^L = \min(g_{\min}(D_0),\,g_{\min}(D_+))$,\\
+    $P_e'^U = \max(g_{\max}(D_0),\,g_{\max}(D_+))$.\\[3pt]
+    {\tiny Every feasible point in $B$ lands in either $D_0$ or $D_+$, so zero discontinuity at $10^{-15}$ can ever escape.}
+  };
+\end{tikzpicture}
+\caption{Two-branch straddle guard in \code{pe\_step\_bounds} (Proposition~\ref{prop:compact_engine}(2)). Splitting a straddling box along the $10^{-15}$ numerical underflow boundary guarantees machine-precision soundness even at $K\in[15,22]$.}\label{fig:appC_straddle}
+\end{figure}
 
 \begin{lem}[Within-cycle monotonicity and box-validity preservation]\label{lem:box_valid}
 Under interleaved firing \eq{eq:kirk_Q}--\eq{eq:kappa} and between-cycle clearing \eq{eq:clear_point}:
@@ -1247,6 +1506,52 @@ Every output coordinate of \eq{eq:clear_point} is either constant $1$ or a singl
     \item \emph{Partial \code{union\_clear} under three-state pinned dispensers.} Any valid mask factors as $\Cclr=C_0\sqcup C_F$ with $C_0:=T_{\mathrm{pin}}^{\mathrm{clr}}$ fixed and $C_F\subseteq T_{\mathrm{var}}:=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$, so $\mathrm{Clear}_{\Cclr}=\mathrm{Clear}_{C_F}\circ\mathrm{Clear}_{C_0}$. By Proposition~\ref{prop:fixed_clear_box} and Lemma~\ref{lem:box_valid}(1), $(\hat{Q},\hat{P}):=\mathrm{Clear}_{C_0}(Q,P)\in\hat{B}\cap\mathcal{V}$ where $\hat{B}:=\mathrm{Clear}_{C_0}^{\mathrm{box}}(B)$ is box-valid. Applying $\mathrm{Clear}_{C_F}$ to $(\hat{Q},\hat{P})\in\hat{B}\cap\mathcal{V}$ is again non-decreasing on $\mathcal{V}$, preserving lower bounds $(Q'^L,P'^L):=(\hat{Q}^L,\hat{P}^L)$. For upper bounds, $Q'(x)\le 1$ on $T_{\mathrm{var}}$ and $Q'(x)=\hat{Q}(x)\le\hat{Q}^U(x)$ outside $T_{\mathrm{var}}$; for any pair $(k,x)$, if $t_k,x\notin T_{\mathrm{var}}$ then $P_k'(x)=\hat{P}_k(x)\le\hat{P}_k^U(x)$, whereas if $t_k\in T_{\mathrm{var}}$ or $x\in T_{\mathrm{var}}$ then $(Q',P')\in\mathcal{V}$ gives $P_k'(x)\le\min(Q'(x),Q'(t_k))\le\min(Q'^U(x),Q'^U(t_k))$. Checking box-validity, diagonal identity, and target-pair symmetry across $\{T_{\mathrm{pin}}^{\mathrm{clr}},T_{\mathrm{pin}}^{\mathrm{unclr}},T_{\mathrm{var}},\Active\setminus T\}$ confirms all invariants hold while leaving $T_{\mathrm{pin}}^{\mathrm{unclr}}$ uninflated. \qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.86,transform shape,>=Stealth]
+  % 2D (Q(x), P_k(x)) square [0,1]^2 scaled by 3.6
+  \draw[->] (0,0) -- (4.3,0) node[right,font=\scriptsize]{$Q(x)$};
+  \draw[->] (0,0) -- (0,4.1) node[above,font=\scriptsize]{$P_k(x)$};
+  % Valid triangle V: P_k(x) <= Q(x)
+  \fill[blue!8] (0,0) -- (3.6,0) -- (3.6,3.6) -- cycle;
+  \draw[blue!65!black,thick] (0,0) -- (3.6,3.6);
+  \node[font=\tiny\bfseries,blue!65!black,rotate=45,above] at (0.62,0.68) {$P_k=Q$};
+  \node[font=\tiny\bfseries,blue!55!black] at (2.85,0.45) {Valid manifold $\mathcal{V}$};
+
+  % Uncoupled Cartesian hull (red dashed, needlessly extends down to y=Q^L=1.0)
+  \draw[red!75!black,very thick,dashed] (1.0,1.0) rectangle (3.2,3.2);
+  % Tight manifold union_clear hull (solid teal, stays at y >= P_k^L = 1.65)
+  \fill[teal!14] (1.0,1.65) rectangle (3.2,3.2);
+  \draw[teal!70!black,very thick] (1.0,1.65) rectangle (3.2,3.2);
+
+  % Original IBP box B = [1.0, 3.2] x [1.65, 2.35] (note Q^L=1.0 < P_k^L=1.65!)
+  \draw[black,thick] (1.0,1.65) rectangle (3.2,2.35);
+  % Valid slice B \cap V
+  \fill[orange!30] (1.65,1.65) -- (3.2,1.65) -- (3.2,2.35) -- (2.35,2.35) -- cycle;
+  \draw[orange!80!black,thick] (1.65,1.65) -- (3.2,1.65) -- (3.2,2.35) -- (2.35,2.35) -- cycle;
+
+  % Upward clearing arrow from a state in B \cap V
+  \fill[black] (2.6,1.90) circle (1.9pt);
+  \draw[->,orange!85!black,very thick] (2.6,1.94) -- (2.6,2.58);
+  \fill[orange!85!black] (2.6,2.60) circle (1.9pt);
+
+  % Tick labels
+  \node[below,font=\tiny] at (1.0,0) {$Q^L$};
+  \node[below,font=\tiny] at (3.2,0) {$Q^U$};
+  \node[left,font=\tiny] at (0,1.0) {$Q^L$};
+  \node[left,font=\tiny] at (0,1.65) {$P_k^L$};
+  \node[left,font=\tiny] at (0,3.2) {$Q^U$};
+
+  % Right explanation box
+  \node[draw,rounded corners=3pt,fill=gray!5,align=left,font=\scriptsize,text width=8.0cm] at (10.3,1.95) {
+    \textbf{Why dropping the $P^L$ clamp is strictly tighter (Theorem~\ref{thm:union_clear}(2)):}\\[4pt]
+    $\bullet$ After IBP relaxation, box $B$ (black) can have $Q^L(x) < P_k^L(x)$, but \emph{every real state} lies in the orange trapezoid $B\cap\mathcal{V}$.\\[3pt]
+    $\bullet$ Clearing $t_k$ pushes any state $(Q,P)\in B\cap\mathcal{V}$ \emph{straight upward} to $(Q,Q)$ (orange arrow), so $P_k'(x) \ge P_k(x) \ge P_k^L(x)$ always holds!\\[3pt]
+    $\bullet$ Hence $\UClr(B)$ (solid teal) is $100\%$ sound on $B\cap\mathcal{V}$ while cutting off the redundant red-dashed strip $[Q^L, P_k^L]$ of the uncoupled box hull $\mathrm{Clear}_{\cup}^{\mathrm{box}}(B)$.
+  };
+\end{tikzpicture}
+\caption{Geometric proof of Theorem~\ref{thm:union_clear}(2) in the $(Q(x),P_k(x))$ plane ($x\notin T$). Because no probability-valid state exists with $Q(x)<P_k^L(x)$, keeping $P_k'^L=P_k^L$ unclamped strictly tightens \code{union\_clear} without losing soundness.}\label{fig:appC_manifold_hull}
+\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:global_opt_ext}]
 By Theorem~\ref{thm:sym_blocked}, some global maximiser $(T^*,\Cclr^*,\pi^*)$ satisfies $T^*\in\Tcan(\Blocked)$, $\Cclr^*\in\mathcal{C}_{\mathrm{can}}(T^*)$, and $\pi_1^*\in\mathcal{F}_1(T^*,\Cclr^*)$. Inducting over cycles $c=0,\dots,K-1$ using Lemma~\ref{lem:box_valid}, Propositions~\ref{lem:pe_bounds}--\ref{lem:subset_dp} and~\ref{prop:compact_engine} within each cycle, and Proposition~\ref{prop:fixed_clear_box} (or Theorem~\ref{thm:union_clear} for \code{union\_clear}) between cycles proves $F(\pi^*,\Cclr^*)\le U$ at the root \code{union\_clear} check and at every ancestor $(\pi_{1:h}^*,R^*)$ of $\pi^*$. Since $\Finc$ only increases at evaluated feasible schedules, assuming $F_{\mathrm{inc},\mathrm{final}}<F(\pi^*,\Cclr^*)$ yields the contradiction $F(\pi^*,\Cclr^*)\le U<\Finc^{(k)}\le F_{\mathrm{inc},\mathrm{final}}<F(\pi^*,\Cclr^*)$. For relative margin $\delta>0$, every schedule with $F(\pi,\Cclr)\ge(1-\delta)F^*$ satisfies $U\ge F(\pi,\Cclr)\ge(1-\delta)\Finc^{(k)}$ and can never be pruned under cutoff $(1-\delta)\Finc-10^{-12}$.
@@ -1306,5 +1611,42 @@ Let $\mathcal{V}_{\mathrm{jam}}$ be the manifold of states $(Q,P,a)\in\mathcal{V
     \item \emph{Telescoped objectives.} Since $a_d^{(c)}-a_d^{(c+1)}=\lambda_d(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d))$ and $a_d^{(0)}=1$, summing over $c=0,\dots,K-2$ telescopes to $\sum_{c=0}^{K-2}\lambda_d(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d))=1-a_d^{(K-1)}$ (Figure~\ref{fig:jam_telescope}). Adding the final-cycle term $\lambda_{\mathrm{fin},d}(a_d^{(K-1)}-Q_N(t_d))$ gives $F_{\mathrm{real}}^{\mathrm{jam}}(t_d)=(1-\lambda_{\mathrm{fin},d})(1-a_d^{(K-1)})+\allowbreak\lambda_{\mathrm{fin},d}(1-Q_N(t_d))$, which has non-positive derivatives in $a_d^{(K-1)}$ ($-(1-\lambda_{\mathrm{fin},d})<0$) and $Q_N(t_d)$ ($-\lambda_{\mathrm{fin},d}\le 0$) and also holds for $\lambda_d=0$ ($a_d^{(K-1)}=1$). For compost when $\lambda_d>0$, dividing by $\lambda_d$ gives $C_{\mathrm{comp}}^{\mathrm{jam}}(t_d)=\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\bigl(\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\phi_{\mathrm{comp,fin}}(t_d)\bigr)a_d^{(K-1)}-\allowbreak\phi_{\mathrm{comp,fin}}(t_d)Q_N(t_d)$; because $\phi_{\mathrm{comp}}(t_d)\ge 8/9$, $\lambda_d\le 1/9$, and $\phi_{\mathrm{comp,fin}}(t_d)\le 1$, the coefficient $\frac{\phi_{\mathrm{comp}}(t_d)}{\lambda_d}-\phi_{\mathrm{comp,fin}}(t_d)\ge 7>0$, so both derivatives are strictly negative. Substituting $a_d^L\le a_d^{(K-1)}$ and $Q_N^L(t_d)\le Q_N(t_d)$ (and taking $\max$ against uncleared bounds on $T_{\mathrm{var}}$ under \code{union\_clear}) guarantees valid upper bounds across Stages~1--3. \qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.85,transform shape,>=Stealth,
+  tnode/.style={draw,rounded corners=3pt,align=left,font=\tiny,inner sep=4pt,minimum width=5.4cm,minimum height=0.72cm}]
+  % Root node
+  \node[draw,rounded corners=3pt,fill=gray!10,font=\scriptsize\bfseries,align=center,inner sep=5pt] (root) at (0,0)
+    {Pre-clear pair\\$(t_d,t_e)\in\Cclr$};
+
+  % 4 outcome branches (explicit linebreaks -> zero underfull hboxes!)
+  \node[tnode,fill=teal!10,draw=teal!65!black] (b1) at (6.5, 1.56)
+    {\textbf{Neither jams:} wt $(1-\lambda_d)(1-\lambda_e)$\\$\longrightarrow \max\bigl(P_e(t_d),\,a_d a_e\bigr)$};
+  \node[tnode,fill=blue!8,draw=blue!65!black] (b2) at (6.5, 0.52)
+    {\textbf{Only $e$ jams:} wt $(1-\lambda_d)\lambda_e$\\$\longrightarrow \max\bigl(P_e(t_d),\,a_d Q(t_e)\bigr)$};
+  \node[tnode,fill=blue!8,draw=blue!65!black] (b3) at (6.5,-0.52)
+    {\textbf{Only $d$ jams:} wt $\lambda_d(1-\lambda_e)$\\$\longrightarrow \max\bigl(P_e(t_d),\,a_e Q(t_d)\bigr)$};
+  \node[tnode,fill=orange!12,draw=orange!75!black] (b4) at (6.5,-1.56)
+    {\textbf{Both jam:} wt $\lambda_d\lambda_e$\\$\longrightarrow P_e(t_d)$};
+
+  \draw[->,thick,teal!65!black] (root.east) -- (b1.west);
+  \draw[->,thick,blue!65!black] (root.east) -- (b2.west);
+  \draw[->,thick,blue!65!black] (root.east) -- (b3.west);
+  \draw[->,thick,orange!75!black] (root.east) -- (b4.west);
+
+  % Right-hand algebraic monotonicity box
+  \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=5.3cm] (sum) at (13.6,0) {
+    \textbf{Monotone convex sum \eq{eq:jam_pair_clear}:}\\[3pt]
+    $\bullet$ All 4 weights $\ge 0$ and sum to $1$.\\[2pt]
+    $\bullet$ Every $\max(\cdot,\cdot)$ is non-decreasing in $(P_e, Q, a_d, a_e)$.\\[2pt]
+    $\bullet$ Corner-by-corner evaluation gives \emph{exact} $[P_e'^L, P_e'^U]$ with zero inflation and automatic $P_e'^U\le\min(Q'^U(t_d),Q'^U(t_e))$.
+  };
+  \draw[->,thick,gray!70] (b1.east) -- (sum.west);
+  \draw[->,thick,gray!70] (b2.east) -- (sum.west);
+  \draw[->,thick,gray!70] (b3.east) -- (sum.west);
+  \draw[->,thick,gray!70] (b4.east) -- (sum.west);
+\end{tikzpicture}
+\caption{Four-branch probability decomposition of the double-cleared stem-jamming operator \eq{eq:jam_pair_clear} (Proposition~\ref{prop:jam_box}(1)). Because all four weights are non-negative and every branch is monotone, evaluating lower and upper corners gives exact zero-inflation box enclosure.}\label{fig:appC_jam_monotone}
+\end{figure}
 
 \end{document}

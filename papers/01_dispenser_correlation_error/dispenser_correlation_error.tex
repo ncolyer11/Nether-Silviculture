@@ -36,10 +36,10 @@ The result is a bias of up to a few percent once cells are reused (several cycle
 This note shows where in the code the assumption sits (Sections~\ref{sec:code} and~\ref{sec:why}),
 derives the exact answer for one dispenser (Section~\ref{sec:one}),
 gives an exact rule for several dispensers and a cheap approximation to it (Sections~\ref{sec:multi} and~\ref{sec:cheap}),
-and works three examples end to end (Sections~\ref{sec:exA}, \ref{sec:exB}, and~\ref{subsec:clear_verify}--\ref{subsec:edge_growth}).
+and works three examples end to end (Appendices~\ref{sec:exA}--\ref{sec:exB} and Sections~\ref{subsec:clear_verify}--\ref{subsec:edge_growth}).
 The formulas were checked against exhaustive enumeration on small grids, and the results against large simulations.
 Stemlight also estimates warped fungi, but this note covers crimson only: it has a single growth stage, with no second-stage foliage or later twisting-vines generation to model.
-Sections~\ref{sec:model}--\ref{sec:exB} treat unblocked, uncleared platforms; Sections~\ref{sec:blocked}--\ref{sec:advanced_realism} extend the crimson theory to static blocked blocks, basic between-cycle clearing pistons, and realistic per-cycle composting, edge-growth accounting, stem jamming, and 3D wart-block replacement.
+Sections~\ref{sec:model}--\ref{sec:together} treat unblocked, uncleared platforms (with hand-worked numerical walkthroughs in Appendices~\ref{sec:exA}--\ref{sec:exB}); Sections~\ref{sec:blocked}--\ref{sec:advanced_realism} extend the crimson theory to static blocked blocks, basic between-cycle clearing pistons, and realistic per-cycle composting, edge-growth accounting, stem jamming, and 3D wart-block replacement.
 \end{abstract}
 
 % =====================================================================
@@ -173,7 +173,7 @@ is to store probabilities of a whole \emph{set} of cells being empty. For a set 
 Q(S)=\Prob\Bigl(\textstyle\bigcap_{x\in S}A_x\Bigr)\quad(\text{every cell of $S$ is empty}),\qquad Q(\varnothing)=1 .
 \end{equation}
 Then $f_c=1-Q(\{c\})$, the expected fungi are $F=\tfrac19\sum_c\bigl(1-Q(\{c\})\bigr)$, and \eq{eq:true} reads
-$f_c'-f_c=s_c\,Q(\{c,t\})$. Figure~\ref{fig:sets}(a) shows the cells involved in the example of Section~\ref{sec:exA}.
+$f_c'-f_c=s_c\,Q(\{c,t\})$. Figure~\ref{fig:sets}(a) shows the cells involved in the example of Appendix~\ref{sec:exA}.
 
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{fig_sets.pdf}
 \caption{(a) A $5\times5$ platform with two dispensers; each shaded box is a dispenser's window (clipped at the edge).
@@ -260,87 +260,9 @@ pairs $+$ Kirkwood (\S\ref{sec:cheap}) & $1$ marginal + $M$ pair arrays & $\appr
 exact sets \eq{eq:master} & $2^M$ numbers & $\approx25\cdot2^M$ per cell & exact\\ \bottomrule
 \end{tabular}\end{center}
 
-% =====================================================================
-\section{Worked example A: two dispensers, three cycles}\label{sec:exA}
-\textbf{Setup.} A $5\times5$ platform (rows and columns numbered from~0). Dispenser $d_1$ has target $t_1=(2,2)$, the
-centre; $d_2$ has target $t_2=(1,3)$, one up and one across from it. Firing order $d_1,d_2$ each cycle, $K=3$, so
-$N=6$ firings. Each target lies inside the other's window. Take the cell $c=(2,3)$, next to both. The relevant
-per-draw weights $k$ (out of 81, from equation~\eq{eq:p}) are: for $d_1$, $c$ has $k=6$, $t_1$ has $9$ and $t_2$ has $4$; for $d_2$,
-$c$ has $6$, $t_2$ has $9$ and $t_1$ has $4$. Four numbers are tracked for this cell (writing $Q(c,t_1)$ for $Q(\{c,t_1\})$, and so on):
-\[ Q(c),\quad Q(c,t_1),\quad Q(c,t_2),\quad Q(c,t_1,t_2). \]
-
-\textbf{Firing 1 ($d_1$).} Initially all four equal 1, so each update reduces to a single factor:
-\begin{align*}
-Q'(c)&=Q(c)-\bigl(1-m_{d_1}(\{c\})\bigr)Q(c,t_1)=1-0.49975\times1=0.50025,\\
-Q'(c,t_1)&=m_{d_1}(\{c,t_1\})\,Q(c,t_1)=(66/81)^9\times1=0.15832,\\
-Q'(c,t_2)&=Q(c,t_2)-\bigl(1-m_{d_1}(\{c,t_2\})\bigr)Q(c,t_1,t_2)=1-0.69454\times1=0.30546,\\
-Q'(c,t_1,t_2)&=m_{d_1}(\{c,t_1,t_2\})\,Q(c,t_1,t_2)=(62/81)^9\times1=0.09019 .
-\end{align*}
-\textbf{Firing 2 ($d_2$).} Now $t_2$ is the target, so sets containing $t_2$ are multiplied by their $m_{d_2}$ and the
-others need one level up:
-\begin{align*}
-Q'(c)&=Q(c)-\bigl(1-m_{d_2}(\{c\})\bigr)Q(c,t_2)=0.50025-0.49975\times0.30546=0.34759,\\
-Q'(c,t_1)&=Q(c,t_1)-\bigl(1-m_{d_2}(\{c,t_1\})\bigr)Q(c,t_1,t_2)=0.15832-0.69454\times0.09019=0.09568,\\
-Q'(c,t_2)&=m_{d_2}(\{c,t_2\})\,Q(c,t_2)=(66/81)^9\times0.30546=0.04836,\\
-Q'(c,t_1,t_2)&=m_{d_2}(\{c,t_1,t_2\})\,Q(c,t_1,t_2)=(62/81)^9\times0.09019=0.00813 .
-\end{align*}
-Light would instead use $Q(c)\,[1-(1-m)Q(t_2)]$ here, which treats $c$ and $t_2$ as independent.
-Repeating for all six firings gives:
-\begin{center}\small\begin{tabular}{rcrrrr}\toprule
-firing & dispenser & $Q(c)$ & $Q(c,t_1)$ & $Q(c,t_2)$ & $Q(c,t_1,t_2)$\\ \midrule
-1 & $d_1$ & 0.5002 & 0.1583 & 0.3055 & 0.0902\\
-2 & $d_2$ & 0.3476 & 0.0957 & 0.0484 & 0.0081\\
-3 & $d_1$ & 0.2998 & 0.0151 & 0.0427 & 0.0007\\
-4 & $d_2$ & 0.2784 & 0.0146 & 0.0068 & 0.0001\\
-5 & $d_1$ & 0.2711 & 0.0023 & 0.0067 & 0.0000\\
-6 & $d_2$ & 0.2678 & 0.0023 & 0.0011 & 0.0000\\ \bottomrule
-\end{tabular}\end{center}
-So $f_c=1-0.2678=0.7322$, giving $0.0814$ expected fungi at $c$ ($0.7322/9$). Light's update gives
-$f_c=0.753$ for the same cell, too high by $0.021$ ($2.8\%$ relative). Doing the same for all 25 cells and summing with \eq{eq:final}:
-\begin{center}\small\begin{tabular}{lrrr}\toprule
- & fungi per harvest & vs exact & bone meal\\ \midrule
-exact (sets) & 1.3077 & --- & 2.2690\\
-simulation (4M, fills$/9$) & $1.3078\pm0.0002$ & $+0.01\%$ & ---\\
-pairs $+$ Kirkwood & 1.3067 & $-0.08\%$ & 2.2690\\
-Light & 1.3322 & $+1.87\%$ & 2.2502\\ \bottomrule
-\end{tabular}\end{center}
-Figure~\ref{fig:exA} shows where the errors are: Light over-counts every cell near a dispenser (by up to $0.025$ in fill
-probability), and the pair scheme's errors are below $0.0011$ everywhere.
-\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig_exA.pdf}
-\caption{Example A. (a) Exact fungi per cell $(\times10^{-3})$, dispensers boxed in red and numbered. (b), (c) Error in the
-fill probability $f_c$ $(\times10^{-3})$ for the Light evaluator and for pairs $+$ Kirkwood, on a common colour scale.}\label{fig:exA}\end{figure}
-
-% =====================================================================
-\section{Worked example B: three dispensers, four cycles}\label{sec:exB}
-\textbf{Setup.} A $6\times5$ platform (6 rows, 5 columns). Three dispensers with targets $t_1=(1,1)$, $t_2=(2,3)$ and
-$t_3=(4,2)$, fired in that order each cycle for $K=4$ cycles ($N=12$ firings). The targets form a chain: $t_2$ lies in
-the windows of both $t_1$ (at offset $(1,2)$ from $t_1$) and $t_3$ (at offset $(-2,1)$ from $t_3$), but $t_1$ and $t_3$ are three rows apart and do not
-see each other's targets. Per cell the exact method now tracks eight numbers $Q(\{c\}\cup T')$ for $T'\subseteq\{t_1,t_2,t_3\}$,
-following exactly the same rule~\eq{eq:master} as in Example A, just with one more target.
-
-\textbf{One cell through the cycles.} For $c=(3,2)$, the table gives $Q(c)$ after each full cycle from the exact method,
-from pairs $+$ Kirkwood, and from Light:
-\begin{center}\small\begin{tabular}{rccc}\toprule
-cycles done & exact & pairs $+$ Kirkwood & Light\\ \midrule
-1 & 0.3257 & 0.3257 & 0.3281\\
-2 & 0.2503 & 0.2512 & 0.2449\\
-3 & 0.2367 & 0.2379 & 0.2230\\
-4 & 0.2339 & 0.2351 & 0.2160\\ \bottomrule
-\end{tabular}\end{center}
-After one cycle the pair scheme is exact here: the only triple it has to estimate, $Q(\{x,t_3,t_2\})$ after $d_1$ has fired, involves $t_3$, which lies outside $d_1$'s window, so the Kirkwood product is exact for it. Light's error grows in size each cycle and changes sign after the first:
-by cycle 4 it says this cell is filled with probability $0.784$, against the true $0.766$.
-
-\textbf{Totals.}
-\begin{center}\small\begin{tabular}{lrrr}\toprule
- & fungi per harvest & vs exact & bone meal\\ \midrule
-exact (sets) & 1.8905 & --- & 3.7893\\
-simulation (4M, fills$/9$) & $1.8903\pm0.0002$ & $-0.01\%$ & ---\\
-pairs $+$ Kirkwood & 1.8890 & $-0.08\%$ & 3.7894\\
-Light & 1.9429 & $+2.78\%$ & 3.7725\\ \bottomrule
-\end{tabular}\end{center}
-\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig_exB.pdf}
-\caption{Example B, same layout as Figure~\ref{fig:exA}. Light over-counts everywhere (up to $0.037$ in fill
-probability); the pair scheme is within $0.0017$ everywhere.}\label{fig:exB}\end{figure}
+\medskip\noindent\fcolorbox{blue!35!black}{blue!4}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Want to consolidate with worked numbers before moving on?} Appendices~\ref{sec:exA} and~\ref{sec:exB} step through two complete unblocked, uncleared examples by hand---two overlapping dispensers over $3$ cycles (Appendix~\ref{sec:exA}) and a three-dispenser chain over $4$ cycles (Appendix~\ref{sec:exB})---including cell-by-cell fill-error heatmaps comparing Exact~$2^M$, Pairs $+$ Kirkwood, and Light. Readers already comfortable with \eq{eq:master} and \eq{eq:c1}--\eq{eq:kirk} can continue straight to Section~\ref{sec:blocked}.}}
 
 % =====================================================================
 \section{Static blocked blocks}\label{sec:blocked}
@@ -817,6 +739,88 @@ Accounting for this replaces the static single-factor assumption $\gamma_{\mathr
 
 \clearpage
 \appendix
+\section{Worked example A: two dispensers, three cycles}\label{sec:exA}
+\textbf{Setup.} A $5\times5$ platform (rows and columns numbered from~0). Dispenser $d_1$ has target $t_1=(2,2)$, the
+centre; $d_2$ has target $t_2=(1,3)$, one up and one across from it. Firing order $d_1,d_2$ each cycle, $K=3$, so
+$N=6$ firings. Each target lies inside the other's window. Take the cell $c=(2,3)$, next to both. The relevant
+per-draw weights $k$ (out of 81, from equation~\eq{eq:p}) are: for $d_1$, $c$ has $k=6$, $t_1$ has $9$ and $t_2$ has $4$; for $d_2$,
+$c$ has $6$, $t_2$ has $9$ and $t_1$ has $4$. Four numbers are tracked for this cell (writing $Q(c,t_1)$ for $Q(\{c,t_1\})$, and so on):
+\[ Q(c),\quad Q(c,t_1),\quad Q(c,t_2),\quad Q(c,t_1,t_2). \]
+
+\textbf{Firing 1 ($d_1$).} Initially all four equal 1, so each update reduces to a single factor:
+\begin{align*}
+Q'(c)&=Q(c)-\bigl(1-m_{d_1}(\{c\})\bigr)Q(c,t_1)=1-0.49975\times1=0.50025,\\
+Q'(c,t_1)&=m_{d_1}(\{c,t_1\})\,Q(c,t_1)=(66/81)^9\times1=0.15832,\\
+Q'(c,t_2)&=Q(c,t_2)-\bigl(1-m_{d_1}(\{c,t_2\})\bigr)Q(c,t_1,t_2)=1-0.69454\times1=0.30546,\\
+Q'(c,t_1,t_2)&=m_{d_1}(\{c,t_1,t_2\})\,Q(c,t_1,t_2)=(62/81)^9\times1=0.09019 .
+\end{align*}
+\textbf{Firing 2 ($d_2$).} Now $t_2$ is the target, so sets containing $t_2$ are multiplied by their $m_{d_2}$ and the
+others need one level up:
+\begin{align*}
+Q'(c)&=Q(c)-\bigl(1-m_{d_2}(\{c\})\bigr)Q(c,t_2)=0.50025-0.49975\times0.30546=0.34759,\\
+Q'(c,t_1)&=Q(c,t_1)-\bigl(1-m_{d_2}(\{c,t_1\})\bigr)Q(c,t_1,t_2)=0.15832-0.69454\times0.09019=0.09568,\\
+Q'(c,t_2)&=m_{d_2}(\{c,t_2\})\,Q(c,t_2)=(66/81)^9\times0.30546=0.04836,\\
+Q'(c,t_1,t_2)&=m_{d_2}(\{c,t_1,t_2\})\,Q(c,t_1,t_2)=(62/81)^9\times0.09019=0.00813 .
+\end{align*}
+Light would instead use $Q(c)\,[1-(1-m)Q(t_2)]$ here, which treats $c$ and $t_2$ as independent.
+Repeating for all six firings gives:
+\begin{center}\small\begin{tabular}{rcrrrr}\toprule
+firing & dispenser & $Q(c)$ & $Q(c,t_1)$ & $Q(c,t_2)$ & $Q(c,t_1,t_2)$\\ \midrule
+1 & $d_1$ & 0.5002 & 0.1583 & 0.3055 & 0.0902\\
+2 & $d_2$ & 0.3476 & 0.0957 & 0.0484 & 0.0081\\
+3 & $d_1$ & 0.2998 & 0.0151 & 0.0427 & 0.0007\\
+4 & $d_2$ & 0.2784 & 0.0146 & 0.0068 & 0.0001\\
+5 & $d_1$ & 0.2711 & 0.0023 & 0.0067 & 0.0000\\
+6 & $d_2$ & 0.2678 & 0.0023 & 0.0011 & 0.0000\\ \bottomrule
+\end{tabular}\end{center}
+So $f_c=1-0.2678=0.7322$, giving $0.0814$ expected fungi at $c$ ($0.7322/9$). Light's update gives
+$f_c=0.753$ for the same cell, too high by $0.021$ ($2.8\%$ relative). Doing the same for all 25 cells and summing with \eq{eq:final}:
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+ & fungi per harvest & vs exact & bone meal\\ \midrule
+exact (sets) & 1.3077 & --- & 2.2690\\
+simulation (4M, fills$/9$) & $1.3078\pm0.0002$ & $+0.01\%$ & ---\\
+pairs $+$ Kirkwood & 1.3067 & $-0.08\%$ & 2.2690\\
+Light & 1.3322 & $+1.87\%$ & 2.2502\\ \bottomrule
+\end{tabular}\end{center}
+Figure~\ref{fig:exA} shows where the errors are: Light over-counts every cell near a dispenser (by up to $0.025$ in fill
+probability), and the pair scheme's errors are below $0.0011$ everywhere.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_exA.pdf}
+\caption{Example A. (a) Exact fungi per cell $(\times10^{-3})$, dispensers boxed in red and numbered. (b), (c) Error in the
+fill probability $f_c$ $(\times10^{-3})$ for the Light evaluator and for pairs $+$ Kirkwood, on a common colour scale.}\label{fig:exA}\end{figure}
+
+% =====================================================================
+\section{Worked example B: three dispensers, four cycles}\label{sec:exB}
+\textbf{Setup.} A $6\times5$ platform (6 rows, 5 columns). Three dispensers with targets $t_1=(1,1)$, $t_2=(2,3)$ and
+$t_3=(4,2)$, fired in that order each cycle for $K=4$ cycles ($N=12$ firings). The targets form a chain: $t_2$ lies in
+the windows of both $t_1$ (at offset $(1,2)$ from $t_1$) and $t_3$ (at offset $(-2,1)$ from $t_3$), but $t_1$ and $t_3$ are three rows apart and do not
+see each other's targets. Per cell the exact method now tracks eight numbers $Q(\{c\}\cup T')$ for $T'\subseteq\{t_1,t_2,t_3\}$,
+following exactly the same rule~\eq{eq:master} as in Example A, just with one more target.
+
+\textbf{One cell through the cycles.} For $c=(3,2)$, the table gives $Q(c)$ after each full cycle from the exact method,
+from pairs $+$ Kirkwood, and from Light:
+\begin{center}\small\begin{tabular}{rccc}\toprule
+cycles done & exact & pairs $+$ Kirkwood & Light\\ \midrule
+1 & 0.3257 & 0.3257 & 0.3281\\
+2 & 0.2503 & 0.2512 & 0.2449\\
+3 & 0.2367 & 0.2379 & 0.2230\\
+4 & 0.2339 & 0.2351 & 0.2160\\ \bottomrule
+\end{tabular}\end{center}
+After one cycle the pair scheme is exact here: the only triple it has to estimate, $Q(\{x,t_3,t_2\})$ after $d_1$ has fired, involves $t_3$, which lies outside $d_1$'s window, so the Kirkwood product is exact for it. Light's error grows in size each cycle and changes sign after the first:
+by cycle 4 it says this cell is filled with probability $0.784$, against the true $0.766$.
+
+\textbf{Totals.}
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+ & fungi per harvest & vs exact & bone meal\\ \midrule
+exact (sets) & 1.8905 & --- & 3.7893\\
+simulation (4M, fills$/9$) & $1.8903\pm0.0002$ & $-0.01\%$ & ---\\
+pairs $+$ Kirkwood & 1.8890 & $-0.08\%$ & 3.7894\\
+Light & 1.9429 & $+2.78\%$ & 3.7725\\ \bottomrule
+\end{tabular}\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_exB.pdf}
+\caption{Example B, same layout as Figure~\ref{fig:exA}. Light over-counts everywhere (up to $0.037$ in fill
+probability); the pair scheme is within $0.0017$ everywhere.}\label{fig:exB}\end{figure}
+
+% =====================================================================
 \section{The code, stripped down}\label{app:code}
 This is the part of \code{Fast\_Dispenser\_Distribution.py} that implements the Light evaluator, with the blocked-block masking, the
 clearing pistons, the window cache and warped removed. It runs on its own (it needs only \code{numpy}) and gives the Light
