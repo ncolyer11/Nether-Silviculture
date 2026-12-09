@@ -27,3 +27,6 @@ __pycache__/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Local decompiled Minecraft source (do not commit)
+HugeFungusFeature.java
