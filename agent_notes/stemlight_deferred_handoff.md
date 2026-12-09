@@ -43,6 +43,7 @@ Once Stemlight is ready to un-gate **blocked blocks** and **cleared dispensers**
 | **S5** | `src/Fast_Dispenser_Distribution.py` (L68, L266–280, L441) | Direct API call with a dispenser on $t_d \in \mathcal{B}$ fires unconditionally with prob 1 (contradicts Java Edition `NyliumBlock.isValidBonemealTarget`). | Forbid $t_d \in \mathcal{B}$ or treat as non-firing (note `tests/test_fitness.py:24,64` currently exercises this path). |
 | **S6** | `src/backend/foliage.py:182–184` | `bm_total = out.bm_for_prod + bm_for_grow` uses raw `out.bm_for_prod` rather than compost-netted `bm_for_prod`, omitting compost refund from `Net Bone Meal` in `results.py:90`. | Verify intended UI definition before changing. |
 | **S7** | `src/Fast_Dispenser_Distribution.py:88–140` (Warped, v1.2.0) | Warped `twisting_chance` ignores `blocked_blocks` and applies uniformly across $\mathcal{G}$ instead of $7\times 7$ radius. | Revisit during Stemlight v1.2.0 Warped work. |
+| **S8** | `src/backend/heatmaps.py:46–54` (`compute_custom_heatmap_grids`) | Updating `occ += gen_chance` *inside* `for b in range(n_blocks)` causes a single fungus's own stem to occlude its mutually-exclusive shroomlights/wart blocks (`-1.27%` wart undercount on a single isolated fungus: `62.2230` vs exact `63.0252`). | Save `free = 1.0 - occ.copy()` once before `for b in range(n_blocks)` so all 3 mutually-exclusive block types of the same fungus use the pre-fungus `free` mask (row-major `fix1` matches true random-permutation mean to `0.02%` wart / `0.14%` stem on `5×5`). |
 
 ---
 
