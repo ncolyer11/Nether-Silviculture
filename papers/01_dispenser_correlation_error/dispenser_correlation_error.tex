@@ -649,7 +649,7 @@ The blocked set then becomes a random, state-dependent, monotone dynamic mask,
 \begin{equation}\label{eq:dyn_block}
 \Blocked^{(0)}=\Blocked,\qquad \Blocked^{(c+1)}=\Blocked^{(c)}\cup\bigcup_{u}W_u^{(c)}\qquad (c=0,\dots,K-2).
 \end{equation}
-Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$, dispenser $e$ is randomly disabled for the remaining cycles.
+Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$ while $t_e$ holds air or replaceable non-fungus foliage (i.e.\ neither a fungus nor a moving piston, \code{block 36}), the wart block cannot be pushed into the immovable dispenser below, permanently jamming dispenser $e$ for all remaining cycles---\emph{even if $t_e$ is an interior pure-production cleared dispenser} with no growth dispenser of its own.
 This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$).
 
 A practical two-tier bridge is:
