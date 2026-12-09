@@ -787,8 +787,22 @@ The blocked set then becomes a random, state-dependent, monotone dynamic mask,
 \begin{equation}\label{eq:dyn_block}
 \Blocked^{(0)}=\Blocked,\qquad \Blocked^{(c+1)}=\Blocked^{(c)}\cup\bigcup_{u}W_u^{(c)}\qquad (c=0,\dots,K-2).
 \end{equation}
-Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$ while $t_e$ holds air or replaceable non-fungus foliage (i.e.\ neither a fungus nor a moving piston, \code{block 36}), the wart block cannot be pushed into the immovable dispenser below, permanently jamming dispenser $e$ for all remaining cycles---\emph{even if $t_e$ is an interior pure-production cleared dispenser} with no growth dispenser of its own.
-This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$); Figure~\ref{fig:wart_replacement} illustrates the vertical replacement mechanics and the $y_{\mathrm{plat}}+1$ footprint.
+Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$ while $t_e$ holds air or replaceable non-fungus foliage (i.e.\ neither a fungus nor a moving piston, \code{block 36}), the wart block cannot be pushed into the immovable dispenser below, permanently jamming dispenser $e$ for all remaining cycles---\emph{even if $t_e$ is an interior pure-production cleared dispenser} with no growth dispenser of its own. This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$).
+\textbf{Exact lowest-layer hat probabilities and air-space root thinning.}
+In Java Edition's \code{HugeFungusFeature}, a bone-meal grown huge fungus draws base height $h_0\sim\mathrm{Unif}\{4,\dots,13\}$ (doubled to $H=2h_0$ with probability $1/12$, else $H=h_0$ with probability $11/12$) and hat height $\min(\mathrm{Unif}\{0,\dots,\lfloor H/3\rfloor\}+5,\,H)$, starting at $\mathrm{hatStartY}=H-\mathrm{hatHeight}$.
+The hat reaches foliage height $y_{\mathrm{plat}}+1$ ($\Delta y=0$, i.e.\ $\mathrm{hatStartY}=0$) iff $H\in\{4,5\}$ (always), $H=6$ (prob.\ $2/3$), or $H=7$ (prob.\ $1/3$), never for $H\ge 8$:
+\[
+p_{\mathrm{low}} := \Prob(\mathrm{hatStartY}=0)
+= \frac{11}{12}\cdot\frac{1}{10}\Bigl(1 + 1 + \frac{2}{3} + \frac{1}{3}\Bigr)
+= \frac{11}{40} = 27.5\%.
+\]
+Whenever $\mathrm{hatStartY}=0$, the hat has radius~$2$ ($5\times 5$ footprint) at $y_{\mathrm{plat}}+1$, and \emph{before} deciding whether to place a wart block, \code{placeHat} calls \code{destroyBlock} on every cell in the $5\times 5$ footprint holding replaceable non-fungus foliage (the $87/99$ crimson roots, never the protected $12/99$ fungi).
+Crucially, because the lower hat layers ($\Delta y<\mathrm{hatStartY}+3$) skip wart placement on interior ring-1 cells ($\max(|dx|,|dz|)=1$) and place outer ring-2 drop blocks ($\max(|dx|,|dz|)=2$) with independent probability $0.15$ (no base-layer Vines Region Manipulation since nylium occupies $y_{\mathrm{plat}}$):
+\begin{itemize}\setlength\itemsep{2pt}
+    \item \emph{Ring-2 wart blocking ($\pi_u$):} Each of the $16$ ring-2 cells receives a wart block with exact probability $\pi_u(y) = p_{\mathrm{low}}\times 0.15 = \frac{33}{800} = 0.04125$ ($\pi_u(y)=0$ on all $8$ ring-1 cells), giving $\sum_y \pi_u(y) = 16\times\frac{33}{800} = \frac{33}{50} = 0.660$ expected wart blocks at $y_{\mathrm{plat}}+1$ and $\Prob(|W_u|\ge 1) = \frac{11}{40}(1-0.85^{16})\approx 25.46\%$ chance that at least one wart block lands at $y_{\mathrm{plat}}+1$.
+    \item \emph{Air-space root thinning (freeing nylium for new fungi):} Even where \emph{no} wart block is generated---all $8$ ring-1 cells ($p_{\mathrm{low}}=27.5\%$) and any ring-2 cell that rolls air ($p_{\mathrm{low}}\times 0.85 = \frac{187}{800} = 23.375\%$)---the huge fungus still pops crimson roots off the nylium into the compost pool and leaves the cell \emph{empty}. Across an unconstrained $5\times 5$ neighbourhood, a grown fungus sweeps an expected $24\times 0.275=6.60$ cells of roots, leaving $8(0.275)+16(0.23375)=5.94$ newly emptied active nylium cells available for subsequent bone-meal firings to produce additional desired crimson fungi (while keeping all existing fungi intact).
+\end{itemize}
+Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition---$0.660$ expected blocking wart blocks (plus occasional weeping vines hanging from $y_{\mathrm{plat}}+2$ onto empty air) versus up to $5.94$ root-thinned newly empty nylium cells---whose full multi-layer and multi-fungus analysis is deferred to a dedicated companion paper (Paper~03). Figure~\ref{fig:wart_replacement} illustrates the vertical replacement mechanics and the $y_{\mathrm{plat}}+1$ footprint.
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.80,transform shape,>=Stealth]
@@ -875,7 +889,7 @@ This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, sin
     \draw[black,thick] (0,0) rectangle (5,5);
     \node[below,font=\footnotesize,align=center] at (2.5,-0.18)
       {\textcolor{cyan!45!black}{\textbf{Ring 1:}} $0$ hat wart (pops roots); \textcolor{red!75!black}{\textbf{Ring 2:}} $\pi_u>0$\\
-       $\sum_y \pi_u(y)\approx 0.660,\ \max_y\pi_u(y)\approx 0.0413$ (\code{PBLOCK}).};
+       $\sum_y \pi_u(y)=0.660,\ \pi_u=\tfrac{33}{800}=0.04125$ (\code{PBLOCK}).};
   \end{scope}
 \end{tikzpicture}
 \caption{3D wart-block replacement at foliage height $y_{\mathrm{plat}}+1$ for a bone-meal grown huge crimson fungus (always a $1\times 1$ stem; Section~\ref{subsec:wart_replacement}). (a)~In Java Edition's lower hat layers ($\Delta y < \text{hatStartY}+3$), interior ring-1 cells hold air (zero wart blocks at $y_{\mathrm{plat}}+1$ or $y_{\mathrm{plat}}+2$) yet still pop replaceable crimson roots ($87/99$) into compost, whereas outer ring-2 drop blocks place wart blocks that leave fungi ($12/99$) protected but can block a downward clearing piston above even an interior cleared dispenser $t_e$; (b)~top-down $y_{\mathrm{plat}}+1$ footprint $\pi_u(y)$ feeding \code{PBLOCK}.}
@@ -884,7 +898,7 @@ This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, sin
 
 A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Extract the exact analytical $y_{\mathrm{plat}}+1$ wart-occupancy marginal $\pi_u(y)=\Prob(y\in W_u\mid I_u=1)$ directly from the precomputed single-tree 3D heatmaps~\cite{colyer2026heatmaps} (which yield $\sum_y\pi_u(y)\approx 0.660$ and $\max_y\pi_u(y)\approx 0.0413$ at $y_{\mathrm{plat}}+1$; base-layer Vines Region Manipulation does not apply on nylium platforms because nylium occupies $y_{\mathrm{plat}}$), and form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
+\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Using the exact $y_{\mathrm{plat}}+1$ wart-occupancy marginal derived above ($\pi_u(y)=\frac{33}{800}=0.04125$ on ring~2, $\sum_y\pi_u(y)=0.660$, matching~\cite{colyer2026heatmaps}), form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
 \[
 \sigma^{(c)}(y)=\prod_{u\in\Cclr}\Bigl(1-\frac19\gamma(u)\,\Delta_{\mathrm{clr}}^{(c)}(u)\,\pi_u(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
