@@ -652,9 +652,9 @@ The blocked set then becomes a random, state-dependent, monotone dynamic mask,
 Because $W_u^{(c)}$ depends on pre-clear occupancy $\omega_u^{(c)}$, conditioning on a cell $y\in\Active$ escaping wart replacement in cycle $c+1$ couples $y$ to earlier occupancy at $u$---and if a wart block lands on another dispenser's target $t_e\in W_u^{(c)}$ while $t_e$ holds air or replaceable non-fungus foliage (i.e.\ neither a fungus nor a moving piston, \code{block 36}), the wart block cannot be pushed into the immovable dispenser below, permanently jamming dispenser $e$ for all remaining cycles---\emph{even if $t_e$ is an interior pure-production cleared dispenser} with no growth dispenser of its own.
 This breaks both the exact clear map \eq{eq:clear_map} and 2D $2^M$ closure, since tracking $(\omega^{(c+1)},\Blocked^{(c+1)})$ exactly requires joint probabilities over the entire wart-reachable footprint (scaling as $2^{|\Active|}$).
 
-A practical two-tier bridge is:
+A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Extract the $y_{\mathrm{plat}}+1$ wart-occupancy marginal $\pi_u(y)=\Prob(y\in W_u\mid I_u=1)$ from a precomputed single-tree 3D heatmap, form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
+\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Extract the exact analytical $y_{\mathrm{plat}}+1$ wart-occupancy marginal $\pi_u(y)=\Prob(y\in W_u\mid I_u=1)$ directly from the precomputed single-tree 3D heatmap (\code{Nether-Tree-Index-and-Heatmaps}, which yields $\sum_y\pi_u(y)\approx 0.660$ and $\max_y\pi_u(y)\approx 0.0413$ at $y_{\mathrm{plat}}+1$; base-layer Vines Region Manipulation does not apply on nylium platforms because nylium occupies $y_{\mathrm{plat}}$), and form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
 \[
 \sigma^{(c)}(y)=\prod_{u\in\Cclr}\Bigl(1-\frac19\gamma(u)\,\Delta_{\mathrm{clr}}^{(c)}(u)\,\pi_u(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
