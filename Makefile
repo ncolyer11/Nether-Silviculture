@@ -26,10 +26,10 @@ foundations:
 	cd foundations && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) notation_and_axioms.tex >/dev/null
 
 paper01:
-	cd papers/01_dispenser_correlation_error && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) dispenser_correlation_error.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) dispenser_correlation_error.tex >/dev/null
+	cd papers/01_dispenser_correlation_kirkwood && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) dispenser_correlation_kirkwood.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) dispenser_correlation_kirkwood.tex >/dev/null
 
 paper02:
-	cd papers/02_firing_order_pruning && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) firing_order_pruning.tex >/dev/null
+	cd papers/02_optimal_placement_pruning && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_placement_pruning.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_placement_pruning.tex >/dev/null
 
 vrm-note:
 	cd notes/optimal_vrm_placements && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_vrm_placements.tex >/dev/null && TEXINPUTS=$(TEXSHARED) $(PDFLATEX) optimal_vrm_placements.tex >/dev/null

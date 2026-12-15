@@ -4,6 +4,18 @@ Chronological record of mathematical formulations, theorems, algorithmic optimis
 
 ---
 
+## 2026-12-15 — Independent Peer Review Fixes & Restructuring (`REVIEW.md`)
+
+### Benchmark Bugfix Note (formerly Paper 02 §6 footnote)
+- **BnB leaf count (`24,992` → `27,571` on $5\times 5$, $M=6$, $K=5$):** Earlier runs pruned `ub_after_dp` at depth $h=M-1$ before recording leaves, reporting `24,992` evaluations; after fixing the leaf-accounting guard so evaluated completions are properly counted, the verified full-schedule count is `27,571` (`0.168%` of `16,182,000` brute-force schedules).
+
+### Series-Wide Restructuring, Notation & Consistency
+- **Foundations (`notation_and_axioms.tex`):** Dropped Draft Disclaimer, added canonical "Defined in" column to Table 1, defined `rand(3)`, $T$, $\pi$, 0-based cycle index $c$, $\mathrm{harvest}$, $Q(S)$, edge vs.\ interior cells, derived composter rates (`133/13`, `137/17`), standardised model names and $\bar{w}=137/17$, and fixed Paper 02 bibliography title (*Crimson Fungi*).
+- **Paper 01 (`dispenser_correlation_error.tex`):** Restructured §§9–12 (`§9.1–§9.4` Clearing, `§10` Realistic accounting promoting stem jamming to `§10.3`, `§11` Outlook for 3D wart-block replacement & two-stage timing, `§12` Limits), split conservation prop to between-cycle clearing only, restated Prop. 8 header (`O2`), fixed Fig. 5(a) vs.\ Table 3 values (`O4`), updated `O5–O6`, and tightened prose/notation (`N2–N7`, `N11–N17`).
+- **Paper 02 (`firing_order_pruning.tex`):** Updated title to *Crimson Fungi*, extracted Exact $2^M$ bounds (`prop:exact_bounds`, `cor:udec_jam`) into dedicated **Section 11**, moved floating-point hardenings (`prop:compact_engine`) into **Appendix D**, replaced `$T_{\mathrm{BnB}}$` symbol soup with prose, added displayed Stage 1 equations (`N13`, `O8`), aligned `thm:union_clear` proof items (`O13`), removed redundant `min` in `prop:light_box` (`S12`), updated `O3` (`513,120` jam schedules, `0.066s` vs.\ `0.876s`), and softened `O1` certification wording.
+
+---
+
 ## 2026-12-08 / 2026-12-09 — Blocked Blocks, Clearing Pistons, Realism, Stem Jamming & BnB Speedups
 
 ### Unified Foundations & Shared Macros
