@@ -218,6 +218,7 @@ layout where no target lies inside another dispenser's window (targets at least 
 Then dispenser $e$'s draws can reach $x$ and $t_e$ but not $t_d$, and $d$'s can reach $x$ and $t_d$ but not $t_e$; letting $q_e(S)$ be the probability that $e$'s draws miss $S$, one finds $Q(\{x,t_e,t_d\})=q_e(\{x,t_e\})\,q_d(\{x,t_d\})$, and $\kappa_{\mathrm{raw}}$ reduces to that value. Bone meal for two
 dispensers is exact too.
 
+\noindent\begin{minipage}{\textwidth}
 \textbf{Results.} Fungi per harvest, error against Exact~$2^M$ (Section~\ref{sec:multi}) or a
 2M-trial Monte Carlo simulation (the two bottom rows, standard error $\pm0.03\%$):
 \begin{center}\small\begin{tabular}{llcc}\toprule
@@ -230,6 +231,7 @@ $2{\times}2$ block & 3 & $+0.14\%$ & $-0.14\%$\\
 10 dispensers, $9{\times}9$ & 1 / 2 / 3 & $-0.32\%$ / $+0.44\%$ / $+1.20\%$ & $0.00\%$ / $-0.11\%$ / $-0.14\%$\\
 8 tight dispensers, $9{\times}9$ & 3 & $+1.07\%$ & $-0.11\%$\\ \bottomrule
 \end{tabular}\end{center}
+\end{minipage}
 {\sloppy\raggedright\small Layouts (row, column; firing order as listed, repeated each cycle): 2 adjacent $(2,2)$, $(2,3)$ on $6{\times}6$; 3 in a row $(2,2)$, $(2,3)$, $(2,4)$ on $6{\times}7$; triangle $(2,2)$, $(3,3)$, $(2,3)$ on $6{\times}6$; $2{\times}2$ block $(3,3)$, $(3,4)$, $(4,3)$, $(4,4)$ on $7{\times}7$; 2 targets $\ge 3$ apart $(2,2)$, $(2,5)$ on $6{\times}9$; 3 targets $\ge 3$ apart $(2,2)$, $(2,5)$, $(5,3)$ on $8{\times}9$; 10 dispensers $(2,2)$, $(2,4)$, $(2,6)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,7)$, $(6,2)$, $(6,4)$, $(6,6)$ and 8 tight $(3,3)$, $(3,4)$, $(4,3)$, $(4,5)$, $(5,4)$, $(5,5)$, $(2,5)$, $(6,3)$, both on $9{\times}9$.\par}
 
 The remaining error is a small, consistent under-count of about $0.1$--$0.16\%$. Bone meal improves too: for the
@@ -871,7 +873,7 @@ Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition ($0.
   \end{scope}
 
   % Right panel: 5x5 top-down y_plat+1 footprint around 1x1 stem u (larger legible symbols!)
-  \begin{scope}[xshift=10.8cm,yshift=0.30cm,scale=0.72]
+  \begin{scope}[xshift=10.6cm,yshift=0.15cm,scale=0.80]
     \node[above,font=\normalsize\bfseries] at (2.5,5.25) {(b) $y_{\mathrm{plat}}{+}1$ footprint ($1{\times}1$ stem)};
     % Outer ring 2 (|dx|=2 or |dz|=2): hat wart blocks (psi_u > 0)
     \fill[red!24] (0,0) rectangle (5,5);
@@ -1033,7 +1035,7 @@ probability); the pair scheme stays within $0.0015$ everywhere.}\label{fig:exB}\
 All bone-meal metrics below use baseline collection efficiency $\etacol=0.825$ ($133/13$ foliage items per bone meal), exact foliage-partition composting ($\theta=1$), and the growth-cost lemma $\Bgrow=2.5\,\Freal$ (Section~\ref{sec:advanced_realism}).
 
 \textbf{Side-by-side results (Example~B uncleared vs.\ Example~C cleared).}
-\begin{center}\scriptsize\setlength{\tabcolsep}{3.8pt}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
 configuration / model & $\Freal$ & $\Phiclr$ & $\Braw$ & $\Bcomp^{(1)}$ & $\Bprod^{(1)}$ & $\Bgrow$ & $\Bnet^{(1)}$ & $\Bprod^{(1)}/\Freal$\\ \midrule
 Ex.~B uncleared (Exact $2^M$) & 1.8405 & 0.0000 & 3.9329 & 1.1874 & 2.7456 & 4.6013 & 7.3469 & 1.4917\\ \midrule
 Ex.~C no-jam (Exact $2^M$) & 2.3487 & 4.1943 & 8.7145 & 1.8760 & 6.8385 & 5.8717 & 12.7102 & 2.9116\\

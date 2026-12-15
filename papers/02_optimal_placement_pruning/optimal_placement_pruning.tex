@@ -942,12 +942,12 @@ $5{\times}5$ ctr1 $M{=}5,K{=}4$ [$\Fstand$] & 24,8 & 5,423 & 2.464522 & $\sim 2.
     },
     xtick=data,
     xticklabels={
-      {\shortstack{$5{\times}5$ ctr1\\$M4$ [$\Fstand$]}},
-      {\shortstack{$5{\times}5$ ctr1\\$M4$ [$\Freal$]}},
-      {\shortstack{$5{\times}5$ crn1\\$M4$ [$\Fstand$]}},
-      {\shortstack{$5{\times}5$ ctr1\\$M5$ [$\Fstand$]}}
+      {\shortstack{ctr1 $M4$\\$[\Fstand]$}},
+      {\shortstack{ctr1 $M4$\\$[\Freal]$}},
+      {\shortstack{crn1 $M4$\\$[\Fstand]$}},
+      {\shortstack{ctr1 $M5$\\$[\Fstand]$}}
     },
-    x tick label style={font=\tiny},
+    x tick label style={font=\tiny, align=center},
     y tick label style={font=\tiny},
     ylabel style={font=\scriptsize},
     title={(b) $5{\times}5$ \code{u1box} vs.\ \code{ufull} pruning \& speedup},
@@ -1025,21 +1025,21 @@ Bone-meal feasibility can be enforced without breaking optimality: checking it s
     % Feasibility line (slope 0.50)
     \draw[black,very thick] (0,0) -- (6.8,3.40);
     \node[font=\tiny\bfseries,rotate=26.6,below] at (5.35,2.60) {$\Bprod = \betaBM\,F$};
-    \node[font=\tiny\bfseries,green!45!black] at (4.90,0.42) {Feasible $\mathcal{F}_{\mathrm{BM}}$ ($\Bprod/F < \betaBM$)};
+    \node[font=\tiny\bfseries,green!45!black] at (5.55,0.44) {Feasible $\mathcal{F}_{\mathrm{BM}}$ ($\Bprod/F < \betaBM$)};
     \node[font=\tiny\bfseries,red!65!black,align=center] at (1.20,1.42) {Infeasible\\(BM-negative)};
 
     % Incumbent feasible leaf
-    \fill[teal!75!black] (4.5,1.50) circle (3.0pt);
-    \draw[teal!70!black,dashed,thick] (4.5,0) -- (4.5,1.50);
-    \node[font=\tiny\bfseries,teal!60!black,below] at (4.5,-0.02) {$\Finc$};
-    \node[font=\tiny,teal!60!black,right] at (4.58,1.48) {feasible leaf};
+    \fill[teal!75!black] (3.6,1.20) circle (3.0pt);
+    \draw[teal!70!black,dashed,thick] (3.6,0) -- (3.6,1.20);
+    \node[font=\tiny\bfseries,teal!60!black,below] at (3.6,-0.02) {$\Finc$};
+    \node[font=\tiny,teal!60!black,right] at (3.68,1.18) {feasible leaf};
 
-    % Pruned subtree box: F <= U (x<=3.10), B_prod >= B_prod^L (y>=2.32)
-    \fill[red!24,draw=red!75!black,thick,dashed] (0.38,2.32) rectangle (3.10,3.34);
-    \fill[red!80!black] (3.10,2.32) circle (2.8pt);
-    \node[font=\tiny\bfseries,red!75!black,align=center] at (1.74,2.83) {Subtree completions\\$F\le U,\ \Bprod\ge \Bprod^L$};
-    \draw[->,red!75!black,thick] (3.16,2.45) -- (3.65,2.92);
-    \node[font=\tiny,red!75!black,fill=white,inner sep=1.5pt,rounded corners=1pt,right] at (3.65,3.02) {$(U,\Bprod^L)$ above line $\Rightarrow$ \textbf{Prune!}};
+    % Pruned subtree box: F <= U (x<=3.22), B_prod >= B_prod^L (y>=2.30)
+    \fill[red!24,draw=red!75!black,thick,dashed] (0.28,2.30) rectangle (3.22,3.34);
+    \fill[red!80!black] (3.22,2.30) circle (2.8pt);
+    \node[font=\tiny\bfseries,red!75!black,align=center] at (1.75,2.82) {Subtree completions\\$F\le U,\ \Bprod\ge \Bprod^L$};
+    \draw[->,red!75!black,thick] (3.28,2.44) -- (3.72,2.92);
+    \node[font=\tiny,red!75!black,fill=white,inner sep=1.5pt,rounded corners=1pt,right] at (3.72,3.02) {$(U,\Bprod^L)$ above line $\Rightarrow$ \textbf{Prune!}};
   \end{scope}
 
   % Panel (b): Scalar B_raw^L accumulator & pruning gate
@@ -1154,7 +1154,7 @@ Under the realistic per-cycle clearing model of~\cite[Sections~10.1--10.2]{colye
 Extend \code{BoxState} with two non-negative scalar upper bounds $(U_{\mathrm{inter}}, C_{\mathrm{comp,inter}}^U)$, initialised to $(0,0)$, updated as follows:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
     \item \emph{(Within-cycle operators)} Unchanged during $\mathrm{Step}_d$ and Stage~1 (\code{fast\_1box\_tail\_tight}).
-    \item \emph{(Subset-DP merge)} In $\mathrm{Join}(B_1,B_2)$, set $U_{\mathrm{inter}}\leftarrow\max(U_{\mathrm{inter}}^{(1)},U_{\mathrm{inter}}^{(2)})$ and $C_{\mathrm{comp,inter}}^U\leftarrow\max(C_{\mathrm{comp,inter}}^{U,(1)},C_{\mathrm{comp,inter}}^{U,(2)})$.
+    \item \emph{(Subset-DP merge)} In $\mathrm{Join}(B_1,B_2)$, set $U_{\mathrm{inter}}\leftarrow\max(U_{\mathrm{inter}}^{(1)},U_{\mathrm{inter}}^{(2)})$ and\\ $C_{\mathrm{comp,inter}}^U\leftarrow\max\bigl(C_{\mathrm{comp,inter}}^{U,(1)},C_{\mathrm{comp,inter}}^{U,(2)}\bigr)$.
     \item \emph{(Pre-clear accumulation, $c=0,\dots,K-2$)} Immediately \emph{before} resetting $Q^L$ in $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ (resp.\ \code{union\_clear}), increment
     \[
     U_{\mathrm{inter}} \leftarrow U_{\mathrm{inter}} + \sum_{x\in S}\frac{\gamma(x)}{9}\bigl(1-Q^L(x)\bigr),
@@ -1493,7 +1493,7 @@ We verify each stage of the cascade in order:
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
     \item \textbf{Stage~1 (1-Box filter).} Because $Q(x)$ and $P_e(x)$ are non-increasing within a cycle, values anywhere inside the unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\rho_{\mathcal{R}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $c_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and requiring $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ ensures $\min(1,\rho_{\mathrm{safe}})q_{xe}\le \min(q_{xe}, P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d), \rho_{\min} q_{xe})\le \kappa(q_{xe})$ regardless of firing order, yielding $P_e'(x)\le \max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})q_{xe}$ with non-negative slope in $q_{xe}$.
     \item \textbf{Stage~2 (Subset-DP).} Let $\sigma$ be the permutation of remaining dispensers $\mathcal{R}=\{h+1,\dots,M\}$ in any completion $\pi$. By induction on cycle $c=0,\dots,K-1$, the prefix $(1,\dots,h)$ applies exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ (empty at $c=0$ since already simulated) and $\sigma$ follows the path $\emptyset \to \{\sigma(1)\}\to\dots\to \{1,\dots,R\}$ in the $2^R$ bitmask DAG (Figure~\ref{fig:proof_subset_lattice}). At every bitmask $S$, Proposition~\ref{lem:pe_bounds} ensures $\mathrm{Step}_{\sigma(k)}(B[\text{prev}])$ encloses the true state and $\mathrm{Join}$ preserves enclosure, so $B[\{1,\dots,R\}]$ encloses the true cycle-end state.
-    \item \textbf{Stage~3 (Pair-Split).} Every fixed permutation $\pi$ satisfies either $u\prec_\pi v$ across all $K$ cycles or $v\prec_\pi u$ across all $K$ cycles; the path in Figure~\ref{fig:proof_subset_lattice} stays entirely within transitions obeying that constraint in every cycle, so $\max(U_{u\prec v}, U_{v\prec u}) \ge F(\pi)$ (and similarly for the 4-way 2-pair partition at $h=0, R\ge 4$). \qedhere
+    \item \textbf{Stage~3 (Pair-Split).} Every fixed permutation $\pi$ satisfies either $u\prec_\pi v$ across all $K$ cycles or $v\prec_\pi u$ across all $K$ cycles; the path in Figure~\ref{fig:proof_subset_lattice} stays entirely within transitions obeying that constraint in every cycle, so $\max(U_{u\prec v}, U_{v\prec u}) \ge F(\pi)$ (likewise for the 2-pair split at $h=0, R\ge 4$). \qedhere
 \end{itemize}
 \end{proof}
 
@@ -1577,7 +1577,7 @@ This appendix provides complete, self-contained proofs of all results stated in 
   \node[bnode,fill=gray!8,draw=gray!60] (g1) at (0,0)
     {\textbf{Full group $\Gsym$}\\$D_4$ ($8$) or $D_2$ ($4$)\\{\tiny raw grid symmetries}};
   \node[bnode,fill=blue!8,draw=blue!65!black] (g2) at (4.35,0)
-    {\textbf{Blocked subgroup $\Gblk$}\\$\tau(\Blocked)=\Blocked$\\{\tiny preserves $p_d^{\Blocked}, F, \Braw$}};
+    {\textbf{Blocked subgroup $\Gblk$}\\$\tau(\Blocked)=\Blocked$\\{\scriptsize preserves $p_d, F, \Braw$}};
   \node[bnode,fill=teal!10,draw=teal!65!black] (g3) at (9.35,0)
     {\textbf{Canonical $T\in\Tcan(\Blocked)$}\\unique $\le_{\mathrm{lex}}$-min per orbit\\{\tiny Burnside exact count}};
   \node[bnode,fill=orange!12,draw=orange!75!black] (g4) at (14.40,0)
@@ -1619,7 +1619,7 @@ Every output coordinate of \eq{eq:clear_point} is either constant $1$ or a singl
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
     \item \emph{Soundness over all $2^M$ masks.} Let $(Q,P)\in B\cap\mathcal{V}$ and $\Cclr\subseteq T$. By Lemma~\ref{lem:box_valid}(1), clearing is monotonically non-decreasing on $\mathcal{V}$, so $\mathrm{Clear}_{\Cclr}(Q,P)_k(x)\ge P_k(x)\ge P_k^L(x)$ in all four cases (even if $Q^L(x)<P_k^L(x)$ or $Q^L(t_k)<P_k^L(t_j)$, because no point in $B\cap\mathcal{V}$ can satisfy $Q(x)<P_k^L(x)$) and $Q'(x)\ge Q(x)\ge Q^L(x)$. For upper bounds, $Q'(x)=Q(x)\le Q^U(x)=Q'^U(x)$ if $x\notin T$ and $Q'(x)\le 1=Q'^U(x)$ if $x\in T$; since $(Q',P')\in\mathcal{V}$ and $t_k\in T\implies Q'^U(t_k)=1$, we have $P'_k(x)\le\min(Q'(x),Q'(t_k))\le Q'^U(x)=P_k'^U(x)$. Thus $\mathrm{Clear}_{\Cclr}(Q,P)\in\UClr(B)$.
     \item \emph{Strict tightening over the uncoupled box hull.} Taking componentwise extrema over all $\Cclr\subseteq T$ of $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}(B)$ yields the same $Q'^L,Q'^U,P'^U$ bounds (for $x\notin T$, $\max(P_k^U(x),Q^U(x))=Q^U(x)$ by box-validity; for $x\in T$, $\max=1=Q'^U(x)$), while lowering the uncoupled lower bounds to $\min(P_k^L(x),Q^L(x))$ (and $\min(P_k^L(t_j),Q^L(t_j),Q^L(t_k))$ on $T$), proving $\UClr(B)\subseteq\mathrm{Clear}_{\cup}^{\mathrm{box}}(B)$ with strict containment whenever $Q^L(x)<P_k^L(x)$ or $Q^L(t_k)<P_k^L(t_j)$.
-    \item \emph{Invariant preservation \& partial \code{union\_clear}.} Under $\UClr(B)$, $P_k'^U(x)=Q'^U(x)=\min(Q'^U(x),Q'^U(t_k))$, $0\le P_k'^L(x)=P_k^L(x)\le P_k^U(x)\le Q^U(x)\le Q'^U(x)=P_k'^U(x)$, diagonal $P_k'^{[L,U]}(t_k)=Q'^{[L,U]}(t_k)$, and target-pair symmetry hold; neither $\mathrm{Step}_d$ (Proposition~\ref{lem:pe_bounds}), Stage~1, nor Stages~2--3 require $P_k^L\le Q^L$. For three-state pinned dispensers, any valid mask factors as $\Cclr=C_0\sqcup C_F$ with $C_0:=T_{\mathrm{pin}}^{\mathrm{clr}}$ fixed and $C_F\subseteq T_{\mathrm{var}}:=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$, so $\mathrm{Clear}_{\Cclr}=\mathrm{Clear}_{C_F}\circ\mathrm{Clear}_{C_0}$. By Proposition~\ref{prop:fixed_clear_box} and Lemma~\ref{lem:box_valid}(1), $(\hat{Q},\hat{P}):=\mathrm{Clear}_{C_0}(Q,P)\in\hat{B}\cap\mathcal{V}$ where $\hat{B}:=\mathrm{Clear}_{C_0}^{\mathrm{box}}(B)$ is box-valid. Applying $\mathrm{Clear}_{C_F}$ to $(\hat{Q},\hat{P})\in\hat{B}\cap\mathcal{V}$ preserves lower bounds $(Q'^L,P'^L):=(\hat{Q}^L,\hat{P}^L)$. For upper bounds, $Q'(x)\le 1$ on $T_{\mathrm{var}}$ and $Q'(x)=\hat{Q}(x)\le\hat{Q}^U(x)$ outside $T_{\mathrm{var}}$; for any pair $(k,x)$, if $t_k,x\notin T_{\mathrm{var}}$ then $P_k'(x)=\hat{P}_k(x)\le\hat{P}_k^U(x)$, whereas if $t_k\in T_{\mathrm{var}}$ or $x\in T_{\mathrm{var}}$ then $(Q',P')\in\mathcal{V}$ gives $P_k'(x)\le\min(Q'(x),Q'(t_k))\le\min(Q'^U(x),Q'^U(t_k))$. Checking box-validity, diagonal identity, and target-pair symmetry confirms all invariants hold while leaving $T_{\mathrm{pin}}^{\mathrm{unclr}}$ uninflated. \qedhere
+    \item \emph{Invariant preservation \& partial \code{union\_clear}.} Under $\UClr(B)$, $P_k'^U(x)=Q'^U(x)=\min(Q'^U(x),Q'^U(t_k))$, $0\le P_k'^L(x)=P_k^L(x)\le P_k^U(x)\le Q^U(x)\le Q'^U(x)\allowbreak = P_k'^U(x)$, diagonal $P_k'^{[L,U]}(t_k)=Q'^{[L,U]}(t_k)$, and target-pair symmetry hold; neither $\mathrm{Step}_d$ (Proposition~\ref{lem:pe_bounds}), Stage~1, nor Stages~2--3 require $P_k^L\le Q^L$. For three-state pinned dispensers, any valid mask factors as $\Cclr=C_0\sqcup C_F$ with $C_0:=T_{\mathrm{pin}}^{\mathrm{clr}}$ fixed and $C_F\subseteq T_{\mathrm{var}}:=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$, so $\mathrm{Clear}_{\Cclr}=\mathrm{Clear}_{C_F}\circ\mathrm{Clear}_{C_0}$. By Proposition~\ref{prop:fixed_clear_box} and Lemma~\ref{lem:box_valid}(1), $(\hat{Q},\hat{P}):=\mathrm{Clear}_{C_0}(Q,P)\in\hat{B}\cap\mathcal{V}$ where $\hat{B}:=\mathrm{Clear}_{C_0}^{\mathrm{box}}(B)$ is box-valid. Applying $\mathrm{Clear}_{C_F}$ to $(\hat{Q},\hat{P})\in\hat{B}\cap\mathcal{V}$ preserves lower bounds $(Q'^L,P'^L):=(\hat{Q}^L,\hat{P}^L)$. For upper bounds, $Q'(x)\le 1$ on $T_{\mathrm{var}}$ and $Q'(x)=\hat{Q}(x)\le\hat{Q}^U(x)$ outside $T_{\mathrm{var}}$; for any pair $(k,x)$, if $t_k,x\notin T_{\mathrm{var}}$ then $P_k'(x)=\hat{P}_k(x)\le\hat{P}_k^U(x)$, whereas if $t_k\in T_{\mathrm{var}}$ or $x\in T_{\mathrm{var}}$ then $(Q',P')\in\mathcal{V}$ gives $P_k'(x)\le\min(Q'(x),Q'(t_k))\allowbreak \le\min(Q'^U(x),Q'^U(t_k))$. Checking box-validity, diagonal identity, and target-pair symmetry confirms all invariants hold while leaving $T_{\mathrm{pin}}^{\mathrm{unclr}}$ uninflated. \qedhere
 \end{enumerate}
 \end{proof}
 
@@ -1829,12 +1829,11 @@ Indexing $Q^L,Q^U\in[0,1]^{\Ncell}$ and $P^L,P^U\in[0,1]^{M\times\Ncell}$ over $
 \end{figure}
 
 % =====================================================================
-\clearpage
 \begin{thebibliography}{9}\small
 \bibitem{colyer2026foundations}
 ncolyer, \emph{Foundations of Nether Silviculture: Core Axioms, Foliage Mechanics, and Canonical Notation}, Nether Silviculture working paper series, 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
 \bibitem{colyer2026correlation}
-ncolyer, \emph{Why the Product Approximation Fails for Multiple Dispensers on Crimson Nylium: Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+ncolyer, \emph{Dispenser Correlation Error, Marginal Factorisation Bias, and Kirkwood Moment Closure for Crimson Nylium Platforms: Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
 \end{thebibliography}
 
 \end{document}
