@@ -15,8 +15,8 @@ Bone-mealing crimson nylium with $M$ dispensers firing in a cyclic order $\pi = 
 | Document | Focus | PDF |
 | :--- | :--- | :--- |
 | **Foundations** | Shared platform axioms, Java Edition mechanics, symbol registry, and reference models | [notation_and_axioms.pdf](foundations/notation_and_axioms.pdf) |
-| **Paper 01** | *Dispenser Correlation Error, Marginal Factorisation Bias, and Kirkwood Moment Closure for Crimson Nylium Platforms* | [dispenser_correlation_kirkwood.pdf](papers/01_dispenser_correlation_kirkwood/dispenser_correlation_kirkwood.pdf) |
-| **Paper 02** | *Guaranteed Optimal Dispenser Placement and Firing-Order Pruning for Crimson Fungi on Nylium Platforms* | [optimal_placement_pruning.pdf](papers/02_optimal_placement_pruning/optimal_placement_pruning.pdf) |
+| **Paper 01** | *Correcting Mean-Field Factorisation Bias in Coupled Lattice Deposition via Fréchet-Bounded Kirkwood Closure* | [dispenser_correlation_kirkwood.pdf](papers/01_dispenser_correlation_kirkwood/dispenser_correlation_kirkwood.pdf) |
+| **Paper 02** | *Exact Branch-and-Bound Search for Non-Submodular Sequential Actuator Placement on Grids* | [optimal_placement_pruning.pdf](papers/02_optimal_placement_pruning/optimal_placement_pruning.pdf) |
 | **Research Note** | Optimal pre-placed wart-block coordinates for 3D VRM foliage thinning | [optimal_vrm_placements.pdf](notes/optimal_vrm_placements/optimal_vrm_placements.pdf) |
 
 ## Main Results

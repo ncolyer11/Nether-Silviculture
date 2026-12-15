@@ -21,7 +21,7 @@
 
 \begin{document}
 \begin{center}
-{\Large\bfseries Guaranteed Optimal Dispenser Placement and\\[0.2em]Firing-Order Pruning for Crimson Fungi on Nylium Platforms}\\[0.4em]
+{\Large\bfseries Exact Branch-and-Bound Search for Non-Submodular\\[0.2em]Sequential Actuator Placement on Grids}\\[0.4em]
 {\normalsize\itshape Architecture evolution, per-layout bounds, benchmarks, and optimality proof}\\[0.75em]
 {\normalsize ncolyer}\\[0.15em]
 {\small\textcolor{black!70}{Working paper --- last updated 15 December 2026}}
@@ -54,7 +54,7 @@ $F_{\mathrm{inc}},\ U(\pi_{1:h},R)$ & best complete score found so far (incumben
 \caption{Core notation matching~\cite{colyer2026foundations,colyer2026correlation}.}\label{tab:notation}
 \end{table}
 
-\textbf{Search formulation.} The optimisation can be viewed as an upside-down search tree: at the top level it selects a symmetry-unique layout $T$ of $M$ dispenser positions, and descending levels lock in the cyclic firing order $\pi_1,\dots,\pi_M$. Before expanding any partial branch $(\pi_{1:h}, R)$, the pruning evaluator propagates safe lower and upper intervals $[Q^L, Q^U]$ and $[P_e^L, P_e^U]$ under the correlated growth rules; whenever that certified upper bound falls below $F_{\mathrm{inc}}$, the entire subtree is pruned without compromising global optimality.
+\textbf{Search formulation.} The optimisation can be viewed as an upside-down search tree: at the top level it selects a symmetry-unique layout $T$ of $M$ dispenser positions, and descending levels lock in the cyclic firing order $\pi_1,\dots,\pi_M$. Because firing is gated by target-cell emptiness, adding an actuator that overlaps an existing target blocks downstream firings, rendering the objective sequence-dependent and non-submodular. Before expanding any partial branch $(\pi_{1:h}, R)$, the pruning evaluator propagates safe lower and upper intervals $[Q^L, Q^U]$ and $[P_e^L, P_e^U]$ under the correlated growth rules; whenever that certified upper bound falls below $F_{\mathrm{inc}}$, the entire subtree is pruned without compromising global optimality.
 
 The pruning pipeline can be built up in five stages from a simple global-threshold baseline:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -1833,7 +1833,7 @@ Indexing $Q^L,Q^U\in[0,1]^{\Ncell}$ and $P^L,P^U\in[0,1]^{M\times\Ncell}$ over $
 \bibitem{colyer2026foundations}
 ncolyer, \emph{Foundations of Nether Silviculture: Core Axioms, Foliage Mechanics, and Canonical Notation}, Nether Silviculture working paper series, 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
 \bibitem{colyer2026correlation}
-ncolyer, \emph{Dispenser Correlation Error, Marginal Factorisation Bias, and Kirkwood Moment Closure for Crimson Nylium Platforms: Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+ncolyer, \emph{Correcting Mean-Field Factorisation Bias in Coupled Lattice Deposition via Fr\'echet-Bounded Kirkwood Closure}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
 \end{thebibliography}
 
 \end{document}
