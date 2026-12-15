@@ -1071,7 +1071,20 @@ F_{\mathrm{inc},\mathrm{final}} = \max_{M\in[M_{\min},M_{\max}]}\;\max_{(T,\Cclr
 whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnothing$.
 \end{cor}
 
-Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}).
+Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}). Table~\ref{tab:bm_pruner_bench} reports empirical pruning and timing results for Theorem~\ref{thm:bm_filter}(2) and Corollary~\ref{cor:m_range} on $5\times 5$ centre-blocked ($\Cclr=T$, $K=4$, $\etacol=0.825$, \code{bench\_bm\_and\_exact}): under a tight cap ($\betaBM=4.50$, where the unconstrained $2.4369$ optimum is BM-infeasible), the $O(1)$ scalar $\Braw^L$ pruner cuts leaves by $33.6\%$ ($1.31\times$ faster) at $M=4$ and $28.7\%$ ($1.35\times$ faster) across $M\in[2,4]$, while adding $<1\%$ overhead when $\betaBM$ is loose.
+
+\begin{table}[H]\centering
+\resizebox{\textwidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$5{\times}5$ ctr-blk ($\Cclr=T, K=4$) & $\betaBM$ & $F^*$ & Leaves (off $\to$ on) & BM prunes & Time off $\to$ on (ms) & Speedup \\ \midrule
+$M=4$ & $4.50$ & $2.3720$ & $24{,}270 \to 16{,}122$ & $1{,}606$ & $1013.2 \to 773.0$ & $1.31\times$ \\
+$M=4$ & $5.35$ & $2.4369$ & $7{,}051 \to 6{,}667$ & $61$ & $339.8 \to 328.3$ & $1.03\times$ \\
+$M=4$ & $6.00$ & $2.4369$ & $3{,}866 \to 3{,}866$ & $0$ & $204.6 \to 205.2$ & $1.00\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $4.50$ & $2.3720$ & $10{,}208 \to 7{,}275$ & $589$ & $475.0 \to 353.1$ & $1.35\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $5.35$ & $2.4369$ & $6{,}703 \to 6{,}315$ & $63$ & $324.0 \to 310.7$ & $1.04\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $6.00$ & $2.4369$ & $3{,}520 \to 3{,}520$ & $0$ & $192.4 \to 193.2$ & $1.00\times$ \\ \bottomrule
+\end{tabular}}
+\caption{Empirical benchmarks for the scalar $\Braw^L$ BM pruner (Theorem~\ref{thm:bm_filter}(2)) and shared-incumbent $M$-range search (Corollary~\ref{cor:m_range}).}\label{tab:bm_pruner_bench}
+\end{table}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.76,transform shape,>=Stealth]
@@ -1304,7 +1317,18 @@ Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subs
 \end{enumerate}
 \end{prop}
 
-Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ (Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
+Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ (Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$). Table~\ref{tab:exact_bnb_bench} reports end-to-end Exact~$2^M$ Branch-and-Bound benchmarks (\code{bench\_bm\_and\_exact}) comparing $U_{\mathrm{ind}}$ vs.\ $U_{\mathrm{dec}}$ root placement pruning across four uncleared grids: $U_{\mathrm{dec}}$ lifts placement pruning from $3.5\text{--}8.3\%$ up to $21.0\text{--}43.3\%$ on the three blocked grids, speeding up Exact~$2^M$ search by $1.10\text{--}1.51\times$ (while matching $0.97\times$ on unblocked $4\times 3$ where both prune $1$ placement and evaluate $354$ leaves).
+
+\begin{table}[H]\centering
+\resizebox{\textwidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
+Grid ($M, K$, uncleared) & $F_{\mathrm{exact}}^*$ & $|\Tcan|$ & $U_{\mathrm{ind}}$ root-pruned & $U_{\mathrm{dec}}$ root-pruned & Leaves ($U_{\mathrm{ind}}\to U_{\mathrm{dec}}$) & Speedup \\ \midrule
+$4{\times}3$ unblk ($M{=}3, K{=}4$) & $1.0420$ & $60$ & $1$ ($1.7\%$) & $1$ ($1.7\%$) & $354 \to 354$ & $0.97\times$ \\
+$4{\times}3$ asym-blk(2) ($M{=}3, K{=}4$) & $1.0420$ & $120$ & $10$ ($8.3\%$) & $52$ ($43.3\%$) & $656 \to 408$ & $1.51\times$ \\
+$4{\times}4$ 1-axis-blk(2) ($M{=}3, K{=}5$) & $1.3031$ & $182$ & $7$ ($3.8\%$) & $50$ ($27.5\%$) & $1{,}050 \to 792$ & $1.29\times$ \\
+$5{\times}5$ centre-blk(1) ($M{=}4, K{=}5$) & $2.0330$ & $1{,}391$ & $49$ ($3.5\%$) & $292$ ($21.0\%$) & $32{,}121 \to 26{,}376$ & $1.10\times$ \\ \bottomrule
+\end{tabular}}
+\caption{End-to-end Exact~$2^M$ Branch-and-Bound benchmarks comparing $U_{\mathrm{ind}}$ vs.\ $U_{\mathrm{dec}}$ root placement pruning (Proposition~\ref{prop:exact_bounds}(2)--(3)).}\label{tab:exact_bnb_bench}
+\end{table}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.82,transform shape,>=Stealth]
@@ -1376,6 +1400,13 @@ In the Target-Decay Exact Bound $U_{\mathrm{dec}}$ of Proposition~\ref{prop:exac
 \end{enumerate}
 Then under both the Exact $2^M$ and Light foliage models with permanent exterior stem jamming, $Q^{L,(K)}(x)\le Q_N(x)$ and $a_d^{(K-1),L}\le a_d^{(K-1)}$ hold for every firing order $\pi\in\mathrm{Perm}(T)$ and every valid mask $C_{\mathrm{fix}}\subseteq\Cclr\subseteq T_{\mathrm{act}}$, so evaluating Proposition~\ref{prop:jam_box}(3) on $(Q^{L,(K)},a^{(K-1),L})$ yields a sound upper bound $U_{\mathrm{dec}}^{\mathrm{jam}}\ge \Freal^{\mathrm{jam}}(\pi,\Cclr)$.
 \end{cor}
+
+\subsection{Outlook: Hybrid Simulated Annealing and Branch-and-Bound}\label{subsec:hybrid_sa_bnb}
+For larger dispenser counts ($M\ge 7$) or wide platforms where full Exact BnB takes minutes or hours, two complementary hybrids couple Simulated Annealing (SA) with the deterministic bounds of Sections~\ref{sec:clearing_bnb}--\ref{sec:exact_bnb}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Placement-level bound rejection inside SA:} When SA proposes a new target set $T\subseteq\Active$ (e.g.\ via a single-dispenser move), evaluating the matching model's root upper bound (Stage-1 $\UClr$ of Theorem~\ref{thm:union_clear} under Pairs $+$ Kirkwood, or $U_{\mathrm{dec}}(T,\Cclr)$ of Proposition~\ref{prop:exact_bounds}(2) for fixed mask $\Cclr$ under Exact~$2^M$, defaulting to $U_{\mathrm{ind}}(T,\varnothing)$ under \code{union\_clear}) together with $\Braw^L$ (Theorem~\ref{thm:bm_filter}(2)) costs only $O(MK\Ncell)$ (roughly $M\times$ cheaper than one $O(M^2 K\Ncell)$ Kirkwood evaluation). Whenever $U(T) < F_{\mathrm{SA}}$ or the $\Braw^L$ gate fires, SA can immediately reject $T$ across all $M!$ firing orders without losing any strictly improving move.
+    \item \emph{SA warm-start seeding for Exact BnB:} Conversely, running a brief ($1\text{--}2\,\mathrm{s}$) parallel SA pass prior to Exact BnB lifts the initial incumbent $\Finc$ close to $F^*$ from node~$1$ (retaining only BM-feasible seeds in $\mathcal{F}_{\mathrm{BM}}$ when Theorem~\ref{thm:bm_filter} is active). Because root placement pruning (\code{u1box}, $U_{\mathrm{dec}}$) and Stage-1 pruning depend monotonically on $\Finc$, a stronger initial incumbent directly accelerates exact search while preserving BnB's exact global optimality guarantee.
+\end{enumerate}
 
 % =====================================================================
 \clearpage
