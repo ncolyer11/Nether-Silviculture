@@ -18,17 +18,17 @@
     breaklines=true,
     showstringspaces=false,
     upquote=true,
-    aboveskip=0.5em,
-    belowskip=0.6em
+    aboveskip=0.25em,
+    belowskip=0.3em
 }
 
 \begin{document}
 \begin{center}
-{\Large\bfseries Foundations of Nether Silviculture:\\[0.25em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.4em]
-{\normalsize\itshape Canonical Reference Standard for the Nether Silviculture Series}\\[0.6em]
-{\normalsize ncolyer}\\[0.15em]
+{\Large\bfseries Foundations of Nether Silviculture:\\[0.2em]Core Axioms, Foliage Mechanics, and Canonical Notation}\\[0.3em]
+{\normalsize\itshape Canonical Reference Standard for the Nether Silviculture Series}\\[0.45em]
+{\normalsize ncolyer}\\[0.1em]
 {\small\textcolor{black!70}{Foundations document --- last updated 15 December 2026}}
-\end{center}\vspace{0.4em}
+\end{center}\vspace{-0.2em}
 
 \begin{abstract}\noindent
 This document defines the canonical platform axioms, Java Edition game mechanics, shared symbol registry, and three crimson evaluation models (\textbf{Light}, \textbf{Pairs $+$ Kirkwood}, and \textbf{Exact~$2^M$}) for the \emph{Nether Silviculture} research series~\cite{colyer2026correlation,colyer2026pruning}.
@@ -43,10 +43,10 @@ Activating $d$ checks whether $t_d$ is still empty; if so, bone-mealing executes
 \[
 p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2\text{ and }x\in\Active;\ 0\text{ otherwise}).
 \]
-For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson roots ($87/99$), crimson fungi ($11/99 = 1/9$), or warped fungi ($1/99$) independently per newly filled cell. Warped nylium (whose bone-meal foliage includes sprouts, and which can grow twisting vines) is deferred to future work. For any cell subset $S \subseteq \Active$, let $A_x$ be the event that cell $x$ holds no foliage and $Q(S) := \Prob\bigl(\bigcap_{x\in S} A_x\bigr)$ be joint emptiness, with shorthands $Q(x) := Q(\{x\})$ and $P_e(x) := Q(\{x, t_e\})$. Composting returns $133/13$ foliage items per bone meal and $137/17$ wart blocks per bone meal: the first item into an empty composter always raises its level, later items succeed with probability $0.65$ (foliage) or $0.85$ (wart blocks), and $7$ raises yield $1$ bone meal ($1 + 6/0.65 = 133/13$, $1 + 6/0.85 = 137/17$).
+For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson roots ($87/99$), crimson fungi ($11/99 = 1/9$), or warped fungi ($1/99$) independently per newly filled cell; warped nylium (whose bone-meal foliage includes sprouts and twisting vines) is deferred to future work. For any cell subset $S \subseteq \Active$, let $A_x$ be the event that cell $x$ holds no foliage and $Q(S) := \Prob\bigl(\bigcap_{x\in S} A_x\bigr)$ be joint emptiness, with $Q(x) := Q(\{x\})$ and $P_e(x) := Q(\{x, t_e\})$. Composting returns $133/13$ foliage items per bone meal and $137/17$ wart blocks per bone meal ($1 + 6/0.65$ and $1 + 6/0.85$ for $7$ raises with first-item guarantee).
 
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=0.62,transform shape,>=Stealth]
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.49,transform shape,>=Stealth]
   % Left: 5x5 bone-meal single-draw kernel weights k/81
   \begin{scope}[xshift=0cm]
     \node[above,font=\small\bfseries] at (2.5,5.18) {(a) $5{\times}5$ draw kernel ($k/81$)};
@@ -83,7 +83,9 @@ For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson 
 \end{figure}
 
 \section{Canonical Symbol Registry}
-\begin{table}[htbp]\centering\footnotesize\renewcommand{\arraystretch}{1.20}
+Table~\ref{tab:notation} fixes the canonical symbols shared across the series and records where each definition appears.
+
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.4cm}@{\hspace{8pt}} >{\raggedright\arraybackslash}p{8.4cm}@{\hspace{8pt}} >{\raggedright\arraybackslash}p{2.3cm} @{}}\toprule
 Symbol & Meaning & Defined in \\ \midrule
 $\Grid,\ \Blocked,\ \Active,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked\subset\Grid$, active set $\Active:=\Grid\setminus\Blocked$, and active count $\Ncell = |\Active| = LW-|\Blocked|$ & Foundations~\S1 \\
@@ -100,7 +102,7 @@ $\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},$ $\Bgrow,\ \Bnet^{(\theta)}$ & R
 $\betaBM,\ \bar{w},\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceiling ($\betaBM = \bar{w}/(137/17) - 2.5$ for expected wart blocks $\bar{w}$ per grown fungus), compostable foliage fractions $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)$, and unjammed survival probability $a_d$ for edge cleared dispensers & P1~\S10 \\
 \bottomrule
 \end{tabular}
-\caption{Canonical notation shared across \code{papers/} and \code{thesis/}.}
+\caption{Canonical notation shared across \code{papers/} and \code{thesis/}.}\label{tab:notation}
 \end{table}
 
 \section{Calculating Expected Crimson Fungi and Bone Meal}
@@ -124,8 +126,8 @@ To evaluate a candidate dispenser firing order on an uncleared crimson nylium pl
 
 \textbf{3. Minimal exact $2^M$ subset-emptiness crimson model (\code{crimson\_exact}):}
 \lstinputlisting[firstline=69,lastline=90]{crimson_fungi_reference.py}
-
-\begin{thebibliography}{9}\small
+\vspace{-0.6em}
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
 \bibitem{colyer2026correlation}
 ncolyer, \emph{Dispenser Correlation Error, Marginal Factorisation Bias, and Kirkwood Moment Closure for Crimson Nylium Platforms: Exact set-emptiness recursion, blocked blocks, clearing pistons, and realistic foliage accounting}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
 \bibitem{colyer2026pruning}
