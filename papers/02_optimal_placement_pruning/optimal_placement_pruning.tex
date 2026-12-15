@@ -65,9 +65,6 @@ The pruning pipeline can be built up in five stages from a simple global-thresho
     \item \emph{Pair-Split:} Merging all $R!$ orders into one cycle-end box forgets that if dispenser $u$ precedes $v$, it does so across \emph{every} cycle $c=0,\dots,K-1$. Branching on the strongest overlapping pair $(u,v)$ as $(u\prec v)$ vs.\ $(v\prec u)$ eliminates cross-cycle box inflation at the root.
 \end{enumerate}
 
-\subsection*{Related work}
-Jointly choosing $M$ dispenser positions and a cyclic firing permutation $\pi\in\mathrm{Perm}(T)$ combines subset selection on a discrete lattice with permutation scheduling under sequence-dependent mutual inhibition. Classical symmetry breaking via orbit representatives and Burnside's lemma handles geometric invariance on square ($D_4$) and rectangular ($D_2$) grids, while our Stage~2 bitmask lattice is structurally analogous to Held--Karp subset dynamic programming over suffixes of permutations, lifted from scalar costs to interval boxes $[Q^L,Q^U],[P^L,P^U]$ as in verified interval bound propagation (IBP). Stage~3's disjunctive branching ($u\prec v$ vs.\ $v\prec u$) parallels precedence-constraint branching in job-shop scheduling, eliminating cross-cycle box wrapping without enumerating full schedules. The underlying correlated objective and realism models are derived in~\cite{colyer2026foundations,colyer2026correlation}.
-
 % =====================================================================
 \section{Why a single global gap threshold fails at larger \texorpdfstring{$M$}{M}}\label{sec:gap}
 
