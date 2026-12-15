@@ -45,8 +45,8 @@ p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2\text{ and }x\in\Active;\ 0\
 \]
 For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson roots ($87/99$), crimson fungi ($11/99 = 1/9$), or warped fungi ($1/99$) independently per newly filled cell. Warped nylium (whose bone-meal foliage includes sprouts, and which can grow twisting vines) is deferred to future work. For any cell subset $S \subseteq \Active$, let $A_x$ be the event that cell $x$ holds no foliage and $Q(S) := \Prob\bigl(\bigcap_{x\in S} A_x\bigr)$ be joint emptiness, with shorthands $Q(x) := Q(\{x\})$ and $P_e(x) := Q(\{x, t_e\})$. Composting returns $133/13$ foliage items per bone meal and $137/17$ wart blocks per bone meal: the first item into an empty composter always raises its level, later items succeed with probability $0.65$ (foliage) or $0.85$ (wart blocks), and $7$ raises yield $1$ bone meal ($1 + 6/0.65 = 133/13$, $1 + 6/0.85 = 137/17$).
 
-\begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.64,transform shape,>=Stealth]
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.62,transform shape,>=Stealth]
   % Left: 5x5 bone-meal single-draw kernel weights k/81
   \begin{scope}[xshift=0cm]
     \node[above,font=\small\bfseries] at (2.5,5.18) {(a) $5{\times}5$ draw kernel ($k/81$)};
@@ -83,8 +83,8 @@ For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson 
 \end{figure}
 
 \section{Canonical Symbol Registry}
-\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\begin{tabular}{@{}l@{\quad}>{\raggedright\arraybackslash}p{9.2cm}@{\quad}l@{}}\toprule
+\begin{table}[htbp]\centering\footnotesize\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.4cm}@{\hspace{8pt}} >{\raggedright\arraybackslash}p{8.4cm}@{\hspace{8pt}} >{\raggedright\arraybackslash}p{2.3cm} @{}}\toprule
 Symbol & Meaning & Defined in \\ \midrule
 $\Grid,\ \Blocked,\ \Active,\ \Ncell$ & Platform grid $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked set $\Blocked\subset\Grid$, active set $\Active:=\Grid\setminus\Blocked$, and active count $\Ncell = |\Active| = LW-|\Blocked|$ & Foundations~\S1 \\
 $M,\ K,\ N$ & Dispenser count, cycle count ($c\in\{0,\dots,K-1\}$), and total firings ($N=MK$) & Foundations~\S1 \\
@@ -96,7 +96,7 @@ $m_d(S),\ s_0$ & Joint miss chance $\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ and sel
 $A_x,\ Q(S),\ P_e(x)$ & Empty-cell event, joint emptiness $\Prob(\bigcap_{x\in S}A_x)$ ($Q(x):=Q(\{x\})$), and pair emptiness $Q(\{x,t_e\})$ & Foundations~\S1, P1~\S5 \\
 $G_{\mathrm{tot}}(x),\ G_{\mathrm{clr}}(x),\ \Phiclr$ & Cell-level expected total generated foliage, cleared foliage, and total inter-cycle cleared foliage $\Phiclr:=\sum_{x\in\Cclr} G_{\mathrm{clr}}^{\mathrm{inter}}(x)$ & P1~\S10 \\
 $F(\pi),\ \Fstand,\ \Fgen,\ \Freal,\ \Finc$ & Expected crimson fungi: standing $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(x))$, total generated $\Fgen=\frac19\sum_{x\in\Active}G_{\mathrm{tot}}(x)$, realistic grown $\Freal$ (growth efficiencies $\gamma(x),\gamma_{\mathrm{fin}}(x)$), and BnB incumbent $\Finc$ & P1~\S7, \S10; P2~\S4 \\
-$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},\ \Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit ($\etacol=0.825$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) & Foundations~\S1, P1~\S10 \\
+$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},$ $\Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit ($\etacol=0.825$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) & Foundations~\S1, P1~\S10 \\
 $\betaBM,\ \bar{w},\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceiling ($\betaBM = \bar{w}/(137/17) - 2.5$ for expected wart blocks $\bar{w}$ per grown fungus), compostable foliage fractions $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)$, and unjammed survival probability $a_d$ for edge cleared dispensers & P1~\S10 \\
 \bottomrule
 \end{tabular}
