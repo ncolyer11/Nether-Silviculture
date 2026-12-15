@@ -28,7 +28,7 @@
 \end{center}\vspace{0.3em}
 
 \begin{abstract}\noindent
-We give an exact branch-and-bound method for choosing dispenser positions and a cyclic firing order on a crimson nylium platform, with expected fungi evaluated by the \textbf{Pairs $+$ Kirkwood} model of~\cite{colyer2026correlation}.
+We give an exact branch-and-bound method for choosing dispenser positions and a cyclic firing order on a crimson nylium platform (Minecraft Java Edition), with expected fungi evaluated by the \textbf{Pairs $+$ Kirkwood} model of~\cite{colyer2026correlation}.
 Each search node is bounded by propagating interval boxes on the model's cell and pair probabilities through the unfixed firings, using three successively tighter stages: \textbf{1-Box}, \textbf{Subset-DP} over subsets of unfixed dispensers, and \textbf{Pair-Split} on the most strongly interacting pair.
 We prove each stage is an upper bound, so the search returns the model's optimum (and re-scoring candidates within $\delta$ of $F_{\mathrm{kirk}}^*$ under \textbf{Exact~$2^M$} captures the Exact~$2^M$ optimum whenever the surrogate error is below $\delta/2$; observed $\le 0.22\%$ on $4\times 3$ sweeps and $\le 0.24\%$ on $5\times 5$, $K=5$, $M=3$, not proved).
 On a $5\times 5$ platform with five cycles and six dispensers it evaluates $27{,}571$ complete schedules ($1{,}736$ in-tree leaves plus $25{,}835$ warm-start seeds) instead of $16{,}182{,}000$.
@@ -639,7 +639,7 @@ P_e(x), & x\notin\Cclr,\ t_e\notin\Cclr.
 A structural dichotomy explains why our pruning pipeline survives clearing intact: across a between-cycle clear \eq{eq:clear_point}, every coordinate $Q'(x)\ge Q(x)$ and $P'_e(x)\ge P_e(x)$ jumps upward, breaking global cross-cycle monotonicity whenever $\Cclr\ne\varnothing$ and $K\ge 2$; yet \emph{within} each individual cycle $c\in\{0,\dots,K-1\}$, no clears occur, so $Q(x)$ and $P_e(x)$ remain monotonically non-increasing across all $M$ firings $\pi_1,\dots,\pi_M$. Because Stage~1 (\code{fast\_1box\_tail\_tight}) relies on monotonicity only inside a single cycle's tail $\mathcal{R}$, its inner cycle body requires no algorithmic modification (Figure~\ref{fig:within_vs_cross_mono}).
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.76,transform shape,>=Stealth]
   % Shaded cycle bands
   \fill[teal!7] (0.3,0) rectangle (2.7,3.3);
   \fill[blue!6] (3.1,0) rectangle (5.5,3.3);
@@ -717,7 +717,7 @@ leaving lower bounds unchanged ($Q'^L:=Q^L$, $P'^L:=P^L$). Then:
 \end{thm}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.76,transform shape,>=Stealth]
   % Top mini-legend across figure
   \node[font=\tiny,fill=gray!6,draw=gray!45,rounded corners=2pt,inner sep=3pt] at (8.25,5.08) {
     \textcolor{gray!65}{\rule[0.5pt]{0.42cm}{2.4pt}}\; pre-clear box $B=[Q^L,Q^U]$ \qquad
@@ -983,13 +983,13 @@ $5{\times}5$ ctr1 $M{=}5,K{=}4$ [$\Fstand$] & 24,8 & 5,423 & 2.464522 & $\sim 2.
 % =====================================================================
 \section{Bone-meal self-sustainability constraints}\label{sec:bm_constraints}
 
-From~\cite[Sections~10.1--10.2]{colyer2026correlation} (composting credit $\Bcomp$ at collection efficiency $\etacol\in[0,1]$ and growth-cost relation $\Bgrow=2.5\Freal$), a crimson layout with wart-block threshold $w_{\max}$ is bone-meal self-sustaining iff its net production bone meal per fungus stays below $\betaBM$:
+A playerless crimson farm is self-sustaining only if the bone meal spent firing dispensers and growing fungi is fully offset by composting a sufficient yield of harvested wart blocks and platform foliage. Writing $\Bcomp$ for the bone meal recovered from composting foliage at collection efficiency $\etacol\in[0,1]$ and using the growth-cost relation $\Bgrow=2.5\Freal$~\cite[Sections~10.1--10.2]{colyer2026correlation}, a layout yielding $\bar{w}$ expected wart blocks per grown fungus (composted at $137/17$ wart blocks per bone meal) is bone-meal self-sustaining iff its net production bone meal per fungus stays below $\betaBM$:
 \begin{equation}\label{eq:bm_feas}
-\betaBM := \frac{w_{\max}}{137/17} - 2.5,
+\betaBM := \frac{\bar{w}}{137/17} - 2.5,
 \qquad
 \Bprod := \Braw - \Bcomp = \Braw - \frac{\etacol\,C_{\mathrm{comp}}}{133/13},
 \end{equation}
-where $\bar{w}=137/17$ is the expected wart blocks per grown fungus, $\Braw=\sum_{c=0}^{K-1}\sum_{d=1}^M Q^{(c,d-1)}(\pi_d)$, and $C_{\mathrm{comp}}$ is the expected compostable foliage ($C_{\mathrm{comp}}=8\Fstand$ in Basic clearing; per-cycle $C_{\mathrm{comp}}$ in Section~\ref{sec:advanced_realism_bnb}). Formally, $(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}$ iff
+where $\Braw=\sum_{c=0}^{K-1}\sum_{d=1}^M Q^{(c,d-1)}(\pi_d)$ and $C_{\mathrm{comp}}$ is the expected compostable foliage ($C_{\mathrm{comp}}=8\Fstand$ in Basic clearing; per-cycle $C_{\mathrm{comp}}$ in Section~\ref{sec:advanced_realism_bnb}). Formally, $(T,\Cclr,\pi)\in\mathcal{F}_{\mathrm{BM}}$ iff
 \begin{equation}\label{eq:bm_pred}
 F > 0 \qquad\text{and}\qquad \frac{\Bprod}{F} < \betaBM.
 \end{equation}
@@ -1074,7 +1074,7 @@ whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnoth
 Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}).
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.76,transform shape,>=Stealth]
   % Panel (a): Loose BM cap -> M_max dominates and prunes smaller M
   \begin{scope}[xshift=0cm]
     \node[font=\scriptsize\bfseries,above] at (3.5,3.72) {(a) Loose BM cap ($M^*=M_{\max}$)};
@@ -1169,6 +1169,35 @@ Then $U_{\mathrm{real}}(B_N)\ge\Freal(\pi,\Cclr)$ and $C_{\mathrm{comp}}^U(B_N)\
 
 As verified in Section~\ref{subsec:cleared_blocked_bench}, Proposition~\ref{prop:l2a_box} passed all $5{,}874{,}368$ exhaustive checks with $0$ violations. Table~\ref{tab:bnb_cleared_blocked} also shows a practical pruning bonus: edge-only growth weights ($\gamma=0.4$ vs.\ $0$ interior) separate edge-aligned optima even more sharply than $\Fstand$, collapsing BnB leaves from $394\to 32$ on $5\times 4, M=4, K=3$ ($0.078\,\mathrm{s}$) and from $30\to 4$ on $5\times 5$ centre-blocked $M=4, K=4$ ($0.066\,\mathrm{s}$, $8.9\times$ faster than brute force).
 
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth,
+  bstep/.style={draw,rounded corners=3pt,align=center,font=\scriptsize,inner sep=4.5pt,minimum height=1.15cm}]
+  % Timeline nodes across cycles c = 0..K-2 and final K-1
+  \node[bstep,fill=blue!8,draw=blue!65!black,minimum width=2.7cm] (s1) at (0,0)
+    {\textbf{Within cycle $c$}\\$\mathrm{Step}_d$ / Stage~1\\{\tiny $U_{\mathrm{inter}},C_{\mathrm{comp,inter}}^U$ fixed}};
+  \node[bstep,fill=teal!12,draw=teal!65!black,minimum width=3.3cm] (s2) at (4.35,0)
+    {\textbf{Pre-clear snapshot}\\tap $\bigl(1-Q^L(x)\bigr)$ on $S$\\{\tiny before wiping $Q\leftarrow 1$}};
+  \node[bstep,fill=orange!12,draw=orange!75!black,minimum width=2.6cm] (s3) at (8.55,0)
+    {\textbf{Clear ($\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$)}\\reset $\Cclr$ (or \code{union\_clear})\\{\tiny $Q$ memory wiped}};
+  \node[bstep,fill=violet!10,draw=violet!70!black,minimum width=3.1cm] (s4) at (13.65,0)
+    {\textbf{Final cycle $K{-}1$}\\$U_{\mathrm{real}} = U_{\mathrm{inter}} + U_{\mathrm{fin}}$\\{\tiny weights $1$ vs.\ $\gamma_{\mathrm{fin}}(x)$}};
+
+  \draw[->,thick] (s1.east) -- (s2.west);
+  \draw[->,thick] (s2.east) -- (s3.west);
+  \draw[->,thick,dashed] (s3.east) -- node[above=2pt,font=\tiny]{$c<K{-}2$} (s4.west);
+
+  % Accumulator tap downward into scalar BoxState bar
+  \node[draw,rounded corners=3pt,fill=gray!6,draw=gray!65,align=center,font=\scriptsize,text width=7.2cm,inner sep=5pt] (acc) at (6.8,-1.85) {
+    \textbf{Scalar accumulators in \code{BoxState}} (merged via $\max$ in $\mathrm{Join}$):\\
+    $U_{\mathrm{inter}} \mathrel{+}= \sum_{x\in S}\tfrac{\gamma(x)}{9}(1-Q^L(x))$, \qquad
+    $C_{\mathrm{comp,inter}}^U \mathrel{+}= \sum_{x\in S}\phi_{\mathrm{comp}}(x)(1-Q^L(x))$
+  };
+  \draw[->,very thick,teal!70!black] (s2.south) -- (acc.north -| s2.south);
+  \draw[->,very thick,violet!70!black] (acc.east) -| (s4.south);
+\end{tikzpicture}
+\caption{Per-cycle harvest and compost accumulation in \code{BoxState} (Proposition~\ref{prop:l2a_box}). Because between-cycle clearing resets $Q\leftarrow 1$ on $\Cclr$, pre-clear bounds $(1-Q^L(x))$ are tapped into $(U_{\mathrm{inter}}, C_{\mathrm{comp,inter}}^U)$ before each reset and combined with the final-cycle standing terms at $c=K-1$.}\label{fig:per_cycle_harvest}
+\end{figure}
+
 Under permanent stem jamming, tracking an unjammed survival interval $[a_d^L,a_d^U]$ alongside $[Q^L,Q^U]$ keeps fixed-mask clearing monotone. Each cycle's harvest on a jammed target equals that cycle's drop in $a_d$, so the per-cycle harvests telescope directly into $1-a_d^{(K-1)}$ at the end, avoiding cumulative interval drift across cycles.
 
 \begin{prop}[Permanent stem-jamming box operator and telescoped objectives]\label{prop:jam_box}
@@ -1194,7 +1223,7 @@ Extend \code{BoxState} with survival intervals $[a_d^L,a_d^U]$ (initialised $[1,
 \end{prop}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.88,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.82,transform shape,>=Stealth]
   % Left: survival staircase a_d^(0) >= a_d^(1) >= ... >= a_d^(K-1)
   \draw[->] (0,0) -- (7.6,0) node[right,font=\scriptsize]{cycle $c$};
   \draw[->] (0,0) -- (0,3.6) node[above,font=\scriptsize]{unjammed survival $a_d^{(c)}$};
@@ -1278,7 +1307,7 @@ Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subs
 Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ (Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.84,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.82,transform shape,>=Stealth]
   % Panel (a): Firing ceiling u_d^(c) across cycles c=0..4
   \begin{scope}[xshift=0cm]
     \node[font=\scriptsize\bfseries,above] at (3.4,3.62) {(a) Assumed firing probability $u_d^{(c)}$ per cycle};

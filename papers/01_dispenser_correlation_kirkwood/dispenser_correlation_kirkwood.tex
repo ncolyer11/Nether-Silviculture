@@ -30,12 +30,12 @@
 \end{center}\vspace{0.35em}
 
 \begin{abstract}\noindent
-Stemlight's original crimson evaluator (\textbf{Light}) estimates the crimson fungi produced by a set of dispensers by keeping one fill probability per cell.
+Motivated by the need to estimate the spatial distribution of desired fungi within mixed foliage after bone-mealing a nylium platform to grow Nether trees (Minecraft Java Edition), Stemlight's original crimson evaluator (\textbf{Light}) estimates the crimson fungi produced by a set of dispensers by keeping one fill probability per cell.
 That treats ``this cell is empty'' and ``this dispenser fires'' as independent events, and they are not.
 The result is a bias of up to a few percent once cells are reused across several cycles or overlapping dispensers.
 Sections~\ref{sec:model}--\ref{sec:together} locate this assumption in the evaluator, derive the exact single-dispenser closed form, give the exact $2^M$ set-emptiness recursion for multiple dispensers alongside the cheap \textbf{Pairs $+$ Kirkwood} closure, and verify both against exhaustive enumeration and Monte Carlo simulation (with hand-worked examples in Appendices~\ref{sec:exA}--\ref{sec:exC}).
 Sections~\ref{sec:blocked}--\ref{sec:advanced_realism} extend the crimson theory to static blocked cells, between-cycle clearing pistons, per-cycle composting, edge-growth accounting, and permanent stem jamming; Section~\ref{sec:outlook} formulates, without solving, 3D wart-block replacement and two-stage core timing.
-Warped nylium has a second growth stage and twisting-vine pass and is left to future work.
+Warped nylium generates nether sprouts and twisting vines in second and third separate generation steps and is left to future work.
 \end{abstract}
 
 % =====================================================================
@@ -232,7 +232,108 @@ $2{\times}2$ block & 3 & $+0.14\%$ & $-0.14\%$\\
 8 tight dispensers, $9{\times}9$ & 3 & $+1.07\%$ & $-0.11\%$\\ \bottomrule
 \end{tabular}\end{center}
 \end{minipage}
-{\sloppy\raggedright\small Layouts (row, column; firing order as listed, repeated each cycle): 2 adjacent $(2,2)$, $(2,3)$ on $6{\times}6$; 3 in a row $(2,2)$, $(2,3)$, $(2,4)$ on $6{\times}7$; triangle $(2,2)$, $(3,3)$, $(2,3)$ on $6{\times}6$; $2{\times}2$ block $(3,3)$, $(3,4)$, $(4,3)$, $(4,4)$ on $7{\times}7$; 2 targets $\ge 3$ apart $(2,2)$, $(2,5)$ on $6{\times}9$; 3 targets $\ge 3$ apart $(2,2)$, $(2,5)$, $(5,3)$ on $8{\times}9$; 10 dispensers $(2,2)$, $(2,4)$, $(2,6)$, $(4,1)$, $(4,3)$, $(4,5)$, $(4,7)$, $(6,2)$, $(6,4)$, $(6,6)$ and 8 tight $(3,3)$, $(3,4)$, $(4,3)$, $(4,5)$, $(5,4)$, $(5,5)$, $(2,5)$, $(6,3)$, both on $9{\times}9$.\par}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.35]
+  % Row 1 (top edge aligned around y=7): 6x6, 6x7, 6x6, 7x7
+  % Panel 1: 2 adjacent (6x6)
+  \begin{scope}[xshift=0cm,yshift=1cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (6,6);
+    \draw[black,thick] (0,0) rectangle (6,6);
+    \foreach \r/\c/\n in {2/2/1, 2/3/2} {
+      \fill[teal!28] (\c,5-\r) rectangle (\c+1,6-\r);
+      \draw[teal!70!black,thick] (\c,5-\r) rectangle (\c+1,6-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,5.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (3,6.2) {2 adjacent ($6{\times}6$)};
+  \end{scope}
+
+  % Panel 2: 3 in a row (6x7)
+  \begin{scope}[xshift=10.0cm,yshift=1cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (7,6);
+    \draw[black,thick] (0,0) rectangle (7,6);
+    \foreach \r/\c/\n in {2/2/1, 2/3/2, 2/4/3} {
+      \fill[teal!28] (\c,5-\r) rectangle (\c+1,6-\r);
+      \draw[teal!70!black,thick] (\c,5-\r) rectangle (\c+1,6-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,5.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (3.5,6.2) {3 in a row ($6{\times}7$)};
+  \end{scope}
+
+  % Panel 3: triangle (6x6)
+  \begin{scope}[xshift=21.2cm,yshift=1cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (6,6);
+    \draw[black,thick] (0,0) rectangle (6,6);
+    \foreach \r/\c/\n in {2/2/1, 3/3/2, 2/3/3} {
+      \fill[teal!28] (\c,5-\r) rectangle (\c+1,6-\r);
+      \draw[teal!70!black,thick] (\c,5-\r) rectangle (\c+1,6-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,5.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (3,6.2) {triangle ($6{\times}6$)};
+  \end{scope}
+
+  % Panel 4: 2x2 block (7x7)
+  \begin{scope}[xshift=31.4cm,yshift=0cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (7,7);
+    \draw[black,thick] (0,0) rectangle (7,7);
+    \foreach \r/\c/\n in {3/3/1, 3/4/2, 4/3/3, 4/4/4} {
+      \fill[teal!28] (\c,6-\r) rectangle (\c+1,7-\r);
+      \draw[teal!70!black,thick] (\c,6-\r) rectangle (\c+1,7-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,6.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (3.5,7.2) {$2{\times}2$ block ($7{\times}7$)};
+  \end{scope}
+
+  % Row 2 (bottom edge aligned at y=-12.5): 6x9, 8x9, 9x9, 9x9
+  % Panel 5: 2 targets >= 3 apart (6x9)
+  \begin{scope}[xshift=0cm,yshift=-11.5cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (9,6);
+    \draw[black,thick] (0,0) rectangle (9,6);
+    \foreach \r/\c/\n in {2/2/1, 2/5/2} {
+      \fill[teal!28] (\c,5-\r) rectangle (\c+1,6-\r);
+      \draw[teal!70!black,thick] (\c,5-\r) rectangle (\c+1,6-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,5.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (4.5,6.2) {2 targets $\ge 3$ apart ($6{\times}9$)};
+  \end{scope}
+
+  % Panel 6: 3 targets >= 3 apart (8x9)
+  \begin{scope}[xshift=10.8cm,yshift=-11.5cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (9,8);
+    \draw[black,thick] (0,0) rectangle (9,8);
+    \foreach \r/\c/\n in {2/2/1, 2/5/2, 5/3/3} {
+      \fill[teal!28] (\c,7-\r) rectangle (\c+1,8-\r);
+      \draw[teal!70!black,thick] (\c,7-\r) rectangle (\c+1,8-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,7.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (4.5,8.2) {3 targets $\ge 3$ apart ($8{\times}9$)};
+  \end{scope}
+
+  % Panel 7: 10 dispensers (9x9)
+  \begin{scope}[xshift=21.6cm,yshift=-11.5cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (9,9);
+    \draw[black,thick] (0,0) rectangle (9,9);
+    \foreach \r/\c/\n in {2/2/1, 2/4/2, 2/6/3, 4/1/4, 4/3/5, 4/5/6, 4/7/7, 6/2/8, 6/4/9, 6/6/10} {
+      \fill[teal!28] (\c,8-\r) rectangle (\c+1,9-\r);
+      \draw[teal!70!black,thick] (\c,8-\r) rectangle (\c+1,9-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,8.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (4.5,9.2) {10 dispensers ($9{\times}9$)};
+  \end{scope}
+
+  % Panel 8: 8 tight (9x9)
+  \begin{scope}[xshift=32.4cm,yshift=-11.5cm]
+    \draw[step=1,gray!45,thin] (0,0) grid (9,9);
+    \draw[black,thick] (0,0) rectangle (9,9);
+    \foreach \r/\c/\n in {3/3/1, 3/4/2, 4/3/3, 4/5/4, 5/4/5, 5/5/6, 2/5/7, 6/3/8} {
+      \fill[teal!28] (\c,8-\r) rectangle (\c+1,9-\r);
+      \draw[teal!70!black,thick] (\c,8-\r) rectangle (\c+1,9-\r);
+      \node[font=\tiny\bfseries,black] at (\c+0.5,8.5-\r) {\n};
+    }
+    \node[above,font=\scriptsize\bfseries] at (4.5,9.2) {8 tight ($9{\times}9$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Benchmark dispenser layouts and cyclic firing orders ($1,2,\dots,M$) evaluated in Section~\ref{sec:cheap}.}\label{fig:sec6_layouts}
+\end{figure}
 
 The remaining error is a small, consistent under-count of about $0.1$--$0.16\%$. Bone meal improves too: for the
 $2{\times}2$ block over 3 cycles Light is $2.3\%$ low and the scheme is $0.16\%$ high.
@@ -245,8 +346,15 @@ $d(j)$ to $Q_{j-1}$, using \eq{eq:master} (exact) or \eq{eq:c1}--\eq{eq:c4} (che
 \begin{equation}\label{eq:final}
 \boxed{\;\Fstand=\frac19\sum_{x}\Bigl(1-Q_N(\{x\})\Bigr),\qquad \Braw=\sum_{j=1}^{N}Q_{j-1}\bigl(\{t_{d(j)}\}\bigr)\;}
 \end{equation}
-where $\Fstand$ is the expected standing crimson fungi per harvest and $\Braw$ the expected raw bone meal used. For one dispenser this is the
-closed form~\eq{eq:single}. Summary of the options:
+where both $\Fstand$ and $\Braw$ are totals over the full $K$-cycle harvest ($N=MK$ firings), not per-cycle rates. Telescoping $Q_N(\{x\})$ across all $N$ firings via \eq{eq:c1}--\eq{eq:c2} (writing $P_{d,j}(x):=Q_j(\{x,t_d\})$ and $s_{d(j)}(t_{d(j)}):=s_0$) expresses $\Fstand$ compactly without nested brackets:
+\begin{align*}
+\Fstand
+&= \frac19\sum_{x}\Bigl(1 - \Bigl[1 - \sum_{j=1}^{N} s_{d(j)}(x)\,P_{d(j),\,j-1}(x)\Bigr]\Bigr)
+ = \frac19\sum_{x}\sum_{j=1}^{N} s_{d(j)}(x)\,P_{d(j),\,j-1}(x),
+\end{align*}
+where each pair factor $P_{d(j),\,j-1}(x)$ itself telescopes backward over earlier firings $k=1,\dots,j-1$ via \eq{eq:c3}--\eq{eq:c4}, accumulating $(1-m_{d(k)}(\{x,t_{d(j)}\}))\,\kappa_{k-1}$ triple-closure terms rather than collapsing to a single-variable product.
+
+\medskip\noindent For one dispenser this reduces to the closed form~\eq{eq:single}. Summary of the options:
 \begin{center}\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}\toprule
 method & state per cell & cost (approx. operations per firing) & accuracy (fungi)\\ \midrule
@@ -631,7 +739,7 @@ C_{\mathrm{comp}}^{(\theta)} = \frac{8+\theta}{9}\,G_{\mathrm{tot}}-\theta\,\Fre
 C_{\mathrm{comp}}^{(1)} = G_{\mathrm{tot}}-\Freal,\qquad
 C_{\mathrm{comp}}^{(0)} = \frac89\,G_{\mathrm{tot}},
 \end{equation}
-yielding compost bone-meal credit and net production bone meal
+yielding composted foliage bone meal and net production bone meal
 \begin{equation}\label{eq:bprod}
 \Bcomp^{(\theta)} = \frac{13}{133}\,\etacol\,C_{\mathrm{comp}}^{(\theta)},\qquad
 \Bprod^{(\theta)} = \Braw - \Bcomp^{(\theta)}.

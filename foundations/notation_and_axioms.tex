@@ -35,7 +35,7 @@ This document defines the canonical platform axioms, Java Edition game mechanics
 \end{abstract}
 
 \section{Platform Geometry and Game Rules (Java Edition)}
-We model a horizontal nylium platform as a finite rectangular grid $\Grid = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns) with optional static blocked cells $\Blocked \subset \Grid$ (physically equivalent to a solid/glass block directly above the nylium, so draws landing on $\Blocked$ simply fail with no reroll or occlusion), leaving active unblocked set $\Active := \Grid\setminus\Blocked$ of size $\Ncell = |\Active| = LW - |\Blocked|$. An active cell $x\in\Active$ is an \textbf{edge cell} if at least one of its four horizontal neighbours lies outside $\Grid$; otherwise it is \textbf{interior} (cells adjacent to $\Blocked$ inside $\Grid$ count as interior).
+We model a horizontal nylium platform (Appendix~\ref{app:nylium}) as a finite rectangular grid $\Grid = \{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns) with optional static blocked cells $\Blocked \subset \Grid$ (physically a transparent or non-full block such as glass directly above the nylium, so draws landing on $\Blocked$ simply fail with no reroll or occlusion), leaving active unblocked set $\Active := \Grid\setminus\Blocked$ of size $\Ncell = |\Active| = LW - |\Blocked|$. An active cell $x\in\Active$ is an \textbf{edge cell} if at least one of its four horizontal neighbours lies outside $\Grid$; otherwise it is \textbf{interior} (cells adjacent to $\Blocked$ inside $\Grid$ count as interior).
 
 A farm operates over $K \ge 1$ cycles indexed $c \in \{0,\dots,K-1\}$; a \textbf{harvest} is the full $K$-cycle run of $N = MK$ dispenser firings. Each of the $M$ dispensers $d \in \{1,\dots,M\}$ aims at a distinct unblocked target block $t_d \in \Active$, forming target set $T = \{t_1,\dots,t_M\} \subseteq \Active$, and fires once per cycle in a fixed cyclic firing order $\pi \in \mathrm{Perm}(T)$. Unless explicitly noted (between-cycle clearing pistons over a cleared target subset $\Cclr \subseteq T$ operating strictly between cycles $c=0,\dots,K-2$), platforms are uncleared: foliage generated on a cell persists until harvest.
 
@@ -46,7 +46,7 @@ p_d(x) = \frac{(3-|i|)(3-|j|)}{81}\quad(|i|,|j|\le 2\text{ and }x\in\Active;\ 0\
 For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson roots ($87/99$), crimson fungi ($11/99 = 1/9$), or warped fungi ($1/99$) independently per newly filled cell; warped nylium (whose bone-meal foliage includes sprouts and twisting vines) is deferred to future work. For any cell subset $S \subseteq \Active$, let $A_x$ be the event that cell $x$ holds no foliage and $Q(S) := \Prob\bigl(\bigcap_{x\in S} A_x\bigr)$ be joint emptiness, with $Q(x) := Q(\{x\})$ and $P_e(x) := Q(\{x, t_e\})$. Composting returns $133/13$ foliage items per bone meal and $137/17$ wart blocks per bone meal ($1 + 6/0.65$ and $1 + 6/0.85$ for $7$ raises with first-item guarantee).
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.49,transform shape,>=Stealth]
+\begin{tikzpicture}[scale=0.58,transform shape,>=Stealth]
   % Left: 5x5 bone-meal single-draw kernel weights k/81
   \begin{scope}[xshift=0cm]
     \node[above,font=\small\bfseries] at (2.5,5.18) {(a) $5{\times}5$ draw kernel ($k/81$)};
@@ -61,15 +61,15 @@ For crimson nylium, \code{crimson\_forest\_vegetation\_bonemeal} places crimson 
     \draw[teal!80!black,very thick] (2,2) rectangle (3,3);
     \draw[step=1cm,gray!60,thin] (0,0) grid (5,5);
     \draw[black,thick] (0,0) rectangle (5,5);
-    \node[below,font=\scriptsize,align=center] at (2.5,-0.22)
+    \node[below,font=\footnotesize,align=center] at (2.5,-0.18)
       {Centre target $t_d$ has $9/81=1/9$;\\
        $9$ i.i.d.\ draws per firing ($s_0=1-(8/9)^9$).};
   \end{scope}
 
   % Right: Crimson foliage distribution & blocked draw rule
-  \begin{scope}[xshift=7.4cm,yshift=0.35cm]
-    \node[above,font=\small\bfseries] at (4.5,4.83) {(b) Per-firing trigger, blocked draws, and foliage mix};
-    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=8.6cm,inner sep=7pt] at (4.5,2.25) {
+  \begin{scope}[xshift=6.8cm,yshift=0.30cm]
+    \node[above,font=\small\bfseries] at (4.8,4.78) {(b) Per-firing trigger, blocked draws, and foliage mix};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\footnotesize,text width=9.4cm,inner sep=6pt] at (4.8,2.25) {
       \textbf{1. Target air check:} Dispenser $d$ fires iff its target $t_d\in\Active$ is empty; otherwise $0$ bone meal is spent and $0$ draws occur.\\[4pt]
       \textbf{2. Lost-draw semantics on $\Blocked$:} Any draw landing off $\Grid$ or on a static blocked cell $b\in\Blocked$ fails silently ($p_d(b)=0$, no reroll).\\[4pt]
       \textbf{3. Crimson foliage weights (out of $99$):}\\
@@ -98,7 +98,7 @@ $m_d(S),\ s_0$ & Joint miss chance $\bigl(1-\sum_{x\in S}p_d(x)\bigr)^9$ and sel
 $A_x,\ Q(S),\ P_e(x)$ & Empty-cell event, joint emptiness $\Prob(\bigcap_{x\in S}A_x)$ ($Q(x):=Q(\{x\})$), and pair emptiness $Q(\{x,t_e\})$ & Foundations~\S1, P1~\S5 \\
 $G_{\mathrm{tot}}(x),\ G_{\mathrm{clr}}(x),\ \Phiclr$ & Cell-level expected total generated foliage, cleared foliage, and total inter-cycle cleared foliage $\Phiclr:=\sum_{x\in\Cclr} G_{\mathrm{clr}}^{\mathrm{inter}}(x)$ & P1~\S10 \\
 $F(\pi),\ \Fstand,\ \Fgen,\ \Freal,\ \Finc$ & Expected crimson fungi: standing $\Fstand=\frac19\sum_{x\in\Active}(1-Q_N(x))$, total generated $\Fgen=\frac19\sum_{x\in\Active}G_{\mathrm{tot}}(x)$, realistic grown $\Freal$ (growth efficiencies $\gamma(x),\gamma_{\mathrm{fin}}(x)$), and BnB incumbent $\Finc$ & P1~\S7, \S10; P2~\S4 \\
-$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},$ $\Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, compost credit ($\etacol=0.825$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) & Foundations~\S1, P1~\S10 \\
+$\Braw,\ \Bcomp^{(\theta)},\ \Bprod^{(\theta)},$ $\Bgrow,\ \Bnet^{(\theta)}$ & Raw dispenser bone meal, composted foliage BM return ($\etacol=0.825$; $133/13$ foliage per BM; compost pool $C_{\mathrm{comp}}^{(\theta)}$ with $\theta\in\{0,1\}$), net production BM ($\Braw-\Bcomp^{(\theta)}$), growth BM ($2.5\Freal$), and total net BM ($\Bprod^{(\theta)}+\Bgrow$) & Foundations~\S1, P1~\S10 \\
 $\betaBM,\ \bar{w},\ \phi_{\mathrm{comp}}(x),\ a_d$ & Bone-meal self-sustainability ceiling ($\betaBM = \bar{w}/(137/17) - 2.5$ for expected wart blocks $\bar{w}$ per grown fungus), compostable foliage fractions $\phi_{\mathrm{comp}}(x),\phi_{\mathrm{comp,fin}}(x)$, and unjammed survival probability $a_d$ for edge cleared dispensers & P1~\S10 \\
 \bottomrule
 \end{tabular}
@@ -126,7 +126,18 @@ To evaluate a candidate dispenser firing order on an uncleared crimson nylium pl
 
 \textbf{3. Minimal exact $2^M$ subset-emptiness crimson model (\code{crimson\_exact}):}
 \lstinputlisting[firstline=69,lastline=90]{crimson_fungi_reference.py}
-\vspace{-0.6em}
+
+% =====================================================================
+\clearpage
+\pdfbookmark[0]{Appendices}{app:root}
+\appendix
+\section{Nylium mechanics, decay, and block-above rules}\label{app:nylium}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Matching nylium and species-specific foliage:} In Minecraft Java Edition, \emph{nylium} (crimson or warped) is the Nether floor block targeted by bone meal. Bone-mealing the nylium generates a species-specific foliage mix: crimson nylium spawns crimson roots ($87/99$), crimson fungi ($11/99$), and warped fungi ($1/99$), whereas warped nylium produces a distinct mix (including sprouts and twisting vines, deferred to future work). Growing any fungus into a huge fungus also requires the matching nylium block directly beneath it (crimson fungi grow only on crimson nylium; warped fungi grow only on warped nylium).
+    \item \textbf{Nylium decay:} Under random ticks, placing an opaque full block directly above nylium causes it to decay back into inert netherrack, which cannot be bone-mealed.
+    \item \textbf{Glass and non-full blocks:} Transparent or non-full blocks directly above nylium---such as glass, slabs, or existing foliage (roots, fungi, sprouts)---do \emph{not} decay the nylium into netherrack, but because bone-meal vegetation only spawns into air above nylium, they still prevent any further foliage from growing on that cell (mathematically matching static $\Blocked$ for glass/permanent blocks, and occupied cell state $A_x^c$ for un-cleared foliage).
+\end{itemize}
+
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
 \bibitem{colyer2026correlation}
 ncolyer, \emph{Correcting Mean-Field Factorisation Bias in Coupled Lattice Deposition via Fr\'echet-Bounded Kirkwood Closure}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
