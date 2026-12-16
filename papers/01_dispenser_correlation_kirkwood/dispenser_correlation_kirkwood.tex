@@ -440,7 +440,7 @@ Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offse
     \draw[step=1cm,gray!55,thin] (0,0) grid (9,5);
     \draw[black,thick] (0,0) rectangle (9,5);
     \node[below,font=\scriptsize,align=center] at (4.5,-0.30)
-      {Blocking $W_1(\varnothing)\cap W_2(\varnothing)$ disconnects $G_{\mathrm{win}}(\Blocked)$:\\
+      {Blocking $\mathcal{N}_1(\varnothing)\cap \mathcal{N}_2(\varnothing)$ disconnects $G_{\mathrm{win}}(\Blocked)$:\\
        Exact~$2^M$ splits into independent $2^{|T_\ell|}$ subproblems.};
   \end{scope}
 \end{tikzpicture}
@@ -575,7 +575,7 @@ $K$ & $F^{\mathrm{unclr}}$ \eq{eq:single} & $\Braw^{\mathrm{unclr}}$ & $\Fstand^
 \caption{Single central dispenser on a $5\times 5$ platform: uncleared \eq{eq:single} versus between-cycle cleared \eq{eq:single_clr}.}\label{tab:single_clr}
 \end{table}
 
-\subsection{Exactness regimes of Pairs $+$ Kirkwood}\label{subsec:kw_exact}
+\subsection{Exactness regimes of Pairs \texorpdfstring{$+$}{+} Kirkwood}\label{subsec:kw_exact}
 Define the \emph{target-overlap graph} $G_T$ on $\{1,\dots,M\}$ with edge $(d,e)$ iff $\|t_d-t_e\|_\infty\le 2$.
 
 \begin{prop}[Exactness regimes of Pairs $+$ Kirkwood under clearing]\label{prop:kw_exact}
@@ -614,7 +614,7 @@ where $w_x=p_1(x)$, $w_1=p_1(t_1)$, $w_2=p_1(t_2)$ (at maximum adjacent weights,
 
 \textbf{Exact Markov DP check.}
 Across $12$ blocked and cleared configurations on $4\times 4$ and $4\times 3$ grids (unblocked, symmetric, asymmetric, and component-splitting blocked sets), the Exact~$2^M$ recursion of Propositions~\ref{prop:blocked_inv}--\ref{prop:clear_exact} matched exhaustive $2^{|\Active|}$-state Markov chain DP to $\le 4.8\times 10^{-14}$ across $\Fstand$, $\Fgen$, $\Phiclr$, $\Freal$, $\Braw$, and every cell marginal $Q_N(x)$, and every exactness regime of Proposition~\ref{prop:kw_exact} verified to machine zero.
-In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$) across $5$ $(\Blocked,K)$ cases spanning $3$ geometries (unblocked and asymmetric-blocked at $K\in\{3,4\}$, centre-blocked at $K=4$) $\times$ $4$ objectives ($20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact~$2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$ (see~\cite[Section~8.2]{colyer2026pruning}).
+In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$) across $5$ $(\Blocked,K)$ cases spanning $3$ geometries (unblocked and asymmetric-blocked at $K\in\{3,4\}$, centre-blocked at $K=4$) $\times$ $4$ objectives ($20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact~$2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$ (see~\cite[Section~8.1]{colyer2026pruning}).
 
 \textbf{Large-$K$ drift test ($K=1\dots 20$).}
 Table~\ref{tab:largeK} compares relative errors in $\Fstand$ (and $K=20$ $\Braw$) across overlapping layouts up to $10$ dispensers on $9\times 9$ (benchmarked against Exact~$2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo for $M=10$).
@@ -871,7 +871,7 @@ P'_d(x) = (1-\lambda_d)\,\max\bigl(P_d(x),\ a_d Q(x) - (1-a_d)\bigr) + \lambda_d
 corresponding to the two disjoint events at $t_d$: either $t_d$ held foliage and jammed (probability $\lambda_d(a_d-Q(t_d))$, keeping $P_d(x)$ unchanged), or $t_d$ did not jam (clearing to $Q(x)$ when $d$ was unjammed, bounded below by the Fr\'echet floor $a_d Q(x)-(1-a_d)$ and clipped above by $Q(x)$ via $\min(a_d Q(x), Q(x)) = a_d Q(x)$).
 By contrast, \emph{interior} cleared dispensers should remain \emph{pure production} ($\gamma=\gamma_{\mathrm{fin}}=0$, $0\%$ jam, $100\%$ composted): reaching two blocks inward with a double piston extender disrupts the intermediate nylium cell for roughly two-thirds of the harvest (losing $\approx 0.06\text{--}0.07$ fungi every harvest to recover a $3\text{--}6\%$ jam or $+0.029$ single growth attempt), and sacrificing an active cell as a blocked block purely to host a side growth dispenser likewise loses $\approx 0.08\text{--}0.10$ fungi every harvest.
 
-\subsection{The $5\times 4$ benchmark revisited}\label{subsec:bench_revisited}
+\subsection{The \texorpdfstring{$5\times 4$}{5x4} benchmark revisited}\label{subsec:bench_revisited}
 In the $5\times 4$ benchmark of Section~\ref{subsec:clear_verify}, $(3,3)$ lies on the right boundary of $\Grid$, so it accepts one side growth dispenser ($\gamma((3,3))=\gamma_{\mathrm{fin}}((3,3))=0.4$, $\etacol=0.825$).
 Under Exact~$2^M$ with the exact foliage-partition compost rule ($\theta=1$, composting both non-fungus foliage and ungrown crimson fungi on $(3,3)$ across all three cycles):
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -1016,7 +1016,7 @@ A practical two-tier bridge (to be formalised alongside full individual and mult
 \sigma^{(c)}(y)=\prod_{z\in\Cclr}\Bigl(1-\frac19\gamma(z)\,G^{(c)}(z)\,\psi_z(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
 \]
-which in Pairs $+$ Kirkwood becomes $Q'(x)=\sigma^{(c)}(x)\,Q(x)$ and $P'_e(x)=\sigma^{(c)}(x)\sigma^{(c)}(t_e)\,P_e(x)$ for $x\neq t_e$ (preserving invariants (I1)--(I4); when combining with stem jamming, $y=z$ should use unjammed occupancy $a_z-Q_{\mathrm{pre}}^{(c)}(z)$ rather than $G^{(c)}(z)$ to avoid double-counting self-jams).
+which in Pairs $+$ Kirkwood becomes $Q'(x)=\sigma^{(c)}(x)\,Q(x)$ and $P'_e(x)=\sigma^{(c)}(x)\sigma^{(c)}(t_e)\,P_e(x)$ for $x\neq t_e$ (preserving invariants (I1)--(I4); when combining with stem jamming, every $z\in\Cclr$ should use unjammed occupancy $a_z-Q_{\mathrm{pre}}^{(c)}(z)$ rather than $G^{(c)}(z)$ so already-jammed dispensers do not place wart blocks, and update $a'_e=\sigma^{(c)}(t_e)a_{\mathrm{mid},e}$ on wart-jammed targets).
 Because $(1-\sigma^{(c)}(y))Q_{\mathrm{pre}}^{(c)}(\{y\})$ represents \emph{wart occupancy} rather than new foliage, foliage totals under \code{PBLOCK} must be summed via the firing-step generation accumulator $G_{\mathrm{tot}}(x)=\sum_{j=1}^{N}s_{d(j)}(x)\,Q_{j-1}(\{x,t_{d(j)}\})$, never via $1-Q_N(\{x\})$, so wart blocks are never double-counted as compostable foliage.
 \item \emph{Coupled 2D $+$ 3D Monte Carlo validation (\code{sim\_2d3d\_wart\_mc}):} Sampling exact Java Edition \code{HugeFungusFeature} canopies at $y_{\mathrm{plat}}+1$ upon each inter-cycle growth event ($400{,}000$ trials per layout) reveals that \emph{air-space root thinning dominates ring-2 wart blocking} across all tested cleared layouts:
 \begin{center}\resizebox{\linewidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
@@ -1026,7 +1026,7 @@ $5{\times}4$ ($M{=}4, K{=}4, \Cclr=\{(3,3)\}$) & $1.6960$ & $1.6956$ & $1.7296\p
 $5{\times}5$ ctr ($M{=}4, K{=}5$, corners) & $2.4882$ & $2.4865$ & $2.5933\pm 0.0024$ ($+4.05\%$) & $0.0668$ & $0.5165$ & $0.0000$ \\
 $5{\times}5$ ctr ($M{=}4, K{=}10$, edges) & $3.1269$ & $3.1247$ & $3.4244\pm 0.0027$ ($+8.69\%$) & $0.2891$ & $2.3053$ & $0.0702$ \\ \bottomrule
 \end{tabular}}\end{center}
-Because \code{PBLOCK} models only wart occlusion ($\sigma^{(c)}(y)$) without root thinning, it lies within $0.07\%$ below Static 2D, whereas full 2D$+$3D MC gains $+0.75\%$ to $+8.69\%$ more grown fungi (and up to $+2.31$ popped roots in compost) from cleared nylium cells; meanwhile, Example~C and $5{\times}5$ edge centres directly exhibit wart-induced jamming of nearby cleared dispensers ($0.0036$ and $0.0702$ jams, respectively).
+Because \code{PBLOCK} models only wart occlusion ($\sigma^{(c)}(y)$) without root thinning, it lies within $0.07\%$ below Static 2D, whereas full 2D$+$3D MC gains $+0.75\%$ to $+8.69\%$ more grown fungi (and up to $+2.31$ popped roots in compost) from cleared nylium cells; meanwhile, Example~C and $5{\times}5$ edge centres directly exhibit wart-induced jamming of nearby cleared dispensers ($0.0036$ and $0.0702$ jams, respectively). Above $y_{\mathrm{plat}}+1$, downward clearing pistons at $\Delta y=1$ ($y_{\mathrm{plat}}+2$) remove $1.00$ stem voxel per cleared target, while solid overhead growth dispensers at $\Delta y=1$ ($1.00$ stem $+$ $1.50$ wart blocks) and feeder hoppers/observers at $\Delta y=2$ ($1.00$ stem $+$ $2.39$ wart blocks) skip obstructed voxels without aborting growth, costing up to $2.00$ stems and $3.90$ wart blocks per fully roofed interior fungus.
 \end{enumerate}
 
 \subsection{Two-stage playerless core timing: cycle-indexed growth efficiencies}\label{subsec:future_timing}
