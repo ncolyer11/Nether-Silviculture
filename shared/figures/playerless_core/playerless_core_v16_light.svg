@@ -1,0 +1,980 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3400" height="1080" viewBox="0 0 3400 1080">
+<rect x="0" y="0" width="3400" height="1080" fill="#FAF8F3"/>
+<g opacity="0.34">
+<line x1="50" y1="0" x2="50" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="100" y1="0" x2="100" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="150" y1="0" x2="150" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="200" y1="0" x2="200" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="250" y1="0" x2="250" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="300" y1="0" x2="300" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="350" y1="0" x2="350" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="400" y1="0" x2="400" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="450" y1="0" x2="450" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="500" y1="0" x2="500" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="550" y1="0" x2="550" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="600" y1="0" x2="600" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="650" y1="0" x2="650" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="700" y1="0" x2="700" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="750" y1="0" x2="750" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="800" y1="0" x2="800" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="850" y1="0" x2="850" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="900" y1="0" x2="900" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="950" y1="0" x2="950" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1000" y1="0" x2="1000" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="1050" y1="0" x2="1050" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1100" y1="0" x2="1100" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1150" y1="0" x2="1150" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1200" y1="0" x2="1200" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1250" y1="0" x2="1250" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="1300" y1="0" x2="1300" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1350" y1="0" x2="1350" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1400" y1="0" x2="1400" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1450" y1="0" x2="1450" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1500" y1="0" x2="1500" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="1550" y1="0" x2="1550" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1600" y1="0" x2="1600" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1650" y1="0" x2="1650" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1700" y1="0" x2="1700" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1750" y1="0" x2="1750" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="1800" y1="0" x2="1800" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1850" y1="0" x2="1850" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1900" y1="0" x2="1900" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="1950" y1="0" x2="1950" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2000" y1="0" x2="2000" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="2050" y1="0" x2="2050" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2100" y1="0" x2="2100" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2150" y1="0" x2="2150" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2200" y1="0" x2="2200" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2250" y1="0" x2="2250" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="2300" y1="0" x2="2300" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2350" y1="0" x2="2350" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2400" y1="0" x2="2400" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2450" y1="0" x2="2450" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2500" y1="0" x2="2500" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="2550" y1="0" x2="2550" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2600" y1="0" x2="2600" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2650" y1="0" x2="2650" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2700" y1="0" x2="2700" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2750" y1="0" x2="2750" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="2800" y1="0" x2="2800" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2850" y1="0" x2="2850" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2900" y1="0" x2="2900" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="2950" y1="0" x2="2950" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3000" y1="0" x2="3000" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="3050" y1="0" x2="3050" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3100" y1="0" x2="3100" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3150" y1="0" x2="3150" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3200" y1="0" x2="3200" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3250" y1="0" x2="3250" y2="1080" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="3300" y1="0" x2="3300" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="3350" y1="0" x2="3350" y2="1080" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="50" x2="3400" y2="50" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="100" x2="3400" y2="100" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="150" x2="3400" y2="150" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="200" x2="3400" y2="200" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="250" x2="3400" y2="250" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="0" y1="300" x2="3400" y2="300" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="350" x2="3400" y2="350" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="400" x2="3400" y2="400" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="450" x2="3400" y2="450" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="500" x2="3400" y2="500" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="0" y1="550" x2="3400" y2="550" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="600" x2="3400" y2="600" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="650" x2="3400" y2="650" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="700" x2="3400" y2="700" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="750" x2="3400" y2="750" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="0" y1="800" x2="3400" y2="800" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="850" x2="3400" y2="850" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="900" x2="3400" y2="900" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="950" x2="3400" y2="950" stroke="#ECE7DA" stroke-width="0.5"/>
+<line x1="0" y1="1000" x2="3400" y2="1000" stroke="#ECE7DA" stroke-width="1.1"/>
+<line x1="0" y1="1050" x2="3400" y2="1050" stroke="#ECE7DA" stroke-width="0.5"/>
+</g>
+<text x="56" y="50" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="30" fill="#141B24">PLAYERLESS CRIMSON FUNGI CORE</text>
+<text x="56.0" y="77.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="13.5" fill="#2B3544">Chronological flow from t = 0 gt to stems/hr &amp; net bone-meal balance  (Worked Example: 5×5 ctr-blk, M=4, K=4, r</text>
+<text x="835.1" y="80.2" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.0" fill="#2B3544">pre</text>
+<text x="853.0" y="77.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="13.5" fill="#2B3544">=1, reset=8 gt → 28 gt / round)</text>
+<image x="2445" y="33" width="22" height="22" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAADx0lEQVR4nO3dsUocURhHcRPs4q6IKWRxanWJXbCJvcRC0sTn8LnME9ibRtKtaFJF0GwVWXQ3fd7gPzAfw+Lx/NrL7Kx7mObjzvXNl5OTlWX4+/gYVt9vbi7lvhX5O1fuW/k13na+Ui+CgeEMDGdgOAPDGRjOwHAGhjMw3GpeHgwGYfVdXM129vbC6tPTU1htmiasPj8/h9Wt+MnZ+vp652sr9/03n4fVeVz1CYYzMJyB4QwMZ2A4A8MZGM7AcAaGa5lkZXmyMxqNwuqPq6vO972/vw+ree6zOx6H1bW1tbB6e3ubv1hQmYLla3/Fb+UTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsnKu66Gw2FYXSwWYfXjwUG+dZCnYHlWlXdsZXkvWJ6C5e882t4Oq3mHWuYTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsmq7CTK8pwrz5vyrCrv2KqoTO4qb2LmXWb5BC6fYDgDwxkYzsBwBoYzMJyB4QwMZ2C41TwH2YkX55lRf1OwfN/ryaTzJ3/Y3+98bZ5zZZVdV5lPMJyB4QwMZ2A4A8MZGM7AcAaGMzDcav6/eHnCshdPbc+m02nn+15cXITV2WzW8TutrPyJ3+ro6KjzJ1d+q/xmYi7oEwxnYDgDwxkYzsBwBoYzMJyB4QwM17YnK85f8vt0WT4P/vvlZVitzKqy/Ml5t9fX09OwWvqt4ila+bfyCYYzMJyB4QwMZ2A4A8MZGM7AcAaGK/3vwqxytvpLVJlVVX4r92S9agaGMzCcgeEMDGdgOAPDGRjOwHAtbxdW5HOj8llXn4+Pw2p+B7CyY2tjYyOsfjo87PzJlVnV9OGh87U+wXAGhjMwnIHhDAxnYDgDwxkYzsBwpT1ZeTpTOQE9f/LZ2VlY/XZ+3vm+eVZVmc3l/z+Y5f97+PvuLqz6BMMZGM7AcAaGMzCcgeEMDGdgOAPDtZyTtRVPXq/8d8J8bT7xPU+U8nlVWeUNwXymez61fXc8Dqt5rufbha+ageEMDGdgOAPDGRjOwHAGhjMwXGlPVstbb/Gc8jyryjuYKm/qVfaR5Wvznqw8q8rXVvgEwxkYzsBwBoYzMJyB4QwMZ2A4A8P1eE5W5XSnPPf5eXOTLi5M0LLKtcs6/94nGM7AcAaGMzCcgeEMDGdgOAPDGRiuZU9Wf6c7NU0TVvPcpzTn6k3lt+rvk32C4QwMZ2A4A8MZGM7AcAaGMzCcgeFaJlnzwgwlX3s9mYTV/naK5XPB+tPfX5T5BMMZGM7AcAaGMzCcgeEMDGdgOAPD/Qe+hwMgzm+swgAAAABJRU5ErkJggg==" style="image-rendering:pixelated"/>
+<text x="2473" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.5" fill="#2B3544">Uncleared Disp.</text>
+<image x="2600" y="33" width="22" height="22" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEy0lEQVR4nO3dz2ubdQDH8SjZ1q1NQkk0Uhav/TFhlzF6LOjFIkUQh+f9BWU3PXgRBiLzn/Dkhh6FwoQdKsyww6SleHDzkBkJpoQ2qXauoH+AHt6a7/gUfb/OH5Jse/Mc9uV5nhfe3tj4o3KKDff30a7VbD7nX/L3Prl1C+0+ff89tGvWZ6f5Oc/dxvWbaDffbqPdi9P8GGlaBqgoA1SUASrKABVlgIoyQEUZoKIMUFFVOqzVamg3C3fU4vIy2h0cHKBdp9NBu8PDQ7QbDQZo984bl9Huv4L+vXgFVJQBKsoAFWWAijJARRmgogxQUQaoKANUFD4JoRqNBtotLCyg3YNud5qf8xe9Xg/tjsZjtBvcZ/eEUMPjk6Kf15op+0/cu/cx2j16zE6mvAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoK/zc5vdejXq+j3WQyQbsrV6+iHUVPVpZWVtDuq/tfot256hm0e3ryDO1SSv85vAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoKn4TQez1Koycm9GlW9ISD3jsyA08GLr/2EtrRezjOz82jXWm/TUZo9+0ee7+LV0BFGaCiDFBRBqgoA1SUASrKABVlgIoyQEVV6RvJF+EH0hOE1MkK/X27Oztot7Z4Fu1KP6WKnkiUftoWtX94hHZeARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFVVtNZtoSN9IvgzfcE71+320o79va2sL7UYjdtJwpbOEdvQeidOOnnBQXgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABXF7wmBJxz0aVYUfbP6N9vbaEdPOKi31tjTtug9HF8/+Lno91L097VXb6LdfLuNdl4BFWWAijJARRmgogxQUQaoKANUlAEqygAVVfaRTf8Afa/Hadcb/vK/+l52vlGpjAYDtPMKqCgDVJQBKsoAFWWAijJARRmgogxQUQaoKPx0rNLq9Tra0fd6vLm+jnY/wadt0XtHug/Z5zXrs2g3d4G9d4R+L0V/36PHHxT9Xq+AijJARRmgogxQUQaoKANUlAEqygAVZYCKKn5PCL3Xg56ElP7ezc1NtLtz+zbara++jHbn5+bRjj6lqlJhJ1j0e0u71/0B7bwCKsoAFWWAijJARRmgogxQUQaoKANUlAEqCr8n5BX4RvJGozHN7/nXn0ffmE5PYN69dg3thuO7aNeqsBOO4fEJ2mHH7ClarZnMg9K8AirKABVlgIoyQEUZoKIMUFEGqCgDVJQBKqr4f3/3nzxhw4sX0YyecByNx2hX+v0kP+6yk4anJ8+Kfu+56pnI91L0aVteARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFRV7Twg+MYGWVlbQ7vu9PfaB8KSGWl99Fe1ST7OiT+Wiv++Lu9+hnVdARRmgogxQUQaoKANUlAEqygAVZYCKMkBF4XtC6D0X1GythnadTgft6L0epU9MPvzoM7Tb/vwG2tGnaFGln7Z1afU62t14vY12XgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABWFT0LGhU9C6Oft7uygXereltFggHbdh/2i30ufjjV34SzaTX79He0uraEZ/nvxCqgoA1SUASrKABVlgIoyQEUZoKIMUFEGqKg/Aaj+Cfw55SDiAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<text x="2628" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.5" fill="#2B3544">Cleared (piston)</text>
+<image x="2765" y="33" width="22" height="22" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<text x="2793" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.5" fill="#2B3544">Nylium</text>
+<image x="2875" y="33" width="22" height="22" xlink:href="data:image/png;base64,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" style="image-rendering:pixelated"/>
+<text x="2903" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.5" fill="#2B3544">Blocked B</text>
+<rect x="3045" y="30" width="298" height="28" rx="12" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.3"/>
+<text x="3194.0" y="48.2" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12" fill="#0B695F">2,571.4 rounds / hr  (72,000 / 28 gt)</text>
+<rect x="90" y="94" width="340" height="20" rx="5" fill="#F2EDE1" stroke="#C5BCA5" stroke-width="1.1"/>
+<text x="260" y="108" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#141B24">SETUP  (t = 0 gt)</text>
+<rect x="540" y="94" width="1220" height="20" rx="5" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.1"/>
+<text x="819.7" y="108.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#B02E23">STAGE 1:  4K gt = 16 gt  (Deposition + Concurrent Clearing &amp; y</text>
+<text x="1229.9" y="110.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">plat</text>
+<text x="1252.4" y="108.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#B02E23"> + 1 Coupling per Cycle c = 0..K−2)</text>
+<rect x="1860" y="94" width="360" height="20" rx="5" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.1"/>
+<text x="2040" y="108" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">STAGE 2a:  16 → 20 gt  (Post-Round Growth)</text>
+<rect x="2360" y="94" width="400" height="20" rx="5" fill="#EFEAF7" stroke="#533B78" stroke-width="1.1"/>
+<text x="2560" y="108" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#533B78">STAGE 2b:  20 → 28 gt  (3D Occlusion &amp; Reset)</text>
+<rect x="2940" y="94" width="340" height="20" rx="5" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.1"/>
+<text x="3110" y="108" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08">END OF ROUND  (t = 28 gt)</text>
+<line x1="56" y1="134" x2="3344" y2="134" stroke="#C5BCA5" stroke-width="3"/>
+<circle cx="260" cy="134" r="9" fill="#B02E23" stroke="#FAF8F3" stroke-width="3"/>
+<text x="260" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">1. PLATFORM &amp; ZONES</text>
+<text x="260" y="176" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#B02E23">0 gt</text>
+<circle cx="815" cy="134" r="9" fill="#B02E23" stroke="#FAF8F3" stroke-width="3"/>
+<text x="815" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">2. DEPOSITION &amp; KERNEL</text>
+<text x="815" y="176" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#B02E23">0 → 4K gt</text>
+<circle cx="1450" cy="134" r="9" fill="#A85E08" stroke="#FAF8F3" stroke-width="3"/>
+<text x="1450" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">3. CLEAR, JAM &amp; y+1 3D</text>
+<text x="1450" y="176" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#A85E08">c = 0..K−2 (per cycle)</text>
+<circle cx="2040" cy="134" r="9" fill="#0B695F" stroke="#FAF8F3" stroke-width="3"/>
+<text x="2040" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">4. POST-ROUND GROWTH</text>
+<text x="1967.1" y="176.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#0B695F">r</text>
+<text x="1973.2" y="178.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">pre</text>
+<text x="1992.6" y="176.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#0B695F"> = 1 cycle (4 gt/att)</text>
+<circle cx="2560" cy="134" r="9" fill="#533B78" stroke="#FAF8F3" stroke-width="3"/>
+<text x="2560" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">5. 3D OCCLUSION &amp; RESET</text>
+<text x="2516.4" y="176.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#533B78">reset</text>
+<text x="2549.3" y="178.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">gt</text>
+<text x="2562.1" y="176.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#533B78"> = 8 gt</text>
+<circle cx="3110" cy="134" r="9" fill="#A85E08" stroke="#FAF8F3" stroke-width="3"/>
+<text x="3110" y="158" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">6. HEATMAP, BM &amp; STEMS/HR</text>
+<text x="3110" y="176" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#A85E08">Outputs &amp; Optimisers</text>
+<line x1="510" y1="192" x2="510" y2="510" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="510" y1="570" x2="510" y2="932" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="1100" y1="192" x2="1100" y2="510" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="1100" y1="570" x2="1100" y2="932" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="1790" y1="192" x2="1790" y2="510" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="1790" y1="570" x2="1790" y2="932" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="2290" y1="192" x2="2290" y2="510" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="2290" y1="570" x2="2290" y2="932" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="2830" y1="192" x2="2830" y2="510" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<line x1="2830" y1="570" x2="2830" y2="932" stroke="#C5BCA5" stroke-width="1" stroke-dasharray="5,5" opacity="0.7"/>
+<text x="1100" y="520" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#A85E08">each cycle</text>
+<text x="1100" y="562" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#A85E08">c = 0..K−2</text>
+<line x1="482" y1="540" x2="528" y2="540" stroke="#B02E23" stroke-width="3.2"/>
+<polygon points="526,533 538,540 526,547" fill="#B02E23"/>
+<line x1="1080" y1="540" x2="1120" y2="540" stroke="#A85E08" stroke-width="3.2"/>
+<polygon points="1118,533 1130,540 1118,547" fill="#A85E08"/>
+<polygon points="1082,533 1070,540 1082,547" fill="#A85E08"/>
+<line x1="1762" y1="540" x2="1808" y2="540" stroke="#0B695F" stroke-width="3.2"/>
+<polygon points="1806,533 1818,540 1806,547" fill="#0B695F"/>
+<line x1="2262" y1="540" x2="2308" y2="540" stroke="#533B78" stroke-width="3.2"/>
+<polygon points="2306,533 2318,540 2306,547" fill="#533B78"/>
+<line x1="2802" y1="540" x2="2848" y2="540" stroke="#0B695F" stroke-width="3.2"/>
+<polygon points="2846,533 2858,540 2846,547" fill="#0B695F"/>
+<text x="88" y="282.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">r0</text>
+<text x="130.0" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">c0</text>
+<text x="88" y="350.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">r1</text>
+<text x="198.0" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">c1</text>
+<text x="88" y="418.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">r2</text>
+<text x="266.0" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">c2</text>
+<text x="88" y="486.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">r3</text>
+<text x="334.0" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">c3</text>
+<text x="88" y="554.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">r4</text>
+<text x="402.0" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">c4</text>
+<rect x="96" y="244" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="101" y="249" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="164" y="244" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="169" y="249" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="232" y="244" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="237" y="249" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="232" y="244" width="68" height="68" fill="#FDF2DE" stroke="#A85E08" stroke-width="2.5"/>
+<image x="246" y="248" width="38" height="38" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEy0lEQVR4nO3dz2ubdQDH8SjZ1q1NQkk0Uhav/TFhlzF6LOjFIkUQh+f9BWU3PXgRBiLzn/Dkhh6FwoQdKsyww6SleHDzkBkJpoQ2qXauoH+AHt6a7/gUfb/OH5Jse/Mc9uV5nhfe3tj4o3KKDff30a7VbD7nX/L3Prl1C+0+ff89tGvWZ6f5Oc/dxvWbaDffbqPdi9P8GGlaBqgoA1SUASrKABVlgIoyQEUZoKIMUFFVOqzVamg3C3fU4vIy2h0cHKBdp9NBu8PDQ7QbDQZo984bl9Huv4L+vXgFVJQBKsoAFWWAijJARRmgogxQUQaoKANUFD4JoRqNBtotLCyg3YNud5qf8xe9Xg/tjsZjtBvcZ/eEUMPjk6Kf15op+0/cu/cx2j16zE6mvAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoK/zc5vdejXq+j3WQyQbsrV6+iHUVPVpZWVtDuq/tfot256hm0e3ryDO1SSv85vAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoKn4TQez1Koycm9GlW9ISD3jsyA08GLr/2EtrRezjOz82jXWm/TUZo9+0ee7+LV0BFGaCiDFBRBqgoA1SUASrKABVlgIoyQEVV6RvJF+EH0hOE1MkK/X27Oztot7Z4Fu1KP6WKnkiUftoWtX94hHZeARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFVVtNZtoSN9IvgzfcE71+320o79va2sL7UYjdtJwpbOEdvQeidOOnnBQXgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABXF7wmBJxz0aVYUfbP6N9vbaEdPOKi31tjTtug9HF8/+Lno91L097VXb6LdfLuNdl4BFWWAijJARRmgogxQUQaoKANUlAEqygAVVfaRTf8Afa/Hadcb/vK/+l52vlGpjAYDtPMKqCgDVJQBKsoAFWWAijJARRmgogxQUQaoKPx0rNLq9Tra0fd6vLm+jnY/wadt0XtHug/Z5zXrs2g3d4G9d4R+L0V/36PHHxT9Xq+AijJARRmgogxQUQaoKANUlAEqygAVZYCKKn5PCL3Xg56ElP7ezc1NtLtz+zbara++jHbn5+bRjj6lqlJhJ1j0e0u71/0B7bwCKsoAFWWAijJARRmgogxQUQaoKANUlAEqCr8n5BX4RvJGozHN7/nXn0ffmE5PYN69dg3thuO7aNeqsBOO4fEJ2mHH7ClarZnMg9K8AirKABVlgIoyQEUZoKIMUFEGqCgDVJQBKqr4f3/3nzxhw4sX0YyecByNx2hX+v0kP+6yk4anJ8+Kfu+56pnI91L0aVteARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFRV7Twg+MYGWVlbQ7vu9PfaB8KSGWl99Fe1ST7OiT+Wiv++Lu9+hnVdARRmgogxQUQaoKANUlAEqygAVZYCKMkBF4XtC6D0X1GythnadTgft6L0epU9MPvzoM7Tb/vwG2tGnaFGln7Z1afU62t14vY12XgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABWFT0LGhU9C6Oft7uygXereltFggHbdh/2i30ufjjV34SzaTX79He0uraEZ/nvxCqgoA1SUASrKABVlgIoyQEUZoKIMUFEGqKg/Aaj+Cfw55SDiAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<rect x="236" y="288" width="60" height="17" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="243.9" y="300.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#FFFFFF">Edge t</text>
+<text x="281.5" y="302.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#FFFFFF">1</text>
+<circle cx="243" cy="255" r="8" fill="#A85E08"/>
+<text x="243" y="258.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.5" fill="#FFFFFF">1</text>
+<rect x="300" y="244" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="305" y="249" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="368" y="244" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="373" y="249" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="96" y="312" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="101" y="317" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="164" y="312" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="169" y="317" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="167" y="315" width="62" height="62" fill="none" stroke="#533B78" stroke-width="2.2" stroke-dasharray="5,3"/>
+<rect x="169" y="328" width="58" height="36" rx="5" fill="rgba(20,27,36,0.92)"/>
+<text x="179.7" y="344.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#FFFFFF">D</text>
+<text x="189.1" y="346.5" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#FFFFFF">noclr</text>
+<text x="198.0" y="357" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="9" fill="#FFFFFF">(no clear)</text>
+<rect x="232" y="312" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="237" y="317" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="300" y="312" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="305" y="317" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="300" y="312" width="68" height="68" fill="#FBE9E7" stroke="#B02E23" stroke-width="2.5"/>
+<image x="314" y="316" width="38" height="38" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAADx0lEQVR4nO3dsUocURhHcRPs4q6IKWRxanWJXbCJvcRC0sTn8LnME9ibRtKtaFJF0GwVWXQ3fd7gPzAfw+Lx/NrL7Kx7mObjzvXNl5OTlWX4+/gYVt9vbi7lvhX5O1fuW/k13na+Ui+CgeEMDGdgOAPDGRjOwHAGhjMw3GpeHgwGYfVdXM129vbC6tPTU1htmiasPj8/h9Wt+MnZ+vp652sr9/03n4fVeVz1CYYzMJyB4QwMZ2A4A8MZGM7AcAaGa5lkZXmyMxqNwuqPq6vO972/vw+ree6zOx6H1bW1tbB6e3ubv1hQmYLla3/Fb+UTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsnKu66Gw2FYXSwWYfXjwUG+dZCnYHlWlXdsZXkvWJ6C5e882t4Oq3mHWuYTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsmq7CTK8pwrz5vyrCrv2KqoTO4qb2LmXWb5BC6fYDgDwxkYzsBwBoYzMJyB4QwMZ2C41TwH2YkX55lRf1OwfN/ryaTzJ3/Y3+98bZ5zZZVdV5lPMJyB4QwMZ2A4A8MZGM7AcAaGMzDcav6/eHnCshdPbc+m02nn+15cXITV2WzW8TutrPyJ3+ro6KjzJ1d+q/xmYi7oEwxnYDgDwxkYzsBwBoYzMJyB4QwM17YnK85f8vt0WT4P/vvlZVitzKqy/Ml5t9fX09OwWvqt4ila+bfyCYYzMJyB4QwMZ2A4A8MZGM7AcAaGK/3vwqxytvpLVJlVVX4r92S9agaGMzCcgeEMDGdgOAPDGRjOwHAtbxdW5HOj8llXn4+Pw2p+B7CyY2tjYyOsfjo87PzJlVnV9OGh87U+wXAGhjMwnIHhDAxnYDgDwxkYzsBwpT1ZeTpTOQE9f/LZ2VlY/XZ+3vm+eVZVmc3l/z+Y5f97+PvuLqz6BMMZGM7AcAaGMzCcgeEMDGdgOAPDtZyTtRVPXq/8d8J8bT7xPU+U8nlVWeUNwXymez61fXc8Dqt5rufbha+ageEMDGdgOAPDGRjOwHAGhjMwXGlPVstbb/Gc8jyryjuYKm/qVfaR5Wvznqw8q8rXVvgEwxkYzsBwBoYzMJyB4QwMZ2A4A8P1eE5W5XSnPPf5eXOTLi5M0LLKtcs6/94nGM7AcAaGMzCcgeEMDGdgOAPDGRiuZU9Wf6c7NU0TVvPcpzTn6k3lt+rvk32C4QwMZ2A4A8MZGM7AcAaGMzCcgeFaJlnzwgwlX3s9mYTV/naK5XPB+tPfX5T5BMMZGM7AcAaGMzCcgeEMDGdgOAPD/Qe+hwMgzm+swgAAAABJRU5ErkJggg==" style="image-rendering:pixelated"/>
+<rect x="303" y="356" width="62" height="17" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="311.0" y="368.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#FFFFFF">Unclr t</text>
+<text x="350.3" y="370.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#FFFFFF">4</text>
+<circle cx="311" cy="323" r="8" fill="#B02E23"/>
+<text x="311" y="326.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.5" fill="#FFFFFF">4</text>
+<rect x="368" y="312" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="373" y="317" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="96" y="380" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="101" y="385" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="164" y="380" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="169" y="385" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="232" y="380" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="237" y="385" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="232" y="380" width="68" height="68" fill="#EFEAF7" stroke="#533B78" stroke-width="2.5"/>
+<image x="246" y="384" width="38" height="38" xlink:href="data:image/png;base64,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" style="image-rendering:pixelated"/>
+<rect x="236" y="424" width="60" height="17" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="266.0" y="436" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#FFFFFF">Blocked B</text>
+<rect x="300" y="380" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="305" y="385" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="300" y="380" width="68" height="68" fill="#E2F4F2" stroke="#0B695F" stroke-width="2.5"/>
+<image x="314" y="384" width="38" height="38" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEy0lEQVR4nO3dz2ubdQDH8SjZ1q1NQkk0Uhav/TFhlzF6LOjFIkUQh+f9BWU3PXgRBiLzn/Dkhh6FwoQdKsyww6SleHDzkBkJpoQ2qXauoH+AHt6a7/gUfb/OH5Jse/Mc9uV5nhfe3tj4o3KKDff30a7VbD7nX/L3Prl1C+0+ff89tGvWZ6f5Oc/dxvWbaDffbqPdi9P8GGlaBqgoA1SUASrKABVlgIoyQEUZoKIMUFFVOqzVamg3C3fU4vIy2h0cHKBdp9NBu8PDQ7QbDQZo984bl9Huv4L+vXgFVJQBKsoAFWWAijJARRmgogxQUQaoKANUFD4JoRqNBtotLCyg3YNud5qf8xe9Xg/tjsZjtBvcZ/eEUMPjk6Kf15op+0/cu/cx2j16zE6mvAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoK/zc5vdejXq+j3WQyQbsrV6+iHUVPVpZWVtDuq/tfot256hm0e3ryDO1SSv85vAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoKn4TQez1Koycm9GlW9ISD3jsyA08GLr/2EtrRezjOz82jXWm/TUZo9+0ee7+LV0BFGaCiDFBRBqgoA1SUASrKABVlgIoyQEVV6RvJF+EH0hOE1MkK/X27Oztot7Z4Fu1KP6WKnkiUftoWtX94hHZeARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFVVtNZtoSN9IvgzfcE71+320o79va2sL7UYjdtJwpbOEdvQeidOOnnBQXgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABXF7wmBJxz0aVYUfbP6N9vbaEdPOKi31tjTtug9HF8/+Lno91L097VXb6LdfLuNdl4BFWWAijJARRmgogxQUQaoKANUlAEqygAVVfaRTf8Afa/Hadcb/vK/+l52vlGpjAYDtPMKqCgDVJQBKsoAFWWAijJARRmgogxQUQaoKPx0rNLq9Tra0fd6vLm+jnY/wadt0XtHug/Z5zXrs2g3d4G9d4R+L0V/36PHHxT9Xq+AijJARRmgogxQUQaoKANUlAEqygAVZYCKKn5PCL3Xg56ElP7ezc1NtLtz+zbara++jHbn5+bRjj6lqlJhJ1j0e0u71/0B7bwCKsoAFWWAijJARRmgogxQUQaoKANUlAEqCr8n5BX4RvJGozHN7/nXn0ffmE5PYN69dg3thuO7aNeqsBOO4fEJ2mHH7ClarZnMg9K8AirKABVlgIoyQEUZoKIMUFEGqCgDVJQBKqr4f3/3nzxhw4sX0YyecByNx2hX+v0kP+6yk4anJ8+Kfu+56pnI91L0aVteARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFRV7Twg+MYGWVlbQ7vu9PfaB8KSGWl99Fe1ST7OiT+Wiv++Lu9+hnVdARRmgogxQUQaoKANUlAEqygAVZYCKMkBF4XtC6D0X1GythnadTgft6L0epU9MPvzoM7Tb/vwG2tGnaFGln7Z1afU62t14vY12XgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABWFT0LGhU9C6Oft7uygXereltFggHbdh/2i30ufjjV34SzaTX79He0uraEZ/nvxCqgoA1SUASrKABVlgIoyQEUZoKIMUFEGqKg/Aaj+Cfw55SDiAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<rect x="304" y="424" width="60" height="17" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="316.2" y="436.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#FFFFFF">Int. t</text>
+<text x="345.1" y="438.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#FFFFFF">2</text>
+<circle cx="311" cy="391" r="8" fill="#0B695F"/>
+<text x="311" y="394.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.5" fill="#FFFFFF">2</text>
+<rect x="368" y="380" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="373" y="385" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="96" y="448" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="101" y="453" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="164" y="448" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="169" y="453" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="232" y="448" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="237" y="453" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="300" y="448" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="305" y="453" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="368" y="448" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="373" y="453" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="96" y="516" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="101" y="521" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="164" y="516" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="169" y="521" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.06" style="image-rendering:pixelated"/>
+<rect x="164" y="516" width="68" height="68" fill="#FBE9E7" stroke="#B02E23" stroke-width="2.5"/>
+<image x="178" y="520" width="38" height="38" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAADx0lEQVR4nO3dsUocURhHcRPs4q6IKWRxanWJXbCJvcRC0sTn8LnME9ibRtKtaFJF0GwVWXQ3fd7gPzAfw+Lx/NrL7Kx7mObjzvXNl5OTlWX4+/gYVt9vbi7lvhX5O1fuW/k13na+Ui+CgeEMDGdgOAPDGRjOwHAGhjMw3GpeHgwGYfVdXM129vbC6tPTU1htmiasPj8/h9Wt+MnZ+vp652sr9/03n4fVeVz1CYYzMJyB4QwMZ2A4A8MZGM7AcAaGa5lkZXmyMxqNwuqPq6vO972/vw+ree6zOx6H1bW1tbB6e3ubv1hQmYLla3/Fb+UTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsnKu66Gw2FYXSwWYfXjwUG+dZCnYHlWlXdsZXkvWJ6C5e882t4Oq3mHWuYTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsmq7CTK8pwrz5vyrCrv2KqoTO4qb2LmXWb5BC6fYDgDwxkYzsBwBoYzMJyB4QwMZ2C41TwH2YkX55lRf1OwfN/ryaTzJ3/Y3+98bZ5zZZVdV5lPMJyB4QwMZ2A4A8MZGM7AcAaGMzDcav6/eHnCshdPbc+m02nn+15cXITV2WzW8TutrPyJ3+ro6KjzJ1d+q/xmYi7oEwxnYDgDwxkYzsBwBoYzMJyB4QwM17YnK85f8vt0WT4P/vvlZVitzKqy/Ml5t9fX09OwWvqt4ila+bfyCYYzMJyB4QwMZ2A4A8MZGM7AcAaGK/3vwqxytvpLVJlVVX4r92S9agaGMzCcgeEMDGdgOAPDGRjOwHAtbxdW5HOj8llXn4+Pw2p+B7CyY2tjYyOsfjo87PzJlVnV9OGh87U+wXAGhjMwnIHhDAxnYDgDwxkYzsBwpT1ZeTpTOQE9f/LZ2VlY/XZ+3vm+eVZVmc3l/z+Y5f97+PvuLqz6BMMZGM7AcAaGMzCcgeEMDGdgOAPDtZyTtRVPXq/8d8J8bT7xPU+U8nlVWeUNwXymez61fXc8Dqt5rufbha+ageEMDGdgOAPDGRjOwHAGhjMwXGlPVstbb/Gc8jyryjuYKm/qVfaR5Wvznqw8q8rXVvgEwxkYzsBwBoYzMJyB4QwMZ2A4A8P1eE5W5XSnPPf5eXOTLi5M0LLKtcs6/94nGM7AcAaGMzCcgeEMDGdgOAPDGRiuZU9Wf6c7NU0TVvPcpzTn6k3lt+rvk32C4QwMZ2A4A8MZGM7AcAaGMzCcgeFaJlnzwgwlX3s9mYTV/naK5XPB+tPfX5T5BMMZGM7AcAaGMzCcgeEMDGdgOAPD/Qe+hwMgzm+swgAAAABJRU5ErkJggg==" style="image-rendering:pixelated"/>
+<rect x="167" y="560" width="62" height="17" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="175.0" y="572.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#FFFFFF">Unclr t</text>
+<text x="214.3" y="574.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#FFFFFF">3</text>
+<circle cx="175" cy="527" r="8" fill="#B02E23"/>
+<text x="175" y="530.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.5" fill="#FFFFFF">3</text>
+<rect x="232" y="516" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="237" y="521" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="300" y="516" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="305" y="521" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="368" y="516" width="68" height="68" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.2"/>
+<image x="373" y="521" width="58" height="58" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.18" style="image-rendering:pixelated"/>
+<rect x="234" y="210" width="64" height="20" rx="5" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.4"/>
+<text x="243.7" y="224.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#141B24">Side p</text>
+<text x="281.4" y="226.5" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">g</text>
+<line x1="266" y1="230" x2="266" y2="241" stroke="#A85E08" stroke-width="2.2"/>
+<polygon points="261,238 266,244 271,238" fill="#A85E08"/>
+<text x="78.0" y="612.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#141B24">Dispenser d fires iff cell t</text>
+<text x="243.0" y="614.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="251.2" y="612.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#141B24"> above it is empty (0 BM if full)</text>
+<text x="78" y="630" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#A85E08">Between-cycle piston clears roots/fungi, NOT grown stems!</text>
+<circle cx="86" cy="660" r="6" fill="#A85E08"/>
+<text x="100.0" y="664.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#A85E08">Edge C</text>
+<text x="147.2" y="666.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">clr</text>
+<text x="244.0" y="664.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">γ=0.4 (side air drop), self-jam λ</text>
+<text x="424.8" y="666.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="432.1" y="664.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">=0.4/9</text>
+<circle cx="86" cy="693" r="6" fill="#0B695F"/>
+<text x="100.0" y="697.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#0B695F">Interior C</text>
+<text x="164.8" y="699.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">clr</text>
+<text x="244" y="697" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">γ=0 (surrounded → no side growth)</text>
+<circle cx="86" cy="726" r="6" fill="#B02E23"/>
+<text x="100.0" y="730.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#B02E23">Uncleared A \ C</text>
+<text x="204.1" y="732.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">clr</text>
+<text x="244.0" y="730.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">timed γ</text>
+<text x="287.7" y="732.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">c</text>
+<text x="294.3" y="730.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">(x) before Stage 2b</text>
+<circle cx="86" cy="759" r="6" fill="#533B78"/>
+<text x="100.0" y="763.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#533B78">Blocked B &amp; D</text>
+<text x="196.1" y="765.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">noclr</text>
+<text x="244.0" y="763.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">p</text>
+<text x="251.9" y="765.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="259.3" y="763.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.3" fill="#2B3544">(B)=0 | no clear piston allowed</text>
+<rect x="78" y="796" width="400" height="118" rx="8" fill="#F2EDE1" stroke="#C5BCA5" stroke-width="1.1"/>
+<text x="94.0" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#141B24">Worked M = 4:  t</text>
+<text x="202.9" y="822.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">1</text>
+<text x="210.9" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#141B24">(r0,c2), t</text>
+<text x="268.3" y="822.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">2</text>
+<text x="276.3" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#141B24">(r2,c3), t</text>
+<text x="333.7" y="822.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">3</text>
+<text x="341.7" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#141B24">(r4,c1), t</text>
+<text x="399.2" y="822.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">4</text>
+<text x="407.1" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#141B24">(r1,c3)</text>
+<text x="94.0" y="846.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24">Active A = G \ B  (N</text>
+<text x="204.4" y="848.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">cell</text>
+<text x="222.2" y="846.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24"> = 24),  D</text>
+<text x="277.3" y="848.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">noclr</text>
+<text x="302.5" y="846.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24"> = {(r1,c1)} (no piston)</text>
+<text x="94.0" y="872.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544">Dihedral symmetry:  G</text>
+<text x="222.0" y="874.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">B,pin,noclr</text>
+<text x="274.7" y="872.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544"> ≤ G</text>
+<text x="300.6" y="874.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">B</text>
+<text x="308.5" y="872.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544"> ≤ D</text>
+<text x="334.3" y="874.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">4</text>
+<text x="341.7" y="872.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544"> / D</text>
+<text x="362.0" y="874.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">2</text>
+<text x="94" y="896" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544">Intra-round clock: 4 cycles × 4 gt = 16 gt Stage 1</text>
+<rect x="556" y="198" width="508" height="28" rx="12" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.3"/>
+<text x="616.1" y="216.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#B02E23">Cycle c (4 gt): fire M=4 dispensers (π) → clear C</text>
+<text x="923.9" y="218.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">clr</text>
+<text x="938.9" y="216.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#B02E23"> (c ≤ K−2)</text>
+<rect x="568" y="246" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="591.0" y="274" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">1</text>
+<rect x="614" y="246" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="637.0" y="274" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="660" y="246" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="683.0" y="274" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">3</text>
+<rect x="706" y="246" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="729.0" y="274" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="752" y="246" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="775.0" y="274" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">1</text>
+<rect x="568" y="292" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="591.0" y="320" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="614" y="292" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="637.0" y="320" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">4</text>
+<rect x="660" y="292" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="683.0" y="320" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">6</text>
+<rect x="706" y="292" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="729.0" y="320" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">4</text>
+<rect x="752" y="292" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="775.0" y="320" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="568" y="338" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="591.0" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">3</text>
+<rect x="614" y="338" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="637.0" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">6</text>
+<rect x="660" y="338" width="46" height="46" fill="#B02E23" stroke="#C5BCA5" stroke-width="1"/>
+<text x="683.0" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#FFFFFF">9</text>
+<rect x="706" y="338" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="729.0" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">6</text>
+<rect x="752" y="338" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="775.0" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">3</text>
+<rect x="568" y="384" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="591.0" y="412" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="614" y="384" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="637.0" y="412" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">4</text>
+<rect x="660" y="384" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="683.0" y="412" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">6</text>
+<rect x="706" y="384" width="46" height="46" fill="#FBE9E7" stroke="#C5BCA5" stroke-width="1"/>
+<text x="729.0" y="412" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#B02E23">4</text>
+<rect x="752" y="384" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="775.0" y="412" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="568" y="430" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="591.0" y="458" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">1</text>
+<rect x="614" y="430" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="637.0" y="458" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="660" y="430" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="683.0" y="458" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">3</text>
+<rect x="706" y="430" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="729.0" y="458" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">2</text>
+<rect x="752" y="430" width="46" height="46" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1"/>
+<text x="775.0" y="458" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#2B3544">1</text>
+<text x="567.0" y="498.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#141B24">p</text>
+<text x="576.3" y="500.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="584.5" y="498.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#141B24">(x) = k/81,  k = (3−|dx|)(3−|dy|)</text>
+<text x="562.2" y="520.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23">9 draws/use → s</text>
+<text x="659.4" y="522.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">0</text>
+<text x="667.3" y="520.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23"> = 1 − (8/9)</text>
+<text x="737.5" y="516.3" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">9</text>
+<text x="745.5" y="520.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23"> ≈ 0.6536</text>
+<rect x="842" y="246" width="196" height="170" rx="5" fill="#F2EDE1" stroke="#C5BCA5" stroke-width="1.2"/>
+<text x="940.0" y="322" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#141B24">87 / 99</text>
+<text x="940.0" y="346" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="12" fill="#2B3544">Crimson Roots</text>
+<text x="940.0" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">(replaceable)</text>
+<rect x="842" y="420" width="196" height="38" rx="5" fill="#B02E23"/>
+<text x="940.0" y="444" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12" fill="#FFFFFF">11/99 Fungi (1/9)</text>
+<rect x="842" y="462" width="196" height="16" rx="4" fill="#533B78"/>
+<line x1="940.0" y1="478" x2="940.0" y2="486" stroke="#533B78" stroke-width="1.5"/>
+<text x="940.0" y="500" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#533B78">1/99 Warped (protected)</text>
+<text x="940.0" y="520" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10.2" fill="#2B3544">Nylium weights (sum 99) per filled cell</text>
+<rect x="556" y="542" width="510" height="372" rx="10" fill="#FFFFFF" stroke="#C5BCA5" stroke-width="1.3"/>
+<text x="576.0" y="572.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="15.5" fill="#141B24">Exact 2</text>
+<text x="640.6" y="566.7" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="11.5" fill="#141B24">M</text>
+<text x="654.6" y="572.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="15.5" fill="#141B24"> &amp; Pairs + Kirkwood</text>
+<rect x="900" y="554" width="154" height="22" rx="12" fill="#F2EDE1" stroke="#2B3544" stroke-width="1.3"/>
+<text x="914.3" y="568.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">O(2</text>
+<text x="934.6" y="565.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#2B3544">M</text>
+<text x="945.5" y="568.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">) → O(M² K N</text>
+<text x="1015.2" y="570.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#2B3544">cell</text>
+<text x="1035.2" y="568.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">)</text>
+<rect x="576" y="592" width="84" height="54" rx="5" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.6"/>
+<rect x="628" y="608" width="84" height="54" rx="5" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.6"/>
+<text x="588" y="612" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#B02E23">d</text>
+<text x="694" y="652" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#A85E08">e</text>
+<text x="644" y="639" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#141B24">x</text>
+<text x="724.0" y="610.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24">Why Kirkwood? Tracks pair overlaps O(M²), not 2</text>
+<text x="1023.8" y="606.3" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">M</text>
+<text x="1034.6" y="610.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24">:</text>
+<text x="726.0" y="634.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">Q(x)=P(empty x),  P</text>
+<text x="843.3" y="636.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="850.5" y="634.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">(x)=P(A</text>
+<text x="896.3" y="636.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">x</text>
+<text x="903.3" y="634.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544"> ∩ A</text>
+<text x="927.8" y="636.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">t_e</text>
+<text x="943.6" y="634.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">)</text>
+<text x="726.0" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544">s</text>
+<text x="732.6" y="658.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="740.0" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544">(x)=1−m</text>
+<text x="793.8" y="658.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="801.2" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544">(x),  m</text>
+<text x="839.5" y="658.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="846.9" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544">(S)=(1−∑</text>
+<text x="902.3" y="658.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">x∈S</text>
+<text x="923.7" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544"> p</text>
+<text x="935.3" y="658.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="942.7" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#2B3544">(x))</text>
+<text x="963.4" y="652.1" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">9</text>
+<text x="576.0" y="696.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#141B24">Exact 2</text>
+<text x="627.8" y="691.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">M</text>
+<text x="638.6" y="696.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#141B24">:  Q′(S) = Q(S) − (1 − m</text>
+<text x="802.1" y="699.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="810.2" y="696.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#141B24">(S)) Q(S ∪ {t</text>
+<text x="899.8" y="699.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="908.0" y="696.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#141B24">})</text>
+<text x="576.0" y="728.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#B02E23">Exact Marginal (∀x):  Q′(x) = Q(x) − s</text>
+<text x="835.8" y="731.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">d</text>
+<text x="844.0" y="728.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#B02E23">(x) P</text>
+<text x="877.4" y="731.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">d</text>
+<text x="885.6" y="728.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.4" fill="#B02E23">(x)</text>
+<text x="576.0" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">Kirkwood (x≠t</text>
+<text x="675.0" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="683.2" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">,t</text>
+<text x="694.3" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">e</text>
+<text x="702.1" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">):  P</text>
+<text x="730.7" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">e</text>
+<text x="738.5" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">′(x) = P</text>
+<text x="789.1" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">e</text>
+<text x="796.9" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">(x) − (1 − m</text>
+<text x="880.9" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="889.0" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">({x,t</text>
+<text x="922.3" y="762.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">e</text>
+<text x="930.1" y="760.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.2" fill="#141B24">})) κ</text>
+<text x="576.0" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">κ ∈ [κ</text>
+<text x="612.4" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">lo</text>
+<text x="622.2" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">, κ</text>
+<text x="637.1" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">hi</text>
+<text x="647.2" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">],  κ</text>
+<text x="670.3" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">raw</text>
+<text x="689.3" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544"> = P</text>
+<text x="714.1" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="721.3" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">(x)P</text>
+<text x="744.9" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="752.3" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">(x)P</text>
+<text x="775.9" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="783.1" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">(t</text>
+<text x="792.9" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="800.3" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">) / (Q(x)Q(t</text>
+<text x="864.6" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="871.8" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">)Q(t</text>
+<text x="895.2" y="792.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="902.6" y="790.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.6" fill="#2B3544">))</text>
+<text x="576.0" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">Exact Pairs:  P</text>
+<text x="658.3" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="665.7" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">′(x) = m</text>
+<text x="713.0" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="720.3" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">({x,t</text>
+<text x="747.8" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="755.2" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">}) P</text>
+<text x="778.3" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="785.7" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">(x),  P</text>
+<text x="820.1" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="827.3" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">′(t</text>
+<text x="839.6" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="847.0" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">) = m</text>
+<text x="880.3" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="887.7" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">({t</text>
+<text x="904.7" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="912.1" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">,t</text>
+<text x="921.0" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="928.2" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">}) P</text>
+<text x="951.3" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="958.5" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">(t</text>
+<text x="968.2" y="822.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="975.6" y="820.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">)</text>
+<text x="576.0" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08">Totals (j=1..N, N=MK):  B</text>
+<text x="738.9" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">raw</text>
+<text x="760.3" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08"> = ∑</text>
+<text x="786.6" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">j</text>
+<text x="791.2" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08"> Q</text>
+<text x="805.6" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">j−1</text>
+<text x="824.9" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08">(t</text>
+<text x="836.3" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">d(j)</text>
+<text x="856.5" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08">)  |  G</text>
+<text x="891.8" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">tot</text>
+<text x="908.9" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08">(x) = ∑</text>
+<text x="953.0" y="856.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">c</text>
+<text x="960.0" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08"> G</text>
+<text x="974.0" y="850.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">(c)</text>
+<text x="989.8" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#A85E08">(x)</text>
+<text x="576.0" y="886.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">G</text>
+<text x="586.1" y="882.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">(c)</text>
+<text x="601.9" y="886.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">(x) = cycle-c generated foliage  |  Error ≤ 0.16% vs Exact 2</text>
+<text x="982.4" y="882.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">M</text>
+<text x="1227.6" y="204.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#141B24">Ring-2 Wart Occlusion ψ</text>
+<text x="1431.7" y="207.5" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="10.7" fill="#141B24">z</text>
+<text x="1439.1" y="204.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#141B24">(y)  (y</text>
+<text x="1487.3" y="207.5" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="10.7" fill="#141B24">plat</text>
+<text x="1512.1" y="204.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#141B24"> + 1, hat base = 0)</text>
+<rect x="1165" y="224" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1190.0" y="253" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1215" y="224" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1240.0" y="253" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1265" y="224" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1290.0" y="253" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1315" y="224" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1340.0" y="253" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1365" y="224" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1390.0" y="253" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1165" y="274" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1190.0" y="303" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1215" y="274" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1240.0" y="303" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1265" y="274" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1290.0" y="303" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1315" y="274" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1340.0" y="303" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1365" y="274" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1390.0" y="303" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1165" y="324" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1190.0" y="353" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1215" y="324" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1240.0" y="353" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1265" y="324" width="50" height="50" fill="#B02E23" stroke="#C5BCA5" stroke-width="1"/>
+<text x="1290.0" y="354" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#FFFFFF">Stem</text>
+<rect x="1315" y="324" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1340.0" y="353" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1365" y="324" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1390.0" y="353" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1165" y="374" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1190.0" y="403" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1215" y="374" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1240.0" y="403" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1265" y="374" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1290.0" y="403" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1315" y="374" width="50" height="50" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.2"/>
+<text x="1340.0" y="403" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#0B695F">0%</text>
+<rect x="1365" y="374" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1390.0" y="403" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1165" y="424" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1190.0" y="453" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1215" y="424" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1240.0" y="453" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1265" y="424" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1290.0" y="453" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1315" y="424" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1340.0" y="453" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<rect x="1365" y="424" width="50" height="50" fill="#EFEAF7" stroke="#533B78" stroke-width="1.2"/>
+<text x="1390.0" y="453" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#533B78">4.1%</text>
+<text x="1290" y="500" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544">Canopy around z (Ring 1: 0%, Ring 2: 4.1%)</text>
+<rect x="1435" y="224" width="320" height="118" rx="8" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.4"/>
+<text x="1450" y="246" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#0B695F">Air-Space Root Popping (Ring 1 &amp; 2)</text>
+<text x="1450" y="268" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.8" fill="#141B24">Canopy hat clears 87/99 roots into air:</text>
+<text x="1450" y="290" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">Ring 1: 27.5% air  |  Ring 2: 23.4% air</text>
+<text x="1450.0" y="314.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#0B695F">5.94 freed/fungus → +0.75%..+8.69% F</text>
+<text x="1701.5" y="316.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">real</text>
+<rect x="1435" y="356" width="326" height="162" rx="8" fill="#EFEAF7" stroke="#533B78" stroke-width="1.4"/>
+<text x="1450" y="378" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#533B78">PBLOCK Wart Occlusion (Ring 2)</text>
+<text x="1450.0" y="400.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#141B24">ψ</text>
+<text x="1458.3" y="402.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">z</text>
+<text x="1464.6" y="400.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#141B24">(y) = 33/800 = 4.125%  (0% on Ring 1)</text>
+<text x="1450.0" y="424.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.6" fill="#141B24">σ</text>
+<text x="1459.0" y="420.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">(c)</text>
+<text x="1474.7" y="424.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.6" fill="#141B24">(y) = ∏</text>
+<text x="1516.6" y="426.5" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">z∈C_clr</text>
+<text x="1557.7" y="424.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.6" fill="#141B24"> (1 − (1/9)γ(z)G</text>
+<text x="1650.6" y="420.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">(c)</text>
+<text x="1666.4" y="424.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.6" fill="#141B24">(z)ψ</text>
+<text x="1691.4" y="426.5" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">z</text>
+<text x="1698.3" y="424.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.6" fill="#141B24">(y))</text>
+<text x="1450.0" y="448.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24">Q′(S) = (∏</text>
+<text x="1507.3" y="450.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">y∈S</text>
+<text x="1528.7" y="448.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24"> σ</text>
+<text x="1540.1" y="444.2" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">(c)</text>
+<text x="1554.1" y="448.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#141B24">(y)) Q(S)  (blocks growth)</text>
+<text x="1450.0" y="474.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#533B78">Wart on t</text>
+<text x="1511.4" y="476.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">e</text>
+<text x="1519.2" y="474.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#533B78"> jams even interior t</text>
+<text x="1650.7" y="476.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">e</text>
+<text x="1658.5" y="474.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.4" fill="#533B78">!</text>
+<text x="1450.0" y="498.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">Self-jam guard: a</text>
+<text x="1545.5" y="500.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">z</text>
+<text x="1551.8" y="498.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">−Q</text>
+<text x="1570.4" y="500.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">pre</text>
+<text x="1587.7" y="494.3" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">(c)</text>
+<text x="1601.7" y="498.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">(z); totals use G</text>
+<text x="1689.9" y="500.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">tot</text>
+<rect x="1165" y="542" width="596" height="372" rx="10" fill="#FFFFFF" stroke="#A85E08" stroke-width="1.4"/>
+<text x="1188" y="572" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#A85E08">Between-Cycle Clearing &amp; Permanent Stem Jamming</text>
+<text x="1188.0" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">a</text>
+<text x="1196.7" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1204.8" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">′ = (1 − λ</text>
+<text x="1265.9" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1274.1" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">) a</text>
+<text x="1292.3" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1300.4" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24"> + λ</text>
+<text x="1326.7" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1334.9" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24"> Q(t</text>
+<text x="1360.7" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1368.9" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">),  Q′(t</text>
+<text x="1411.9" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1420.1" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">) = a</text>
+<text x="1452.2" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1460.4" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">′   [Edge λ</text>
+<text x="1526.4" y="600.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1534.6" y="598.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.8" fill="#141B24">=0.4/9 | Int. 0]</text>
+<text x="1188.0" y="620.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544">a</text>
+<text x="1195.6" y="622.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">c</text>
+<text x="1202.1" y="620.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544"> = survival entering cycle c (lone-dispenser curve; a</text>
+<text x="1495.8" y="622.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">K−1</text>
+<text x="1517.5" y="620.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.2" fill="#2B3544"> enters c=K−1)</text>
+<line x1="1228" y1="804" x2="1718" y2="804" stroke="#C5BCA5" stroke-width="1.5"/>
+<line x1="1228" y1="804" x2="1228" y2="656" stroke="#C5BCA5" stroke-width="1.5"/>
+<text x="1222" y="670" text-anchor="end" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">1.00</text>
+<text x="1222" y="730" text-anchor="end" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">0.925</text>
+<text x="1222" y="790" text-anchor="end" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">0.85</text>
+<text x="1220" y="810" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#A85E08">//</text>
+<rect x="1256" y="674.0" width="74" height="130.0" rx="4" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.5"/>
+<text x="1257.8" y="666.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08">a</text>
+<text x="1266.2" y="668.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">0</text>
+<text x="1274.2" y="666.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08"> = 1.000</text>
+<text x="1293" y="822" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">c = 0</text>
+<rect x="1371" y="696.2" width="74" height="107.8" rx="4" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.5"/>
+<text x="1372.8" y="688.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08">a</text>
+<text x="1381.2" y="691.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">1</text>
+<text x="1389.2" y="688.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08"> = 0.971</text>
+<text x="1408" y="822" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">c = 1</text>
+<rect x="1486" y="717.7" width="74" height="86.3" rx="4" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.5"/>
+<text x="1487.8" y="709.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08">a</text>
+<text x="1496.2" y="712.5" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">2</text>
+<text x="1504.2" y="709.7" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08"> = 0.943</text>
+<text x="1523" y="822" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">c = 2</text>
+<rect x="1601" y="739.2" width="74" height="64.8" rx="4" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.5"/>
+<text x="1602.8" y="731.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08">a</text>
+<text x="1611.2" y="733.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">3</text>
+<text x="1619.2" y="731.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#A85E08"> = 0.915</text>
+<text x="1638" y="822" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#2B3544">c = 3</text>
+<text x="1188.0" y="856.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#141B24">Telescoped BnB bound:  ∑</text>
+<text x="1364.6" y="858.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">c=0</text>
+<text x="1386.3" y="851.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">K−2</text>
+<text x="1409.7" y="856.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#141B24"> Δ</text>
+<text x="1423.9" y="858.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">c</text>
+<text x="1430.9" y="856.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#141B24"> = 1 − a</text>
+<text x="1484.9" y="858.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">d</text>
+<text x="1493.0" y="851.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">(K−1)</text>
+<text x="1188.0" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">Pair floor: P</text>
+<text x="1251.9" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1259.3" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">′(x) ≥ (1−λ</text>
+<text x="1320.8" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1328.2" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">) max(P</text>
+<text x="1371.6" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1379.0" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">(x), a</text>
+<text x="1408.5" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1415.9" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544"> Q(x)−(1−a</text>
+<text x="1480.3" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1487.7" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">)) + λ</text>
+<text x="1519.7" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1527.1" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544"> P</text>
+<text x="1537.9" y="884.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">d</text>
+<text x="1545.3" y="882.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">(x)</text>
+<text x="1913.6" y="204.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="16.0" fill="#141B24">Cycle-Indexed Growth  γ</text>
+<text x="2133.2" y="207.8" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="11.8" fill="#141B24">c</text>
+<text x="2141.7" y="204.0" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="16.0" fill="#141B24">(x)</text>
+<text x="1852.0" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#0B695F">All uncleared x ∈ A \ C</text>
+<text x="2003.5" y="230.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">clr</text>
+<text x="2018.5" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#0B695F">:  γ</text>
+<text x="2040.5" y="230.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">c</text>
+<text x="2047.5" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.0" fill="#0B695F">(x) = 1 − (1 − 0.4)</text>
+<text x="2171.1" y="223.9" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">K−c+r_pre</text>
+<text x="1874.1" y="248.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">40%/4 gt attempt (C</text>
+<text x="1987.8" y="250.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">clr</text>
+<text x="2001.0" y="248.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544"> at c=K−1 uses γ</text>
+<text x="2097.2" y="250.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">fin</text>
+<text x="2110.6" y="248.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">: 0.4 edge, 0 int.)</text>
+<line x1="1860" y1="560" x2="2230" y2="560" stroke="#141B24" stroke-width="1.8"/>
+<rect x="1878" y="334.1" width="58" height="225.9" rx="5" fill="#0B695F"/>
+<text x="1907" y="322.06100000000004" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#0B695F">92.2%</text>
+<text x="1907" y="582" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">c=0</text>
+<text x="1907" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11" fill="#2B3544">5 att</text>
+<rect x="1966" y="346.8" width="58" height="213.2" rx="5" fill="#0B695F"/>
+<text x="1995" y="334.752" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#0B695F">87.0%</text>
+<text x="1995" y="582" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">c=1</text>
+<text x="1995" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11" fill="#2B3544">4 att</text>
+<rect x="2054" y="367.9" width="58" height="192.1" rx="5" fill="#A85E08"/>
+<text x="2083" y="355.91999999999996" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#A85E08">78.4%</text>
+<text x="2083" y="582" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">c=2</text>
+<text x="2083" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11" fill="#2B3544">3 att</text>
+<rect x="2142" y="403.2" width="58" height="156.8" rx="5" fill="#B02E23"/>
+<text x="2171" y="391.2" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#B02E23">64.0%</text>
+<text x="2171" y="582" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#141B24">c=3</text>
+<text x="2171" y="600" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11" fill="#2B3544">2 att</text>
+<rect x="1845" y="640" width="390" height="274" rx="10" fill="#FFFFFF" stroke="#0B695F" stroke-width="1.4"/>
+<text x="2040" y="678" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#0B695F">Realised Grown Fungi</text>
+<text x="1930.4" y="714.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#141B24">F</text>
+<text x="1940.3" y="717.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.0" fill="#141B24">real</text>
+<text x="1963.5" y="714.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#141B24"> = (1/9) ∑</text>
+<text x="2035.4" y="717.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.0" fill="#141B24">x,c</text>
+<text x="2052.8" y="714.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#141B24"> γ</text>
+<text x="2067.4" y="717.2" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.0" fill="#141B24">c</text>
+<text x="2074.6" y="714.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#141B24">(x) G</text>
+<text x="2112.2" y="709.4" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.0" fill="#141B24">(c)</text>
+<text x="2128.5" y="714.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.5" fill="#141B24">(x)</text>
+<text x="1896.0" y="750.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.8" fill="#B02E23">Wald BM (1/0.4 = 2.5):  B</text>
+<text x="2078.4" y="753.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">grow</text>
+<text x="2106.8" y="750.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.8" fill="#B02E23"> = 2.5 F</text>
+<text x="2163.0" y="753.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">real</text>
+<text x="1886.7" y="788.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#0B695F">Example:  F</text>
+<text x="1969.4" y="791.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">real</text>
+<text x="1991.7" y="788.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#0B695F"> = 1.847  →  B</text>
+<text x="2088.6" y="791.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#0B695F">grow</text>
+<text x="2116.9" y="788.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" fill="#0B695F"> = 4.62 BM</text>
+<text x="1918.8" y="826.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#141B24">r</text>
+<text x="1924.3" y="828.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">pre</text>
+<text x="1941.5" y="826.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.5" fill="#141B24"> = pre-reset growth cycles (4 gt each)</text>
+<text x="1872.5" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">r</text>
+<text x="1877.8" y="856.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">pre</text>
+<text x="1895.0" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544"> ∈ {0..10, ∞}:  r</text>
+<text x="1985.6" y="856.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">pre</text>
+<text x="2002.9" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544">=0 drops F</text>
+<text x="2064.1" y="856.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">real</text>
+<text x="2083.8" y="854.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#2B3544"> −19.4% (6×5 bench.)</text>
+<text x="2560" y="204" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="16" fill="#141B24">3D Layer Occlusion &amp; Piston Reset</text>
+<text x="2423.2" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.0" fill="#2B3544">True vertical elevation (y</text>
+<text x="2574.6" y="230.9" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">plat</text>
+<text x="2594.3" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.0" fill="#2B3544"> − 1 to y</text>
+<text x="2647.1" y="230.9" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">plat</text>
+<text x="2666.8" y="228.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.0" fill="#2B3544"> + 3)</text>
+<text x="2385" y="586" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">y−1</text>
+<text x="2355.9" y="516.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#141B24">y</text>
+<text x="2363.8" y="518.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">plat</text>
+<text x="2385" y="446" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">y+1</text>
+<text x="2385" y="376" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">y+2 (L2)</text>
+<text x="2385" y="306" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#141B24">y+3 (L3)</text>
+<text x="2451.0" y="638" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#2B3544">dx = −1</text>
+<rect x="2397" y="480" width="108" height="66" rx="4" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.2"/>
+<image x="2403" y="494" width="32" height="32" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.65" style="image-rendering:pixelated"/>
+<rect x="2438" y="500" width="60" height="20" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="2468" y="514" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#FFFFFF">Nylium</text>
+<rect x="2397" y="410" width="108" height="66" rx="4" fill="#E2F4F2" stroke="#0B695F" stroke-dasharray="4,3"/>
+<text x="2451.0" y="446" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#0B695F">Air / Canopy</text>
+<rect x="2397" y="340" width="108" height="66" rx="4" fill="#F2EDE1" stroke="#0B695F" stroke-width="1.5"/>
+<text x="2451.0" y="367" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#0B695F">L2 Growth (Active)</text>
+<text x="2451.0" y="384" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#141B24">−1.00s −1.50w</text>
+<rect x="2397" y="270" width="108" height="66" rx="4" fill="#FFFFFF" stroke="#C5BCA5" stroke-dasharray="4,3"/>
+<text x="2451.0" y="297" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">L3 Hoppers (Opt.)</text>
+<text x="2451.0" y="314" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#2B3544">−1.00s −2.39w</text>
+<text x="2563.0" y="638" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#2B3544">dx = 0 (z)</text>
+<rect x="2509" y="480" width="108" height="66" rx="4" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.2"/>
+<image x="2515" y="494" width="32" height="32" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.65" style="image-rendering:pixelated"/>
+<rect x="2550" y="500" width="60" height="20" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="2580" y="514" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#FFFFFF">Nylium</text>
+<rect x="2509" y="550" width="108" height="66" rx="4" fill="#FFFFFF" stroke="#C5BCA5"/>
+<image x="2515" y="564" width="32" height="32" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAADx0lEQVR4nO3dsUocURhHcRPs4q6IKWRxanWJXbCJvcRC0sTn8LnME9ibRtKtaFJF0GwVWXQ3fd7gPzAfw+Lx/NrL7Kx7mObjzvXNl5OTlWX4+/gYVt9vbi7lvhX5O1fuW/k13na+Ui+CgeEMDGdgOAPDGRjOwHAGhjMw3GpeHgwGYfVdXM129vbC6tPTU1htmiasPj8/h9Wt+MnZ+vp652sr9/03n4fVeVz1CYYzMJyB4QwMZ2A4A8MZGM7AcAaGa5lkZXmyMxqNwuqPq6vO972/vw+ree6zOx6H1bW1tbB6e3ubv1hQmYLla3/Fb+UTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsnKu66Gw2FYXSwWYfXjwUG+dZCnYHlWlXdsZXkvWJ6C5e882t4Oq3mHWuYTDGdgOAPDGRjOwHAGhjMwnIHhDAzXMsmq7CTK8pwrz5vyrCrv2KqoTO4qb2LmXWb5BC6fYDgDwxkYzsBwBoYzMJyB4QwMZ2C41TwH2YkX55lRf1OwfN/ryaTzJ3/Y3+98bZ5zZZVdV5lPMJyB4QwMZ2A4A8MZGM7AcAaGMzDcav6/eHnCshdPbc+m02nn+15cXITV2WzW8TutrPyJ3+ro6KjzJ1d+q/xmYi7oEwxnYDgDwxkYzsBwBoYzMJyB4QwM17YnK85f8vt0WT4P/vvlZVitzKqy/Ml5t9fX09OwWvqt4ila+bfyCYYzMJyB4QwMZ2A4A8MZGM7AcAaGK/3vwqxytvpLVJlVVX4r92S9agaGMzCcgeEMDGdgOAPDGRjOwHAtbxdW5HOj8llXn4+Pw2p+B7CyY2tjYyOsfjo87PzJlVnV9OGh87U+wXAGhjMwnIHhDAxnYDgDwxkYzsBwpT1ZeTpTOQE9f/LZ2VlY/XZ+3vm+eVZVmc3l/z+Y5f97+PvuLqz6BMMZGM7AcAaGMzCcgeEMDGdgOAPDtZyTtRVPXq/8d8J8bT7xPU+U8nlVWeUNwXymez61fXc8Dqt5rufbha+ageEMDGdgOAPDGRjOwHAGhjMwXGlPVstbb/Gc8jyryjuYKm/qVfaR5Wvznqw8q8rXVvgEwxkYzsBwBoYzMJyB4QwMZ2A4A8P1eE5W5XSnPPf5eXOTLi5M0LLKtcs6/94nGM7AcAaGMzCcgeEMDGdgOAPDGRiuZU9Wf6c7NU0TVvPcpzTn6k3lt+rvk32C4QwMZ2A4A8MZGM7AcAaGMzCcgeFaJlnzwgwlX3s9mYTV/naK5XPB+tPfX5T5BMMZGM7AcAaGMzCcgeEMDGdgOAPD/Qe+hwMgzm+swgAAAABJRU5ErkJggg==" style="image-rendering:pixelated"/>
+<text x="2553" y="585" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24">Disp z</text>
+<rect x="2509" y="410" width="108" height="66" rx="4" fill="#B02E23"/>
+<text x="2563.0" y="446" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#FFFFFF">Stem (dy=0)</text>
+<rect x="2509" y="340" width="108" height="66" rx="4" fill="#F2EDE1" stroke="#0B695F" stroke-width="1.5"/>
+<text x="2563.0" y="367" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#0B695F">L2 Growth (Active)</text>
+<text x="2563.0" y="384" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#141B24">−1.00s −1.50w</text>
+<rect x="2509" y="270" width="108" height="66" rx="4" fill="#FFFFFF" stroke="#C5BCA5" stroke-dasharray="4,3"/>
+<text x="2563.0" y="297" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">L3 Hoppers (Opt.)</text>
+<text x="2563.0" y="314" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#2B3544">−1.00s −2.39w</text>
+<text x="2636.8" y="638.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#2B3544">dx = +1 (t</text>
+<text x="2700.3" y="640.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#2B3544">e</text>
+<text x="2708.2" y="638.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#2B3544">)</text>
+<rect x="2621" y="480" width="108" height="66" rx="4" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.2"/>
+<image x="2627" y="494" width="32" height="32" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJklEQVR4nO2dMYtUdxRHZ+UVriDqBpbRSrZSG4lVSLlNinybtNb5SClstpStFBuxWqx0COy6Qdi1SvINzsBclpDjOe1l3nvzDv/mx7337f1+fLzalauTE6j++eQJVO/eubPzfY8+fYLq+vZtqL7C6uGHD1Dlf/TLt29QZd5+/AjVh+s1VM8ePYLqrd0eKP4vJFhOguUkWE6C5SRYToLlJFhOguUs996/h/LnzWbnS3NW9cP9+ztfeYVJ1gYTpcNBZnSN/2hzeQlVhu/L2dz64gKqnWA5CZaTYDkJlpNgOQmWk2A5CZaTYDnLO0yU7mK/z/6bN1DlrOqniy9Q/ePWHlTPB081yYzOoLYt9Zvcl7M5vm8nWE6C5SRYToLlJFhOguUkWE6C5SRYzt5vL15A+evV1c6X5km9a7wvp1ETJpN6nM2dY08WT0ROUjCmEywnwXISLCfBchIsJ8FyEiwnwXISLGeZTPlx3rRlqxTOxG0wu+E+Mk7QJlkV95GdHjyg+0JttdrHJIuf+de//4FqJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CnUST3qjneOVXPNV4cEBX5v4meqgtXWY/Y752MtixtXr2DIrn2KHG+dop3bUTbCfBchIsJ8FyEiwnwXISLCfBchIsZ+8lljmd4Zk4nh/kabu/MPfhbyb++PgxVBneSDXp5+Jn5nfF6Rv3oHWC5SRYToLlJFhOguUkWE6C5SRYToLlbNmTxT1ZnL8wnPvwFxUn+9Gfrh9C9cslzQ++xk4xnvLjHfaTrIrTxk6wnATLSbCcBMtJsJwEy0mwnATLSbCcZUtv1PExVK8Hk4n3Bt1eq8FvOQV7i/ODK0yyOKua7CPjjWOrerK+ZxIsJ8FyEiwnwXISLCfBchIsJ8FytkwXTri5yURm0u012SU/+RojvytO37hTrBMsJ8FyEiwnwXISLCfBchIsJ8FyEixnubm86SlO2/EmLO724qyKd9hfcbfXoHOKJwSP8D3zBq7PmILtYx9ZJ1hOguUkWE6C5SRYToLlJFhOguUkWM7CGcpXTHb4G4Kn/LU+zJsY3p6+j7/lST3+3iJ/FZF/y31VnFVNdud3guUkWE6C5SRYToLlJFhOguUkWE6C5Yy+XcjpDMN72RnuFONnnnx/kNO3/2p+kHvBOsFyEiwnwXISLCfBchIsJ8FyEiwnwXJGe7JubjJxsutqklVN4JyLO6cm8HvuBMtJsJwEy0mwnATLSbCcBMtJsJwEy1m4zHnTO+wG4p1TPJl4RtfdsuvqCH/L27tODx5AdZJVTXI97ro6LMn6nkmwnATLSbCcBMtJsJwEy0mwnATLWSa9UQxP250NshvehMWZ0ZaOLbwyZ1VbZi2xf40zQf5mInfGdYLlJFhOguUkWE6C5SRYToLlJFhOguX8C1sEO93VFnwXAAAAAElFTkSuQmCC" opacity="0.65" style="image-rendering:pixelated"/>
+<rect x="2662" y="500" width="60" height="20" rx="4" fill="rgba(20,27,36,0.92)"/>
+<text x="2692" y="514" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#FFFFFF">Nylium</text>
+<rect x="2621" y="550" width="108" height="66" rx="4" fill="#FDF2DE" stroke="#A85E08"/>
+<image x="2627" y="564" width="32" height="32" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEy0lEQVR4nO3dz2ubdQDH8SjZ1q1NQkk0Uhav/TFhlzF6LOjFIkUQh+f9BWU3PXgRBiLzn/Dkhh6FwoQdKsyww6SleHDzkBkJpoQ2qXauoH+AHt6a7/gUfb/OH5Jse/Mc9uV5nhfe3tj4o3KKDff30a7VbD7nX/L3Prl1C+0+ff89tGvWZ6f5Oc/dxvWbaDffbqPdi9P8GGlaBqgoA1SUASrKABVlgIoyQEUZoKIMUFFVOqzVamg3C3fU4vIy2h0cHKBdp9NBu8PDQ7QbDQZo984bl9Huv4L+vXgFVJQBKsoAFWWAijJARRmgogxQUQaoKANUFD4JoRqNBtotLCyg3YNud5qf8xe9Xg/tjsZjtBvcZ/eEUMPjk6Kf15op+0/cu/cx2j16zE6mvAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoK/zc5vdejXq+j3WQyQbsrV6+iHUVPVpZWVtDuq/tfot256hm0e3ryDO1SSv85vAIqygAVZYCKMkBFGaCiDFBRBqgoA1SUASoKn4TQez1Koycm9GlW9ISD3jsyA08GLr/2EtrRezjOz82jXWm/TUZo9+0ee7+LV0BFGaCiDFBRBqgoA1SUASrKABVlgIoyQEVV6RvJF+EH0hOE1MkK/X27Oztot7Z4Fu1KP6WKnkiUftoWtX94hHZeARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFVVtNZtoSN9IvgzfcE71+320o79va2sL7UYjdtJwpbOEdvQeidOOnnBQXgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABXF7wmBJxz0aVYUfbP6N9vbaEdPOKi31tjTtug9HF8/+Lno91L097VXb6LdfLuNdl4BFWWAijJARRmgogxQUQaoKANUlAEqygAVVfaRTf8Afa/Hadcb/vK/+l52vlGpjAYDtPMKqCgDVJQBKsoAFWWAijJARRmgogxQUQaoKPx0rNLq9Tra0fd6vLm+jnY/wadt0XtHug/Z5zXrs2g3d4G9d4R+L0V/36PHHxT9Xq+AijJARRmgogxQUQaoKANUlAEqygAVZYCKKn5PCL3Xg56ElP7ezc1NtLtz+zbara++jHbn5+bRjj6lqlJhJ1j0e0u71/0B7bwCKsoAFWWAijJARRmgogxQUQaoKANUlAEqCr8n5BX4RvJGozHN7/nXn0ffmE5PYN69dg3thuO7aNeqsBOO4fEJ2mHH7ClarZnMg9K8AirKABVlgIoyQEUZoKIMUFEGqCgDVJQBKqr4f3/3nzxhw4sX0YyecByNx2hX+v0kP+6yk4anJ8+Kfu+56pnI91L0aVteARVlgIoyQEUZoKIMUFEGqCgDVJQBKsoAFRV7Twg+MYGWVlbQ7vu9PfaB8KSGWl99Fe1ST7OiT+Wiv++Lu9+hnVdARRmgogxQUQaoKANUlAEqygAVZYCKMkBF4XtC6D0X1GythnadTgft6L0epU9MPvzoM7Tb/vwG2tGnaFGln7Z1afU62t14vY12XgEVZYCKMkBFGaCiDFBRBqgoA1SUASrKABWFT0LGhU9C6Oft7uygXereltFggHbdh/2i30ufjjV34SzaTX79He0uraEZ/nvxCqgoA1SUASrKABVlgIoyQEUZoKIMUFEGqKg/Aaj+Cfw55SDiAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<text x="2665.0" y="585.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#A85E08">Clr t</text>
+<text x="2691.6" y="587.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#A85E08">e</text>
+<rect x="2621" y="410" width="108" height="66" rx="4" fill="#E2F4F2" stroke="#0B695F" stroke-dasharray="4,3"/>
+<text x="2675.0" y="446" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#0B695F">Air / Canopy</text>
+<rect x="2621" y="340" width="108" height="66" rx="4" fill="#FDF2DE" stroke="#A85E08" stroke-width="1.8"/>
+<text x="2675.0" y="367" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#A85E08">Reset Piston ↓</text>
+<text x="2675.0" y="384" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#141B24">−1.00 stem</text>
+<rect x="2621" y="270" width="108" height="66" rx="4" fill="#FFFFFF" stroke="#C5BCA5" stroke-dasharray="4,3"/>
+<text x="2675.0" y="297" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.8" fill="#2B3544">L3 Hoppers (Opt.)</text>
+<text x="2675.0" y="314" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10" fill="#2B3544">−1.00s −2.39w</text>
+<text x="2321.8" y="666.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.6" fill="#2B3544">Standalone deltas/fungus (s=stems, w=warts); piston above t</text>
+<text x="2652.4" y="668.5" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">e</text>
+<text x="2659.6" y="666.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.6" fill="#2B3544"> clears at c ≤ K−2 &amp; reset</text>
+<rect x="2345" y="688" width="430" height="226" rx="10" fill="#FFFFFF" stroke="#533B78" stroke-width="1.4"/>
+<text x="2560" y="726" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#533B78">Stage 2b: Piston Reset Sweep (8 gt)</text>
+<text x="2560" y="762" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="12" fill="#141B24">Clears stems, warts, roots &amp; ungrown fungi.</text>
+<text x="2424.1" y="798.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.0" fill="#533B78">T</text>
+<text x="2433.6" y="801.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">round</text>
+<text x="2466.9" y="798.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.0" fill="#533B78"> = 4K + 4·r</text>
+<text x="2547.0" y="801.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">pre</text>
+<text x="2566.4" y="798.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.0" fill="#533B78"> + reset</text>
+<text x="2625.1" y="801.1" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#533B78">gt</text>
+<text x="2637.9" y="798.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="13.0" fill="#533B78"> = 28 gt</text>
+<text x="2560" y="834" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="13" fill="#141B24">Rounds/hr = 72,000 / 28 = 2,571.4</text>
+<text x="2560" y="870" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.8" fill="#2B3544">Config: 0, Layer 2 (worked), or Layers 2 &amp; 3 occluded</text>
+<text x="3108" y="204" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="15.5" fill="#141B24">Worked Outputs, Heatmap &amp; Optimisers</text>
+<text x="2968.0" y="226.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.8" fill="#2B3544">5×5 ctr-blk, M=4, K=4, r</text>
+<text x="3115.2" y="228.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">pre</text>
+<text x="3132.5" y="226.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.8" fill="#2B3544">=1, L2, η</text>
+<text x="3187.1" y="228.8" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">blast</text>
+<text x="3211.8" y="226.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.8" fill="#2B3544">=0.65</text>
+<text x="2884" y="271.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">r0</text>
+<text x="2905.5" y="419" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">c0</text>
+<text x="2884" y="302.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">r1</text>
+<text x="2936.5" y="419" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">c1</text>
+<text x="2884" y="333.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">r2</text>
+<text x="2967.5" y="419" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">c2</text>
+<text x="2884" y="364.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">r3</text>
+<text x="2998.5" y="419" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">c3</text>
+<text x="2884" y="395.0" text-anchor="end" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">r4</text>
+<text x="3029.5" y="419" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="9.2" fill="#2B3544">c4</text>
+<rect x="2890" y="252" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2905.5" y="271" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.07</text>
+<rect x="2921" y="252" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2936.5" y="271" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2952" y="252" width="31" height="31" fill="#B02E23" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2967.5" y="271" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#FFFFFF">0.12</text>
+<rect x="2983" y="252" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2998.5" y="271" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.10</text>
+<rect x="3014" y="252" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="3029.5" y="271" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2890" y="283" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2905.5" y="302" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.05</text>
+<rect x="2921" y="283" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2936.5" y="302" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2952" y="283" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2967.5" y="302" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.10</text>
+<rect x="2983" y="283" width="31" height="31" fill="#B02E23" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2998.5" y="302" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#FFFFFF">0.10</text>
+<rect x="3014" y="283" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="3029.5" y="302" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2890" y="314" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2905.5" y="333" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.05</text>
+<rect x="2921" y="314" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2936.5" y="333" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2952" y="314" width="31" height="31" fill="#EFEAF7" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2967.5" y="333" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">B</text>
+<rect x="2983" y="314" width="31" height="31" fill="#E2F4F2" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2998.5" y="333" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#0B695F">0.00</text>
+<rect x="3014" y="314" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="3029.5" y="333" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2890" y="345" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2905.5" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.04</text>
+<rect x="2921" y="345" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2936.5" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.08</text>
+<rect x="2952" y="345" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2967.5" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="2983" y="345" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2998.5" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.09</text>
+<rect x="3014" y="345" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="3029.5" y="364" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.07</text>
+<rect x="2890" y="376" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2905.5" y="395" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.05</text>
+<rect x="2921" y="376" width="31" height="31" fill="#F8D7D4" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2936.5" y="395" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.10</text>
+<rect x="2952" y="376" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2967.5" y="395" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.08</text>
+<rect x="2983" y="376" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="2998.5" y="395" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.07</text>
+<rect x="3014" y="376" width="31" height="31" fill="#FDF4F3" stroke="#C5BCA5" stroke-width="0.9"/>
+<text x="3029.5" y="395" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" fill="#141B24">0.05</text>
+<text x="2882.3" y="435.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.2" fill="#2B3544">E[Fungi]/cell (∑=1.847; t</text>
+<text x="3009.0" y="437.4" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">2</text>
+<text x="3016.4" y="435.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.2" fill="#2B3544">=0.00)</text>
+<rect x="3062" y="250" width="282" height="170" rx="10" fill="#E2F4F2" stroke="#0B695F" stroke-width="1.6"/>
+<text x="3203" y="278" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="14" fill="#0B695F">3D Stems / hr</text>
+<text x="3203" y="314" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="24" fill="#141B24">35,802 / hr</text>
+<text x="3203" y="342" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#0B695F">1.847 × 7.537 (3D yield/fungus) = 13.923/rnd</text>
+<text x="3203" y="366" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="11.0" fill="#141B24">13.923 × 2,571.4 rounds/hr → 35,802</text>
+<text x="3203" y="390" text-anchor="middle" font-family="DejaVu Sans" font-weight="normal" font-size="10.5" fill="#2B3544">(3D overlap + L2 −1.00s + reset dy=1)</text>
+<rect x="2875" y="458" width="469" height="252" rx="10" fill="#FFFFFF" stroke="#A85E08" stroke-width="1.5"/>
+<text x="2893" y="484" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="13.8" fill="#A85E08">Net Bone-Meal Balance  (Inputs vs Outputs)</text>
+<rect x="3260" y="466" width="72" height="22" rx="12" fill="#FBE9E7" stroke="#B02E23" stroke-width="1.3"/>
+<text x="3296.0" y="480.675" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" fill="#B02E23">DEFICIT</text>
+<text x="2893.0" y="508.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">B</text>
+<text x="2901.1" y="510.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">raw</text>
+<text x="2920.1" y="508.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544"> = 8.83,  C</text>
+<text x="2978.6" y="510.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">comp</text>
+<text x="3006.5" y="508.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544"> = 21.54 (excess roots) → B</text>
+<text x="3157.0" y="510.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">comp</text>
+<text x="3184.9" y="508.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544"> = 1.74</text>
+<text x="2893.0" y="528.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24">B</text>
+<text x="2901.9" y="530.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">prod</text>
+<text x="2928.3" y="528.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24"> = B</text>
+<text x="2953.8" y="530.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">raw</text>
+<text x="2975.2" y="528.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24"> − B</text>
+<text x="3000.7" y="530.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">comp</text>
+<text x="3031.1" y="528.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#141B24"> = 7.09  (net production cost)</text>
+<text x="2893.0" y="562.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#141B24">Cost B</text>
+<text x="2935.2" y="564.8" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#141B24">net</text>
+<rect x="2978" y="548" width="128" height="19" rx="4" fill="#B02E23"/>
+<text x="3116" y="562" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11" fill="#B02E23">11.71 BM (7.09 + 4.62)</text>
+<text x="2893" y="592" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.5" fill="#141B24">Wart Return</text>
+<rect x="2978" y="578" width="93.3" height="19" rx="4" fill="#0B695F"/>
+<text x="3081.3492741246796" y="592" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.2" fill="#0B695F">8.54 BM (0.65×105.8; 1.847×57.3=105.8)</text>
+<text x="2893.0" y="628.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23">Balance: −3.17 BM &lt; 0  (B</text>
+<text x="3052.9" y="630.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">prod</text>
+<text x="3079.3" y="628.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23">/F</text>
+<text x="3091.3" y="630.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">real</text>
+<text x="3113.6" y="628.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23"> = 3.84 &gt; β</text>
+<text x="3181.8" y="630.6" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="9.6" fill="#B02E23">BM</text>
+<text x="3200.0" y="628.0" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="10.8" fill="#B02E23"> ≈ 2.12)</text>
+<text x="2893.0" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">Intentional suboptimal layout (Int. t</text>
+<text x="3085.5" y="658.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">2</text>
+<text x="3092.9" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544"> γ(t</text>
+<text x="3111.9" y="658.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">2</text>
+<text x="3119.3" y="656.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">)=0 wastes BM) → BnB prunes</text>
+<text x="2893.0" y="684.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">Composter: η</text>
+<text x="2966.7" y="686.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">col</text>
+<text x="2981.8" y="684.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">=0.825 (13/133), 17/137 BM/wart  |  Blast: η</text>
+<text x="3223.3" y="686.6" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">blast</text>
+<text x="3248.0" y="684.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="10.8" fill="#2B3544">=0.65</text>
+<rect x="2875" y="722" width="469" height="192" rx="10" fill="#EFEAF7" stroke="#533B78" stroke-width="1.5"/>
+<text x="2893" y="754" text-anchor="start" font-family="DejaVu Serif" font-weight="bold" font-size="14.5" fill="#533B78">Stemlight Optimisers &amp; Verification</text>
+<text x="2893.0" y="788.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">• Exact BnB: 2D + B + pins + D</text>
+<text x="3076.3" y="790.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">noclr</text>
+<text x="3101.4" y="788.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> + stem jam + BM cap (1.31× pruner)</text>
+<text x="2893.0" y="818.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">• Simulated Annealing: Full 2D + 3D y+1 + γ</text>
+<text x="3153.1" y="820.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">c</text>
+<text x="3159.7" y="818.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> + L2/L3 occlusion</text>
+<text x="2893.0" y="848.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">• Exact Bounds: union_clear, U</text>
+<text x="3070.5" y="850.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">dec</text>
+<text x="3089.0" y="848.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> (target-decay exact bound)</text>
+<text x="2893" y="882" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="11.0" fill="#0B695F">Verified: 5.87M C++ IBP (interval) enclosure checks (0 violations)</text>
+<rect x="56" y="942" width="3288" height="44" rx="8" fill="#F2EDE1" stroke="#C5BCA5" stroke-width="1.2"/>
+<text x="74" y="969" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="12" fill="#B02E23">SYMBOL KEY:</text>
+<text x="186" y="969" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">Q(S) = Prob(S empty)</text>
+<text x="372.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">A</text>
+<text x="380.5" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">x</text>
+<text x="387.5" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = cell x empty</text>
+<text x="540.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">Q</text>
+<text x="549.7" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">pre</text>
+<text x="566.9" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = pre-clear emptiness</text>
+<text x="788" y="969" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">PBLOCK = y+1 wart occlusion</text>
+<text x="1048.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">w</text>
+<text x="1058.0" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">0</text>
+<text x="1065.4" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = 57.3 warts/fungus</text>
+<text x="1296.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">B</text>
+<text x="1304.5" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">prod</text>
+<text x="1327.8" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = B</text>
+<text x="1353.1" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">raw</text>
+<text x="1372.1" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> − B</text>
+<text x="1397.5" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">comp</text>
+<text x="1546.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">β</text>
+<text x="1554.0" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">BM</text>
+<text x="1570.1" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = η</text>
+<text x="1594.9" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">blast</text>
+<text x="1619.6" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">·w</text>
+<text x="1633.2" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">0</text>
+<text x="1640.6" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">/(137/17) − 2.5</text>
+<text x="1860.0" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24">λ</text>
+<text x="1867.4" y="971.7" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#141B24">d</text>
+<text x="1874.8" y="969.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="11.4" fill="#141B24"> = self-jam rate</text>
+<line x1="56" y1="1014" x2="3344" y2="1014" stroke="#C5BCA5" stroke-width="1.2"/>
+<text x="56.0" y="1044.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.2" fill="#2B3544">Nether Silviculture Series  •  Foundations (notation_and_axioms)  •  Paper 01 (Pairs+Kirkwood §§5–6, Clearing &amp; Jamming §§9–10, y+1 PBLOCK §11.1, γ</text>
+<text x="984.5" y="1046.9" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">c</text>
+<text x="991.0" y="1044.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.2" fill="#2B3544"> §11.2)  •  Paper 02 (Exact BnB, D</text>
+<text x="1198.9" y="1046.9" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">noclr</text>
+<text x="1224.0" y="1044.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.2" fill="#2B3544"> Cor. 7.2, BM Pruner Thm. 9.1, Jam Bound Prop. 10.2, U</text>
+<text x="1562.5" y="1046.9" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="9.6" fill="#2B3544">dec</text>
+<text x="1581.0" y="1044.0" text-anchor="start" font-family="DejaVu Sans" font-weight="normal" font-size="12.2" fill="#2B3544"> Prop. 11.1)</text>
+</svg>
