@@ -14,7 +14,7 @@ Grid & Dispensers (Layer 1)
           └─► Joint Emptiness & Kirkwood Closure (Layer 3)
                  ├─► Fungi Yield & Bone-Meal Profit (Layer 4)
                  ├─► Fast Layout Search & Pruning Bounds (Layer 5)
-                 └─► Real-Game 3D Realism: L2A, Jamming, PBLOCK, Root Popping (Layer 6)
+                 └─► Real-Game 3D Realism: Per-Cycle Clearing, Jamming, PBLOCK, Root Popping (Layer 6)
 ```
 
 ---
@@ -28,7 +28,7 @@ These symbols describe the physical nylium platform, where dispensers aim, and h
 | $\mathcal{G}$ | Platform grid | The full $L \times W$ rectangle of nylium coordinates $\{0,\dots,L-1\}\times\{0,\dots,W-1\}$ ($L$ rows, $W$ columns). | Split into $\mathcal{B}$ (blocked) and $\mathcal{A}$ (active): $\mathcal{G} = \mathcal{B} \sqcup \mathcal{A}$. |
 | $\mathcal{B}$ | Static blocked cells | Cells in $\mathcal{G}$ with a permanent transparent/non-full block (like glass) directly above the nylium, so foliage can never spawn there. | Removed from $\mathcal{G}$ to form $\mathcal{A}$; bone-meal draws landing on $\mathcal{B}$ are simply lost (no reroll). |
 | $\mathcal{A}$ | Active cells | The unblocked nylium cells where foliage *can* grow: $\mathcal{A} := \mathcal{G} \setminus \mathcal{B}$. | All expectations ($F_{\mathrm{stand}}$, $F_{\mathrm{gen}}$, $F_{\mathrm{real}}$) sum only over $x \in \mathcal{A}$. |
-| $N_{\mathrm{cell}}$ | Active cell count | Total number of unblocked cells: $N_{\mathrm{cell}} = |\mathcal{A}| = LW - |\mathcal{B}|$. | Upper bound on total standing foliage at harvest. |
+| $N_{\mathrm{cell}}$ | Active cell count | Total number of unblocked cells: $N_{\mathrm{cell}} = \lvert\mathcal{A}\rvert = LW - \lvert\mathcal{B}\rvert$. | Upper bound on total standing foliage at harvest. |
 | $x$ | Cell coordinate | A single nylium block $(r, c) \in \mathcal{A}$. | Everything is tracked per cell $x$ (e.g. $p_d(x)$, $Q(x)$, $f_x$). |
 | $M$ | Dispenser count | Number of bone-meal dispensers placed in the layout. | Determines $T$ (size $M$), total firings $N = MK$, and Exact state size $2^M$. |
 | $d, e$ | Dispenser indices | Labels for individual dispensers ($d, e \in \{1,\dots,M\}$). | Dispenser $d$ aims at target $t_d$ and has hit kernel $p_d(x)$. |
@@ -48,7 +48,7 @@ When dispenser $d$ fires onto an empty target $t_d$, Java Edition runs $9$ indep
 
 | Symbol | Name | Plain-English Meaning | How It Connects |
 | :--- | :--- | :--- | :--- |
-| $p_d(x)$ | Single-draw hit chance | Probability that *one* of the $9$ draws from dispenser $d$ lands on cell $x$: $\frac{(3-\|i\|)(3-\|j\|)}{81}$ for offset $(i,j) = x - t_d$ with $\|i\|,\|j\| \le 2$ and $x \in \mathcal{A}$ (else $0$). | Building block for $s_d(x)$ and $m_d(S)$. |
+| $p_d(x)$ | Single-draw hit chance | Probability that *one* of the $9$ draws from dispenser $d$ lands on cell $x$: $\frac{(3-\lvert i\rvert)(3-\lvert j\rvert)}{81}$ for offset $(i,j) = x - t_d$ with $\lvert i\rvert,\lvert j\rvert \le 2$ and $x \in \mathcal{A}$ (else $0$). | Building block for $s_d(x)$ and $m_d(S)$. |
 | $s_d(x)$ | Per-firing hit chance | Probability that cell $x$ is hit at least once during a single firing of $d$: $s_d(x) = 1 - (1 - p_d(x))^9$. | Used in **Light** and **Pairs+Kirkwood** marginal updates $Q'(x) = Q(x) - s_d(x) P_d(x)$. |
 | $s_0$ | Self-target hit chance | Special case of $s_d(t_d)$ when $x = t_d$: $s_0 = 1 - (8/9)^9 \approx 0.65356$. | Every firing of $d$ fills its own target $t_d$ with probability $s_0$, shrinking $Q(t_d)$ by $(1-s_0)$. |
 | $s_{ji}$ | Target-to-target hit weight | Shorthand for $s_{d_j}(t_i)$: chance that firing dispenser $d_j$ hits dispenser $d_i$'s target. | Controls how strongly dispensers clog each other's targets. |
@@ -132,10 +132,10 @@ These extensions bridge the flat 2D nylium model to full 3D huge-fungus farms.
 
 | Symbol | Name | Plain-English Meaning | How It Connects |
 | :--- | :--- | :--- | :--- |
-| $a_d,\ a_d^{(c)}$ | Unjammed survival | Probability that cleared edge dispenser $d \in C_{\mathrm{clr}}$ has *not* been permanently jammed by a huge-fungus stem on its target $t_d$ by cycle $c$. | Scales cleared-target availability: $Q(t_d) \le a_d^{(c)}$ instead of $1$. |
-| $Q_{\mathrm{pre}}^{(c)}(x)$ | Pre-clear emptiness | Cell emptiness at the end of cycle $c$ *just before* clearing pistons fire and huge-fungus growth happens. | Used by $\mathrm{L2A}$, jamming updates, and $\mathrm{PBLOCK}$ wart placement. |
-| $\mathrm{L2A}$ | Layer-2 air clearance | Piston clearing that removes huge-fungus stems at layer $y_{\mathrm{plat}}+2$ on $C_{\mathrm{clr}}$, so stems at $t_d \in C_{\mathrm{clr}}$ jam $t_d$ only where stems aren't cleared (or permanently if un-cleared). | Extended to `BoxState` in Paper 02 Prop. 10.1 (`prop:l2a_box`). |
-| $\mathrm{PBLOCK}$ | 3D wart-block occlusion | When a huge fungus grows at $z$, its $3\times 3$ / $5\times 5$ canopy can place a wart block directly at $y_{\mathrm{plat}}+1$ over cell $e$, permanently blocking $e$ from future bone meal. | Multiplies cell survival by $\sigma^{(c)}(e)$; certified in Paper 01 §11.1 & Paper 02 `prop:pblock_pop_box`. |
-| $\rho_{\mathrm{pop}}(x)$ | Root-popping factor | Probability that an adjacent huge-fungus stem/wart event pops existing non-fungus foliage (roots) off cell $x$, returning $x$ to empty. | Certified via `BoxState` intervals in Paper 02 `prop:pblock_pop_box`. |
-| $\sigma^{(c)}(e),\ a'_e$ | Wart survival & post-wart availability | $\sigma^{(c)}(e)$ is the probability that cell $e$ avoids permanent wart-block occlusion in cycle $c$; $a'_e = \sigma^{(c)}(t_e)\, a_{\mathrm{mid},e}$ updates survival on wart-jammed targets. | Links 3D canopy growth back into 2D dispenser firing and $Q^{(c+1)}$. |
-| $K_{\mathrm{post}},\ p_{\mathrm{grow}}(c)$ | Post-round growth & per-cycle grow chance | $K_{\mathrm{post}}$ is the number of dedicated growth cycles after production stops; $p_{\mathrm{grow}}(c)$ is the chance a fungus generated in cycle $c$ grows into a huge fungus across remaining attempts. | Produces cycle-indexed growth efficiencies $\gamma_c(x)$ in Paper 01 §11.2. |
+| $a_d,\ a_d^{(c)}$ | Unjammed survival | Probability that cleared dispenser $d \in C_{\mathrm{clr}}$ (edge or interior) has *not* been permanently jammed by a stem or ring-2 wart block on $t_d$ by cycle $c$. | Scales cleared-target availability: $Q(t_d) \le a_d^{(c)}$ instead of $1$. |
+| $Q_{\mathrm{pre}}^{(c)}(x)$ | Pre-clear emptiness | Cell emptiness at the end of cycle $c$ *just before* clearing pistons fire and huge-fungus growth happens. | Used by clearing, stem-jamming updates, and $\mathrm{PBLOCK}$ wart placement. |
+| $G_{\mathrm{cyc}}^{(c)}(x),\ G_{\mathrm{cyc}}^U(x),\ W_{\mathrm{wait}}^U(z)$ | Cycle-local generation & waiting fungi | $G_{\mathrm{cyc}}^{(c)}(x)$ is foliage generated in cycle $c$ alone; $G_{\mathrm{cyc}}^U(x)$ and $W_{\mathrm{wait}}^U(z)$ are their `BoxState` upper bounds in Paper 02 `prop:pblock_pop_box`. | Prevents waiting-fungus double-counting or root-popping under-bounding across cycles. |
+| $\psi_z(y),\ g^{(c)}(z),\ \gamma_{\mathrm{unclr}}(z)$ | Ring-2 wart kernel & growth rate | $\psi_z(y) = \frac{33}{800}$ is the chance a huge fungus at $z$ places a wart at $y_{\mathrm{plat}}+1$ (ring 2); $g^{(c)}(z)$ is cycle-$c$ growth probability on $z\in\mathcal{A}$, using $\gamma_{\mathrm{unclr}}(z)$ on uncleared cells. | Feeds $\sigma^{(c)}(y) = \prod_{z\in\mathcal{A}}(1 - g^{(c)}(z)\psi_z(y))$ and $w^U(y)$. |
+| $\mathrm{PBLOCK},\ \sigma^{(c)}(y),\ a'_d$ | 3D wart-block occlusion | When a huge fungus grows at $z$, its $5\times 5$ ring-2 canopy footprint at $y_{\mathrm{plat}}+1$ can place a wart block over $y$, permanently blocking $y$. $\sigma^{(c)}(y)$ is the wart-escape probability and $a'_d = \sigma^{(c)}(t_d)\,a_{\mathrm{mid},d}$. | Links 3D canopy occlusion back into 2D dispenser firing and $Q^{(c+1)}$. |
+| $p_{\mathrm{air}}(z,y),\ \alpha^{U,(c)}(y),\ \Delta Q_{\mathrm{MF}}^U,\ \Delta Q_{\mathrm{MC}}^U$ | Air-space root popping | $p_{\mathrm{air}}(z,y) \in \{0.275, 0.23375\}$ is the chance a canopy at $z$ pops roots at $y$ (rings 1, 2); $\alpha^{U,(c)}(y)$ and $\Delta Q^U(y)$ bound the resulting emptiness gain on non-fixed-cleared cells. | Certified in Paper 02 `prop:pblock_pop_box` (both mean-field and Exact $2^{\lvert\mathcal{A}\rvert}$). |
+| $r_{\mathrm{pre}}(x),\ r_c(x),\ n_g(x)$ | Stage-2 core timing | $r_{\mathrm{pre}}(x)$ counts extra $4\,\mathrm{gt}$ overhead attempts during Stage-2 reset; $r_c(x) = (K-c) + r_{\mathrm{pre}}(x)$ (uncleared) or $n_g(x)$ (cleared) gives total growth attempts for cycle-$c$ fungi. | Feeds $\gamma_c(x) = 1 - (1 - p_g)^{r_c(x)}$ and $F_{\mathrm{real}}^{\mathrm{timed}}$ in Paper 01 §11.2. |
