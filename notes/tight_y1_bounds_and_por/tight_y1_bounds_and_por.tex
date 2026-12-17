@@ -1,0 +1,674 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{silviculture_base}
+\geometry{margin=1.40cm,top=1.15cm,bottom=1.15cm}
+\setlength{\parskip}{0.14em}
+\setlength{\intextsep}{3.5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}}
+\usetikzlibrary{patterns,decorations.pathreplacing}
+
+\theoremstyle{plain}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Tightening 3D $y{+}1$ Interval Bounds and Trace Partial-Order Reduction\\[0.15em]for Crimson Nylium Branch-and-Bound}\\[0.25em]
+{\normalsize\itshape Conditional-ratio $\rho$-boxes, conservation-coupled canopy bounds, finite-window Abel summation, and Mazurkiewicz symmetry compatibility}\\[0.4em]
+{\normalsize ncolyer \quad$\cdot$\quad \textcolor{black!70}{\small Technical note --- 17 December 2026}}
+\end{center}\vspace{-0.2em}
+
+\begin{abstract}\noindent
+3D $y_{\mathrm{plat}}+1$ mechanics (\code{PBLOCK} wart occlusion, air-space root popping) and finite \code{post\_growth} timing inflate naive $(Q,P)$ Branch-and-Bound intervals: on $4\times 4$ ($M=5,K=3$), the root gap hits $1.23\times$ and Kirkwood BnB evaluates $66{,}204$ of $66{,}324$ Brute Force leaves ($99.8\%$). We eliminate all four bottlenecks via: (1)~conditional-ratio $\rho$-boxes ($\rho_d(x):=P_d(x)/Q(x)$), a Stage-1 Tarski tail fixed point, and $\sigma_c(x)$-cancelling canopy updates; (2)~exact uncleared cell conservation, Abel summation for \code{post\_growth}, and a Sequential Fr\'echet $Q^U$ Ordering Lemma; (3)~per-cell $2^{|S(x)|}$ Light Stage-1 DP and Post-Boundary Exact-$P$ pruning at $c=K-2$; and (4)~Mazurkiewicz trace lex-min partial-order reduction (POR) compatible with $\mathcal{F}_1(T,\Cclr)$ and all-depth stabilisers, plus its bridged-Kirkwood caveat. Across $4\times 4$ ($M=5,K=3$), these cut Kirkwood leaves $13.4\times$ ($66{,}204\to 4{,}950$) and Light leaves $14.4\times$ ($33{,}970\to 2{,}364$), accelerate $4\times 4$ ($M=6,K=2$) by $\sim 88.5\times$ ($\sim 1{,}788\,\mathrm{s}\to 20.2\,\mathrm{s}$), and remove $15.4\%\text{--}78.5\%$ of permutations on $6\times 6\text{--}8\times 8$ grids. All proofs appear in Appendix~\ref{app:proofs}.
+\end{abstract}
+
+% =====================================================================
+\section{Motivation: Why Naive 3D \texorpdfstring{$y{+}1$}{y+1} Interval Boxes Hit a \texorpdfstring{$1.23\times$}{1.23x} Gap}\label{sec:motivation}
+
+When crimson fungi grow between bone-meal cycles on $y_{\mathrm{plat}}+1$, their caps place obscuring warts (\code{PBLOCK}) and pop nearby roots into air space, shrinking cell emptiness probabilities $Q(x)$ and generating secondary fungi. Bounding $Q(x)$ and pair joints $P_d(x)=\Prob(A_x\cap A_{t_d})$ independently inside naive coordinate boxes loses their tight $P_d/Q$ ratio, double-counts popped roots, ignores order-dependent exhaustion, and expands commuting permutations.
+
+\textbf{Notation.} Following~\cite{colyer2026foundations,colyer2026correlation,colyer2026pruning}, let $\Grid=\{0,\dots,L-1\}\times\{0,\dots,W-1\}$, blocked $\Blocked\subset\Grid$, active $\Active:=\Grid\setminus\Blocked$ ($\Ncell=|\Active|$), and targets $T=\{t_1,\dots,t_M\}\subseteq\Active$ fire in cyclic order $\pi=(\pi_1,\dots,\pi_M)\in\mathrm{Perm}(T)$ over $K$ cycles $c\in\{0,\dots,K-1\}$ ($N=MK$). At a BnB node with Cycle-0 prefix $\pi_{1:h}=(\pi_1,\dots,\pi_h)$ of length $h\in\{0,\dots,M\}$ ($h=0$ at root), the unfixed tail is $\mathcal{R}:=T\setminus\{\pi_1,\dots,\pi_h\}$. Between-cycle clearing $\Cclr\subseteq T$ acts at $c=0,\dots,K-2$ with survival $a_d\in[0,1]$ under exterior stem jamming $\lambda_d=\gamma(t_d)/9=0.4/9$ ($0$ inside). Firing $d$ on empty $t_d$ runs $9$ draws with weight $p_d(x)=(3-|i|)(3-|j|)/81$ on $\mathcal{N}_d:=\{x\in\Active:\|x-t_d\|_\infty\le 2\}$, hit $s_d(x)=1-(1-p_d(x))^9$ ($s_0:=1-(8/9)^9$), joint miss $m_d(S)=(1-\sum_{x\in S}p_d(x))^9$, and $s_d(S):=1-m_d(S)$. Foliage splits permanently $87:11:1$ into crimson roots ($87/99$), crimson fungi ($11/99=1/9$), and warped fungi ($1/99$).
+
+Between cycles $c\le K-2$, grown fungi grow warts on ring~2 with $\psi_z(y)=33/800$ (emptiness factor $\sigma_c(y)=\prod_z(1-g_c(z)\psi_z(y))$) and pop roots on rings~$1,2$ with $p_{\mathrm{air}}(z,y)\in\{11/40,\,187/800\}$, giving pop probability $\alpha_c(y)=1-\prod_z(1-g_c(z)p_{\mathrm{air}}(z,y))$. Overhead growth succeeds w.p.\ $p_g=0.4$ per $4\,\mathrm{gt}$ attempt (waiting survival $1-p_g=0.6$), so uncleared per-boundary growth is $\gamma_{\mathrm{unclr}}(x):=1-0.6^{n_g(x)}$ ($0.4$ for $n_g(x)=1$). Under finite \code{post\_growth} with $r_{\mathrm{pre}}(x)\ge 0$ Stage-2 attempts, $\gamma_c(x)=1-0.6^{(K-c)+r_{\mathrm{pre}}(x)}$ on $x\in\Active\setminus\Cclr$, and on $t_d\in\Cclr$, $\gamma_c(t_d)=9\lambda_d=1-0.6^{n_g(t_d)}$ ($c\le K-2$) and $\gamma_{K-1}(t_d)=1-0.6^{n_g(t_d)+r_{\mathrm{pre}}(t_d)}$ ($=9\lambda_d$ if $r_{\mathrm{pre}}=0$ or static). Objective $F$ is $\Freal$ (or $\Freal^{\mathrm{timed}}$ under \code{post\_growth}), $F^*:=\max_{T,\Cclr,\pi}F(\pi,\Cclr)$, and $\overline{U}$ is the mean Stage-1 root ($h=0$) UB over $T\in\Tcan(\Blocked)$.
+
+\textbf{Global boundary \& quotient convention.} Throughout, quotients with zero upper numerator (e.g.\ $P^U=0$) evaluate to $0$; any bound term whose lower-bound denominator vanishes ($Q^L=0$, $Q_{\mathrm{tail}}^L=0$, $\rho_{\mathrm{tail},d}^L=0$, or $1-Q_{\mathrm{mid}}^U=0$) is omitted---yielding $+\infty$ in $\min$/subtraction (so subtracted positive-excess terms vanish inside $\max$, and $m^U:=1$ if all $\mu_{\mathrm{ratio}}^U$ terms vanish), $1$ for upper probability ratios, and $0$ in $\max$ (with fallback $\mu_{\mathrm{ratio}}^L:=0$ if $Q^U=0$, $\theta_x:=0$ if $c_x=0$, and $[0,1]$ if $Q'^U=0$). Boxes straddling the Kirkwood underflow floor $10^{-15}$ hull $D_0$ ($\tilde{\mathrm{raw}}=0$) and $D_+$ ($Q^L(y)\leftarrow\max(Q^L(y),10^{-15})$ for $y\in\{x,t_e,t_d\}$,~\cite[Proposition~D.1(2)]{colyer2026pruning}).
+
+\textbf{Diagnosing the $4\times 4, M=5, K=3$ collapse.} Under 3D wart occlusion and root popping on $4\times 4, M=5, K=3$ ($567$ $D_4$-canonical sets, $66{,}312$ pure $\mathcal{F}_1$-reduced schedules, $66{,}324$ Brute Force evaluations incl.\ $12$ warm starts; $F_{\mathrm{kirk}}^*=1.614650$, $F_{\mathrm{light}}^*=1.626038$), baseline Stage-1 averages $\overline{U}=1.9914$ ($\mathbf{1.233\times}\,F_{\mathrm{kirk}}^*$; placement-level $y{+}1$ decay gives $2.0037=1.241\times$), pruning only $1/567$ sets; Kirkwood visits \textbf{$66{,}204/66{,}324$ ($99.8\%$)} BF leaves and Light visits $33{,}970$. Four fixes eliminate this:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.5pt,topsep=1pt]
+    \item \emph{Quotient wrapping in Cycles~1--2 ($76\%$ of Kirkwood gap):} fixed by \textbf{$\rho$-boxes}, Stage-1 Tarski bounds, and $\sigma_c(x)$-cancelling canopy updates (Section~\ref{sec:rho_box}).
+    \item \emph{Uncoupled conservation \& uniform $\gamma_0$:} fixed by \textbf{exact conservation}, \textbf{Abel summation}, and \textbf{Sequential Fr\'echet $Q^U$} (Section~\ref{sec:conservation}).
+    \item \emph{Intra-cycle exclusion \& Cycle-$K{-}1$ tensors:} fixed by \textbf{per-cell $2^{|S(x)|}$ DP} and \textbf{Post-Boundary Exact-$P$ pruning} (Section~\ref{sec:intra_and_post}).
+    \item \emph{Commuting schedules:} fixed by \textbf{Mazurkiewicz trace lex-min POR} compatible with $\mathcal{F}_1(T,\Cclr)$ and all-depth stabilisers (Section~\ref{sec:por}).
+\end{enumerate}
+Section~\ref{sec:benchmarks} compiles all benchmarks and unified state.
+
+% =====================================================================
+\section{Conditional-Ratio \texorpdfstring{$\rho$}{rho}-Box and Stage-1 Tarski Tail Bound}\label{sec:rho_box}
+
+\subsection{Why \texorpdfstring{$P_d^U / Q_{\mathrm{excl}}^L$}{P\_d\^{}U / Q\_excl\^{}L} Collapses \texorpdfstring{$Q^L$}{Q\^{}L}}\label{subsec:rho_intuition}
+
+When $P_d(x) = \rho_d(x) Q(x)$ scales linearly with $Q(x)$ ($\xi_d(x)$ in~\cite{colyer2026pruning}), a $(Q, P)$ box forgets the slope $\rho_d(x)$ and bounds firing by $c_{\mathrm{tail},d}(x) := \min\bigl(1,\, P_d^U(x)/Q_{\mathrm{excl},d}^L(x)\bigr)$ ($\overline{\xi}_d(x)$ in~\cite{colyer2026pruning}, $Q_{\mathrm{excl},d}^L(x) := Q^L(x)\prod_{d'\in\mathcal{R}\setminus\{d\}}(1-s_{d'}(x))$). Pairing \emph{high} $P_d^U$ with \emph{low} $Q_{\mathrm{excl},d}^L$ pushes $(Q_{\mathrm{excl},d}^L, P_d^U)$ above $P_d=Q$, clamping $c_{\mathrm{tail},d}=1$ and collapsing $Q^L$ ($76\%$ of the gap; Figure~\ref{fig:rho_wrapping}).
+
+\textbf{Mini-example ($Q(x)\in[0.08,0.35], s_d(x)=0.50, \rho_d(x)=0.30, P_d^U=0.105, Q_{\mathrm{excl},d}^L=0.04$):}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+    \item \emph{Exact vs.\ $\rho$-box:} $Q'(x) = 0.85\,Q(x) \in [0.0680,\, 0.2975]$; tracking $\rho_d^U=0.30$ preserves $Q'^L \ge 0.08(1-0.50\times 0.30)=0.0680$.
+    \item \emph{Naive $(Q,P)$ Stage~1:} $c_{\mathrm{tail},d}=\min(1,0.105/0.04)=1.0$ drops $Q'^L \le 0.0400$ ($0.0275$ linearly, hitting $0$ when two dispensers sum).
+\end{itemize}
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth]
+  % Panel (a): (Q, P_d) triangle and wrapping wedge
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.2,4.05) {(a) Why $(Q,P)$ boxes wrap while $\rho$-wedges stay tight};
+    \draw[->] (0,0) -- (6.3,0) node[right,font=\scriptsize]{$Q(x)$};
+    \draw[->] (0,0) -- (0,3.6);
+    \node[left,font=\scriptsize] at (0,3.45) {$P_d(x)$};
+
+    \fill[gray!6] (0,0) -- (5.5,0) -- (5.5,3.25) -- (3.25,3.25) -- cycle;
+    \draw[black!55,dashed] (0,0) -- (3.25,3.25) node[above right,font=\tiny]{$P_d = Q$ ($\rho_d=1$)};
+
+    \fill[red!12] (1.40,0.42) rectangle (4.6,1.38);
+    \draw[red!75!black,very thick,dashed] (1.40,0.42) rectangle (4.6,1.38);
+
+    \fill[teal!28] (1.40,0.308) -- (4.6,1.012) -- (4.6,1.656) -- (1.40,0.504) -- cycle;
+    \draw[teal!70!black,very thick] (1.40,0.308) -- (4.6,1.012) -- (4.6,1.656) -- (1.40,0.504) -- cycle;
+
+    \draw[orange!85!black,thick,dotted] (0.60,0) -- (0.60,1.38);
+    \fill[red!85!black] (0.60,1.38) circle (2.6pt);
+    \node[font=\tiny\bfseries,red!75!black,above,align=center] at (1.45,2.02)
+      {$(Q_{\mathrm{excl}}^L, P_d^U)$\\above $P_d{=}Q \Rightarrow c_{\mathrm{tail}}{=}1$};
+    \draw[->,red!75!black,thin] (0.95,1.98) -- (0.64,1.43);
+
+    \node[font=\tiny\bfseries,teal!60!black,right,align=left] at (4.68,1.25)
+      {$\rho_d\in[\rho_d^L,\rho_d^U]$\\tight wedge};
+    \node[below,font=\tiny] at (0.60,0) {$Q_{\mathrm{excl}}^L$};
+    \node[below,font=\tiny] at (1.40,0) {$Q^L$};
+    \node[below,font=\tiny] at (4.6,0) {$Q^U$};
+  \end{scope}
+
+  % Panel (b): Verified Cycle 0-2 mean Q^L decay on 4x4 M=5 (subset 10)
+  \begin{scope}[xshift=8.5cm]
+    \node[font=\scriptsize\bfseries,above] at (3.6,4.05) {(b) Cycle 0--2 $\overline{Q^L}$ preservation ($4\times 4, M=5$)};
+    \begin{axis}[
+      at={(0.2cm,0.15cm)},
+      width=7.1cm, height=4.4cm,
+      xlabel={Cycle $c$},
+      ylabel={Mean $Q^L(x)$},
+      xmin=-0.2, xmax=2.2,
+      ymin=0, ymax=0.32,
+      xtick={0,1,2},
+      xticklabels={Cycle 0, Cycle 1, Cycle 2},
+      ytick={0,0.1,0.2,0.3},
+      grid=both, grid style={gray!22},
+      label style={font=\scriptsize},
+      tick label style={font=\tiny},
+      legend style={at={(0.98,0.97)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.92},
+    ]
+    \addplot[red!75!black, very thick, dashed, mark=square*] coordinates {
+      (0,0.2665) (1,0.1214) (2,0.0682)
+    };
+    \addlegendentry{Naive $(Q,P)$ 1-Box}
+    \addplot[teal!70!black, very thick, mark=*] coordinates {
+      (0,0.2665) (1,0.1618) (2,0.1427)
+    };
+    \addlegendentry{$\rho$-Box Stage 1 ($2.1\times$ higher $Q^L$)}
+    \end{axis}
+  \end{scope}
+\end{tikzpicture}
+\caption{Origin and cure of $(Q,P)$ wrapping. (a)~Pairing $P_d^U$ with $Q_{\mathrm{excl}}^L$ crosses $P_d=Q$ ($c_{\mathrm{tail}}=1$); $\rho_d=P_d/Q$ locks the slope. (b)~Measured Stage-1 $\overline{Q^L}$ on $4\times 4, M=5$ ($\{(0,0),(0,1),(0,2),(1,0),(2,1)\}$): $\rho$-Box preserves $2.09\times$ higher $Q^L$ at Cycle~2.}\label{fig:rho_wrapping}
+\end{figure}
+
+\subsection{Exact Firing Step, Tarski Tail Fixed Point, Canopy Cancellation, and \texorpdfstring{$G_c^U$}{G\_c\^{}U}}\label{subsec:rho_formal}
+
+Extend $B$ with intervals $[\rho_d^L(x),\rho_d^U(x)]\subseteq[0,1]$ enclosing $\rho_d(x):=P_d(x)/Q(x)=\Prob(A_{t_d}\mid A_x)$ ($\rho_d^{[L,U]}(t_d)\equiv 1$), maintaining $0\le Q^L\le Q^U\le 1$, $0\le P_d^L\le P_d^U\le\min(Q^U(x),Q^U(t_d))$, $P_d^{[L,U]}(t_d)=Q^{[L,U]}(t_d)$, and $P_d(t_e)=P_e(t_d)$.
+
+\begin{thm}[Exact firing step in $(Q, P, \rho)$]\label{thm:rho_step}
+Let $B=([Q^L,Q^U],[P^L,P^U],[\rho^L,\rho^U])$ enclose reachable $(Q,P,\rho)$ with $Q(x)>0$. When $e$ (target $t_e$) fires:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Marginal $Q'$)} $Q'^{[L,U]}(t_e)=(1-s_0)Q^{[L,U]}(t_e)$; for $x\neq t_e$,
+    \begin{align}
+    Q'^L(x) &= \max\!\Bigl((1-s_e(x))Q^L(x),\;\; Q^L(x)-s_e(x)P_e^U(x),\;\; Q^L(x)\bigl(1-s_e(x)\rho_e^U(x)\bigr)\Bigr), \label{eq:rho_ql}\\
+    Q'^U(x) &= \max\!\Bigl(Q'^L(x),\;\; \min\bigl(Q^U(x)-s_e(x)P_e^L(x),\;\; Q^U(x)\bigl(1-s_e(x)\rho_e^L(x)\bigr)\bigr)\Bigr). \label{eq:rho_qu}
+    \end{align}
+    \item \emph{(Self-row \& target ratios)} $\rho'_e(t_e)=1$; for $x\neq t_e$, $\rho'_e(x)=\frac{m_e(\{x,t_e\})\rho_e(x)}{1-s_e(x)\rho_e(x)}$ strictly increases in $\rho_e(x)$ when $m_e(\{x,t_e\})>0$ ($\ge(7/9)^9$ on crimson; $0$ if $m_e=0$), with extrema at $\{\rho_e^L(x),\rho_e^U(x)\}$. For $d\neq e$, $\rho'_d(t_e)=\frac{m_e(\{t_e,t_d\})}{1-s_0}\rho_d(t_e)$ attains extrema at $\{\rho_d^L(t_e),\rho_d^U(t_e)\}$.
+    \item \emph{(Off-target $\rho'_d(x)$ for $d\neq e$, $x\notin\{t_e,t_d\}$)} Dividing~\cite[Eq.~(4)--(5)]{colyer2026pruning} by $Q'(x)=Q(x)(1-s_e(x)\rho_e(x))$ yields
+    \begin{equation}\label{eq:rho_off}
+    \rho'_d(x) = \frac{\rho_d(x) - s_e(\{x,t_d\})\,\tilde{\kappa}}{1 - s_e(x)\rho_e(x)}, \qquad
+    \tilde{\kappa} := \mathrm{clip}\!\bigl(\tilde{\mathrm{raw}},\; \tilde{\mathrm{lo}},\; \tilde{\mathrm{hi}}\bigr),
+    \end{equation}
+    where $s_e(\{x,t_d\}):=1-m_e(\{x,t_d\})$, $\tilde{\mathrm{hi}}:=\min\bigl(\rho_d(x),\rho_e(x),\tfrac{P_e(t_d)}{Q(x)}\bigr)$, $\tilde{\mathrm{raw}}:=\rho_d(x)\rho_e(x)\min\bigl(\tfrac{P_e(t_d)}{Q(t_d)Q(t_e)},\tfrac{\rho_e(t_d)}{Q(t_e)},\tfrac{\rho_d(t_e)}{Q(t_d)}\bigr)$ ($0$ if $Q(x)Q(t_e)Q(t_d)\le 10^{-15}$), and
+    \begin{equation}\label{eq:tilde_lo}
+    \tilde{\mathrm{lo}} := \max\!\left(0,\;\; \rho_d(x)+\rho_e(x)-1,\;\; \rho_d(x)-\frac{Q(t_d)(1-\rho_e(t_d))}{Q(x)},\;\; \rho_e(x)-\frac{Q(t_e)(1-\rho_d(t_e))}{Q(x)}\right).
+    \end{equation}
+    Here $\rho'_d(x)$ is non-decreasing in $\rho_d(x)$ (extrema at $\{\rho_d^L(x),\rho_d^U(x)\}$). Defining worst-case corners $\tilde{\mathrm{lo}}^U$, $\tilde{\mathrm{hi}}^U$, and $\tilde{\mathrm{raw}}^U(\rho_d,r):=\rho_d r\,\mu_{\mathrm{ratio}}^U$ at $(Q^U(x),\allowbreak Q^L(t_d),\allowbreak Q^L(t_e),\allowbreak \rho_e^U(t_d),\allowbreak \rho_d^U(t_e),\allowbreak P_e^U(t_d))$ ($Q^L(x)$ in $\tilde{\mathrm{hi}}^U$), and opposite corners $\tilde{\mathrm{lo}}^L,\allowbreak\tilde{\mathrm{hi}}^L,\allowbreak\mu_{\mathrm{ratio}}^L$ replacing $\min$ by $\max$ ($0$ under $10^{-15}$), under the global convention and $D_0/D_+$ straddle hull yields $\tilde{\kappa}^L(\rho_d,r)\le\tilde{\kappa}\le\tilde{\kappa}^U(\rho_d,r)$ for $r:=\rho_e(x)$ ($\tilde{\kappa}^U\le\tilde{\mathrm{hi}}^U\le\rho_d\implies\rho'^L\ge 0$). On each affine piece of $\tilde{\kappa}^\bullet(r)$, $\rho'_d(x)$ is M\"obius with denominator $\ge(8/9)^9>0$, attaining extrema over $[\rho_e^L(x),\rho_e^U(x)]$ on $\mathcal{K}:=\{\rho_e^L(x),\rho_e^U(x)\}\cup\bigl(\{\text{kinks of }\tilde{\kappa}^\bullet(r)\}\cap(\rho_e^L(x),\rho_e^U(x))\bigr)$ ($\le 5$ interior kinks for $\tilde{\kappa}^L$; $\le 7$ for $\tilde{\kappa}^U$).
+\end{enumerate}
+Refreshing $[\rho'^L,\rho'^U]\leftarrow[\max(0,\rho'^L),\rho'^U]\cap\bigl[\Ind_{Q'^U>0}\tfrac{P'^L}{Q'^U},\,\min(1,\tfrac{P'^U}{Q'^L})\bigr]$ and $P'^{[L,U]}\leftarrow[P'^L,P'^U]\cap[Q'^L\rho'^L,Q'^U\rho'^U]$ preserves enclosure.
+\end{thm}
+
+\begin{rem}[Endpoint-only failure at $\tilde{\kappa}$-kinks]
+Unlike Paper~02's linear $g(q_{xe})=q_{xe}-\alpha\kappa$ (\cite[Proposition~B.2]{colyer2026pruning}), $\rho_e$ enters both numerator and denominator of~\eq{eq:rho_off}, flipping $\mathrm{sgn}(h'(\rho_e))$ across kinks. With $p_e(x)=p_e(t_d)=1/81$ ($s_e\approx 0.10578$, $s_e(\{x,t_d\})\approx 0.20149$), $Q(x)=0.23306$, $Q(t_d)=0.31722$, $Q(t_e)=0.92824$, $P_e(t_d)=0.05384$, $\rho_d=0.58834$, and $\rho_e\in[0.29372,0.642]$ ($\tilde{\mathrm{lo}}=0.23034\le 0.23101=\tilde{\mathrm{hi}}$ at $0.642$), $h(0.29372)=0.60063$ and $h(0.642)=0.58141$ lie strictly below the convex kink $h(0.46128)=0.60801$; an interior concave kink likewise gives $0.48362<\min(0.53867,0.48477)$. Evaluating $\mathcal{K}$ had $0$ violations over $200{,}000$ distributions and $100{,}000$ boxes (vs.\ $1{,}069$ endpoint-only violations).
+\end{rem}
+
+Along an unfixed tail $\mathcal{R}=T\setminus\{\pi_1,\dots,\pi_h\}$, $Q$ and $P$ shrink monotonically while $\rho_d(x)$ can rise slightly when $e\neq d$ hits $x$ harder than $t_d$. Let $\mathcal{S}_{\mathrm{reach}}$ denote all states reached along prefixes $S\subseteq\mathcal{R}$ under $\mathrm{Perm}(\mathcal{R})$.
+
+\begin{prop}[Stage-1 Tarski tail fixed-point, canopy boundary, and multiplicative $G_c^U$]\label{prop:tarski_canopy}
+From post-prefix box $B_{\mathrm{start}}=([Q^L,Q^U],[P^L,P^U],[\rho^L,\rho^U])$ entering tail $\mathcal{R}$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Stage-1 Tarski tail)} Set $P_{\mathrm{end},e}^L(x):=P_e^L(x)\prod_{d\in\mathcal{R}}m_d(\{x,t_e\})$, $Q_{\mathrm{coarse}}^L(x):=Q^L(x)\prod_{d\in\mathcal{R}}(1-s_d(x))$, and initialise $B_{\mathrm{tail}}^{(0)}$ with $Q_{\mathrm{tail}}^{L,(0)}:=Q_{\mathrm{coarse}}^L$, $P_{\mathrm{tail}}^{U,(0)}:=P^U$, and $\rho_{\mathrm{tail},d}^{(0)}(x):=\bigl[\Ind_{Q^U(x)>0}\frac{P_{\mathrm{end},d}^L(x)}{Q^U(x)},\,\min\bigl(1,\frac{P_d^U(x)}{Q_{\mathrm{coarse}}^L(x)}\bigr)\bigr]$. Iterating $\Phi(B_{\mathrm{tail}})$ updates:
+    \begin{enumerate}[label=(\roman*),leftmargin=1.4em,itemsep=1pt]
+        \item tail-aggregated cycle-end bounds via~\eq{eq:rho_ql}--\eq{eq:rho_qu} and Lemma~\ref{lem:seq_frechet}:
+        \begin{align*}
+        Q_{\mathrm{end}}^L(x) &:= \max\Bigl(Q_{\mathrm{coarse}}^L(x),\;\; (1-s_0)^{\Ind_{x\in\mathcal{R}}}Q^L(x) - \!\!\sum_{d\in\mathcal{R}:\,t_d\neq x}\!\!s_d(x)P_{\mathrm{tail},d}^U(x),\\
+        &\qquad\qquad Q^L(x)(1-s_0)^{\Ind_{x\in\mathcal{R}}}\!\!\prod_{d\in\mathcal{R}:\,t_d\neq x}\!\!\bigl(1-s_d(x)\rho_{\mathrm{tail},d}^U(x)\bigr)\Bigr),\\
+        Q_{\mathrm{end}}^U(x) &:= \max\Bigl(Q_{\mathrm{end}}^L(x),\;\; \min\Bigl(Q_{\mathrm{Frec}}^U(x),\;\; (1-s_0)^{\Ind_{x\in\mathcal{R}}}\Bigl(Q^U(x) - \!\!\sum_{d\in\mathcal{R}:\,t_d\neq x}\!\!s_d(x)P_{\mathrm{end},d}^L(x)\Bigr),\\
+        &\qquad\qquad Q^U(x)(1-s_0)^{\Ind_{x\in\mathcal{R}}}\!\!\prod_{d\in\mathcal{R}:\,t_d\neq x}\!\!\bigl(1-s_d(x)\rho_{\mathrm{tail},d}^L(x)\bigr)\Bigr)\Bigr),
+        \end{align*}
+        refreshing $Q_{\mathrm{tail}}^L\leftarrow \max(Q_{\mathrm{tail}}^L,Q_{\mathrm{end}}^L)$ and $P_{\mathrm{tail}}^U\leftarrow\min(P_{\mathrm{tail}}^U,Q^U\rho_{\mathrm{tail}}^U)$;
+        \item step multipliers $\rho'_d(x)/\rho_d(x)\in[\underline{\eta}_{e,d}(x),\overline{\eta}_{e,d}(x)]$ ($e\in\mathcal{R}\setminus\{d\}$): $\frac{m_e(\{t_e,t_d\})}{1-s_0}$ at $x=t_e$, else $\frac{1-s_e(\{x,t_d\})\zeta_{e,d}}{1-s_e(x)\rho_e}$ where $\zeta_{e,d}:=\tilde{\kappa}/\rho_d\in[\underline{\zeta}_{e,d},\overline{\zeta}_{e,d}]\subseteq[0,1]$ obeys the global convention (at $\rho_{\mathrm{tail},d}^L(x)=0$, $\overline{\zeta}_{e,d}:=1$ and $1/\rho_{\mathrm{tail},d}^L$ terms drop from $\underline{\zeta}_{e,d}$, keeping $\underline{\eta}_{e,d},\overline{\eta}_{e,d}$ finite), giving
+        \begin{align*}
+        \rho_{\mathrm{tail},d}^L(x)&\leftarrow\max\!\Bigl(\rho_{\mathrm{tail},d}^L(x),\,\rho_{\mathrm{start},d}^L(x)\!\!\prod_{e\in\mathcal{R}\setminus\{d\}}\!\!\min(1,\underline{\eta}_{e,d})\Bigr),\\
+        \rho_{\mathrm{tail},d}^U(x)&\leftarrow\min\!\Bigl(\rho_{\mathrm{tail},d}^U(x),\,\rho_{\mathrm{start},d}^U(x)\!\!\prod_{e\in\mathcal{R}\setminus\{d\}}\!\!\max(1,\overline{\eta}_{e,d})\Bigr)
+        \end{align*}
+        (self-contraction $e=d$ applies \emph{only} to cycle-end $\rho_{\mathrm{end},d}^{[L,U]}(x)$, never to $\rho_{\mathrm{tail},d}^U(x)$); and
+        \item intersection of $[\rho_{\mathrm{tail}}^L,\rho_{\mathrm{tail}}^U]$ with $B_{\mathrm{tail}}^{(t)}$ and $\bigl[\Ind_{Q^U(x)>0}\frac{P_{\mathrm{end},d}^L(x)}{Q^U(x)},\,\min\bigl(1,\frac{P_d^U(x)}{Q_{\mathrm{tail}}^L(x)}\bigr)\bigr]$.
+    \end{enumerate}
+    Then $\mathcal{S}_{\mathrm{reach}}\subseteq B_{\mathrm{tail}}^{(t+1)}=\Phi(B_{\mathrm{tail}}^{(t)})\subseteq B_{\mathrm{tail}}^{(t)}$ ($3$ iterations suffice in $O(M^2\Ncell)$ work).
+    \item \emph{(Canopy boundary, \code{Clear}, \code{Join})} At boundary $c\le K-2$, $c_y=\frac{\alpha_c(y)R_c^{\mathrm{mid}}(y)}{1-Q_{\mathrm{mid}}(y)}\in[c_y^L,c_y^U]$ ($0$ if fixed cleared; $c_y^U\le\frac{87}{99}\alpha_c^U(y)$), and root popping gives ($x\neq t_e$)
+    \begin{equation}\label{eq:rho_pop}
+    \rho'_{\mathrm{pop},e}(x) = \theta_x\,Q'_{\mathrm{pop}}(t_e) + (1-\theta_x)\bigl[c_{t_e} + (1-c_{t_e})\,\rho_{\mathrm{mid},e}(x)\bigr],
+    \qquad \theta_x := \frac{c_x}{c_x + (1-c_x)Q_{\mathrm{mid}}(x)}\in[\theta_x^L,\theta_x^U],
+    \end{equation}
+    attaining extrema at $\{\theta_x^L,\theta_x^U\}$ ($\theta_x^L$ uses $(c_x^L,Q_{\mathrm{mid}}^U)$, $\theta_x^U$ uses $(c_x^U,Q_{\mathrm{mid}}^L)$). Under \code{PBLOCK}, $\sigma_c(x)$ cancels identically:
+    \begin{equation}\label{eq:rho_wall}
+    \rho'_{\mathrm{wall},e}(x) = \frac{\sigma_c(x)\,\sigma_c(t_e)\,P_{\mathrm{pop},e}(x)}{\sigma_c(x)\,Q_{\mathrm{pop}}(x)} = \sigma_c(t_e)\,\rho_{\mathrm{pop},e}(x) \qquad (x\neq t_e).
+    \end{equation}
+    $\mathrm{Join}$ takes componentwise $[\min,\max]$ on $\rho$; $\mathrm{Clear}$ applies~\cite[Proposition~10.2, Eq.~(15)]{colyer2026pruning} before the $[P'^L/Q'^U,\allowbreak\min(1,P'^U/Q'^L)]$ refresh ($\rho'_e(x)=(1-\lambda_e)\max(\rho_e(x),a_e)+\lambda_e\rho_e(x)$ when $t_e\in\Cclr,x\notin\Cclr,Q(x)>0$).
+    \item \emph{(Multiplicative $G_c^U$)} At $h=0$ ($\mathcal{R}=T$), cycle-$c$ generation ($G_{\mathrm{cyc}}^U$ in~\cite[Proposition~10.3]{colyer2026pruning}) satisfies
+    \begin{equation}\label{eq:gcyc_mul}
+    G_c(x) \;\le\; G_c^U(x) := Q_{c,\mathrm{start}}^U(x)\Biggl(1 - (1-s_0)^{\Ind_{x\in T}}\!\!\prod_{d\in T:\,t_d\neq x}\!\!\bigl(1 - s_d(x)\,\rho_{\mathrm{tail},d}^U(x)\bigr)\Biggr),
+    \end{equation}
+    and for $h>0$ adds prefix $\sum_{j=1}^h s_{\pi_j}(x)P_{\pi_j,\mathrm{bef}\,j}^U(x)$ to the tail bound over $\mathcal{R}=T\setminus\{\pi_1,\dots,\pi_h\}$ from $Q_{c,\mathrm{mid}}^U(x)$.
+\end{enumerate}
+\end{prop}
+
+% =====================================================================
+\section{Exact Conservation \texorpdfstring{$y{+}1$}{y+1} Boundary, Abel \texorpdfstring{\code{post\_growth}}{post\_growth}, and Sequential Fr\'echet \texorpdfstring{$Q^U$}{Q\^{}U}}\label{sec:conservation}
+
+\subsection{The ``Cell Budget Bar'': Stopping Root Double-Counting}\label{subsec:budget_intuition}
+
+On any permanently uncleared cell $x$---\code{never\_clear}, i.e.\ $x\in\Active\setminus\Cclr$ under fixed clearing (or $x\in\Active\setminus(T_{\mathrm{pin}}^{\mathrm{clr}}\sqcup T_{\mathrm{var}}^{\mathrm{clr}})$ under \code{union\_clear})---cumulative generated foliage $G_{\le c}(x):=\sum_{r=0}^c G_r(x)$ splits permanently $87:11:1$ and equals $(1 - Q_{c,\mathrm{end}}(x)) + P_{\mathrm{pop},<c}(x) - W_{\mathrm{wall},<c}(x)$ (Figure~\ref{fig:budget_bar}). If $G_{\le c}=0.99$ ($0.87$ roots $+ 0.12$ fungi) and $P_{\mathrm{pop},<c}=0.435$ roots pop, leaving $1 - Q_{c,\mathrm{end}}=0.555$, naive $\frac{87}{99}(0.555)=0.4877$ double-counts fungi as roots, whereas exact conservation recovers $\frac{87}{99}(0.555)-\frac{12}{99}(0.435)=0.4350$ and unlocks $g_c^L(x)=0.4\,W_c^{\mathrm{mid},L}(x)>0$.
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth]
+  % Left: Stacked Cell Budget Bar illustrating G_<=c and R_c^mid
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.6,3.95) {(a) The ``Cell Budget Bar'' on a \code{never\_clear} cell $x$};
+
+    \node[font=\tiny\bfseries,anchor=east] at (1.55,2.75) {Cell state $[0,1]$:};
+    \fill[blue!15] (1.65,2.35) rectangle (3.55,3.15);
+    \fill[red!40] (3.55,2.35) rectangle (4.35,3.15);
+    \fill[teal!35] (4.35,2.35) rectangle (6.20,3.15);
+    \fill[purple!28] (6.20,2.35) rectangle (7.35,3.15);
+    \draw[black,thick] (1.65,2.35) rectangle (7.35,3.15);
+    \draw[black!60,thin] (3.55,2.35) -- (3.55,3.15) (4.35,2.35) -- (4.35,3.15) (6.20,2.35) -- (6.20,3.15);
+
+    \node[font=\tiny\bfseries,blue!75!black] at (2.60,2.75) {$Q_{c,\mathrm{end}}$};
+    \node[font=\tiny\bfseries,red!75!black] at (3.95,2.75) {$W_{\mathrm{wall}}$};
+    \node[font=\tiny\bfseries,teal!70!black] at (5.27,2.75) {$R_c^{\mathrm{mid}}$};
+    \node[font=\tiny\bfseries,purple!75!black] at (6.77,2.75) {$F_{\mathrm{fungi}}$};
+
+    \draw[decorate,decoration={brace,amplitude=4pt},thick,black!75] (4.35,3.23) -- (7.35,3.23);
+    \node[font=\tiny,above] at (5.85,3.38) {$1 - Q_{c,\mathrm{end}} - W_{\mathrm{wall},<c}$};
+
+    \node[font=\tiny\bfseries,anchor=east] at (1.55,1.05) {Generated $G_{\le c}$:};
+    \fill[orange!25] (2.45,0.65) rectangle (4.35,1.45);
+    \fill[teal!35] (4.35,0.65) rectangle (6.20,1.45);
+    \fill[purple!28] (6.20,0.65) rectangle (7.35,1.45);
+    \draw[black,thick] (2.45,0.65) rectangle (7.35,1.45);
+    \draw[black!60,thin] (4.35,0.65) -- (4.35,1.45) (6.20,0.65) -- (6.20,1.45);
+
+    \node[font=\tiny\bfseries,orange!80!black] at (3.40,1.05) {$P_{\mathrm{pop},<c}$};
+    \node[font=\tiny\bfseries,teal!70!black] at (5.27,1.05) {$R_c^{\mathrm{mid}}$};
+    \node[font=\tiny\bfseries,purple!75!black] at (6.77,1.05) {$\frac{12}{99}G_{\le c}$};
+
+    \draw[teal!70!black,dashed] (4.35,1.45) -- (4.35,2.35);
+    \draw[purple!75!black,dashed] (6.20,1.45) -- (6.20,2.35);
+    \draw[purple!75!black,dashed] (7.35,1.45) -- (7.35,2.35);
+
+    \node[font=\tiny,align=center,below] at (4.90,0.52)
+      {Since $F_{\mathrm{fungi}}=\frac{12}{99}G_{\le c}$ is never popped, $R_c^{\mathrm{mid}} = \frac{87}{99}(1-Q_{c,\mathrm{end}}-W_{\mathrm{wall},<c}) - \frac{12}{99}P_{\mathrm{pop},<c}$};
+  \end{scope}
+
+  % Right: Positive uncleared lower bound cascade
+  \begin{scope}[xshift=9.2cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.95) {(b) Why $W_c^{\mathrm{mid},L}>0$ unlocks $g_c^L>0$};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.5cm,inner sep=6pt] at (3.4,1.95) {
+      \textbf{Cascading lower bounds on \code{never\_clear} cells:}\\[4pt]
+      1.~$G_{\le c}^L \ge \max(0,\, 1 - Q_{c,\mathrm{end}}^U + P_{\mathrm{pop},<c}^L - W_{\mathrm{wall},<c}^U)$\\[2pt]
+      2.~Since $0.6^{c-r}\ge 0.6^c$, $W_c^{\mathrm{mid},L} \ge \frac{0.6^c}{9} G_{\le c}^L > 0$\\[2pt]
+      3.~$g_c^L = 0.4\,W_c^{\mathrm{mid},L} > 0 \;\Longrightarrow\; \alpha_c^L > 0 \text{ and } \sigma_c^U < 1$\\[2pt]
+      4.~Roots decay $(1-\alpha_c^L)$, $W_{\mathrm{wall},<c+1}^L$ grows, and coupled $Q_{c,\mathrm{pop}}^L$ lifts Cycle~$c{+}1$ directly.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Conservation at the $y{+}1$ boundary. (a)~The Cell Budget Bar partitions $G_{\le c}(x)$ into popped roots $P_{\mathrm{pop},<c}$, surviving roots $R_c^{\mathrm{mid}}$, and permanent fungi $\frac{12}{99}G_{\le c}$. (b)~Lower bounds $G_{\le c}^L>0$ yield $g_c^L>0$, $\alpha_c^L>0$, and $\sigma_c^U<1$.}\label{fig:budget_bar}
+\end{figure}
+
+\subsection{Telescoping Conservation, Coupled \texorpdfstring{$Q_{c,\mathrm{pop}}^L$}{Q\_c,pop\^{}L}, and Abel \texorpdfstring{\code{post\_growth}}{post\_growth}}\label{subsec:cons_formal}
+
+\begin{prop}[Exact telescoping conservation and monotone $Q_{c,\mathrm{pop}}^L$]\label{prop:conservation_y1}
+On any \code{never\_clear} cell $x\in\Active$, set $P_{\mathrm{pop},<c}(x):=\sum_{r=0}^{c-1}\Delta Q_{\mathrm{pop},r}(x)$, $W_{\mathrm{wall},<c}(x):=\sum_{r=0}^{c-1}(1-\sigma_r(x))Q_{r,\mathrm{pop}}(x)$ ($P_{\mathrm{pop},<0}=W_{\mathrm{wall},<0}=0$), $R_{c,\mathrm{in}}(x):=R_{c-1}^{\mathrm{post}}(x)$ ($R_{0,\mathrm{in}}=0$), and $W_c^{\mathrm{pre}}(x)$ ($W_0^{\mathrm{pre}}=0$). With $n_g(x)=1$ ($\gamma_{\mathrm{unclr}}(x)\equiv 0.4$, survival $0.6$; generally replace $0.4, 0.6^c$ by $\gamma_{\mathrm{unclr}}(x), (1-\gamma_{\mathrm{unclr}}(x))^c$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Conservation identities)} For every $c\in\{0,\dots,K-1\}$,
+    \begin{align}
+    G_{\le c}(x) := \sum_{r=0}^c G_r(x) &= \bigl(1 - Q_{c,\mathrm{end}}(x)\bigr) + P_{\mathrm{pop},<c}(x) - W_{\mathrm{wall},<c}(x), \label{eq:cons_G}\\
+    R_c^{\mathrm{mid}}(x) &= \frac{87}{99}\bigl(1 - Q_{c,\mathrm{end}}(x) - W_{\mathrm{wall},<c}(x)\bigr) - \frac{12}{99}\,P_{\mathrm{pop},<c}(x). \label{eq:cons_R}
+    \end{align}
+    \item \emph{(Two-sided bounds \& uncleared growth)} With $G_{\le -1}^L:=0$, $G_c^L:=\max(0, Q_{c,\mathrm{start}}^L-Q_{c,\mathrm{end}}^U)$, and $G_{\le c}^L:=\max\bigl(G_{\le c-1}^L+G_c^L,\, 1-Q_{c,\mathrm{end}}^U+P_{\mathrm{pop},<c}^L-W_{\mathrm{wall},<c}^U\bigr)$,
+    \begin{align}
+    R_c^{\mathrm{mid},U}(x) &= \min\!\Bigl(R_{c,\mathrm{in}}^U(x)+\tfrac{87}{99}G_c^U(x),\;\; \tfrac{87}{99}\bigl(1-Q_{c,\mathrm{end}}^L(x)-W_{\mathrm{wall},<c}^L(x)\bigr) - \tfrac{12}{99}P_{\mathrm{pop},<c}^L(x)\Bigr), \label{eq:Rmid_u}\\
+    R_c^{\mathrm{mid},L}(x) &= \max\!\Bigl(0,\; R_{c,\mathrm{in}}^L(x)+\tfrac{87}{99}G_c^L(x),\;\; \tfrac{87}{99}\bigl(1-Q_{c,\mathrm{end}}^U(x)-W_{\mathrm{wall},<c}^U(x)\bigr) - \tfrac{12}{99}P_{\mathrm{pop},<c}^U(x)\Bigr), \label{eq:Rmid_l}\\
+    W_c^{\mathrm{mid},L}(x) &= \max\!\Bigl(W_c^{\mathrm{pre},L}(x)+\tfrac{1}{9}G_c^L(x),\;\; \tfrac{0.6^c}{9}\max\bigl(0,\,G_{\le c}^L(x)\bigr)\Bigr), \qquad g_c^L(x) = 0.4\,W_c^{\mathrm{mid},L}(x), \label{eq:Wmid_l}
+    \end{align}
+    and $W_{c+1}^{\mathrm{pre},L}=0.6\,W_c^{\mathrm{mid},L}$ ($g_c^U$ per~\cite[Proposition~10.3]{colyer2026pruning}) preserve enclosure, yielding $\alpha_c^{[L,U]}(y)$, $\sigma_c^{[U,L]}(y)$, $R_c^{\mathrm{post},[U,L]}=(1-\alpha_c^{[L,U]})R_c^{\mathrm{mid},[U,L]}$, $\Delta Q_{\mathrm{pop},c}^{[L,U]}=\alpha_c^{[L,U]}R_c^{\mathrm{mid},[L,U]}$, $Q_{c,\mathrm{pop}}^U=\min(1,Q_{c,\mathrm{end}}^U+\Delta Q_{\mathrm{pop},c}^U)$, $\Delta W_{\mathrm{wall},c}^{[L,U]}=\allowbreak(1-\sigma_c^{[U,L]})Q_{c,\mathrm{pop}}^{[L,U]}$, $Q_{c+1,\mathrm{start}}^{[L,U]}=\sigma_c^{[L,U]}Q_{c,\mathrm{pop}}^{[L,U]}$, and updated accumulators $P_{\mathrm{pop},<c+1}^{[L,U]},W_{\mathrm{wall},<c+1}^{[L,U]}$.
+    \item \emph{(Monotone coupled $Q_{c,\mathrm{pop}}^L$)} $Q_{c,\mathrm{pop}}(x) = f(\alpha_c(x),R_{c,\mathrm{in}}(x),Q_{c,\mathrm{start}}(x),Q_{c,\mathrm{end}}(x))$ where
+    \begin{equation}\label{eq:qpop_coupled}
+    f(\alpha,R,S,E) := \alpha R + \frac{87}{99}\alpha S + \Bigl(1 - \frac{87}{99}\alpha\Bigr)E
+    \end{equation}
+    increases in $(R,S,E)$ everywhere ($\alpha\in[0,1]$) and attains its minimum over reachable box points ($R\ge 0, S\ge E$) at $(\alpha_c^L,R_{c,\mathrm{in}}^L,Q_{c,\mathrm{start}}^L,Q_{c,\mathrm{end}}^L)$, bounding $Q_{c,\mathrm{pop}}^L$ even when $Q_{c,\mathrm{start}}^L<Q_{c,\mathrm{end}}^U$.
+\end{enumerate}
+\end{prop}
+
+\begin{prop}[Abel summation for finite \code{post\_growth}]\label{prop:abel}
+On a \code{never\_clear} cell $x\in\Active$ with $\gamma_0 \ge \dots \ge \gamma_{K-1} \ge 0$ ($\gamma_c(x) = 1 - 0.6^{(K-c)+r_{\mathrm{pre}}(x)}$), set $G_{\le -1}^U:=0$,
+\[
+G_{\le c}^U(x) := \min\!\Bigl(G_{\le c-1}^U(x) + G_c^U(x),\;\; 1 - Q_{c,\mathrm{end}}^L(x) + P_{\mathrm{pop},<c}^U(x) - W_{\mathrm{wall},<c}^L(x)\Bigr),
+\]
+and sweep $G_{\le c}^U(x)\leftarrow\min(G_{\le c}^U(x),G_{\le c+1}^U(x))$ ($c=K-2,\dots,0$, ensuring $G_{\le c}^U\le G_{\le K-1}^U$). Then
+\begin{equation}\label{eq:abel}
+\begin{aligned}
+\frac{1}{9}\sum_{c=0}^{K-1}\gamma_c(x)\,G_c(x)
+&= \frac{1}{9}\Biggl[\gamma_{K-1}(x)\,G_{\le K-1}(x) + \sum_{c=0}^{K-2}\bigl(\gamma_c(x) - \gamma_{c+1}(x)\bigr)\,G_{\le c}(x)\Biggr] \\
+&\le \frac{1}{9}\Biggl[\gamma_{K-1}(x)\,G_{\le K-1}^U(x) + \sum_{c=0}^{K-2}\bigl(\gamma_c(x) - \gamma_{c+1}(x)\bigr)\,G_{\le c}^U(x)\Biggr],
+\end{aligned}
+\end{equation}
+which dominates both $\frac{1}{9}\sum_{c=0}^{K-1}\gamma_c(x) G_c^U(x)$ and $\frac{\gamma_0(x)}{9}G_{\le K-1}^U(x)$ (under \code{union\_clear}, $x=t_d\in T_{\mathrm{var}}^{\mathrm{clr}}$ takes $\max$ against~\cite[Propositions~10.2--10.3]{colyer2026pruning}'s cleared ceiling $\sum_{c=0}^{K-2}\lambda_d\,\Omega_{\mathrm{clr}}^{U,(c)}(t_d) + \tfrac{\gamma_{K-1}(t_d)}{9}\max(0,a_d^{U,(K-1)}-Q_{K-1,\mathrm{end}}^L(t_d))$, i.e.\ $\lambda_d E_{\mathrm{clr}}^U(t_d)$ when $\gamma_{K-1}(t_d)=9\lambda_d$ where $E_{\mathrm{clr}}^U(t_d):=\sum_{c=0}^{K-2}\Omega_{\mathrm{clr}}^{U,(c)}(t_d)+\max(0,a_d^{U,(K-1)}-Q_{K-1,\mathrm{end}}^L(t_d))$).
+\end{prop}
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth]
+  % Left: Horizontal prefix slicing of sum gamma_c G_c (K=3)
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.2,3.75) {(a) Abel staircase: horizontal slicing vs.\ $\gamma_0 G_{\le 2}$ ($K=3$)};
+    \draw[->] (0,0) -- (6.2,0) node[right,font=\scriptsize]{$G_{\le c}$};
+    \draw[->] (0,0) -- (0,3.45) node[above,font=\scriptsize]{$\gamma_c$};
+
+    \fill[red!10] (1.9,2.28) -- (3.6,2.28) -- (3.6,1.43) -- (5.2,1.43) -- (5.2,2.80) -- (1.9,2.80) -- cycle;
+    \draw[red!75!black,dashed,thick] (0,2.80) -- (5.2,2.80) -- (5.2,0);
+    \node[font=\tiny\bfseries,red!75!black,align=center] at (4.05,2.54) {Saved $\gamma_0$ slack};
+
+    \fill[teal!24] (0,0) rectangle (5.2,1.43);
+    \fill[blue!18] (0,1.43) rectangle (3.6,2.28);
+    \fill[orange!26] (0,2.28) rectangle (1.9,2.80);
+
+    \draw[black,thick] (0,0) -- (0,2.80) -- (1.9,2.80) -- (1.9,2.28) -- (3.6,2.28) -- (3.6,1.43) -- (5.2,1.43) -- (5.2,0) -- cycle;
+    \draw[black!60,thin,dashed] (0,1.43) -- (3.6,1.43) (0,2.28) -- (1.9,2.28) (1.9,0) -- (1.9,1.43) (3.6,0) -- (3.6,1.43);
+
+    \node[font=\tiny\bfseries,teal!70!black] at (2.60,0.72) {$\gamma_2\, G_{\le 2}$};
+    \node[font=\tiny\bfseries,blue!75!black,fill=blue!18,inner sep=1.2pt] at (1.80,1.86) {$(\gamma_1 - \gamma_2)\,G_{\le 1}$};
+    \node[font=\tiny\bfseries,orange!80!black] at (0.95,2.54) {$(\gamma_0{-}\gamma_1)G_{\le 0}$};
+
+    \node[left,font=\tiny] at (0,1.43) {$\gamma_2$};
+    \node[left,font=\tiny] at (0,2.28) {$\gamma_1$};
+    \node[left,font=\tiny] at (0,2.80) {$\gamma_0$};
+    \node[below,font=\tiny] at (1.9,0) {$G_{\le 0}$};
+    \node[below,font=\tiny] at (3.6,0) {$G_{\le 1}$};
+    \node[below,font=\tiny] at (5.2,0) {$G_{\le 2}$};
+  \end{scope}
+
+  % Right: Summary card
+  \begin{scope}[xshift=8.5cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.75) {(b) Why Abel dominates both baselines};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.5cm,inner sep=6pt] at (3.4,1.80) {
+      \textbf{Two equivalent views of the staircase area:}\\[4pt]
+      $\bullet$ \emph{Vertical bars} $\sum_c \gamma_c G_c$: bounded termwise by $G_c^U$, missing conservation caps across cycles.\\[2pt]
+      $\bullet$ \emph{Horizontal layers} $\gamma_{K-1}G_{\le K-1} + \sum_{c=0}^{K-2}(\gamma_c-\gamma_{c+1})G_{\le c}$: positive layer gaps $(\gamma_c-\gamma_{c+1})$ weight tightened prefix caps $G_{\le c}^U \le \min(\sum_{r\le c}G_r^U,\, 1-Q_{c,\mathrm{end}}^L+P_{\mathrm{pop},<c}^U-W_{\mathrm{wall},<c}^L)$.\\[2pt]
+      $\bullet$ Backward $\min$ ($G_{\le c}^U \le G_{\le c+1}^U$) guarantees $G_{\le c}^U \le G_{\le K-1}^U$, avoiding $\gamma_0 G_{\le K-1}^U$ inflation.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Abel summation staircase for finite \code{post\_growth} (Proposition~\ref{prop:abel}). Slicing decreasing weights $\gamma_0 \ge \dots \ge \gamma_{K-1}$ horizontally turns $\sum_c \gamma_c G_c$ into non-negative step gaps $(\gamma_c-\gamma_{c+1})G_{\le c}$ with conservation-capped prefixes $G_{\le c}^U$.}\label{fig:abel_staircase}
+\end{figure}
+
+\subsection{Sequential Fr\'echet \texorpdfstring{$Q^U$}{Q\^{}U} Ordering Lemma}\label{subsec:seq_frechet}
+
+To keep $Q_{c,\mathrm{end}}^U(y)$ below $1$ on non-target cells, we apply the Fr\'echet floor $P_d(y)\ge\max(0,Q(y)+Q(t_d)-1)$ \emph{sequentially} ($f_d(q):=q-s_d(y)\max(0,q+u_d^{\mathrm{pre}}-1)$). With $q_0=0.80$, $s_1=s_2=0.50$, $u_1^{\mathrm{pre}}=0.90$ ($\theta_1=0.10$), and $u_2^{\mathrm{pre}}=0.50$ ($\theta_2=0.50$): firing $d_1\to d_2$ gives $q_1=f_1(0.80)=0.45\le\theta_2$, disabling $d_2$ so $q_2=\mathbf{0.450}$; firing $d_2\to d_1$ gives $q_1=f_2(0.80)=0.65\implies q_2=f_1(0.65)=\mathbf{0.375}<0.450$. Firing higher-$u_d^{\mathrm{pre}}$ dispensers first \textbf{maximises} the composition over all $k!$ orders (Figure~\ref{fig:seq_frechet}).
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth]
+  % Left: Two trajectories on q_0=0.80
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.2,3.68) {(a) Sequential Fr\'echet trajectories ($q_0=0.80,\ s_1=s_2=0.50$)};
+    \draw[->] (0,0) -- (5.4,0) node[right,font=\scriptsize]{step};
+    \draw[->] (0,0) -- (0,3.4) node[above,font=\scriptsize]{$q$};
+    \node[left,font=\tiny] at (0,0) {$0$};
+    \node[left,font=\tiny] at (0,1.65) {$0.50$};
+    \node[left,font=\tiny] at (0,2.64) {$0.80$};
+    \node[left,font=\tiny] at (0,3.30) {$1.0$};
+
+    \fill[orange!10] (0.2,0) rectangle (4.65,1.65);
+    \draw[orange!80!black,dashed,thick] (0.2,1.65) -- (4.65,1.65);
+    \node[font=\tiny\bfseries,orange!75!black,right] at (0.28,1.05) {Dead zone of $d_2$: $q \le \theta_2 = 0.50$};
+
+    \draw[blue!60!black,dotted,thick] (0.2,0.33) -- (4.65,0.33);
+    \node[font=\tiny,blue!65!black,above right] at (0.28,0.34) {Dead zone of $d_1$: $q \le \theta_1 = 0.10$};
+
+    \foreach \k/\x in {0/0.6, 1/2.55, 2/4.50} {
+      \draw (\x,0) -- (\x,-0.08) node[below,font=\tiny]{step \k};
+    }
+
+    \draw[teal!70!black,very thick] (0.6,2.64) -- (2.55,1.485) -- (4.50,1.485);
+    \foreach \x/\y in {0.6/2.64, 2.55/1.485, 4.50/1.485} {\fill[teal!70!black] (\x,\y) circle (2.3pt);}
+    \node[font=\tiny\bfseries,teal!65!black,right] at (4.68,1.54) {$d_1 \to d_2$: $\mathbf{0.450}$ ($d_2$ skipped)};
+
+    \draw[red!75!black,very thick,dashed] (0.6,2.64) -- (2.55,2.145) -- (4.50,1.2375);
+    \foreach \x/\y in {2.55/2.145, 4.50/1.2375} {\fill[red!75!black] (\x,\y) circle (2.3pt);}
+    \node[font=\tiny\bfseries,red!75!black,right] at (4.68,1.18) {$d_2 \to d_1$: $0.375$};
+  \end{scope}
+
+  % Right: Bubble-sort exchange geometry
+  \begin{scope}[xshift=9.0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.68) {(b) Bubble-sort transposition proof};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.6cm,inner sep=6pt] at (3.4,1.65) {
+      \textbf{Adjacent inversion swap ($u_1^{\mathrm{pre}} \ge u_2^{\mathrm{pre}}$, i.e.\ $\theta_1 \le \theta_2$):}\\[4pt]
+      $\bullet$ Each $f_i(q) = q - s_i(q - \theta_i)_+$ ($\theta_i = 1 - u_i^{\mathrm{pre}}$) is non-decreasing.\\[2pt]
+      $\bullet$ When $q > \theta_2 \ge \theta_1$, firing $d_1$ first yields $f_2(f_1(q)) \ge f_1(f_2(q))$, with strict gap $s_1 s_2 (u_1^{\mathrm{pre}} - u_2^{\mathrm{pre}}) > 0$ when $f_1(q)\ge \theta_2$ and $f_1(q)\ge f_1(f_2(q))$ when $f_1(q)<\theta_2$.\\[2pt]
+      $\bullet$ Bubble-sorting any permutation of $S(y)$ to \textbf{descending $u_d^{\mathrm{pre}}$} never decreases the outer composition $\circ_d f_d(q_0)$, yielding the maximum over all $k!$ orders.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Sequential Fr\'echet $Q^U$ Ordering Lemma. (a)~Firing high-$u_1^{\mathrm{pre}}$ first disables $d_2$ inside $q\le\theta_2=1-u_2^{\mathrm{pre}}$, yielding maximum $0.450>0.375$. (b)~Bubble-sort adjacent-transposition proof over all $k!$ orders.}\label{fig:seq_frechet}
+\end{figure}
+
+\begin{lem}[Sequential Fr\'echet $Q^U$ Ordering Lemma]\label{lem:seq_frechet}
+In Light, Pairs $+$ Kirkwood (assuming $\mathrm{lo}\le\mathrm{hi}$ consistency), and Exact~$2^M$ (under clearing, stem jamming, root popping, and \code{PBLOCK}), every reachable state obeys $P_d(y)\ge\max(0, Q(y)+Q(t_d)-1)$. For $y\in\Active$ hit by unfixed $S(y):=\{d\in\mathcal{R}:s_d(y)>0\}$ ($|S(y)|=k$), let $Q_{\mathrm{in}}^U(y)$ be the tail-entry UB ($Q_{c,\mathrm{start}}^U(y)$ at $h=0$, or post-prefix $Q_{c,\mathrm{mid}}^U(y)$ at $h>0$), $u_d^{\mathrm{pre}}:=\min\bigl(1,\,Q_{\mathrm{end}}^L(t_d)/(1-s_0)\bigr)$ ($u_{d^*}^{\mathrm{pre}}:=1$ first if $y=t_{d^*}$ for $d^*\in\mathcal{R}$), and $f_d(q):=q - s_d(y)\max(0,\, q + u_d^{\mathrm{pre}} - 1)$ ($f_{d^*}(q)=(1-s_0)q$). Then: (1)~each $f_d$ is non-decreasing with $Q_{\mathrm{aft}\,d}(y)\le f_d(Q_{\mathrm{bef}\,d}(y))$; (2)~if $u_1^{\mathrm{pre}} \ge u_2^{\mathrm{pre}}$, then $f_2(f_1(q)) \ge f_1(f_2(q))$ on $[0,1]$; and (3)~sorting $S(y)$ by \textbf{descending $u_d^{\mathrm{pre}}$} ($f_{d^*}$ first) maximises $(f_{\sigma(k)}\circ\dots\circ f_{\sigma(1)})(Q_{\mathrm{in}}^U(y))$ over $\mathrm{Perm}(S(y))$, bounding $Q_{c,\mathrm{end}}^U(y)$.
+\end{lem}
+
+% =====================================================================
+\section{Intra-Cycle Exclusion and Post-Boundary Exact-\texorpdfstring{$P$}{P} Pruning}\label{sec:intra_and_post}
+
+\subsection{Per-Cell \texorpdfstring{$2^{|S(x)|}$}{2\^{}|S(x)|} DP for Light Stage 1}\label{subsec:light_dp}
+
+Light 1-Box Stage~1 fires every hitter $d\in\mathcal{R}$ at $Q_{\mathrm{start}}^U(t_d)$ simultaneously ($1.1356\times$ root gap on $4\times 4, M=5, K=3$), whereas a global $2^M$ DP costs $O(2^M\Ncell)$. Restricting the exact scalar DP per cell $x$ to local hitters $S(x):=\{d\in\mathcal{R}:s_d(x)>0\}$ (retaining the $6$ largest-$s_d(x)$ dispensers $S_6(x)\subseteq S(x)$ and folding $S_{\mathrm{rem}}(x):=S(x)\setminus S_6(x)$ via 1-Box if $|S(x)|>6$) captures intra-cycle mutual drain in $O(\Ncell\cdot 2^{\min(|S(x)|,6)})$ scalar ops (Figure~\ref{fig:light_dp_tree}), cutting Light $\overline{U}/F^*$ on $4\times 4, M=5, K=3$ from $\mathbf{1.1356\times}$ to $\mathbf{1.0662\times}$ ($\mathbf{1.0538\times}$ with Proposition~\ref{prop:conservation_y1} conservation; $55/567$ sets root-pruned; $0$ violations across $15\times 120$ orders).
+
+\begin{prop}[Soundness of per-cell $2^{|S(x)|}$ Light DP]\label{prop:light_dp}
+Fix cycle~$c$ with $[Q_{\mathrm{start}}^L, Q_{\mathrm{start}}^U]$, keep the $\min(|S(x)|,6)$ largest-$s_d(x)$ hitters $S_6(x)\subseteq S(x)$ ($S_{\mathrm{rem}}(x):=S(x)\setminus S_6(x)$, $\mathcal{O}(x):=\mathcal{R}\setminus S_6(x)$), and set $q_{\min,e}^L := Q_{\mathrm{start}}^L(t_e)\prod_{j\in\mathcal{R}\setminus\{e\}}(1-s_j(t_e)Q_{\mathrm{start}}^U(t_j))$. For $A\subseteq S_6(x)$ and $d\in S_6(x)\setminus A$ ($x\neq t_d$), define
+\[
+U_d(A) := Q_{\mathrm{start}}^U(t_d)\prod_{e\in A}\bigl(1 - s_e(t_d)\,q_{\min,e}^L\bigr),
+\qquad
+L_d(A) := Q_{\mathrm{start}}^L(t_d)\prod_{e\in A\cup\mathcal{O}(x)}\bigl(1 - s_e(t_d)\,Q_{\mathrm{start}}^U(t_e)\bigr).
+\]
+From $\phi^L[\varnothing]=\phi^U[\varnothing]=1$, DP transitions $A\to A\cup\{d\}$ ($\min$ on $\phi^L$, $\max$ on $\phi^U$) by $(1-s_0)$ if $x=t_d$, else $1-s_d(x)U_d(A)$ ($\phi^L$) and $1-s_d(x)L_d(A)$ ($\phi^U$). Setting $\Phi^L(x):=\phi^L[S_6(x)]\prod_{d\in S_{\mathrm{rem}}(x)}(1-s_d(x)Q_{\mathrm{start}}^U(t_d))$ and $\Phi^U(x):=\phi^U[S_6(x)]\prod_{d\in S_{\mathrm{rem}}(x)}(1-s_d(x)q_{\min,d}^L)$ ($(1-s_0)$ at $x=t_d$) encloses $Q_{\mathrm{end}}(x)/Q_{\mathrm{start}}(x)\in[\Phi^L(x),\Phi^U(x)]$ and $G_c(x)\le Q_{\mathrm{start}}^U(x)(1-\Phi^L(x))$.
+\end{prop}
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth,
+  dnode/.style={draw,rounded corners=3pt,align=center,font=\scriptsize\bfseries,inner sep=4pt,minimum width=1.45cm,minimum height=0.6cm}]
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries,above] at (3.2,3.70) {(a) Per-cell subset DAG on $S(x)=\{d_1,d_2\}$};
+    \node[dnode,fill=gray!10,draw=gray!70!black] (n0) at (3.2,3.10) {$\varnothing$ ($\phi=1$)};
+    \node[dnode,fill=teal!15,draw=teal!70!black] (n1) at (1.1,1.72) {$\{d_1\}$};
+    \node[dnode,fill=blue!12,draw=blue!70!black] (n2) at (5.3,1.72) {$\{d_2\}$};
+    \node[dnode,fill=orange!15,draw=orange!80!black] (n12) at (3.2,0.35) {$\{d_1,d_2\}$ ($\min/\max$)};
+
+    \draw[->,thick,teal!70!black] (n0.south west) -- (n1.north)
+      node[midway,above left,font=\tiny,align=right]{$1-s_1(x)U_1(\varnothing)$};
+    \draw[->,thick,blue!70!black] (n0.south east) -- (n2.north)
+      node[midway,above right,font=\tiny,align=left]{$1-s_2(x)U_2(\varnothing)$};
+    \draw[->,thick,teal!70!black] (n1.south) -- (n12.north west)
+      node[midway,below left,font=\tiny,align=right]{$1-s_2(x)U_2(\{d_1\})$\\[-1pt]{\tiny($d_1$ drained $t_2$!)}};
+    \draw[->,thick,blue!70!black] (n2.south) -- (n12.north east)
+      node[midway,below right,font=\tiny,align=left]{$1-s_1(x)U_1(\{d_2\})$\\[-1pt]{\tiny($d_2$ drained $t_1$!)}};
+  \end{scope}
+
+  \begin{scope}[xshift=8.5cm]
+    \node[font=\scriptsize\bfseries,above] at (3.4,3.70) {(b) Intra-cycle exclusion vs.\ 1-Box};
+    \node[draw,rounded corners=3pt,fill=gray!5,align=flush left,font=\scriptsize,text width=6.5cm,inner sep=6pt] at (3.4,1.72) {
+      \textbf{Why $U_d(A) < Q_{\mathrm{start}}^U(t_d)$ cuts the Light gap:}\\[4pt]
+      $\bullet$ \emph{1-Box:} fires both $d_1,d_2$ at full $Q_{\mathrm{start}}^U(t_d)$ simultaneously ($1.1356\times$ root gap).\\[2pt]
+      $\bullet$ \emph{Per-cell $2^{|S(x)|}$ DP:} once $d_1\in A$ fires, target $t_2$ drops by $(1-s_1(t_2)q_{\min,1}^L)$, shrinking $U_2(\{d_1\})$ before $d_2$ hits $x$.\\[2pt]
+      $\bullet$ \emph{Local scaling:} $O(\Ncell\cdot 2^{\min(|S(x)|,6)})$ scalar ops/cycle; cuts Light $\overline{U}/F^*$ to $1.0662\times$ ($1.0538\times$ w/ cons.).
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Per-cell $2^{|S(x)|}$ Light DP (Proposition~\ref{prop:light_dp}). Tracking local firing masks $A\subseteq S_6(x)$ captures mutual drain $U_2(\{d_1\})<Q_{\mathrm{start}}^U(t_2)$ without global $2^M$ state overhead.}\label{fig:light_dp_tree}
+\end{figure}
+
+\subsection{Post-Boundary Exact-\texorpdfstring{$P$}{P} Tail Pruning at \texorpdfstring{$c = K - 2$}{c = K - 2}}\label{subsec:post_boundary}
+
+When $K\ge 2$, every batched row completes boundary $c=K-2$ with an \textbf{exact, zero-width state} $(Q, P, \rho, a, G_{\le K-2})$. Before Cycle~$K-1$'s $M$ Kirkwood tensor updates, one vectorized Stage-1 check prunes $87\%\text{--}89\%$ of doomed rows (Figure~\ref{fig:post_boundary_gate}):
+
+\begin{prop}[Post-Boundary Exact-$P$ Tail Pruning]\label{prop:post_boundary}
+Assume $K\ge 2$, and let a batched row enter Cycle~$K-1$ ($c=K-2$ done) with exact state $(Q_{\mathrm{start}}, P_{\mathrm{start}}, a, G_{\le K-2})$ and prefix $\sum_{x\in\Active}F_{<K-1}(x)$. Using $\rho_{\mathrm{start},d}(x)=P_{d,\mathrm{start}}(x)/Q_{\mathrm{start}}(x)$ ($0$ if $Q_{\mathrm{start}}(x)=0$, where $G_{K-1}^U(x):=0$), let $\rho_{\mathrm{tail},d}^U(x)$ and $Q_{K-1,\mathrm{end}}^L(x)$ come from~\eq{eq:rho_ql} and Proposition~\ref{prop:tarski_canopy}(1). Then
+\[
+\begin{aligned}
+G_{K-1}(x) \;\le\; G_{K-1}^U(x) := \min\Biggl(&Q_{\mathrm{start}}(x) - Q_{K-1,\mathrm{end}}^L(x),\;\; \sum_{d=1}^M s_d(x)\,P_{d,\mathrm{start}}(x),\\
+&\; Q_{\mathrm{start}}(x)\Biggl(1 - (1-s_0)^{\Ind_{x\in T}}\!\!\prod_{d:\,t_d\neq x}\!\!\bigl(1 - s_d(x)\rho_{\mathrm{tail},d}^U(x)\bigr)\Biggr)\Biggr),
+\end{aligned}
+\]
+and any row satisfying
+\[
+\sum_{x\in\Active}F_{<K-1}(x) \;+\; \sum_{x\in\Active\setminus\Cclr}\frac{\gamma_{K-1}(x)}{9}\,G_{K-1}^U(x) \;+\; \sum_{t_d\in\Cclr}\frac{\gamma_{K-1}(t_d)}{9}\bigl(a_d - Q_{K-1,\mathrm{end}}^L(t_d)\bigr) \;<\; \Finc - 10^{-12}
+\]
+is safely pruned at boundary $c = K - 2$.
+\end{prop}
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.72,transform shape,>=Stealth,
+  gbox/.style={draw,rounded corners=3pt,align=center,font=\scriptsize,inner sep=4pt,minimum height=1.18cm}]
+  \node[gbox,fill=gray!10,draw=gray!65!black,minimum width=3.6cm] (pre) at (0,0)
+    {\textbf{Boundary $c=K-2$ Done}\\$100\%$ rows; exact zero-width\\{\tiny $(Q_{\mathrm{start}},P_{\mathrm{start}},a,F_{<K-1})$; 0 canopy slack}};
+
+  \node[gbox,fill=blue!8,draw=blue!65!black,minimum width=3.8cm] (gate) at (4.9,0)
+    {\textbf{Exact-$P$ Stage-1 Gate}\\1-cycle $Q_{K-1,\mathrm{end}}^L$ + 3-way $G_{K-1}^U$\\{\tiny Vectorized check ($\sim 1.2\,\mathrm{ms}/\text{subset}$)}};
+
+  \node[gbox,fill=orange!12,draw=orange!75!black,minimum width=2.9cm] (cmp) at (9.6,0)
+    {\textbf{Threshold Test}\\Prefix $+$ Cycle-$K{-}1$ UB\\{\tiny $< \Finc - 10^{-12}$?}};
+
+  \node[gbox,fill=teal!12,draw=teal!70!black,minimum width=2.9cm] (surv) at (13.8,0)
+    {\textbf{Survive ($11\text{--}13\%$)}\\\textbf{Run Cycle $K-1$}\\{\tiny Full $M$ Kirkwood steps}};
+
+  \node[gbox,fill=red!10,draw=red!75!black,minimum width=3.6cm] (prune) at (9.6,-1.75)
+    {\textbf{Pruned ($87\text{--}89\%$ of rows)}\\Drop before Cycle-$K{-}1$ tensor work};
+
+  \draw[->,thick] (pre) -- (gate);
+  \draw[->,thick] (gate) -- (cmp);
+  \draw[->,thick,teal!70!black] (cmp) -- node[above,font=\tiny\bfseries]{No} (surv);
+  \draw[->,thick,red!75!black] (cmp) -- node[right,font=\tiny\bfseries]{Yes} (prune);
+\end{tikzpicture}
+\caption{Post-Boundary Exact-$P$ Tail Gate at $c=K-2$ (Proposition~\ref{prop:post_boundary}). Exact inputs $(Q_{\mathrm{start}},P_{\mathrm{start}},a)$ give tight 1-cycle ceilings ($\sim 1.2\,\mathrm{ms}/\text{subset}$) cutting $87\%\text{--}89\%$ of rows before Cycle~$K-1$.}\label{fig:post_boundary_gate}
+\end{figure}
+
+% =====================================================================
+\section{Mazurkiewicz Trace Lex-Min Partial-Order Reduction (POR)}\label{sec:por}
+
+Dispensers with disjoint $5\times 5$ windows ($\mathcal{N}_u\cap\mathcal{N}_v=\varnothing$) commute in \textbf{Exact~$2^M$} and \textbf{Light}, so retaining only the lexicographically smallest schedule per trace drops no optimum. In \textbf{Pairs $+$ Kirkwood}, however, overlapping bridge dispensers $(w_1, w_2)$ induce tiny $\kappa$ order drift ($\le 2.63\times 10^{-7}$ in sweeps; $6.64\times 10^{-7}\text{--}8.16\times 10^{-7}$ on a $6\times 6$ 4-dispenser bridge), whereas distinct connected components of $G_{\mathrm{win}}(\Blocked)$ satisfy $P_e(x)\equiv Q(x)Q(t_e)$ and commute with $0.00$ error (Figure~\ref{fig:por_bridge}).
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.47,transform shape,>=Stealth]
+  \begin{scope}[xshift=0cm]
+    \node[above,font=\small\bfseries] at (3.0,6.22) {(a) Disconnected $G_{\mathrm{win}}(\Blocked)$ ($\mathcal{N}_u\cap\mathcal{N}_v=\varnothing$)};
+    \fill[gray!8] (0,0) rectangle (6,6);
+    \fill[teal!14] (0,3) rectangle (3,6);
+    \draw[teal!70!black,thick,dashed] (0,3) rectangle (3,6);
+    \fill[blue!12] (3,0) rectangle (6,3);
+    \draw[blue!70!black,thick,dashed] (3,0) rectangle (6,3);
+
+    \fill[teal!35] (0,5) rectangle (1,6); \draw[teal!80!black,very thick] (0,5) rectangle (1,6);
+    \node[font=\footnotesize\bfseries,teal!60!black] at (0.5,5.5) {$u$};
+    \fill[blue!32] (5,0) rectangle (6,1); \draw[blue!80!black,very thick] (5,0) rectangle (6,1);
+    \node[font=\footnotesize\bfseries,blue!65!black] at (5.5,0.5) {$v$};
+
+    \draw[step=1cm,gray!55,thin] (0,0) grid (6,6);
+    \draw[black,thick] (0,0) rectangle (6,6);
+    \node[below,font=\scriptsize,align=center] at (3.0,-0.25)
+      {Windows disjoint \& unbridged:\\
+       $P_v(x)=Q(x)Q(t_v)$ $\Rightarrow$ \textbf{0.00 error} (Light, Kirkwood, Exact)};
+  \end{scope}
+
+  \begin{scope}[xshift=9.6cm]
+    \node[above,font=\small\bfseries] at (3.0,6.22) {(b) Bridged layout: $u=(0,4)$, $v=(5,4)$ via $(2,4),(3,4)$};
+    \fill[gray!8] (0,0) rectangle (6,6);
+    \fill[teal!12] (2,3) rectangle (6,6);
+    \fill[blue!10] (2,0) rectangle (6,3);
+    \draw[orange!85!black,very thick,dashed] (2,1) rectangle (6,5);
+
+    \fill[teal!35] (4,5) rectangle (5,6); \draw[teal!80!black,very thick] (4,5) rectangle (5,6);
+    \node[font=\footnotesize\bfseries,teal!60!black] at (4.5,5.5) {$u$};
+    \fill[orange!35] (4,3) rectangle (5,4); \draw[orange!80!black,very thick] (4,3) rectangle (5,4);
+    \node[font=\footnotesize\bfseries,orange!70!black] at (4.5,3.5) {$w_1$};
+    \fill[orange!35] (4,2) rectangle (5,3); \draw[orange!80!black,very thick] (4,2) rectangle (5,3);
+    \node[font=\footnotesize\bfseries,orange!70!black] at (4.5,2.5) {$w_2$};
+    \fill[blue!32] (4,0) rectangle (5,1); \draw[blue!80!black,very thick] (4,0) rectangle (5,1);
+    \node[font=\footnotesize\bfseries,blue!65!black] at (4.5,0.5) {$v$};
+
+    \draw[step=1cm,gray!55,thin] (0,0) grid (6,6);
+    \draw[black,thick] (0,0) rectangle (6,6);
+    \node[below,font=\scriptsize,align=center] at (3.0,-0.25)
+      {$\mathcal{N}_u\cap\mathcal{N}_v=\varnothing$ (Exact \& Light: \textbf{0.00 diff}),\\
+       bridge $(w_1,w_2)$ induces $6.64\times 10^{-7}$ Kirkwood drift at $K=2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Mazurkiewicz POR commutativity vs.\ Kirkwood bridges on $6\times 6$. (a)~Disconnected components of $G_{\mathrm{win}}(\Blocked)$ commute identically in all three models. (b)~On $\{(2,4),(3,4),(0,4),(5,4)\}$, $(u,v)$ commutes identically in Light and Exact~$2^M$, whereas Kirkwood closure across $(w_1,w_2)$ shows $6.64\times 10^{-7}$ ($K=2$) to $8.16\times 10^{-7}$ ($K=5$) drift.}\label{fig:por_bridge}
+\end{figure}
+
+Equip $\Grid$ with row-major $\mathrm{idx}(r,\mathrm{col}) := rW + \mathrm{col}$ ($\mathrm{col}\in\{0,\dots,W-1\}$), order $T=\{t_1,\dots,t_M\}$ by $\mathrm{idx}(t_1)<\dots<\mathrm{idx}(t_M)$, and define \allowbreak $I_{\mathrm{win}} := \{(u,v): u\neq v,\,\mathcal{N}_u\cap\mathcal{N}_v=\varnothing\}$ and \allowbreak $I_{\mathrm{comp}} := \{(u,v): u,v\text{ in distinct components of }G_{\mathrm{win}}(\Blocked)\}\subseteq I_{\mathrm{win}}$, generating Mazurkiewicz traces $[\pi]_I$.
+
+\begin{prop}[Mazurkiewicz POR \& \texorpdfstring{$\mathcal{F}_1(T, \Cclr)$}{F\_1(T, C\_clr)} Compatibility]\label{prop:por}
+Let $H := \mathrm{Stab}_{G_{\Blocked,\mathrm{pin},\mathrm{noclr}}}(T_{\mathrm{free}},\Cclr^{\mathrm{free}})$ (\cite[Theorem~7.1, Corollary~7.2]{colyer2026pruning}; reducing to $\mathrm{Stab}_{\Gblk}(T,\Cclr)$ without pinned/clear-disabled cells) under any clearing, stem jamming, \code{PBLOCK}, root popping, and \code{post\_growth}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Exact commutativity)} Adjacent $I_{\mathrm{win}}$-swaps preserve $(F,\Braw,C_{\mathrm{comp}})$ in \textbf{Light} and \textbf{Exact~$2^M$}; $I_{\mathrm{comp}}$-swaps preserve $(F,\Braw,C_{\mathrm{comp}})$ in \textbf{Pairs $+$ Kirkwood} (above $10^{-15}$ underflow).
+    \item \emph{(Prefix lex-min test)} $\pi=(\pi_1,\dots,\pi_M)\in\mathrm{Perm}(T)$ equals $\min_{\mathrm{lex}}[\pi]_I$ \textbf{iff} for all $1\le j < h \le M$,
+    \begin{equation}\label{eq:por_cond}
+    \mathrm{idx}(\pi_j) > \mathrm{idx}(\pi_h) \quad\Longrightarrow\quad \exists\, r\in\{j,\dots,h-1\}\text{ with } (\pi_r,\pi_h)\notin I.
+    \end{equation}
+    (Adjacent-only tests fail: for $T=\{1,2,3\}$ with $(1,3)\notin I$, $\pi=(3,1,2)$ has no adjacent $I$-inversion yet $(2,3,1)<_{\mathrm{lex}}(3,1,2)$.)
+    \item \emph{(Joint compatibility with $\mathcal{F}_1(T,\Cclr)$ and all-depth stabilisers)} Every $\pi^* := \min_{\mathrm{lex}}\allowbreak\bigcup_{\tau\in H}[\tau(\pi)]_I$ preserves $(F,\allowbreak\Braw,\allowbreak C_{\mathrm{comp}})$ and obeys~\eq{eq:por_cond} (slot-$h$ backward scan $r=h-1,\dots,1$) as well as all-depth stabiliser minimality: $\forall\,h\in\{1,\dots,M\}$, $\forall\,\tau\in\mathrm{Stab}_H(\pi^*_{1:h-1})$, $\mathrm{idx}(\tau(\pi^*_h))\ge\mathrm{idx}(\pi^*_h)$ ($\pi^*_1\in\mathcal{F}_1(T,\Cclr)$ at $h=1$).
+    \item \emph{(Bridged-Kirkwood caveat)} Under $I_{\mathrm{win}}$ across $G_{\mathrm{win}}(\Blocked)$ bridges, Kirkwood drifts up to $2.63\times 10^{-7}$ in sweeps ($6.64\times 10^{-7}$ at $K=2$, $7.81\times 10^{-7}$ at $K=3$, $8.16\times 10^{-7}$ at $K=5$ on $\{(2,4),(3,4),(0,4),(5,4)\}$ on $6\times 6$). Hence Kirkwood uses $I_{\mathrm{comp}}$, while Light and Exact~$2^M$ use $I_{\mathrm{win}}$.
+\end{enumerate}
+\end{prop}
+
+% =====================================================================
+\section{Empirical Benchmarks and Unified Cell State}\label{sec:benchmarks}
+
+Tables~\ref{tab:bench_4x4} and~\ref{tab:bench_por} compile all verified BnB and POR reductions ($0$ dominance violations across all tested models), and Figure~\ref{fig:unified_state} diagrams the unified cell pipeline.
+
+\begin{table}[tbh]\centering
+\resizebox{\linewidth}{!}{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Benchmark / Metric & Baseline & Tightened (Sections~\ref{sec:rho_box}--\ref{sec:por}) & Reduction / Speedup & Verified Optimum / Accuracy\\ \midrule
+$4{\times}4, M{=}5, K{=}3$ Kirkwood ($y{+}1$: \code{wart+pop}) & $66{,}204$ leaves ($99.8\%$ BF) & $\mathbf{4{,}950}$ leaves & $\mathbf{13.4\times}$ fewer leaves & $F^* = 1.614650$ (exact match)\\
+$4{\times}4, M{=}5, K{=}3$ Light ($y{+}1$: \code{wart+pop}) & $33{,}970$ leaves & $\mathbf{2{,}364}$ leaves & $\mathbf{14.4\times}$ fewer leaves & $F^* = 1.626038$ (exact match)\\
+$4{\times}4, M{=}5, K{=}3$ Light Stage-1 root ($\overline{U}/F^*$) & $1.1356\times$ & $\mathbf{1.0662\times}$ ($1.0538\times$ w/ cons.) & $55/567$ root-pruned & $0$ violations ($15\times 120$ perms)\\
+$4{\times}4, M{=}6, K{=}2$ Kirkwood ($y{+}1$: \code{wart+pop}) & $\sim 1{,}788\,\mathrm{s}$ & $\mathbf{20.2\,\mathrm{s}}$ & $\mathbf{\sim 88.5\times}$ speedup & $1{,}051$ canonical sets\\
+Batched Post-Boundary Exact-$P$ ($c=K-2$) & $100\%$ Cycle $K{-}1$ rows & $\mathbf{11\text{--}13\%}$ surviving rows & $\mathbf{87\text{--}89\%}$ row cut & $\sim 1.2\,\mathrm{ms}/\text{sub}$, $0$ loss\\ \bottomrule
+\end{tabular}}
+\caption{Verified $4\times 4$ BnB reductions and Post-Boundary Exact-$P$ tail pruning under 3D $y{+}1$ mechanics ($4\times 4, M=5, K=3$ has $567$ canonical sets, $66{,}312$ pure $\mathcal{F}_1$-reduced schedules, and $66{,}324$ total Brute Force evals incl.\ $12$ warm starts).}\label{tab:bench_4x4}
+\end{table}
+
+\begin{table}[tbh]\centering
+\resizebox{\linewidth}{!}{\scriptsize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Grid ($M$) & $6{\times}6$ ($M{=}4$) & $6{\times}6$ ($M{=}5$) & $7{\times}7$ ($M{=}3$) & $7{\times}7$ ($M{=}5$) & $8{\times}8$ ($M{=}3$) & $8{\times}8$ ($M{=}6$) & $8{\times}8$ ($M{=}7$) \\ \midrule
+Window-POR cut ($I_{\mathrm{win}}$: Light / Exact) & $16.5\%$ & $21.0\%$ & $23.7\%$ & $43.6\%$ & $33.9\%$ & $67.9\%$ & $75.1\%$ \\
+Component-POR cut ($I_{\mathrm{comp}}$: Kirkwood) & $2.1\%$ & $0.9\%$ & $13.8\%$ & $6.1\%$ & $23.5\%$ & $10.4\%$ & --- \\ \bottomrule
+\end{tabular}}
+\caption{Measured combined permutation reduction (all-depth stabiliser + Mazurkiewicz trace lex-min POR) relative to $\mathcal{F}_1(T,\Cclr)$ on $6\times 6\text{--}8\times 8$ grids ($6{\times}6, M{=}4$, $7{\times}7, M{=}3$, $8{\times}8, M{=}3$ exhaustive; others $200\text{--}400$ sampled sets; ``---'' indicates $I_{\mathrm{comp}}$ was not benchmarked at $8{\times}8, M{=}7$). Across the full $6{\times}6\text{--}8{\times}8$ window-POR sweep (incl.\ $15.4\%$ exact at $8{\times}8, M{=}2$), cuts span $15.4\%\text{--}78.5\%$.}\label{tab:bench_por}
+\end{table}
+
+\begin{figure}[tbh]\centering
+\begin{tikzpicture}[scale=0.73,transform shape,>=Stealth,
+  ubox/.style={draw,rounded corners=3pt,align=center,font=\scriptsize,inner sep=4pt,minimum height=1.28cm}]
+  \node[ubox,fill=gray!10,draw=gray!65!black,minimum width=3.3cm] (st) at (0,0)
+    {\textbf{Unified Cell/Box State}\\$(Q, P, \rho, a)$ + accumulators\\{\tiny $(W_c^{\mathrm{pre}}, R_{c,\mathrm{in}}, W_{\mathrm{wall},<c})$}\\{\tiny $(P_{\mathrm{pop},<c}, G_{\le c}, C_{\mathrm{comp}})$}};
+
+  \node[ubox,fill=blue!8,draw=blue!65!black,minimum width=3.0cm] (fire) at (4.5,0)
+    {\textbf{Firing ($\mathrm{Step}_d$ / Tarski)}\\Exact $(Q,P,\rho)$ + $5{\times}5$ sparse\\{\tiny $\mathcal{K}$-kink extrema; 3 Tarski iters}};
+
+  \node[ubox,fill=orange!10,draw=orange!75!black,minimum width=2.9cm] (clr) at (9.0,0)
+    {\textbf{Clear ($\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ / $\UClr$)}\\Reset $\Cclr$, jam $a_d$, $R_c^{\mathrm{mid}}=0$\\{\tiny $Q_{\mathrm{end}}^U$ via Seq.\ Fr\'echet}};
+
+  \node[ubox,fill=teal!10,draw=teal!65!black,minimum width=3.3cm] (can) at (13.6,0)
+    {\textbf{$y{+}1$ Boundary \& Abel}\\Cons.\ $R_c^{\mathrm{mid}}, W_c^{\mathrm{mid},L}, g_c^L>0$\\{\tiny $\sigma_c(x)$ cancels in $\rho$; $\theta_x$-pop}};
+
+  \draw[->,thick] (st) -- (fire);
+  \draw[->,thick] (fire) -- (clr);
+  \draw[->,thick] (clr) -- (can);
+  \draw[->,thick,dashed,teal!70!black] (can.south) -- ++(0,-0.48) -| node[pos=0.25,below,font=\tiny\bfseries]{Cycle $c{+}1$ (cycles $c\le K-2$; at $c=K-2$ run Exact-$P$ tail prune; POR filters DFS permutations)} (fire.south);
+\end{tikzpicture}
+\caption{Unified state pipeline consolidating Light, Pairs $+$ Kirkwood, Exact~$2^M$, clearing/jamming, 3D $y{+}1$ canopy boundaries, Abel \code{post\_growth} accounting, and Mazurkiewicz POR across one coherent platform state representation.}\label{fig:unified_state}
+\end{figure}
+
+% =====================================================================
+\appendix
+\section{Proofs}\label{app:proofs}
+\small
+
+\begin{proof}[Proof of Theorem~\ref{thm:rho_step}]
+\emph{(1)} Since $Q'(x)=Q(x)(1-s_e(x)\rho_e(x))=Q(x)-s_e(x)P_e(x)$ and $P_e(x)\le Q(x)$,~\eq{eq:rho_ql}--\eq{eq:rho_qu} follow directly.
+\emph{(2)} Dividing $P'_e(x)=m\rho_e(x)Q(x)$ ($m:=m_e(\{x,t_e\})$) by $Q'(x)$ yields $f(\rho)=\frac{m\rho}{1-s\rho}$ with $f'(\rho)=\frac{m}{(1-s\rho)^2}>0$ when $m>0$ ($m\le 1-s_e(x)\implies f(1)\le 1$); $\rho'_d(t_e)=\frac{m_e(\{t_e,t_d\})}{1-s_0}\rho_d(t_e)$ scales monotonically in $(0,1]$.
+\emph{(3)} Dividing~\cite[Eq.~(4)--(5)]{colyer2026pruning} by $Q'(x)$ via $P_e(t_d)-Q(t_d)=-Q(t_d)(1-\rho_e(t_d))$ and $\frac{P_e(t_d)}{Q(t_d)Q(t_e)}=\frac{\rho_e(t_d)}{Q(t_e)}$ yields~\eq{eq:rho_off}--\eq{eq:tilde_lo}. For~(a), with $\beta:=\rho_e(x)\rho_e(t_d)/Q(t_e)\ge 0$ and $h_0:=\min(\rho_e(x),P_e(t_d)/Q(x))$, $\min(\tilde{\mathrm{hi}},\beta\rho_d)=\min(\min(1,\beta)\rho_d,h_0)$ and $\tilde{\mathrm{lo}}(\rho_d)$ have $\rho_d$-slopes in $[0,1]$, so $\partial\rho'_d/\partial\rho_d=(1-s_e(\{x,t_d\})\partial\tilde{\kappa}/\partial\rho_d)/(1-s_e(x)\rho_e)\ge 0$. For~(b), $1-\rho_e(t_d)\ge 0$ and $1-\rho_d(t_e)\ge 0$ make $\tilde{\mathrm{lo}}$ increase in $(Q(x),\rho_e(t_d),\rho_d(t_e))$ and decrease in $(Q(t_d),Q(t_e))$, while $\tilde{\mathrm{hi}}$ and $\tilde{\mathrm{raw}}$ reverse those monotonicities and increase in $P_e(t_d)$. Substituting corners under the global convention and $D_0/D_+$ split yields ($r:=\rho_e(x)$, constants $a_0,b_0,c_0\ge 0$, $\mu:=\rho_d^\bullet\mu_{\mathrm{ratio}}^\bullet$, $m:=\min(1,\mu)$):
+\[
+\tilde{\kappa}^L(r)=\max\bigl(a_0,\,r-b_0,\,\min(c_0,mr)\bigr),\qquad \tilde{\kappa}^U(r)=\min\bigl(c_0,\,r,\,\max(a_0,r-b_0,mr)\bigr).
+\]
+Pairwise crossings of $\{c_0,r,a_0,r-b_0,mr\}$ with $r>0$ give $\le 5$ interior kinks $\{c_0/m,a_0/m,a_0+b_0,b_0/(1-m),b_0+c_0\}$ for $\tilde{\kappa}^L$ and at most $\{a_0,c_0\}$ extra for $\tilde{\kappa}^U$. On each affine piece $\tilde{\kappa}^\bullet(r)=A_k+B_k r$, $h(r)=\frac{(\rho_d-s_e(\{x,t_d\})A_k)-s_e(\{x,t_d\})B_k r}{1-s_e r}$ has constant-sign numerator $s_e(\rho_d-s_e(\{x,t_d\})A_k)-s_e(\{x,t_d\})B_k$ in $h'(r)$, attaining extrema on $\mathcal{K}$; refreshing $[\rho'^L,\rho'^U]$ and $P'^{[L,U]}$ preserves enclosure.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:tarski_canopy}]
+\emph{(1)} Since $Q,P$ decrease within a cycle, $\mathcal{S}_{\mathrm{reach}}\subseteq B_{\mathrm{tail}}^{(0)}$. Inductively from $\mathcal{S}_{\mathrm{reach}}\subseteq B_{\mathrm{tail}}^{(t)}$, Theorem~\ref{thm:rho_step} gives~(i), and every $e\in\mathcal{R}\setminus\{d\}$ scales $\rho_d(x)$ by a factor in $[\underline{\eta}_{e,d},\overline{\eta}_{e,d}]$ (bounded at $\rho_{\mathrm{tail},d}^L=0$ via $\overline{\zeta}_{e,d}=1$); taking $\min(1,\underline{\eta}_{e,d})$ and $\max(1,\overline{\eta}_{e,d})$ covers all prefixes $S\subseteq\mathcal{R}\setminus\{d\}$ ($e=d$ acts only after the tail on $\rho_{\mathrm{end},d}$), and intersection keeps $\mathcal{S}_{\mathrm{reach}}\subseteq B_{\mathrm{tail}}^{(t+1)}\subseteq B_{\mathrm{tail}}^{(t)}$.
+\emph{(2)} Dividing $P'_{\mathrm{pop},e}(x)=c_x[c_{t_e}+(1-c_{t_e})Q_{\mathrm{mid}}(t_e)]+(1-c_x)Q_{\mathrm{mid}}(x)[c_{t_e}+(1-c_{t_e})\rho_{\mathrm{mid},e}(x)]$ by $Q'_{\mathrm{pop}}(x)$ yields~\eq{eq:rho_pop} and puts affine extrema at $\{\theta_x^L,\theta_x^U\}$; cancelling $\sigma_c(x)>0$ yields~\eq{eq:rho_wall}; $\mathrm{Join}$ and $\mathrm{Clear}$ follow from~\cite[Proposition~10.2]{colyer2026pruning}.
+\emph{(3)} For $h=0$, $Q'(x)/Q(x)\ge 1-s_d(x)\rho_{\mathrm{tail},d}^U(x)$ ($1-s_0$ at $t_d=x$) multiplies to~\eq{eq:gcyc_mul}; for $h>0$, adding $\sum_{j=1}^h s_{\pi_j}(x)P_{\pi_j,\mathrm{bef}\,j}^U(x)$ to the same tail bound from $Q_{c,\mathrm{mid}}^U(x)$ closes the bound.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:conservation_y1}]
+\emph{(1)} Summing $Q_{r,\mathrm{end}}=Q_{r,\mathrm{start}}-G_r$ and $Q_{r+1,\mathrm{start}}=Q_{r,\mathrm{end}}+\Delta Q_{\mathrm{pop},r}-(1-\sigma_r)Q_{r,\mathrm{pop}}$ from $Q_{0,\mathrm{start}}=1$ over $r=0,\dots,c$ telescopes to~\eq{eq:cons_G}; $R_c^{\mathrm{mid}}=\frac{87}{99}G_{\le c}-P_{\mathrm{pop},<c}$ gives~\eq{eq:cons_R}.
+\emph{(2)} Equations~\eq{eq:Rmid_u}--\eq{eq:Rmid_l} and canopy updates follow by monotonicity;~\eq{eq:Wmid_l} follows from $W_{c+1}^{\mathrm{pre}}=0.6\,W_c^{\mathrm{mid}}$ and $W_c^{\mathrm{mid}}(x)=\frac{1}{9}\sum_{r=0}^c 0.6^{c-r}G_r(x)\ge\frac{0.6^c}{9}G_{\le c}(x)$.
+\emph{(3)} Substituting $R_c^{\mathrm{mid}}=R_{c,\mathrm{in}}+\frac{87}{99}(Q_{c,\mathrm{start}}-Q_{c,\mathrm{end}})$ into $Q_{c,\mathrm{pop}}=Q_{c,\mathrm{end}}+\alpha_c R_c^{\mathrm{mid}}$ gives~\eq{eq:qpop_coupled}. Since $f(\alpha,R,S,E)-f(\alpha_c^L,R,S,E)=(\alpha-\alpha_c^L)[R+\frac{87}{99}(S-E)]\ge 0$ for reachable $R\ge 0,S\ge E$ and coefficients $(\alpha_c^L,\frac{87}{99}\alpha_c^L,1-\frac{87}{99}\alpha_c^L)\ge 0$, the minimum lies at $(\alpha_c^L,R_{c,\mathrm{in}}^L,Q_{c,\mathrm{start}}^L,Q_{c,\mathrm{end}}^L)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:abel}]
+Summing $G_c=G_{\le c}-G_{\le c-1}$ ($G_{\le -1}=0$) by parts gives~\eq{eq:abel}'s identity; non-negative weights $\gamma_{K-1}$ and $\gamma_c-\gamma_{c+1}$ preserve $\le$ under $G_{\le c}\le G_{\le c}^U$ (backward $\min$ preserves soundness via $G_{\le c}\le G_{\le c+1}$). Since $G_{\le c}^U\le\sum_{r\le c}G_r^U$ and $G_{\le c}^U\le G_{\le K-1}^U$,~\eq{eq:abel} is at most both $\frac{1}{9}\sum_c\gamma_c G_c^U$ and $\frac{\gamma_0}{9}G_{\le K-1}^U$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:seq_frechet}]
+Exact~$2^M$ and Light hold automatically. In Pairs $+$ Kirkwood, popping scales $P_d(y)-(Q(y)+Q(t_d)-1)$ by $(1-c_y)(1-c_{t_d})\ge 0$ (and $P'_d(t_d)=Q'(t_d)\ge 2Q'(t_d)-1$); \code{PBLOCK} thins by $\sigma_y\sigma_{t_d}$; clearing~\cite[Proposition~10.2, Eq.~(15)]{colyer2026pruning} takes convex combinations of $P_d(y)$ with $\max(P_d(y),a_d Q(y))$, $\max(P_d(y),a_e Q(t_d))$, $\max(P_d(y),a_d a_e)$ (matching $y=t_e\in\Cclr, t_d\in\Cclr$), preserved since $(1-a_d)(1-Q(y))\ge 0\implies a_d Q(y)\ge Q(y)+a_d-1$ (similarly $(1-a_e)(1-Q(t_d))\ge 0$, $(1-a_d)(1-a_e)\ge 0$). On firing $e$: if $y=t_d$, $P'_d(t_d)=Q'(t_d)$; if $e=d, y\neq t_d$ (or $e\neq d, y=t_e$ swapping $e,d$), $P'_d(y)-(Q'(y)+Q'(t_d)-1)=[P_d(y)-(Q(y)+Q(t_d)-1)]+s_0(Q(t_d)-P_d(y))+\Prob(\text{draws hit }y,t_d)P_d(y)\ge 0$; for $e\neq d, y\notin\{t_e,t_d\}$, Boole $s_e(\{y,t_d\})\le s_e(y)+s_e(t_d)$ and $\kappa\le\mathrm{hi}\le\min(P_e(y),P_e(t_d))$ ($\mathrm{lo}\le\mathrm{hi}$) preserve $P'_d(y)\ge Q'(y)+Q'(t_d)-1$.
+\emph{(1)} $Q_{\mathrm{end}}(t_d)\le(1-s_0)Q_{\mathrm{bef}\,d}(t_d)\implies Q_{\mathrm{bef}\,d}(t_d)\ge u_d^{\mathrm{pre}}$, so $Q_{\mathrm{aft}\,d}(y)\le f_d(Q_{\mathrm{bef}\,d}(y))$ and $f_d$ has slopes $\{1,1-s_d\}\ge 0$.
+\emph{(2)} With $\theta_i:=1-u_i^{\mathrm{pre}}$ ($0\le\theta_1\le\theta_2\le 1$) and $f_i(q)=\min(q,(1-s_i)q+s_i\theta_i)$, cases $q\le\theta_2$ give $f_2(f_1(q))=f_1(q)=f_1(f_2(q))$; for $q>\theta_2$, $f_2(q)\ge\theta_2\ge\theta_1$ gives $f_1(f_2(q))=(1-s_1)(1-s_2)q+s_2(1-s_1)\theta_2+s_1\theta_1\le f_1(q)$ while $[(1-s_1)(1-s_2)q+s_1(1-s_2)\theta_1+s_2\theta_2]-f_1(f_2(q))=s_1 s_2(u_1^{\mathrm{pre}}-u_2^{\mathrm{pre}})\ge 0$.
+\emph{(3)} Inducting~(1) from $Q_0(y)\le Q_{\mathrm{in}}^U(y)$ bounds $Q_{c,\mathrm{end}}(y)\le(f_{\sigma(k)}\circ\dots\circ f_{\sigma(1)})(Q_{\mathrm{in}}^U(y))$, and bubble-sorting inversions via~(2) and~(1) proves descending $u^{\mathrm{pre}}$ maximises the composition ($f_{d^*}$ first at $y=t_{d^*}$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:light_dp}]
+Under any $\sigma\in\mathrm{Perm}(\mathcal{R})$, let $d\in S_6(x)$ fire after local prefix $A\subseteq S_6(x)\setminus\{d\}$ and $B\subseteq\mathcal{O}(x)$. Each $e\in A$ has $Q_{\mathrm{bef}\,e}(t_e)\ge q_{\min,e}^L$ so $Q_{\mathrm{bef}\,d}(t_d)\le U_d(A)$, and only $A\cup B\subseteq A\cup\mathcal{O}(x)$ precedes $d$ so $Q_{\mathrm{bef}\,d}(t_d)\ge L_d(A)$; multiplying over $S_6(x)$ and bounding $S_{\mathrm{rem}}(x)$ by $[q_{\min,d}^L,Q_{\mathrm{start}}^U(t_d)]$ ($(1-s_0)$ at $x=t_d$) encloses $Q_{\mathrm{end}}(x)/Q_{\mathrm{start}}(x)\in[\Phi^L(x),\Phi^U(x)]$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:post_boundary}]
+Since $K\ge 2$, exact fungi at $c=K-2$ equal $\sum_{x\in\Active}F_{<K-1}(x) + \sum_{x\in\Active\setminus\Cclr}\tfrac{\gamma_{K-1}(x)}{9}G_{K-1}(x)$ plus $\sum_{t_d\in\Cclr}\tfrac{\gamma_{K-1}(t_d)}{9}(a_d-Q_{K-1,\mathrm{end}}(t_d))$. At $Q_{\mathrm{start}}(x)=0$, $G_{K-1}(x)=0=G_{K-1}^U(x)$; otherwise Proposition~\ref{prop:tarski_canopy}(1), $P_d$ monotonicity, and Proposition~\ref{prop:tarski_canopy}(3) ($h=0$) give the 3-way $G_{K-1}^U(x)$, while $Q_{K-1,\mathrm{end}}(t_d)\ge Q_{K-1,\mathrm{end}}^L(t_d)$ closes the cleared sum.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:por}]
+\emph{(1)} Under $(u,v)\in I_{\mathrm{win}}$, Light updates disjoint cells; in Exact~$2^M$, $m_u(S\cup\{t_v\})=m_u(S)$ and $m_v(S\cup\{t_u\})=m_v(S)$ make two applications of~\cite[Eq.~(7)]{colyer2026correlation} commute identically. For Pairs $+$ Kirkwood under $(u,v)\in I_{\mathrm{comp}}$, let $D_\ell$ be $G_{\mathrm{win}}(\Blocked)$'s components and $\mathcal{U}_\ell:=\bigcup_{d\in D_\ell}\mathcal{N}_d$. Induct that $P_e(x)=Q(x)Q(t_e)$ for $e\in D_b, x\in\mathcal{U}_a$ ($D_a\neq D_b$): firing $d\in D_a$ has $p_d(t_e)=0\implies s_d(\{x,t_e\})=s_d(x)$ and $\kappa_{\mathrm{raw}}=P_d(x)Q(t_e)\in[\mathrm{lo},\mathrm{hi}]$, giving $P'_e(x)=Q'(x)Q'(t_e)$; clearing~\cite[Proposition~10.2, Eq.~(15)]{colyer2026pruning} preserves $Q(x)Q(t_e)\le\min(a_d Q(t_e),a_e Q(x),a_d a_e)$; $\mathrm{pop}$ and \code{PBLOCK} factor through $c_x+(1-c_x)Q_{\mathrm{mid}}(x)$ and $\sigma_c(x)\sigma_c(t_e)$ using order-invariant cycle-end cell totals, so $(u,v)\in I_{\mathrm{comp}}$ swaps commute identically.
+\emph{(2)} By Cartier--Foata, $[\pi]_I$ comprises linear extensions of trace DAG $D_\pi$. Failing~\eq{eq:por_cond} at $(j,h)$ lets $I$-swaps move $\pi_h$ to slot~$j$, lowering $\mathrm{idx}$ at~$j$. Conversely, if $\pi$ obeys~\eq{eq:por_cond} and $\pi^*=\min_{\mathrm{lex}}[\pi]_I\neq\pi$ first differs at $j$ ($\pi^*_j=\pi_h$, $h>j$), all $\pi_r$ ($j\le r<h$) precede $\pi_h$ in $\pi$ yet follow it in $\pi^*$, forcing $(\pi_r,\pi_h)\in I$ and contradicting~\eq{eq:por_cond}.
+\emph{(3)} Every $\tau\in H$ preserves $\Blocked$, pins, $\mathcal{D}_{\mathrm{noclr}}$, $T$, $\Cclr$, and window overlaps, so $\tau([\sigma]_I)=[\tau(\sigma)]_I$ with identical $(F,\Braw,C_{\mathrm{comp}})$, making $\pi^*=\min_{\mathrm{lex}}[\pi^*]_I$ obey~(a) and $\pi^*\le_{\mathrm{lex}}\tau(\pi^*)$ for all $\tau\in\mathrm{Stab}_H(\pi^*_{1:h-1})$.
+\emph{(4)} Direct evaluation on $\{(2,4),(3,4),(0,4),(5,4)\}\subset 6\times 6$ yields the stated $6.64\times 10^{-7}\text{--}8.16\times 10^{-7}$ Kirkwood drifts.
+\end{proof}
+
+\vspace{-0.4em}
+\begin{thebibliography}{9}\scriptsize
+\bibitem{colyer2026foundations}
+ncolyer, \emph{Foundations of Nether Silviculture: Core Axioms, Foliage Mechanics, and Canonical Notation}, Nether Silviculture working paper series, 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\bibitem{colyer2026correlation}
+ncolyer, \emph{Correcting Mean-Field Factorisation Bias in Coupled Lattice Deposition via Fr\'echet-Bounded Kirkwood Closure}, Nether Silviculture working paper series (Paper~01), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\bibitem{colyer2026pruning}
+ncolyer, \emph{Exact Branch-and-Bound Search for Non-Submodular Sequential Actuator Placement on Grids}, Nether Silviculture working paper series (Paper~02), 2026. Available at \url{https://github.com/ncolyer11/nether-silviculture}.
+\end{thebibliography}
+
+\end{document}
