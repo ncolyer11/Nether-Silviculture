@@ -2,8 +2,6 @@
 
 This glossary introduces every symbol used across [Foundations](notation_and_axioms.tex), [Paper 01](../papers/01_dispenser_correlation_kirkwood/dispenser_correlation_kirkwood.tex), and [Paper 02](../papers/02_optimal_placement_pruning/optimal_placement_pruning.tex), **sorted from concrete Minecraft blocks up to the optimisation math**—so each layer builds naturally on the previous one.
 
-*(Note: All formulas below use standard LaTeX/KaTeX notation so they render cleanly in any Markdown viewer; the `.tex` papers define shorthand macros like `\Grid` for `\mathcal{G}` in [`shared/tex/notation_macros.tex`](../shared/tex/notation_macros.tex).)*
-
 ---
 
 ## How the Layers Fit Together (The Big Picture)
