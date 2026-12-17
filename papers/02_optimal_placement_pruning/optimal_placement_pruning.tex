@@ -622,6 +622,26 @@ Enumerating $G_{\Blocked,\mathrm{pin}}$-canonical unlocked subsets $T_{\mathrm{f
 
 Pinning shrinks the raw placement space from $\binom{\Ncell}{M}$ to $\binom{\Ncell-M_{\mathrm{pin}}}{M-M_{\mathrm{pin}}}$ (e.g.\ pinning $2$ dispensers on $5\times 5, M=6$ cuts raw placements $20\times$, from $177{,}100$ to $8{,}855$) and also tightens the \code{union\_clear} hull of Section~\ref{sec:clearing_bnb}.
 
+\subsection{Clear-disabled cells (\texorpdfstring{$\mathcal{D}_{\mathrm{noclr}}$}{D\_noclr})}\label{subsec:clear_disabled}
+
+A builder may also disable cleared dispensers on a subset of active cells $\mathcal{D}_{\mathrm{noclr}}\subseteq\Active$ (e.g.\ where overhead wiring or hoppers leave room for an uncleared dispenser but not a downward clearing piston), leaving the clear-eligible set $\mathcal{A}_{\mathrm{clr}}:=\Active\setminus\mathcal{D}_{\mathrm{noclr}}$. Requiring consistency with any locked-cleared pins ($T_{\mathrm{pin}}^{\mathrm{clr}}\subseteq\mathcal{A}_{\mathrm{clr}}$), a schedule $(T,\Cclr,\pi)$ is valid iff $T_{\mathrm{pin}}\subseteq T\subseteq\Active$ ($|T|=M$), $\pi\in\mathrm{Perm}(T)$, and
+\[
+T_{\mathrm{pin}}^{\mathrm{clr}}\;\subseteq\;\Cclr\;\subseteq\;T\setminus\bigl(T_{\mathrm{pin}}^{\mathrm{unclr}}\sqcup\mathcal{D}_{\mathrm{noclr}}\bigr).
+\]
+Partitioning the variable-type targets $T_{\mathrm{var}}=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$ into the \emph{clear-eligible} set $T_{\mathrm{var}}^{\mathrm{clr}}:=T_{\mathrm{var}}\setminus\mathcal{D}_{\mathrm{noclr}}$ and the \emph{forced-uncleared} set $T_{\mathrm{var}}^{\mathrm{unc}}:=T_{\mathrm{var}}\cap\mathcal{D}_{\mathrm{noclr}}$ preserves symmetry, \code{union\_clear}, and all BnB bounds with strictly tighter hulls.
+
+\begin{cor}[Clear-disabled symmetry reduction and tightened BnB bounds]\label{cor:clear_disabled}
+Let $\mathcal{D}_{\mathrm{noclr}}\subseteq\Active$ with $T_{\mathrm{pin}}^{\mathrm{clr}}\cap\mathcal{D}_{\mathrm{noclr}}=\varnothing$, and define the clear-constraint-preserving symmetry subgroup
+\[
+G_{\Blocked,\mathrm{pin},\mathrm{noclr}} := \bigl\{\tau\in G_{\Blocked,\mathrm{pin}} : \tau(\mathcal{D}_{\mathrm{noclr}})=\mathcal{D}_{\mathrm{noclr}}\bigr\}.
+\]
+Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{(Exact symmetry \& mask reduction)} Enumerating $G_{\Blocked,\mathrm{pin},\mathrm{noclr}}$-canonical unlocked subsets $T_{\mathrm{free}}\subseteq\Active_{\mathrm{free}}$ of size $M_{\mathrm{free}}$, canonical variable cleared masks $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{var}}^{\mathrm{clr}}$ under $\mathrm{Stab}_{G_{\Blocked,\mathrm{pin},\mathrm{noclr}}}(T_{\mathrm{free}})$ (at most $2^{|T_{\mathrm{var}}^{\mathrm{clr}}|}$ masks), and first firing slot $\pi_1\in\mathcal{F}_1(T,\Cclr)$ under $\mathrm{Stab}_{G_{\Blocked,\mathrm{pin},\mathrm{noclr}}}(T_{\mathrm{free}},\Cclr^{\mathrm{free}})$ omits no achievable $(F,\Braw)$ pair over all valid schedules.
+    \item \emph{(Tightened partial \code{union\_clear} \& $U_{\mathrm{dec}}^{\mathrm{jam}}$)} Replacing $T_{\mathrm{var}}$ by $T_{\mathrm{var}}^{\mathrm{clr}}$ in Theorem~\ref{thm:union_clear}(3), Proposition~\ref{prop:jam_box}(2), and Corollary~\ref{cor:udec_jam}---so that forced-uncleared targets $T_{\mathrm{var}}^{\mathrm{unc}}$ receive zero clearing/survival inflation in \code{union\_clear} and retain $(1-s_0)^c$ decay in $U_{\mathrm{dec}}^{\mathrm{jam}}$---yields strictly tighter sound hulls enclosing all $2^{|T_{\mathrm{var}}^{\mathrm{clr}}|}$ valid masks and preserves Theorem~\ref{thm:global_opt_ext}, Theorem~\ref{thm:bm_filter}, and Corollary~\ref{cor:m_range}.
+\end{enumerate}
+\end{cor}
+
 % =====================================================================
 \section{Basic between-cycle clearing}\label{sec:clearing_bnb}
 
@@ -1071,7 +1091,20 @@ F_{\mathrm{inc},\mathrm{final}} = \max_{M\in[M_{\min},M_{\max}]}\;\max_{(T,\Cclr
 whenever $\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)\ne\varnothing$.
 \end{cor}
 
-Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}).
+Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose BM cap, high-yield $M_{\max}$ seeds prune weak smaller-$M$ layouts at the root, whereas under a tight BM cap, feasible smaller-$M$ layouts lift $\Finc$ before the larger $M_{\max}$ trees begin (Figure~\ref{fig:m_range_search}). Table~\ref{tab:bm_pruner_bench} reports empirical pruning and timing results for Theorem~\ref{thm:bm_filter}(2) and Corollary~\ref{cor:m_range} on $5\times 5$ centre-blocked ($\Cclr=T$, $K=4$, $\etacol=0.825$, \code{bench\_bm\_and\_exact}): under a tight cap ($\betaBM=4.50$, where the unconstrained $2.4369$ optimum is BM-infeasible), the $O(1)$ scalar $\Braw^L$ pruner cuts leaves by $33.6\%$ ($1.31\times$ faster) at $M=4$ and $28.7\%$ ($1.35\times$ faster) across $M\in[2,4]$, while adding $<1\%$ overhead when $\betaBM$ is loose.
+
+\begin{table}[H]\centering
+\resizebox{\textwidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$5{\times}5$ ctr-blk ($\Cclr=T, K=4$) & $\betaBM$ & $F^*$ & Leaves (off $\to$ on) & BM prunes & Time off $\to$ on (ms) & Speedup \\ \midrule
+$M=4$ & $4.50$ & $2.3720$ & $24{,}270 \to 16{,}122$ & $1{,}606$ & $1013.2 \to 773.0$ & $1.31\times$ \\
+$M=4$ & $5.35$ & $2.4369$ & $7{,}051 \to 6{,}667$ & $61$ & $339.8 \to 328.3$ & $1.03\times$ \\
+$M=4$ & $6.00$ & $2.4369$ & $3{,}866 \to 3{,}866$ & $0$ & $204.6 \to 205.2$ & $1.00\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $4.50$ & $2.3720$ & $10{,}208 \to 7{,}275$ & $589$ & $475.0 \to 353.1$ & $1.35\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $5.35$ & $2.4369$ & $6{,}703 \to 6{,}315$ & $63$ & $324.0 \to 310.7$ & $1.04\times$ \\
+$M\in[2,4]$ (shared $\Finc$) & $6.00$ & $2.4369$ & $3{,}520 \to 3{,}520$ & $0$ & $192.4 \to 193.2$ & $1.00\times$ \\ \bottomrule
+\end{tabular}}
+\caption{Empirical benchmarks for the scalar $\Braw^L$ BM pruner (Theorem~\ref{thm:bm_filter}(2)) and shared-incumbent $M$-range search (Corollary~\ref{cor:m_range}).}\label{tab:bm_pruner_bench}
+\end{table}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.76,transform shape,>=Stealth]
@@ -1146,9 +1179,9 @@ Sharing $\Finc$ across $M$ prunes both directions automatically: under a loose B
 \end{figure}
 
 % =====================================================================
-\section{Advanced realism extensions: per-cycle harvest bounds, 3D wart-block replacement, and core-timing outlook}\label{sec:advanced_realism_bnb}
+\section{Advanced realism extensions: per-cycle harvest bounds, 3D wart-block replacement, and two-stage core timing}\label{sec:advanced_realism_bnb}
 
-Under the realistic per-cycle clearing model of~\cite[Sections~10.1--10.2]{colyer2026correlation}, cleared targets $x\in\Cclr$ contribute inter-cycle grown fungi $\frac{\gamma(x)}{9}(1-Q_{\mathrm{pre}}^{(c)}(x))$ and compostable foliage $\phi_{\mathrm{comp}}(x)(1-Q_{\mathrm{pre}}^{(c)}(x))$ before each clear ($c=0,\dots,K-2$), with $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($\theta\in\{0,1\}$ marking whether unharvested fungi are composted) and final-cycle weights $\gamma_{\mathrm{fin}}(x),\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ (uncleared cells keep standard weights $1$ and $\frac89$). Proposition~\ref{prop:l2a_box} covers the no-jam static-$\gamma$ model ($Q'(t_d)=1$ on $\Cclr$), and Proposition~\ref{prop:jam_box} extends exact Branch-and-Bound to exterior permanent stem jamming~\cite[Section~10.2]{colyer2026correlation}. Restricting $\Gblk$ to symmetries preserving $\gamma,\gamma_{\mathrm{fin}}$ leaves $\Gblk$ unchanged for geometric edge-vs.-interior weights. Branch-and-Bound accommodates no-jam per-cycle objectives with two scalar box accumulators:
+Under the realistic per-cycle clearing model of~\cite[Sections~10.1--10.2]{colyer2026correlation}, cleared targets $x\in\Cclr$ contribute inter-cycle grown fungi $\frac{\gamma(x)}{9}(1-Q_{\mathrm{pre}}^{(c)}(x))$ and compostable foliage $\phi_{\mathrm{comp}}(x)(1-Q_{\mathrm{pre}}^{(c)}(x))$ before each clear ($c=0,\dots,K-2$), with $\phi_{\mathrm{comp}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma(x)$ ($\theta\in\{0,1\}$ marking whether unharvested fungi are composted) and final-cycle weights $\gamma_{\mathrm{fin}}(x),\phi_{\mathrm{comp,fin}}(x):=\frac{8+\theta}{9}-\frac{\theta}{9}\gamma_{\mathrm{fin}}(x)$ (uncleared cells keep standard weights $1$ and $\frac89$). Proposition~\ref{prop:l2a_box} covers the no-jam static-$\gamma$ model ($Q'(t_d)=1$ on $\Cclr$), Proposition~\ref{prop:jam_box} extends exact Branch-and-Bound to exterior permanent stem jamming~\cite[Section~10.2]{colyer2026correlation}, and Proposition~\ref{prop:pblock_pop_box} extends \code{BoxState} to 3D wart-block occlusion and air-space root popping. Restricting $\Gblk$ to symmetries preserving $\gamma,\gamma_{\mathrm{fin}}$ leaves $\Gblk$ unchanged for geometric edge-vs.-interior weights. Branch-and-Bound accommodates no-jam per-cycle objectives with two scalar box accumulators:
 
 \begin{prop}[Cumulative per-cycle harvest and compost box bounds]\label{prop:l2a_box}
 Extend \code{BoxState} with two non-negative scalar upper bounds $(U_{\mathrm{inter}}, C_{\mathrm{comp,inter}}^U)$, initialised to $(0,0)$, updated as follows:
@@ -1272,12 +1305,70 @@ Extend \code{BoxState} with survival intervals $[a_d^L,a_d^U]$ (initialised $[1,
 
 Exhaustive verification of Proposition~\ref{prop:jam_box} in \code{verify\_cleared\_blocked\_bnb} across $1{,}271{,}568$ componentwise box checks ($Q,P,a,\Freal^{\mathrm{jam}},C_{\mathrm{comp}}^{\mathrm{jam}}$ across fixed masks, full \code{union\_clear}, and pinned partial \code{union\_clear}, Stages~1--3) recorded \textbf{0 violations}; on $5\times 5$ centre-blocked $M=4, K=4$ under $\Freal^{\mathrm{jam}}$ ($513{,}120$ schedules), eliminating uncleared+cleared double-counting lifts Stage-1 \code{u1box} placement pruning to \textbf{73.0\%} ($1{,}016/1{,}391$), cutting BnB to just \textbf{8 leaves} ($0.066\,\mathrm{s}$ vs.\ $0.876\,\mathrm{s}$ brute force, $13.3\times$ faster, zero discrepancy).
 
-\textbf{BnB implications of 3D wart-block replacement and two-stage core timing.}
-For the game mechanics and full probabilistic formulation of the remaining two effects, see~\cite[Sections~11.1--11.2]{colyer2026correlation}; from an interval-bound standpoint they behave very differently:
+\textbf{BnB implications of 3D wart-block replacement, root popping, and two-stage core timing.}
+For the game mechanics and full probabilistic formulation of these effects, see~\cite[Sections~11.1--11.2]{colyer2026correlation}. These extensions drop directly into the per-cycle \code{BoxState} cascade of Propositions~\ref{prop:l2a_box} and~\ref{prop:jam_box}:
+
+\begin{prop}[Certified \code{BoxState} bounds for 3D wart-block occlusion and air-space root popping]\label{prop:pblock_pop_box}
+Let $T_{\mathrm{act}}:=T_{\mathrm{pin}}^{\mathrm{clr}}\sqcup T_{\mathrm{var}}$ denote the clearable target set under pinned partial \code{union\_clear} (reducing to $\Cclr$ for a fixed mask, or $T$ for full \code{union\_clear}), and write $\psi_z(y)=\tfrac{33}{800}$ on ring~$2$ ($0$ otherwise) and $p_{\mathrm{air}}(z,y)\in\{0.275,0.23375\}$ on rings~$1,2$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{State extensions:} Extend \code{BoxState} with unjammed survival $[a_d^L,a_d^U]$ for \emph{all} cleared dispensers $t_d\in T_{\mathrm{act}}$ (including interior $\lambda_d=0$), total and cycle-local foliage accumulators $G_{\mathrm{tot}}^U(x),G_{\mathrm{cyc}}^U(x)$ updated on each firing $d$ via
+    \[
+    G_{\mathrm{tot}}^U(x)\leftarrow G_{\mathrm{tot}}^U(x)+s_d(x)P_d^U(x),\qquad G_{\mathrm{cyc}}^U(x)\leftarrow G_{\mathrm{cyc}}^U(x)+s_d(x)P_d^U(x)
+    \]
+    (merged via $\max$ in $\mathrm{Join}$, with $G_{\mathrm{cyc}}^U$ reset to $0$ after each cycle boundary and bounded over any unfixed suffix $\mathcal{R}$ by $\sum_{d\in\mathcal{R}} s_d(x)P_{d,\mathrm{pre}}^U(x)$), and a decaying waiting-fungus upper bound $W_{\mathrm{wait}}^U(z)$ and roots upper bound $R^U(y)$ both initialised to $0$.
+    \item \emph{Pre-clear occupancy, roots, and growth bounds:} At the end of cycle $c\le K-2$, let $(Q_{\mathrm{pre}},P_{\mathrm{pre}},a^{(c)})$ denote the pre-clear state and $(Q_{\mathrm{mid}},P_{\mathrm{mid}},a_{\mathrm{mid}})$ the state immediately after $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ / Proposition~\ref{prop:jam_box}(1)--(2). Define
+    \[
+    \Omega_{\mathrm{clr}}^{L,(c)}(t_d):=\max\bigl(0,\,a_d^L-Q_{\mathrm{pre}}^{U,(c)}(t_d)\bigr),\qquad
+    \Omega_{\mathrm{clr}}^{U,(c)}(t_d):=\min\bigl(1,\,a_d^U-Q_{\mathrm{pre}}^{L,(c)}(t_d)\bigr),
+    \]
+    $W_{\mathrm{wait,pre}}^U(z):=W_{\mathrm{wait}}^U(z)+\tfrac19 G_{\mathrm{cyc}}^U(z)$, and $R_{\mathrm{pre}}^U(y):=R^U(y)+\tfrac{87}{99}G_{\mathrm{cyc}}^U(y)$, with post-clear roots $R_{\mathrm{mid}}^U(y):=0$ on fixed cleared cells ($y\in\Cclr$, or $y\in T_{\mathrm{pin}}^{\mathrm{clr}}$ under partial \code{union\_clear}) and $R_{\mathrm{mid}}^U(y):=R_{\mathrm{pre}}^U(y)$ otherwise. With per-cycle uncleared overhead growth chance $\gamma_{\mathrm{unclr}}(z)=1-(1-p_g)^{n_g(z)}$ ($0$ in cleared-only mode), bound the cycle-$c$ huge-fungus growth probability $g^{(c)}(z)\in[g^{L,(c)}(z),g^{U,(c)}(z)]$ on each $z\in\Active$:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+        \item \emph{Fixed cleared ($z=t_d\in\Cclr$, or $T_{\mathrm{pin}}^{\mathrm{clr}}$):} $g^{L,(c)}(z):=\tfrac19\gamma(z)\Omega_{\mathrm{clr}}^{L,(c)}(z)$, $g^{U,(c)}(z):=\tfrac19\gamma(z)\Omega_{\mathrm{clr}}^{U,(c)}(z)$, and $W_{\mathrm{wait}}'^U(z):=0$.
+        \item \emph{Fixed uncleared ($z\in\Active\setminus\Cclr$, or $\Active\setminus T_{\mathrm{act}}$):} $g^{L,(c)}(z):=0$, $g^{U,(c)}(z):=\gamma_{\mathrm{unclr}}(z)\min\!\bigl(1-Q_{\mathrm{pre}}^{L,(c)}(z),\,W_{\mathrm{wait,pre}}^U(z)\bigr)$, and $W_{\mathrm{wait}}'^U(z):=(1-\gamma_{\mathrm{unclr}}(z))W_{\mathrm{wait,pre}}^U(z)$.
+        \item \emph{Undecided ($z\in T_{\mathrm{var}}$ under \code{union\_clear}):} $g^{L,(c)}(z):=0$, $W_{\mathrm{wait}}'^U(z):=(1-\gamma_{\mathrm{unclr}}(z))W_{\mathrm{wait,pre}}^U(z)$, and
+        \[
+        g^{U,(c)}(z):=\max\!\Bigl(\tfrac19\gamma(z)\Omega_{\mathrm{clr}}^{U,(c)}(z),\;\gamma_{\mathrm{unclr}}(z)\min\bigl(1-Q_{\mathrm{pre}}^{L,(c)}(z),W_{\mathrm{wait,pre}}^U(z)\bigr)\Bigr).
+        \]
+    \end{itemize}
+    Set $\Delta Q^U(y):=0$ only on fixed cleared cells ($y\in\Cclr$, or $y\in T_{\mathrm{pin}}^{\mathrm{clr}}$ under partial \code{union\_clear}), since no roots remain post-clear.
+\end{itemize}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item \emph{3D wart-block replacement~\cite[Section~11.1]{colyer2026correlation}:} Converting $\Blocked$ into a stochastic, state-dependent dynamic mask $\Blocked^{(c+1)}$ breaks closed 2D interval box propagation; deriving certified bounds around mean-field dynamic blocking (\code{PBLOCK}) or coupled 2D $+$ 3D Monte Carlo remains future work.
-    \item \emph{Two-stage core timing~\cite[Section~11.2]{colyer2026correlation}:} Replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with deterministic cycle-indexed growth efficiencies $\gamma_c(x)$ drops directly into Proposition~\ref{prop:l2a_box}, because each cycle's deficit $1-Q_{\mathrm{pre}}^{(c)}(x)$ and firing increment $\Delta_{\mathrm{gen}}^{(j)}(x)$ remain upper-bounded directly by $Q^L,Q^U$ inside \code{BoxState} (merged via $\max$ in $\mathrm{Join}$).
+    \item \emph{Mean-field \code{PBLOCK} $+$ root-popping surrogate:} Define
+    \begin{align*}
+    \sigma^{L,(c)}(y)&:=\prod_{z\in\Active}\bigl(1-g^{U,(c)}(z)\psi_z(y)\bigr),\\
+    \sigma^{U,(c)}(y)&:=\prod_{z\in\Active}\bigl(1-g^{L,(c)}(z)\psi_z(y)\bigr),
+    \end{align*}
+    and $\alpha^{L,(c)}(y):=1-\prod_{z\in\Active}(1-g^{L,(c)}(z)p_{\mathrm{air}}(z,y))$, $\alpha^{U,(c)}(y):=1-\prod_{z\in\Active}(1-g^{U,(c)}(z)p_{\mathrm{air}}(z,y))$. With $\Delta Q_{\mathrm{MF}}^U(y):=\alpha^{U,(c)}(y)\min\!\bigl(R_{\mathrm{mid}}^U(y),\,\tfrac{87}{99}(1-Q_{\mathrm{mid}}^L(y))\bigr)$ for $y$ not fixed cleared (and $0$ on fixed cleared $y$, or $0$ everywhere if root popping is off), and $R'^U(y):=(1-\alpha^{L,(c)}(y))R_{\mathrm{mid}}^U(y)$ (or $R_{\mathrm{mid}}^U(y)$ if root popping is off), the post-clear update
+    \begin{align*}
+    a_d'^L &= \sigma^{L,(c)}(t_d)a_{\mathrm{mid},d}^L\quad(t_d\in T_{\mathrm{act}}),\qquad a_d'^U = \begin{cases}\sigma^{U,(c)}(t_d)a_{\mathrm{mid},d}^U & t_d\notin T_{\mathrm{var}},\\ 1 & t_d\in T_{\mathrm{var}},\end{cases}\\
+    Q'^L(y)&=\sigma^{L,(c)}(y)Q_{\mathrm{mid}}^L(y),\qquad Q'^U(y)=\min\!\bigl(1,\,\sigma^{U,(c)}(y)Q_{\mathrm{mid}}^U(y)+\Delta Q_{\mathrm{MF}}^U(y)\bigr),\\
+    P'^L_e(y)&=\sigma^{L,(c)}(y)\sigma^{L,(c)}(t_e)P_{\mathrm{mid},e}^L(y)\quad(y\neq t_e),\qquad P'^L_e(t_e)=Q'^L(t_e),\\
+    P'^U_e(y)&=\min\!\bigl(1,\,Q'^U(y),\,Q'^U(t_e),\,\sigma^{U,(c)}(y)\sigma^{U,(c)}(t_e)P_{\mathrm{mid},e}^U(y)+\Delta Q_{\mathrm{MF}}^U(y)+\Delta Q_{\mathrm{MF}}^U(t_e)\bigr)\\[-2pt]
+    &\qquad (y\neq t_e),\qquad P'^U_e(t_e)=Q'^U(t_e)
+    \end{align*}
+    is componentwise sound for \code{PBLOCK} $+$ root popping. Moreover, weighting each cycle's generation $G_{\mathrm{cyc}}^{U,(c)}(x)$ by the maximal feasible growth and compost weights across valid masks ($\gamma_c^{\max}(x)$ and $\phi_{\mathrm{comp},c}^{(\theta),\max}(x)$) yields sound Stage~1--3 upper bounds
+    \[
+    \Freal \le \frac19\sum_{x\in\Active}\sum_{c=0}^{K-1}\gamma_c^{\max}(x)\,G_{\mathrm{cyc}}^{U,(c)}(x),\qquad
+    C_{\mathrm{comp}}^{(\theta)} \le \sum_{x\in\Active}\sum_{c=0}^{K-1}\phi_{\mathrm{comp},c}^{(\theta),\max}(x)\,G_{\mathrm{cyc}}^{U,(c)}(x)
+    \]
+    (collapsing to $\frac19\sum_x \gamma^{\max}(x)G_{\mathrm{tot}}^U(x)$ and $\sum_x \phi_{\mathrm{comp}}^{(\theta),\max}(x)G_{\mathrm{tot}}^U(x)$ when weights are cycle-independent).
+    \item \emph{Exact $2^{|\Active|}$ coupled 2D$+$3D canopy process (distribution-free, paired with Exact Fr\'echet-Box IBP of Proposition~\ref{prop:exact_bounds}(3)):} Regardless of spatial correlation across grown fungi $z\in\Active$, each canopy's 3D feature-generation draws are independent of the platform state. Setting
+    \begin{align*}
+    w^U(y)&:=\sum_{z\in\Active}g^{U,(c)}(z)\psi_z(y),\\
+    \Delta Q_{\mathrm{MC}}^U(y)&:=\min\!\Bigl(R_{\mathrm{mid}}^U(y),\;\tfrac{87}{99}\bigl(1-Q_{\mathrm{mid}}^L(y)\bigr),\;\sum_{z\in\Active}g^{U,(c)}(z)p_{\mathrm{air}}(z,y)\Bigr)\quad(y\text{ not fixed cleared, else }0)
+    \end{align*}
+    yields the unconditional exact $2^{|\Active|}$ coupled 2D$+$3D enclosure
+    \begin{align*}
+    a_d'^L &= \max\bigl(0,\,a_{\mathrm{mid},d}^L-w^U(t_d)\bigr)\quad(t_d\in T_{\mathrm{act}}),\qquad a_d'^U = \begin{cases}a_{\mathrm{mid},d}^U & t_d\text{ fixed cleared},\\ 1 & t_d\in T_{\mathrm{var}},\end{cases}\\
+    Q_{\mathrm{MC}}'^L(y)&=\max\bigl(0,\,Q_{\mathrm{mid}}^L(y)-w^U(y)\bigr),\qquad Q_{\mathrm{MC}}'^U(y)=\min\bigl(1,\,Q_{\mathrm{mid}}^U(y)+\Delta Q_{\mathrm{MC}}^U(y)\bigr),\\
+    P_{\mathrm{MC},e}'^L(y)&=\max\bigl(0,\,P_{\mathrm{mid},e}^L(y)-w^U(y)-w^U(t_e)\bigr)\quad(y\neq t_e),\qquad P_{\mathrm{MC},e}'^L(t_e)=Q_{\mathrm{MC}}'^L(t_e),\\
+    P_{\mathrm{MC},e}'^U(y)&=\min\!\bigl(1,\,Q_{\mathrm{MC}}'^U(y),\,Q_{\mathrm{MC}}'^U(t_e),\,P_{\mathrm{mid},e}^U(y)+\Delta Q_{\mathrm{MC}}^U(y)+\Delta Q_{\mathrm{MC}}^U(t_e)\bigr)\quad(y\neq t_e)
+    \end{align*}
+    (with $P_{\mathrm{MC},e}'^U(t_e)=Q_{\mathrm{MC}}'^U(t_e)$), proved in Appendix~\ref{app:proof_ext}.
 \end{enumerate}
+\end{prop}
+
+Note that bounding $\Freal$ and $C_{\mathrm{comp}}$ via $G_{\mathrm{cyc}}^U(x)$ / $G_{\mathrm{tot}}^U(x)$ avoids both the $1-Q_N^L$ double-counting of wart blocks and the telescoped $1-a_d^{(K-1)}$ equality of Proposition~\ref{prop:jam_box}(3) (which no longer holds once wart-jamming lowers $a_d$). Likewise, for two-stage core timing~\cite[Section~11.2]{colyer2026correlation}, replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with deterministic cycle-indexed growth efficiencies $\gamma_c(x)$ extends Proposition~\ref{prop:l2a_box} directly: each cycle's deficit $1-Q_{\mathrm{pre}}^{(c)}(x)$ remains upper-bounded by $1-Q_{\mathrm{pre}}^{L,(c)}(x)$ inside \code{BoxState}, and per-firing increments $\Delta_{\mathrm{gen}}^{(j)}(x):=s_{d(j)}(x)P_{d(j),\mathrm{bef}\,d(j)}(x)$ are upper-bounded via $G_{\mathrm{cyc}}^U(x)$ / $P^U$.
 
 % =====================================================================
 \section{Tightening Exact \texorpdfstring{$2^M$}{2\^{}M} Branch-and-Bound: Target-Decay Exact Bound}\label{sec:exact_bnb}
@@ -1304,7 +1395,18 @@ Under the Exact $2^M$ model on $\Active$ with between-cycle clearing $\Cclr\subs
 \end{enumerate}
 \end{prop}
 
-Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ (Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$).
+Empirically on a centre-blocked $5\times 5$ board ($M=4, K=5$, corners $\{(0,0),(0,4),(4,0),(4,4)\}$, $F_{\mathrm{exact}}=1.6578$), $U_{\mathrm{dec}}=1.9737$ ($+0.3159$ slack) cuts the slack of $U_{\mathrm{ind}}=2.5294$ ($+0.8715$) by $2.76\times$ (Figure~\ref{fig:target_decay_exact}), with $0$ violations across all $2{,}688$ configurations on centre-blocked $3\times 3$ ($|\Active|=8$, $M=3$, $\binom{8}{3}\cdot 2^3\cdot 3!=2{,}688$). Table~\ref{tab:exact_bnb_bench} reports end-to-end Exact~$2^M$ Branch-and-Bound benchmarks (\code{bench\_bm\_and\_exact}) comparing $U_{\mathrm{ind}}$ vs.\ $U_{\mathrm{dec}}$ root placement pruning across four uncleared grids: $U_{\mathrm{dec}}$ lifts placement pruning from $3.5\text{--}8.3\%$ up to $21.0\text{--}43.3\%$ on the three blocked grids, speeding up Exact~$2^M$ search by $1.10\text{--}1.51\times$ (while matching $0.97\times$ on unblocked $4\times 3$ where both prune $1$ placement and evaluate $354$ leaves).
+
+\begin{table}[H]\centering
+\resizebox{\textwidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
+Grid ($M, K$, uncleared) & $F_{\mathrm{exact}}^*$ & $|\Tcan|$ & $U_{\mathrm{ind}}$ root-pruned & $U_{\mathrm{dec}}$ root-pruned & Leaves ($U_{\mathrm{ind}}\to U_{\mathrm{dec}}$) & Speedup \\ \midrule
+$4{\times}3$ unblk ($M{=}3, K{=}4$) & $1.0420$ & $60$ & $1$ ($1.7\%$) & $1$ ($1.7\%$) & $354 \to 354$ & $0.97\times$ \\
+$4{\times}3$ asym-blk(2) ($M{=}3, K{=}4$) & $1.0420$ & $120$ & $10$ ($8.3\%$) & $52$ ($43.3\%$) & $656 \to 408$ & $1.51\times$ \\
+$4{\times}4$ 1-axis-blk(2) ($M{=}3, K{=}5$) & $1.3031$ & $182$ & $7$ ($3.8\%$) & $50$ ($27.5\%$) & $1{,}050 \to 792$ & $1.29\times$ \\
+$5{\times}5$ centre-blk(1) ($M{=}4, K{=}5$) & $2.0330$ & $1{,}391$ & $49$ ($3.5\%$) & $292$ ($21.0\%$) & $32{,}121 \to 26{,}376$ & $1.10\times$ \\ \bottomrule
+\end{tabular}}
+\caption{End-to-end Exact~$2^M$ Branch-and-Bound benchmarks comparing $U_{\mathrm{ind}}$ vs.\ $U_{\mathrm{dec}}$ root placement pruning (Proposition~\ref{prop:exact_bounds}(2)--(3)).}\label{tab:exact_bnb_bench}
+\end{table}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[scale=0.82,transform shape,>=Stealth]
@@ -1376,6 +1478,13 @@ In the Target-Decay Exact Bound $U_{\mathrm{dec}}$ of Proposition~\ref{prop:exac
 \end{enumerate}
 Then under both the Exact $2^M$ and Light foliage models with permanent exterior stem jamming, $Q^{L,(K)}(x)\le Q_N(x)$ and $a_d^{(K-1),L}\le a_d^{(K-1)}$ hold for every firing order $\pi\in\mathrm{Perm}(T)$ and every valid mask $C_{\mathrm{fix}}\subseteq\Cclr\subseteq T_{\mathrm{act}}$, so evaluating Proposition~\ref{prop:jam_box}(3) on $(Q^{L,(K)},a^{(K-1),L})$ yields a sound upper bound $U_{\mathrm{dec}}^{\mathrm{jam}}\ge \Freal^{\mathrm{jam}}(\pi,\Cclr)$.
 \end{cor}
+
+\subsection{Outlook: Hybrid Simulated Annealing and Branch-and-Bound}\label{subsec:hybrid_sa_bnb}
+For larger dispenser counts ($M\ge 7$) or wide platforms where full Exact BnB takes minutes or hours, two complementary hybrids couple Simulated Annealing (SA) with the deterministic bounds of Sections~\ref{sec:clearing_bnb}--\ref{sec:exact_bnb}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Placement-level bound rejection inside SA:} When SA proposes a new target set $T\subseteq\Active$ (e.g.\ via a single-dispenser move), we evaluate the matching model's root upper bound together with $\Braw^L$ (Theorem~\ref{thm:bm_filter}(2)): $U_{\mathrm{dec}}(T,\Cclr)$ of Proposition~\ref{prop:exact_bounds}(2) under Exact~$2^M$ ($U_{\mathrm{ind}}(T,\varnothing)$ under \code{union\_clear}), which costs $O(MK\Ncell)$ (roughly $M\times$ cheaper than one $O(M^2 K\Ncell)$ Kirkwood evaluation and exponentially cheaper than Exact~$2^M$); or Stage-1 $\UClr$ of Theorem~\ref{thm:union_clear} under Pairs $+$ Kirkwood, which costs $O(M^2 K\Ncell)$ while still avoiding the $M!$ permutation loop. Writing $F_{\mathrm{SA}}$ for the current SA incumbent, whenever $U(T) < F_{\mathrm{SA}}$ or the $\Braw^L$ gate fires, SA can immediately reject $T$ across all $M!$ firing orders without losing any strictly improving move.
+    \item \emph{SA warm-start seeding for Exact BnB:} Conversely, running a brief ($1\text{--}2\,\mathrm{s}$) parallel SA pass prior to Exact BnB lifts the initial incumbent $\Finc$ close to $F^*$ from node~$1$ (retaining only BM-feasible seeds in $\mathcal{F}_{\mathrm{BM}}$ when Theorem~\ref{thm:bm_filter} is active). Because root placement pruning (\code{u1box}, $U_{\mathrm{dec}}$) and Stage-1 pruning depend monotonically on $\Finc$, a stronger initial incumbent directly accelerates exact search while preserving BnB's exact global optimality guarantee.
+\end{enumerate}
 
 % =====================================================================
 \clearpage
@@ -1466,7 +1575,7 @@ If $B=([Q^L,Q^U],[P^L,P^U])$ encloses state $(Q,P)$, then $\mathrm{Step}_d(B)$ e
 \begin{proof}
 We verify single-cell marginals, self/target pairs, and general off-diagonal pairs in three steps:
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
-    \item \emph{Marginals $Q'(x)$ and self/target pairs.} For $x=t_d$, $Q'(t_d)=(1-s_0)Q(t_d)$ is linear and increasing in $Q(t_d)$. For $x\ne t_d$, $Q'(x)=Q(x)-s_d(x)P_d(x)$ gives both $Q'(x)\ge Q^L(x)-s_d(x)P_d^U(x)$ and $Q'(x)\le Q^U(x)-s_d(x)P_d^L(x)$. By Proposition~\ref{lem:inv}, $c_d(x):=P_d(x)/Q(x)$ satisfies $\underline{c}_d(x)\le c_d(x)\le \overline{c}_d(x)\le 1$ (including the guarded boundary cases $Q^L(x)=0$ or $Q^U(x)=0$), and $Q'(x)=Q(x)(1-s_d(x)c_d(x))$, proving \eq{eq:box_qlb}--\eq{eq:box_qub}. Self and target pair contractions \eq{eq:kirk_Pd}--\eq{eq:kirk_Petd} are linear scalings with non-negative constants.
+    \item \emph{Marginals $Q'(x)$ and self/target pairs.} For $x=t_d$, $Q'(t_d)=(1-s_0)Q(t_d)$ is linear and increasing in $Q(t_d)$. For $x\ne t_d$, $Q'(x)=Q(x)-s_d(x)P_d(x)$ gives both $Q'(x)\ge Q^L(x)-s_d(x)P_d^U(x)$ and $Q'(x)\le Q^U(x)-s_d(x)P_d^L(x)$. By Proposition~\ref{lem:inv}, $\xi_d(x):=P_d(x)/Q(x)$ satisfies $\underline{\xi}_d(x)\le \xi_d(x)\le \overline{\xi}_d(x)\le 1$ (including the guarded boundary cases $Q^L(x)=0$ or $Q^U(x)=0$), and $Q'(x)=Q(x)(1-s_d(x)\xi_d(x))$, proving \eq{eq:box_qlb}--\eq{eq:box_qub}. Self and target pair contractions \eq{eq:kirk_Pd}--\eq{eq:kirk_Petd} are linear scalings with non-negative constants.
     \item \emph{Fixing five monotone coordinates of $P_e'(x)$.} Write $P_e'(x)=g(\alpha, q_{xe}, q_{xd}, q_{ed}, q_x, q_{te}, q_{td})$ in \eq{eq:kirk_Pe} with $\mathrm{clip}(z,\mathrm{lo},\mathrm{hi}) := \max(\mathrm{lo}, \min(\mathrm{hi}, z))$. Both the raw ratio $\frac{q_{xe}q_{xd}q_{ed}}{q_xq_{te}q_{td}}$ and all four Fr\'echet bounds $\mathrm{lo},\mathrm{hi}$ in \eq{eq:kappa} are non-decreasing in $(q_{xd}, q_{ed})$ and non-increasing in $(q_x, q_{te}, q_{td})$ even on uncoupled box corners. Since $\alpha=1-m_d(\{x,t_e\})\in [0,1]$, $g$ is non-increasing in $(q_{xd},q_{ed})$ and non-decreasing in $(q_x,q_{te},q_{td})$, fixing those five coordinates at $(q_{xd}^L, q_{ed}^L, q_x^U, q_{te}^U, q_{td}^U)$ for the maximum and $(q_{xd}^U, q_{ed}^U, q_x^L, q_{te}^L, q_{td}^L)$ for the minimum.
     \item \emph{Endpoint monotonicity in $q_{xe}$.} With those five coordinates fixed, let $\rho = \frac{q_{xd}q_{ed}}{q_xq_{te}q_{td}} \ge 0$ (taking $\kappa=\max(\mathrm{lo},0)$ under the numerical zero-floor when a marginal vanishes), $b_0=\max(0,q_{xd}+q_{ed}-q_{td})$, $b_1=q_x-q_{xd}$, $b_2=q_{te}-q_{ed}$, and $h_0=\min(q_{xd},q_{ed})$. Observe that
     \[
@@ -1520,7 +1629,7 @@ Every completion $\pi$ extending $\pi_{1:h}$ has final state enclosed by the Sta
 \begin{proof}
 We verify each stage of the cascade in order:
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
-    \item \textbf{Stage~1 (1-Box filter).} Because $Q(x)$ and $P_e(x)$ are non-increasing within a cycle, values anywhere inside the unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\rho_{\mathcal{R}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $c_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and requiring $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ ensures $\min(1,\rho_{\mathrm{safe}})q_{xe}\le \min(q_{xe}, P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d), \rho_{\min} q_{xe})\le \kappa(q_{xe})$ regardless of firing order, yielding $P_e'(x)\le \max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})q_{xe}$ with non-negative slope in $q_{xe}$.
+    \item \textbf{Stage~1 (1-Box filter).} Because $Q(x)$ and $P_e(x)$ are non-increasing within a cycle, values anywhere inside the unfixed tail $\mathcal{R}$ satisfy $Q(x)\ge Q^L(x)\rho_{\mathcal{R}}(x)$ and $P_e(x)\ge P_{\mathrm{end},e}^L(x)$. Excluding dispenser $d$'s own factor before $d$ fires preserves $Q_{\mathrm{bef}}(x)\ge Q_{\mathrm{excl},d}^L(x)$, so $\xi_d(x)\le P_d^U(x)/Q_{\mathrm{excl},d}^L(x)$ and linear subtraction from $Q^L$ (applying $(1-s_0)$ directly once when $x\in\{t_d : d\in\mathcal{R}\}$) both lower-bound cycle-end $Q(x)$, while subtracting $\sum_{d\ne d_0} s_d(x)P_{\mathrm{end},d}^L(x)$ upper-bounds cycle-end $Q(x)$. For $P_e^U(x)$, capping $\rho_{\mathrm{safe}}=\min(\rho_{\min}, 1/\alpha)$ and requiring $\rho_{\mathrm{safe}}P_e^U(x)\le \min(P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d))$ ensures $\min(1,\rho_{\mathrm{safe}})q_{xe}\le \min(q_{xe}, P_{\mathrm{end},d}^L(x), P_{\mathrm{end},e}^L(t_d), \rho_{\min} q_{xe})\le \kappa(q_{xe})$ regardless of firing order, yielding $P_e'(x)\le \max(1-\alpha, 1-\alpha\rho_{\mathrm{safe}})q_{xe}$ with non-negative slope in $q_{xe}$.
     \item \textbf{Stage~2 (Subset-DP).} Let $\sigma$ be the permutation of remaining dispensers $\mathcal{R}=\{h+1,\dots,M\}$ in any completion $\pi$. By induction on cycle $c=0,\dots,K-1$, the prefix $(1,\dots,h)$ applies exact $\mathrm{Step}_1\dots\mathrm{Step}_h$ (empty at $c=0$ since already simulated) and $\sigma$ follows the path $\emptyset \to \{\sigma(1)\}\to\dots\to \{1,\dots,R\}$ in the $2^R$ bitmask DAG (Figure~\ref{fig:proof_subset_lattice}). At every bitmask $S$, Proposition~\ref{lem:pe_bounds} ensures $\mathrm{Step}_{\sigma(k)}(B[\text{prev}])$ encloses the true state and $\mathrm{Join}$ preserves enclosure, so $B[\{1,\dots,R\}]$ encloses the true cycle-end state.
     \item \textbf{Stage~3 (Pair-Split).} Every fixed permutation $\pi$ satisfies either $u\prec_\pi v$ across all $K$ cycles or $v\prec_\pi u$ across all $K$ cycles; the path in Figure~\ref{fig:proof_subset_lattice} stays entirely within transitions obeying that constraint in every cycle, so $\max(U_{u\prec v}, U_{v\prec u}) \ge F(\pi)$ (likewise for the 2-pair split at $h=0, R\ge 4$). \qedhere
 \end{itemize}
@@ -1632,7 +1741,7 @@ Under interleaved firing \eq{eq:kirk_Q}--\eq{eq:kappa} and between-cycle clearin
 \[
 P_e'^U(x)=\max\bigl(P_{e,1}^U(x),P_{e,2}^U(x)\bigr)\le\min\Bigl(\max\bigl(Q_1^U(x),Q_2^U(x)\bigr),\,\max\bigl(Q_1^U(t_e),Q_2^U(t_e)\bigr)\Bigr);
 \]
-Stage~1 and the off-diagonal rows ($e\ne d$) of $\mathrm{Step}_d$ explicitly clamp $P_e'^U(x)\le\min(Q'^U(x),Q'^U(t_e))$. For the self-row $e=d$, $x\ne t_d$ of $\mathrm{Step}_d$ (where no explicit clamp is needed), box-validity holds automatically by algebraic dominance: first, $P_d'^U(x)=m_d(\{x,t_d\})P_d^U(x)\le (1-s_0)Q^U(t_d)=Q'^U(t_d)$; second, if $x$ lies in $d$'s window, box-validity $0\le P_d^L(x)\le P_d^U(x)\le Q^U(x)$ ensures $Q^U(x)\underline{c}_d(x)=\min(Q^U(x),P_d^L(x))=P_d^L(x)$ (and $0$ if $Q^U(x)=0$), so both arguments of the $\min$ in \eq{eq:box_qub} equal $Q^U(x)-s_d(x)P_d^L(x)$ (and in any case $Q^U(x)-s_d(x)\min(Q^U(x),P_d^L(x))\ge (1-s_d(x))Q^U(x)\ge (1-s_d(x))P_d^U(x)$), yielding
+Stage~1 and the off-diagonal rows ($e\ne d$) of $\mathrm{Step}_d$ explicitly clamp $P_e'^U(x)\le\min(Q'^U(x),Q'^U(t_e))$. For the self-row $e=d$, $x\ne t_d$ of $\mathrm{Step}_d$ (where no explicit clamp is needed), box-validity holds automatically by algebraic dominance: first, $P_d'^U(x)=m_d(\{x,t_d\})P_d^U(x)\le (1-s_0)Q^U(t_d)=Q'^U(t_d)$; second, if $x$ lies in $d$'s window, box-validity $0\le P_d^L(x)\le P_d^U(x)\le Q^U(x)$ ensures $Q^U(x)\underline{\xi}_d(x)=\min(Q^U(x),P_d^L(x))=P_d^L(x)$ (and $0$ if $Q^U(x)=0$), so both arguments of the $\min$ in \eq{eq:box_qub} equal $Q^U(x)-s_d(x)P_d^L(x)$ (and in any case $Q^U(x)-s_d(x)\min(Q^U(x),P_d^L(x))\ge (1-s_d(x))Q^U(x)\ge (1-s_d(x))P_d^U(x)$), yielding
 \begin{align*}
 Q'^U(x) &\ge Q^U(x)-s_d(x)\min\bigl(Q^U(x),P_d^L(x)\bigr) \ge (1-s_d(x))Q^U(x) \\
         &\ge (1-s_d(x))P_d^U(x) = (1-p_d(x))^9 P_d^U(x) \ge m_d(\{x,t_d\})P_d^U(x) = P_d'^U(x),
@@ -1740,6 +1849,10 @@ handling both fixed-mask ($S=\Cclr$) and \code{union\_clear} ($S=T$) before the 
 Every $\tau\in G_{\Blocked,\mathrm{pin}}\le\Gblk$ fixes $T_{\mathrm{pin}}^{\mathrm{unclr}}$, $T_{\mathrm{pin}}^{\mathrm{clr}}$, and $T_{\mathrm{pin}}^{\mathrm{pos}}$ separately setwise (and therefore preserves $\Active_{\mathrm{free}}=\Active\setminus T_{\mathrm{pin}}$ and maps $T_{\mathrm{var}}=T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup T_{\mathrm{free}}$ onto $T_{\mathrm{pin}}^{\mathrm{pos}}\sqcup\tau(T_{\mathrm{free}})$). Hence $\tau$ maps any valid pinned schedule $(T_{\mathrm{pin}}\cup T_{\mathrm{free}},\,T_{\mathrm{pin}}^{\mathrm{clr}}\sqcup\Cclr^{\mathrm{free}},\,\pi)$ with $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{var}}$ to another valid pinned schedule with identical $(F,\Braw)$ by Theorem~\ref{thm:sym_blocked}(1). Applying the exact orbit-transversal and Burnside arguments of Theorem~\ref{thm:sym_blocked}(2)--(4) to the $G_{\Blocked,\mathrm{pin}}$-action on $\binom{\Active_{\mathrm{free}}}{M_{\mathrm{free}}}$, variable-type masks $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{var}}$, and first slot $\pi_1$ establishes the result.
 \end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:clear_disabled}]
+Every $\tau\in G_{\Blocked,\mathrm{pin},\mathrm{noclr}}\le G_{\Blocked,\mathrm{pin}}$ fixes $\mathcal{D}_{\mathrm{noclr}}$ (and hence $\mathcal{A}_{\mathrm{clr}}=\Active\setminus\mathcal{D}_{\mathrm{noclr}}$) setwise in addition to $\Blocked$ and each pin class, so $\tau(T_{\mathrm{var}}^{\mathrm{clr}})=\tau(T_{\mathrm{var}})\setminus\mathcal{D}_{\mathrm{noclr}}$ and $\tau$ maps any valid schedule $(T,\Cclr,\pi)$ with $\Cclr\setminus T_{\mathrm{pin}}^{\mathrm{clr}}\subseteq T_{\mathrm{var}}^{\mathrm{clr}}$ to a valid schedule with identical $(F,\Braw)$ by Theorem~\ref{thm:sym_blocked}(1). Part~(1) then follows by the same orbit-transversal argument as Corollary~\ref{cor:pinned} restricted to $\Cclr^{\mathrm{free}}\subseteq T_{\mathrm{var}}^{\mathrm{clr}}$. For Part~(2), once $T$ is fixed, $T_{\mathrm{var}}^{\mathrm{unc}}=T_{\mathrm{var}}\cap\mathcal{D}_{\mathrm{noclr}}$ is never cleared in any valid mask $\Cclr\subseteq T_{\mathrm{pin}}^{\mathrm{clr}}\sqcup T_{\mathrm{var}}^{\mathrm{clr}}$; thus $T_{\mathrm{var}}^{\mathrm{unc}}$ satisfies the exact same clearing-invariant condition as $T_{\mathrm{pin}}^{\mathrm{unclr}}$ in Theorem~\ref{thm:union_clear}(3), Proposition~\ref{prop:jam_box}(2), and Corollary~\ref{cor:udec_jam}, so restricting \code{union\_clear} inflation and $T_{\mathrm{act}}$ to $T_{\mathrm{var}}^{\mathrm{clr}}$ encloses every valid mask while strictly tightening $Q'^U$, $P'^U$, $a'^L$, and $Q^{L,(c)}$ on $T_{\mathrm{var}}^{\mathrm{unc}}$.
+\end{proof}
+
 \begin{proof}[Proof of Corollary~\ref{cor:m_range}]
 Because $\Finc$ only increases at evaluated schedules belonging to $\mathcal{F}:=\bigcup_{M=M_{\min}}^{M_{\max}}\mathcal{F}_{\mathrm{BM}}(M)$, we have $\Finc^{(k)}\le F_{\mathrm{inc},\mathrm{final}}\le F^*:=\max_{\mathcal{F}} F$ throughout. Let $(T^*,\Cclr^*,\pi^*)\in\mathcal{F}_{\mathrm{BM}}(M^*)$ attain $F^*$. When Branch-and-Bound searches size $M^*$, Theorem~\ref{thm:bm_filter} guarantees every ancestor of $(T^*,\Cclr^*,\pi^*)$ satisfies $U\ge F^*\ge\Finc^{(k)}$ and passes any sound BM lower-bound check, so it cannot be pruned and attains $F_{\mathrm{inc},\mathrm{final}}=F^*$.
 \end{proof}
@@ -1793,6 +1906,19 @@ Let $\mathcal{V}_{\mathrm{jam}}$ be the manifold of states $(Q,P,a)\in\mathcal{V
 \end{tikzpicture}
 \caption{Four-branch probability decomposition of the double-cleared stem-jamming operator \eq{eq:jam_pair_clear} (Proposition~\ref{prop:jam_box}(1)). Because all four weights are non-negative and every branch is monotone, evaluating lower and upper corners gives exact zero-inflation box enclosure.}\label{fig:appC_jam_monotone}
 \end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pblock_pop_box}]
+Induct on cycles $c=0,\dots,K-2$. At the end of cycle $c$ before clearing, $(Q_{\mathrm{pre}},P_{\mathrm{pre}},a^{(c)})$ is componentwise enclosed in $[Q_{\mathrm{pre}}^L,Q_{\mathrm{pre}}^U]\times[P_{\mathrm{pre}}^L,P_{\mathrm{pre}}^U]\times[a^L,a^U]$, so the unjammed cleared occupancy $\Omega_{\mathrm{clr}}^{(c)}(t_d)=a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(t_d)\in[0,1]$ satisfies $\Omega_{\mathrm{clr}}^{(c)}(t_d)\in[\Omega_{\mathrm{clr}}^{L,(c)}(t_d),\Omega_{\mathrm{clr}}^{U,(c)}(t_d)]$. By Proposition~\ref{prop:jam_box}(1)--(2), $\mathrm{Clear}_{\Cclr}^{\mathrm{box}}$ produces valid intermediate enclosures for $(Q_{\mathrm{mid}},P_{\mathrm{mid}},a_{\mathrm{mid}})$, preserving $a_{\mathrm{mid},d}^U=1$ on undecided $t_d\in T_{\mathrm{var}}$ under \code{union\_clear} / pinned partial \code{union\_clear}. Because every valid mask $\Cclr$ satisfies $g^{(c)}(z)\in[g^{L,(c)}(z),g^{U,(c)}(z)]$ on each $z\in\Active$ (with $g^{L,(c)}(z)=0$ and $g^{U,(c)}(z)$ bounding both cleared and uncleared branches on $z\in T_{\mathrm{var}}$), and because no crimson roots remain on fixed cleared cells ($y\in\Cclr$, or $y\in T_{\mathrm{pin}}^{\mathrm{clr}}$), setting $\Delta Q^U(y)=0$ on fixed cleared cells is exact.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Part~(1) (Mean-field \code{PBLOCK} $+$ root popping):}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+        \item \emph{Waiting-fungus enclosure:} On every uncleared cell $z\in\Active\setminus\Cclr$, any un-grown waiting crimson fungus was generated in some cycle $r\le c$ (at most $\tfrac19 G_{\mathrm{cyc}}^{(r)}(z)$ per cycle), is never removed by root popping, and survived $c-r$ prior growth steps each with failure probability $1-\gamma_{\mathrm{unclr}}(z)$. Hence its pre-growth occupancy satisfies $F_{\mathrm{wait}}^{(c)}(z)=\tfrac19\sum_{r=0}^c G_{\mathrm{cyc}}^{(r)}(z)(1-\gamma_{\mathrm{unclr}}(z))^{c-r}\le W_{\mathrm{wait,pre}}^U(z)$ and $F_{\mathrm{wait}}^{(c)}(z)\le 1-Q_{\mathrm{pre}}^{(c)}(z)\le 1-Q_{\mathrm{pre}}^{L,(c)}(z)$, so $g^{(c)}(z)=\gamma_{\mathrm{unclr}}(z)F_{\mathrm{wait}}^{(c)}(z)\le g^{U,(c)}(z)$ unconditionally (even when root popping raises the crimson-fungus fraction of remaining occupied foliage above $1/9$). On fixed cleared $z\in\Cclr$, $g^{(c)}(z)=\tfrac19\gamma(z)\Omega_{\mathrm{clr}}^{(c)}(z)\in[g^{L,(c)}(z),g^{U,(c)}(z)]$; on $z\in T_{\mathrm{var}}$, $0\le(1-\gamma_{\mathrm{unclr}}(z))W_{\mathrm{wait,pre}}^U(z)$ envelopes $W_{\mathrm{wait}}'^U(z)$ across both cleared and uncleared branches.
+        \item \emph{Root-occupancy and mean-field enclosure:} Since each factor $1-g^{(c)}(z)\psi_z(y)\in[0,1]$ and $1-g^{(c)}(z)p_{\mathrm{air}}(z,y)\in[0,1]$ is non-increasing in $g^{(c)}(z)$, $\sigma^{(c)}(y)\in[\sigma^{L,(c)}(y),\sigma^{U,(c)}(y)]$ and $\alpha^{(c)}(y)\in[\alpha^{L,(c)}(y),\alpha^{U,(c)}(y)]$. Non-fungus root occupancy on $y$ not fixed cleared is upper-bounded both by $\tfrac{87}{99}(1-Q_{\mathrm{mid}}(y))\le\tfrac{87}{99}(1-Q_{\mathrm{mid}}^L(y))$ and by the root-conservation accumulator $R_{\mathrm{mid}}^U(y)$ (which adds $\tfrac{87}{99}G_{\mathrm{cyc}}^U(y)$ per cycle, resets to $0$ on fixed cleared cells, and decays by $1-\alpha^{(c)}(y)\le 1-\alpha^{L,(c)}(y)$ upon popping). Multiplying by $\sigma^{L,(c)}$ / $\sigma^{U,(c)}$ and adding $\Delta Q_{\mathrm{MF}}^U$ via the Fr\'echet union bound for $y\neq t_e$ (while maintaining $P'_e(t_e)=Q'(t_e)$, updating $a_d'^L$ on $t_d\in T_{\mathrm{act}}$, and keeping $a_d'^U=1$ on $t_d\in T_{\mathrm{var}}$) preserves componentwise enclosure.
+        \item \emph{Foliage accumulators and objective bounds:} By within-cycle monotonicity, $P_{d,\mathrm{bef}\,d}(x)\le P_{d,\mathrm{pre}}(x)\le P_{d,\mathrm{pre}}^U(x)$, so $G_{\mathrm{cyc}}^U(x)$ and $G_{\mathrm{tot}}^U(x)$ enclose cycle-$c$ and total generated foliage step-by-step, across $\mathrm{Join}$ ($\max$), and over any unfixed suffix $\mathcal{R}$. Multiplying each cycle's generation by $\gamma_c^{\max}(x)$ and $\phi_{\mathrm{comp},c}^{(\theta),\max}(x)$ yields valid upper bounds on $\Freal$ and $C_{\mathrm{comp}}^{(\theta)}$ for Stages~1--3.
+    \end{itemize}
+    \item \emph{Part~(2) (Exact $2^{|\Active|}$ coupled 2D$+$3D canopy):} Paired with Exact Fr\'echet-Box IBP (Proposition~\ref{prop:exact_bounds}(3)), the firing steps preserve exact $2^{|\Active|}$ enclosure. At the cycle-$c$ growth step, each grown fungus on $z\in\Active$ samples its 3D canopy independently of the platform state, placing a wart at $y$ with marginal probability $g^{(c)}(z)\psi_z(y)\le g^{U,(c)}(z)\psi_z(y)$ and popping roots at $y$ with marginal probability $g^{(c)}(z)p_{\mathrm{air}}(z,y)\le g^{U,(c)}(z)p_{\mathrm{air}}(z,y)$. By Boole's union bound (requiring no spatial independence across $z\in\Active$), the probability that at least one wart lands at $y$ is $\le w^U(y)$, and the probability that at least one canopy pops roots at $y$ is $\le\sum_{z\in\Active}g^{U,(c)}(z)p_{\mathrm{air}}(z,y)$. For any event $A$ and wart event $W_y$, $\Prob(A\setminus W_y)\ge\Prob(A)-\Prob(W_y)$, giving the $Q_{\mathrm{MC}}'^L(y)$, $a_d'^L$, and $P_{\mathrm{MC},e}'^L(y)$ ($y\neq t_e$) lower bounds (with $a_d'^U=1$ preserved on $t_d\in T_{\mathrm{var}}$). For upper bounds, the Fr\'echet upper bound gives $\Prob(\text{roots at }y\text{ popped})\le\Delta Q_{\mathrm{MC}}^U(y)$ unconditionally, yielding $Q_{\mathrm{MC}}'^U(y)$ and $P_{\mathrm{MC},e}'^U(y)$ ($y\neq t_e$), with $P_{\mathrm{MC},e}'^{[L,U]}(t_e)=Q_{\mathrm{MC}}'^{[L,U]}(t_e)$ on the diagonal. \qedhere
+\end{enumerate}
+\end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:udec_jam}]
 Induct on cycles $c=0,\dots,K-1$ that $Q^{L,(c)}(x)\le Q_{\mathrm{start}}^{(c)}(x)$ for all $x\in\Active$ and $a_d^{(c),L}\le a_d^{(c)}$ for all $d=1,\dots,M$. Base $c=0$ is $1\le 1$.

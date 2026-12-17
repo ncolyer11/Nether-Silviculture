@@ -440,7 +440,7 @@ Couple $(\Grid,\Blocked)$ and $(\Grid,\varnothing)$ with identical i.i.d.\ offse
     \draw[step=1cm,gray!55,thin] (0,0) grid (9,5);
     \draw[black,thick] (0,0) rectangle (9,5);
     \node[below,font=\scriptsize,align=center] at (4.5,-0.30)
-      {Blocking $W_1(\varnothing)\cap W_2(\varnothing)$ disconnects $G_{\mathrm{win}}(\Blocked)$:\\
+      {Blocking $\mathcal{N}_1(\varnothing)\cap \mathcal{N}_2(\varnothing)$ disconnects $G_{\mathrm{win}}(\Blocked)$:\\
        Exact~$2^M$ splits into independent $2^{|T_\ell|}$ subproblems.};
   \end{scope}
 \end{tikzpicture}
@@ -575,7 +575,7 @@ $K$ & $F^{\mathrm{unclr}}$ \eq{eq:single} & $\Braw^{\mathrm{unclr}}$ & $\Fstand^
 \caption{Single central dispenser on a $5\times 5$ platform: uncleared \eq{eq:single} versus between-cycle cleared \eq{eq:single_clr}.}\label{tab:single_clr}
 \end{table}
 
-\subsection{Exactness regimes of Pairs $+$ Kirkwood}\label{subsec:kw_exact}
+\subsection{Exactness regimes of Pairs \texorpdfstring{$+$}{+} Kirkwood}\label{subsec:kw_exact}
 Define the \emph{target-overlap graph} $G_T$ on $\{1,\dots,M\}$ with edge $(d,e)$ iff $\|t_d-t_e\|_\infty\le 2$.
 
 \begin{prop}[Exactness regimes of Pairs $+$ Kirkwood under clearing]\label{prop:kw_exact}
@@ -614,7 +614,7 @@ where $w_x=p_1(x)$, $w_1=p_1(t_1)$, $w_2=p_1(t_2)$ (at maximum adjacent weights,
 
 \textbf{Exact Markov DP check.}
 Across $12$ blocked and cleared configurations on $4\times 4$ and $4\times 3$ grids (unblocked, symmetric, asymmetric, and component-splitting blocked sets), the Exact~$2^M$ recursion of Propositions~\ref{prop:blocked_inv}--\ref{prop:clear_exact} matched exhaustive $2^{|\Active|}$-state Markov chain DP to $\le 4.8\times 10^{-14}$ across $\Fstand$, $\Fgen$, $\Phiclr$, $\Freal$, $\Braw$, and every cell marginal $Q_N(x)$, and every exactness regime of Proposition~\ref{prop:kw_exact} verified to machine zero.
-In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$) across $5$ $(\Blocked,K)$ cases spanning $3$ geometries (unblocked and asymmetric-blocked at $K\in\{3,4\}$, centre-blocked at $K=4$) $\times$ $4$ objectives ($20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact~$2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$ (see~\cite[Section~8.2]{colyer2026pruning}).
+In addition, in an exhaustive global optimisation sweep over all placements, cleared masks, and firing orders on $4\times 3$ ($M=3$) across $5$ $(\Blocked,K)$ cases spanning $3$ geometries (unblocked and asymmetric-blocked at $K\in\{3,4\}$, centre-blocked at $K=4$) $\times$ $4$ objectives ($20$ global optima across $1{,}536$--$5{,}760$ configurations each), Pairs $+$ Kirkwood matched Exact~$2^M$ on $20/20$ exact optima, whereas Light selected a suboptimal placement or firing order on $5/20$ (see~\cite[Section~8.1]{colyer2026pruning}).
 
 \textbf{Large-$K$ drift test ($K=1\dots 20$).}
 Table~\ref{tab:largeK} compares relative errors in $\Fstand$ (and $K=20$ $\Braw$) across overlapping layouts up to $10$ dispensers on $9\times 9$ (benchmarked against Exact~$2^M$ for $M\le 5$ and $2\times 10^6$-trial Monte Carlo for $M=10$).
@@ -871,7 +871,7 @@ P'_d(x) = (1-\lambda_d)\,\max\bigl(P_d(x),\ a_d Q(x) - (1-a_d)\bigr) + \lambda_d
 corresponding to the two disjoint events at $t_d$: either $t_d$ held foliage and jammed (probability $\lambda_d(a_d-Q(t_d))$, keeping $P_d(x)$ unchanged), or $t_d$ did not jam (clearing to $Q(x)$ when $d$ was unjammed, bounded below by the Fr\'echet floor $a_d Q(x)-(1-a_d)$ and clipped above by $Q(x)$ via $\min(a_d Q(x), Q(x)) = a_d Q(x)$).
 By contrast, \emph{interior} cleared dispensers should remain \emph{pure production} ($\gamma=\gamma_{\mathrm{fin}}=0$, $0\%$ jam, $100\%$ composted): reaching two blocks inward with a double piston extender disrupts the intermediate nylium cell for roughly two-thirds of the harvest (losing $\approx 0.06\text{--}0.07$ fungi every harvest to recover a $3\text{--}6\%$ jam or $+0.029$ single growth attempt), and sacrificing an active cell as a blocked block purely to host a side growth dispenser likewise loses $\approx 0.08\text{--}0.10$ fungi every harvest.
 
-\subsection{The $5\times 4$ benchmark revisited}\label{subsec:bench_revisited}
+\subsection{The \texorpdfstring{$5\times 4$}{5x4} benchmark revisited}\label{subsec:bench_revisited}
 In the $5\times 4$ benchmark of Section~\ref{subsec:clear_verify}, $(3,3)$ lies on the right boundary of $\Grid$, so it accepts one side growth dispenser ($\gamma((3,3))=\gamma_{\mathrm{fin}}((3,3))=0.4$, $\etacol=0.825$).
 Under Exact~$2^M$ with the exact foliage-partition compost rule ($\theta=1$, composting both non-fungus foliage and ungrown crimson fungi on $(3,3)$ across all three cycles):
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -1011,31 +1011,86 @@ Thus mid-harvest huge-fungus growth creates a two-sided 2D$+$3D competition ($0.
 
 A practical two-tier bridge (to be formalised alongside full individual and multi-fungus 3D huge-fungus generation in a forthcoming companion paper, Paper~03) is:
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Using the exact $y_{\mathrm{plat}}+1$ wart-occupancy marginal derived above ($\psi_z(y)=\frac{33}{800}=0.04125$ on ring~2, $\sum_y\psi_z(y)=0.660$, agreeing with~\cite{colyer2026heatmaps}), form the approximate cycle-$c$ escape probability and independent blocking update after clearing:
+\item \emph{Mean-field dynamic blocking (\code{PBLOCK}):} Using the exact $y_{\mathrm{plat}}+1$ wart-occupancy marginal derived above ($\psi_z(y)=\frac{33}{800}=0.04125$ on ring~2, $\sum_y\psi_z(y)=0.660$, agreeing with~\cite{colyer2026heatmaps}), let $G_{\mathrm{cyc}}^{(c)}(z):=\sum_{j=cM+1}^{(c+1)M}s_{d(j)}(z)\,Q_{j-1}(\{z,t_{d(j)}\})$ denote the cycle-$c$ generated foliage at cell $z\in\Active$ (coinciding with $G^{(c)}(z)$ on $\Cclr$), and let $g^{(c)}(z)$ be the cycle-$c$ huge-fungus growth probability at $z$:
+\begin{itemize}\setlength\itemsep{1pt}
+    \item \emph{Cleared targets ($z=t_d\in\Cclr$):} $g^{(c)}(z)=\frac19\gamma(z)\bigl(a_d^{(c)}-Q_{\mathrm{pre}}^{(c)}(z)\bigr)$ (reducing to $\frac19\gamma(z)G_{\mathrm{cyc}}^{(c)}(z)$ without jamming).
+    \item \emph{Uncleared cells ($z\in\Active\setminus\Cclr$):} When overhead growth dispensers also fire on uncleared cells at the end of each $4\,\mathrm{gt}$ cycle ($1\,\mathrm{gt}=0.05\,\mathrm{s}$) with per-cycle grow chance $\gamma_{\mathrm{unclr}}(z)=1-(1-p_g)^{n_g(z)}$, fungi generated in cycle $r\le c$ that survived $c-r$ prior cycles contribute $g^{(c)}(z)=\frac19\sum_{r=0}^c G_{\mathrm{cyc}}^{(r)}(z)(1-\gamma_{\mathrm{unclr}}(z))^{c-r}\gamma_{\mathrm{unclr}}(z)$ (bounded above by $\frac19\gamma_{\mathrm{unclr}}(z)(1-Q_{\mathrm{pre}}^{(c)}(z))$ when root popping is off, or $g^{(c)}(z)=0$ in cleared-only growth mode).
+\end{itemize}
+Taking the product over all $z\in\Active$ forms the approximate cycle-$c$ escape probability and independent blocking update after clearing ($c\le K-2$, or also $c=K-1$ if post-round wart placement is tracked):
 \[
-\sigma^{(c)}(y)=\prod_{z\in\Cclr}\Bigl(1-\frac19\gamma(z)\,G^{(c)}(z)\,\psi_z(y)\Bigr),\qquad
+\sigma^{(c)}(y)=\prod_{z\in\Active}\Bigl(1-g^{(c)}(z)\,\psi_z(y)\Bigr),\qquad
 Q'(S)=\Bigl(\prod_{y\in S}\sigma^{(c)}(y)\Bigr)Q(S),
 \]
-which in Pairs $+$ Kirkwood becomes $Q'(x)=\sigma^{(c)}(x)\,Q(x)$ and $P'_e(x)=\sigma^{(c)}(x)\sigma^{(c)}(t_e)\,P_e(x)$ for $x\neq t_e$ (preserving invariants (I1)--(I4); when combining with stem jamming, $y=z$ should use unjammed occupancy $a_z-Q_{\mathrm{pre}}^{(c)}(z)$ rather than $G^{(c)}(z)$ to avoid double-counting self-jams).
-Because $(1-\sigma^{(c)}(y))Q_{\mathrm{pre}}^{(c)}(\{y\})$ represents \emph{wart occupancy} rather than new foliage, foliage totals under \code{PBLOCK} must be summed via the firing-step generation accumulator $G_{\mathrm{tot}}(x)=\sum_{j=1}^{N}s_{d(j)}(x)\,Q_{j-1}(\{x,t_{d(j)}\})$, never via $1-Q_N(\{x\})$, so wart blocks are never double-counted as compostable foliage.
-\item \emph{Coupled 2D $+$ 3D Monte Carlo validation:} Sample full Java Edition crimson canopies at $y_{\mathrm{plat}}+1$ upon each growth event (popping replaced non-fungus foliage, i.e.\ the $87/99$ crimson roots, into the compost pool while leaving both crimson and warped fungi unreplaced and routing wart blocks solely to the wart-block total) to measure the gap between static-$\gamma$ accounting, \code{PBLOCK}, and full 3D dynamics. Because a single cleared edge cell grows a huge fungus with probability only $\frac19\times 0.4\times 0.654\approx 2.9\%$ per cycle, 3D wart-block replacement is expected to be a small second-order correction on typical 2--3 cycle layouts.
+which in Pairs $+$ Kirkwood becomes $Q'(x)=\sigma^{(c)}(x)\,Q(x)$ and $P'_e(x)=\sigma^{(c)}(x)\sigma^{(c)}(t_e)\,P_e(x)$ for $x\neq t_e$. This preserves invariants (I1)--(I4) and updates $a'_e=\sigma^{(c)}(t_e)\,a_{\mathrm{mid},e}$ on wart-jammed targets, where $a_{\mathrm{mid},e}:=(1-\lambda_e)a_e^{(c)}+\lambda_e Q_{\mathrm{pre}}^{(c)}(t_e)$ is the post-stem-jamming, pre-\code{PBLOCK} survival probability.
+Because $(1-\sigma^{(c)}(y))Q_{\mathrm{pre}}^{(c)}(y)$ represents \emph{wart occupancy} rather than new foliage, foliage totals under \code{PBLOCK} must be summed via the firing-step generation accumulator $G_{\mathrm{tot}}(x)=\sum_{j=1}^{N}s_{d(j)}(x)\,Q_{j-1}(\{x,t_{d(j)}\})$, never via $1-Q_N(x)$, so wart blocks are never double-counted as compostable foliage.
+\item \emph{Coupled 2D $+$ 3D Monte Carlo validation (\code{sim\_2d3d\_wart\_mc}):} Sampling exact Java Edition \code{HugeFungusFeature} canopies at $y_{\mathrm{plat}}+1$ upon each inter-cycle cleared-cell growth event ($z\in\Cclr$, $400{,}000$ trials per layout) reveals that \emph{air-space root thinning dominates ring-2 wart blocking} across all tested cleared layouts:
+\begin{center}\resizebox{\linewidth}{!}{\small\begin{tabular}{@{}lcccccc@{}}\toprule
+Layout & Static $\Freal$ & \code{PBLOCK} $\Freal$ & 2D+3D MC $\Freal$ & Wart $y_{\mathrm{plat}}+1$ & Popped roots & Wart jams \\ \midrule
+Ex.\ C ($6{\times}5, M{=}3, K{=}4$) & $2.3190$ & $2.3183$ & $2.3366\pm 0.0023$ ($+0.76\%$) & $0.0202$ & $0.1484$ & $0.0036$ \\
+$5{\times}4$ ($M{=}4, K{=}4, \Cclr=\{(3,3)\}$) & $1.6960$ & $1.6956$ & $1.7296\pm 0.0020$ ($+1.98\%$) & $0.0196$ & $0.1682$ & $0.0000$ \\
+$5{\times}5$ ctr ($M{=}4, K{=}5$, corners) & $2.4882$ & $2.4865$ & $2.5933\pm 0.0024$ ($+4.22\%$) & $0.0668$ & $0.5165$ & $0.0000$ \\
+$5{\times}5$ ctr ($M{=}4, K{=}10$, edges) & $3.1269$ & $3.1247$ & $3.4244\pm 0.0027$ ($+9.51\%$) & $0.2891$ & $2.3053$ & $0.0702$ \\ \bottomrule
+\end{tabular}}\end{center}
+Because \code{PBLOCK} models only wart occlusion ($\sigma^{(c)}(y)$) without root thinning, it lies within $0.07\%$ below Static 2D, whereas full 2D$+$3D MC gains $+0.76\%$ to $+9.51\%$ more grown fungi (and up to $+2.31$ popped roots in compost) from cleared nylium cells. In addition, Example~C and the $5{\times}5$ edge-centre layout exhibit wart-induced jamming of nearby cleared dispensers ($0.0036$ and $0.0702$ jams, respectively). Above $y_{\mathrm{plat}}+1$, downward clearing pistons at $\Delta y=1$ ($y_{\mathrm{plat}}+2$) remove $1.00$ stem voxel per cleared target, while solid overhead growth dispensers at $\Delta y=1$ ($1.00$ stem $+$ $1.50$ wart blocks) and feeder hoppers/observers at $\Delta y=2$ ($1.00$ stem $+$ $2.39$ wart blocks) skip obstructed voxels without aborting growth, costing up to $2.00$ stems and $3.89$ wart blocks per fully roofed interior fungus.
 \end{enumerate}
 
-\subsection{Future additions: two-stage playerless core timing}\label{subsec:future_timing}
+\subsection{Two-stage playerless core timing: cycle-indexed growth efficiencies}\label{subsec:future_timing}
 Real playerless crimson cores alternate between two distinct timing stages (measured in game ticks, $1\,\mathrm{gt}=0.05\,\mathrm{s}$):
 \begin{itemize}\setlength\itemsep{2pt}
-\item \emph{Stage 1 (Growth window, $4\,\mathrm{gt}\times K$):} Driven by a standard $4\,\mathrm{gt}$ clock, overhead growth dispensers fire continuously attempting to grow any crimson fungi currently on the platform while the foliage bonemeal dispensers execute their $K$ cycles. The optimisation models in this paper operate within this window.
+\item \emph{Stage 1 (Growth window, $4\,\mathrm{gt}\times K$):} Driven by a standard $4\,\mathrm{gt}$ clock, overhead growth dispensers fire continuously attempting to grow any crimson fungi currently on the platform while the foliage bonemeal dispensers execute their $K$ cycles. The static-$\gamma$ models above assume unlimited overhead attempts at the end of Stage~1 ($\gamma_{\mathrm{fin}}(x)=1$).
 \item \emph{Stage 2 (Reset window, $4\,\mathrm{gt}$ up to $16\text{--}30\,\mathrm{gt}+$):} Pistons (from single-block $4\,\mathrm{gt}$ retractions up to $16\text{--}30\,\mathrm{gt}+$ wave retractions using double or longer piston extenders on wider cores) sweep stems, wart blocks, leftover foliage, \emph{and any ungrown crimson fungi} off the platform before the next harvest begins.
 \end{itemize}
-Because Stage~2 sweeps away ungrown fungi at a fixed deadline, a crimson fungus generated in a \emph{later} cycle $c$ receives fewer growth-dispenser attempts before reset than one generated in cycle $0$, and therefore has a strictly lower probability of growing into a huge fungus.
-Accounting for this replaces the static single-factor assumption $\gamma_{\mathrm{fin}}(x)=1$ on uncleared cells with cycle-indexed growth efficiencies $\gamma_c(x)$ attached to each firing increment $\Delta_{\mathrm{gen}}^{(j)}(x)$, while Stage~2 duration directly affects overall farm rates per hour, foliage collection efficiency $\etacol$, and blast-chamber efficiency.
+Because Stage~2 sweeps away ungrown fungi at a fixed deadline, a crimson fungus generated on an uncleared cell $x\in\Active\setminus\Cclr$ in cycle $c\in\{0,\dots,K-1\}$ receives only $r_c(x) = (K-c)+r_{\mathrm{pre}}(x)$ sequential $4\,\mathrm{gt}$ overhead growth attempts before the reset wave reaches $x$ (where $r_{\mathrm{pre}}(x)\ge 0$ counts extra overhead attempts during Stage~2 before the piston sweep). Replacing static $\gamma(x),\gamma_{\mathrm{fin}}(x)$ with cycle-indexed growth efficiencies
+\begin{equation}\label{eq:gamma_c}
+\gamma_c(x) := 1 - (1 - p_g)^{r_c(x)} \qquad (p_g=0.4),
+\end{equation}
+setting $r_c(x)=n_g(x)\in\{0,1\}$ for $x\in\Cclr$ with $c\le K-2$ and $r_{K-1}(x)=n_g(x)+r_{\mathrm{pre}}(x)$ on the final cycle. Weighting each cycle's generated foliage $G_{\mathrm{cyc}}^{(c)}(x)=\sum_{j=cM+1}^{(c+1)M}s_{d(j)}(x)\,Q_{j-1}(\{x,t_{d(j)}\})$ directly gives
+\begin{equation}\label{eq:freal_timed}
+\Freal^{\mathrm{timed}} = \frac19\sum_{x\in\Active}\sum_{c=0}^{K-1}\gamma_c(x)\,G_{\mathrm{cyc}}^{(c)}(x),\qquad
+C_{\mathrm{comp}}^{(1),\mathrm{timed}} = \sum_{x\in\Active}\sum_{c=0}^{K-1}\Bigl(1-\frac{\gamma_c(x)}{9}\Bigr)G_{\mathrm{cyc}}^{(c)}(x) = G_{\mathrm{tot}}-\Freal^{\mathrm{timed}},
+\end{equation}
+and by Proposition~\ref{prop:wald}, $\Bgrow = 2.5\,\Freal^{\mathrm{timed}}$ still holds because each $(x,c)$ cell--cycle pair obeys stop-on-grow geometric timing.
+
+Verified in \code{verify\_gamma\_timing} against $400{,}000$-trial Monte Carlo (matching within $0.004$ across all cases), finite-window timing substantially reduces realised fungi at short $K$:
+\begin{center}\resizebox{\linewidth}{!}{\small\begin{tabular}{@{}llccc@{}}\toprule
+Layout & Config ($p_g=0.4$) & Static $\Freal$ & $r_{\mathrm{pre}}=0$ & $r_{\mathrm{pre}}=1$ / $2$ \\ \midrule
+Ex.\ B ($6{\times}5, M{=}3, K{=}4$) & uncleared & $1.8405$ & $1.5577$ ($-15.4\%$) & $1.6708$ ($-9.2\%$) / $1.7387$ ($-5.5\%$) \\
+Ex.\ C ($6{\times}5, M{=}3, K{=}4$) & $\Cclr=\{t_1,t_2\}$, jam & $2.3335$ & $1.8817$ ($-19.4\%$) & $2.0625$ ($-11.6\%$) / $2.1709$ ($-7.0\%$) \\
+$5{\times}4$ ($M{=}3, r_{\mathrm{pre}}{=}1$) & $K=2$ / $4$ / $8$ & --- & --- & $-23.5\%$ / $-9.1\%$ / $-1.2\%$ vs.\ static \\ \bottomrule
+\end{tabular}}\end{center}
+(At $r_{\mathrm{pre}}=4$ on Example~B, $\Freal^{\mathrm{timed}}=1.8039$, within $2.0\%$ of static.) Extending Paper~02's per-cycle \code{BoxState} upper bounds to $\gamma_c(x)$ is straightforward~\cite[Section~10]{colyer2026pruning}, whereas optimising Stage~2 reset duration against collection efficiency $\etacol$ and blast-chamber throughput remains future work.
 
 % =====================================================================
 \section{Limits and next steps}\label{sec:open}
+\begin{prop}[Computable $O(M^2 K \Ncell)$ Fr\'echet-Box error bound]\label{prop:kirk_cert}
+Writing $F:=\Fstand$, let $[F_{\mathrm{Frec}}^L, F_{\mathrm{Frec}}^U]$ and $[B_{\mathrm{Frec}}^L, B_{\mathrm{Frec}}^U]$ be the interval enclosure produced by a single $O(M^2 K \Ncell)$ forward pass of Exact Fr\'echet-Box IBP~\cite[Proposition~11.1(3)]{colyer2026pruning} on a fixed uncleared schedule $\pi$. Unconditionally $F_{\mathrm{exact}}\in[F_{\mathrm{Frec}}^L, F_{\mathrm{Frec}}^U]$; provided $\kappa_{\mathrm{lo}} - \kappa_{\mathrm{hi}} \le 2.22\times 10^{-16}$ (floating-point roundoff) along the Kirkwood trajectory, $F_{\mathrm{kirk}}$ also remains inside $[F_{\mathrm{Frec}}^L, F_{\mathrm{Frec}}^U]$ (and $\Braw^{\mathrm{exact}},\Braw^{\mathrm{kirk}}\in[B_{\mathrm{Frec}}^L,B_{\mathrm{Frec}}^U]$), yielding the computable bound
+\[
+|F_{\mathrm{exact}} - F_{\mathrm{kirk}}| \;\le\; \max\bigl(F_{\mathrm{Frec}}^U - F_{\mathrm{kirk}},\; F_{\mathrm{kirk}} - F_{\mathrm{Frec}}^L\bigr) \;\le\; F_{\mathrm{Frec}}^U - F_{\mathrm{Frec}}^L.
+\]
+\end{prop}
+\begin{proof}
+By~\cite[Proposition~11.1(3)]{colyer2026pruning}, the Exact Fr\'echet-Box IBP pass encloses every step of \eq{eq:c1}--\eq{eq:c3} together with any choice $\kappa\in[\kappa_{\mathrm{lo}},\kappa_{\mathrm{hi}}]$ in \eq{eq:c4}. Both the exact $2^M$ triple probability $Q(\{x,t_e,t_d\})$ and (under $\kappa_{\mathrm{lo}}\le\kappa_{\mathrm{hi}}$) the clamped Kirkwood closure $\kappa$ lie inside $[\kappa_{\mathrm{lo}},\kappa_{\mathrm{hi}}]$ at every firing, so induction on $j=0,\dots,N$ keeps both trajectories inside the same $[F_{\mathrm{Frec}}^L,F_{\mathrm{Frec}}^U]$ and $[B_{\mathrm{Frec}}^L,B_{\mathrm{Frec}}^U]$ enclosures.
+\end{proof}
+Verified in \code{verify\_kirkwood\_bound} across the eight $K=3$ benchmark layouts of Section~\ref{sec:cheap} without forming $2^M$ states, this single-pass enclosure bounds $|F_{\mathrm{exact}}-F_{\mathrm{kirk}}|$ within $0.040$ ($2$~adjacent, actual $0.0012$), $0.097$ ($3$~in a row, actual $0.0026$), $0.123$ (triangle, actual $0.0024$), $0.207$ ($2{\times}2$ block, actual $0.0025$), $0.405$ ($10$~dispensers $9{\times}9$), and $0.479$ ($8$~tight $9{\times}9$). As expected from interval wrapping without pair tracking, these enclosures are $33\times\text{--}83\times$ looser than the actual error, serving as a coarse soundness certificate rather than a tight error predictor.
+
+\begin{prop}[Closed-form \emph{a priori} Kirkwood error bound and scaling]\label{prop:kirk_apriori}
+Let $G_T$ be the target-overlap graph with edge $(u,v)$ iff $\|t_u - t_v\|_\infty \le 2$. For each $e\neq b$ in the same component of $G_T$ and $x\in\mathcal{N}_e\setminus\{t_b,t_e\}$, set $\alpha_b(x,t_e):=1-m_b(\{x,t_e\})$, $\rho_{eb}:=m_e(\{t_e,t_b\})m_b(\{t_b,t_e\})\le(1-s_0)^2\approx 0.1200$, and $\delta_{e,x}:=m_e(\{x,t_e\})$ (or $\rho_{ea}$ if $x=t_a$). On an uncleared schedule $\pi=(d_0,\dots,d_{M-1})$ over $K$ cycles:
+\emph{(1)~Exact zero on singleton-$G_T$:} if every component of $G_T$ has size $1$, then $F_{\mathrm{exact}} - F_{\mathrm{kirk}} = 0$ identically.
+\emph{(2)~Uniform closed-form geometric bound:} otherwise, writing $\Delta_0(0,e,x):=0$, $\Delta_0(1,e,x):=|\Delta_{\kappa,1}^{\mathrm{ex}}(x,t_e,t_b)|=O(p^3)\le 1.145\times 10^{-3}$, $\Delta_0(2,e,x)$ for the two-prior-firing closed form, and the closed-form Fr\'echet ceiling $\min(P_e^{\mathrm{ub},0}(t_b),P_e^{\mathrm{ub},0}(x),P_b^{\mathrm{ub},0}(x),1-Q_b^{\mathrm{lb},0}(t_b))$ for $b\ge 3$,
+\[
+|F_{\mathrm{exact}}-F_{\mathrm{kirk}}| \;\le\; \frac19\sum_{x\in\Active}\sum_{e\neq b}\sum_{c=0}^{K-1-\Ind_{e<b}} \alpha_b(x,t_e)\,m_e(\{t_e,t_b\})^{\Ind_{e<b}}\,\Delta_c(b,e,x)\,s_e(x)\,\frac{1-\delta_{e,x}^{K-c-\Ind_{e<b}}}{1-\delta_{e,x}},
+\]
+where $\Delta_c(b,e,x)\le \rho_{eb}^c$ for $c\ge 1$. In particular, the bound stays uniformly finite as $K\to\infty$, and under all-target clearing (\code{BC-all}, $\Cclr=T$) the target-cell error $\frac19\sum_{t\in T}(Q_N^{\mathrm{kw}}(t)-Q_N^{\mathrm{ex}}(t))$ is constant for all $K\ge 1$ while non-target error decays geometrically, explaining the $\le 0.011\%$ large-$K$ error.
+\end{prop}
+\begin{proof}
+Telescoping \eq{eq:c1} gives $F_{\mathrm{exact}}-F_{\mathrm{kirk}}=\frac19\sum_{x\in\Active}\sum_{j=1}^N s_{d(j)}(x)\bigl(P_{d(j),j-1}^{\mathrm{ex}}(x)-P_{d(j),j-1}^{\mathrm{kw}}(x)\bigr)$. If $e$ and $b$ lie in distinct components of $G_T$, their component firing histories are independent and $A_x=A_x^{(C(e))}\cap A_x^{(C(b))}\cap A_x^{(\mathrm{rest})}$ factorises across independent $\sigma$-algebras, giving $Q(\{x,t_e,t_b\})=\kappa_{\mathrm{raw}}$ identically. In general, expanding $Q(\{x,t_e,t_b\})-\kappa_{\mathrm{raw}}$ in joint cumulants cancels the independent term and all three pairwise covariances, leaving $O(p^3)$ at step $k=2$ ($|\Delta_{\kappa,1}^{\mathrm{ex}}|\le 1.145\times 10^{-3}$). At every step, Fr\'echet clipping is $1$-Lipschitz toward $Q^{\mathrm{ex}}$ and satisfies $|\Delta_\kappa|\le\kappa_{\mathrm{hi}}-\kappa_{\mathrm{lo}}\le\min(P_e(t_b),P_e(x),P_b(x),1-Q(t_b))$, while \eq{eq:c2}--\eq{eq:c4} enforce $P_{e,cM+b-1}(t_b)\le m_e(\{t_e,t_b\})^{\Ind_{e<b}}\rho_{eb}^c$ and damp each defect $\delta P_e(x)$ by $\delta_{e,x}$ per cycle. Under \code{BC-all}, $\{Q(t_a),P_a(t_b)\}$ closes on $T$ and resets to $1$ each cycle, fixing target error identically for all $K\ge 1$ while $Q_{\mathrm{pre}}^{(c)}(x)\to 0$ suppresses non-target error.
+\end{proof}
+Across all $1{,}580$ exhaustive $4{\times}3$ ($M=3, K\le 3$) and random $5{\times}5$ ($M\le 5, K\le 5$) checks, Proposition~\ref{prop:kirk_apriori} holds with $0$ violations; on Section~\ref{sec:cheap} ($K=3$) it equals $0.0000$ on \emph{$2$ targets $\ge 3$ apart} and \emph{$3$ targets $\ge 3$ apart} and tightens Proposition~\ref{prop:kirk_cert} by $1.7\times\text{--}2.5\times$ on $M\le 3$ ($0.0159$ vs.\ $0.0404$ on \emph{2 adjacent}, $0.0582$ vs.\ $0.0970$ on \emph{3 in a row}, $0.0562$ vs.\ $0.1233$ on \emph{triangle}, remaining $0.0173, 0.0587, 0.0564$ as $K\to\infty$).
+
 \begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{Analytic Kirkwood error bound.} The Kirkwood closure's error is measured, not proved. Across the Section~\ref{sec:cheap} benchmark layouts it stayed within $0.16\%$ uncleared ($\le 0.22\%$ across all exhaustive $4\times 3$ sweeps; $\le 0.24\%$ on $5\times 5$, $K=5$, $M=3$) and shrank to $\le 0.011\%$ under between-cycle clearing at large $K$ (Section~\ref{subsec:clear_verify}), while exactness is proved in regimes~(1)--(4) and for target marginals and $\Braw$ in regimes~(5)--(6) of Proposition~\ref{prop:kw_exact}.
-\item \textbf{Warped nylium.} Sprouts and twisting vines add further passes (lines 100--123 of Stemlight's full \code{Fast\_Dispenser\_Distribution.py}), so the same set-emptiness framework applies in principle but has not yet been derived or checked.
-\item \textbf{3D wart-block simulation and two-stage core timing.} Static blocked blocks, basic between-cycle clearing, per-cycle composting, position-dependent edge growth, and permanent stem jamming are now established (Sections~\ref{sec:blocked}--\ref{sec:advanced_realism}); implementing coupled 2D $+$ 3D Monte Carlo validation of \code{PBLOCK} and incorporating cycle-dependent Stage-1/Stage-2 growth probabilities remains future work (Section~\ref{sec:outlook}).
+\item \textbf{Tighter closed-form Kirkwood bound for $M\ge 4$ clusters.} Propositions~\ref{prop:kirk_cert} and~\ref{prop:kirk_apriori} explain the $\le 0.16\%$ / $\le 0.011\%$ scaling and give tight bounds for $M\le 3$ and disconnected $G_T$; on dense $M\ge 4$ clusters (\emph{$2{\times}2$ block}, \emph{8 tight}, \emph{10 dispensers}), Cycle-0 steps $b\ge 3$ and a Gronwall barrier in the cross-partial $\kappa/P_d(x)$ keep closed-form bounds looser ($0.324\text{--}2.155$ vs.\ Proposition~\ref{prop:kirk_cert}'s $0.207\text{--}0.479$).
+\item \textbf{Warped nylium.} Sprouts and twisting vines add further generation steps,\footnote{Lines 100--123 of Stemlight's original \code{Fast\_Dispenser\_Distribution.py}.} so the same set-emptiness framework applies in principle but has not yet been derived or checked.
+\item \textbf{Multi-layer 3D dynamics and Stage-2 optimisation.} Full multi-layer canopy dynamics (Paper~03) and joint optimisation of Stage-2 reset duration against collection efficiency $\etacol$ and blast-chamber throughput remain future work.
 \end{itemize}
 
 \begin{thebibliography}{9}\small

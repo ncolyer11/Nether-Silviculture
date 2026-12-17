@@ -15,7 +15,11 @@ CPP_SRCS := \
 	$(CPP_DIR)/check_optima_agreement.cpp \
 	$(CPP_DIR)/export_4x3_m3_k1.cpp \
 	$(CPP_DIR)/verify_cleared_blocked_model.cpp \
-	$(CPP_DIR)/verify_cleared_blocked_bnb.cpp
+	$(CPP_DIR)/verify_cleared_blocked_bnb.cpp \
+	$(CPP_DIR)/verify_gamma_timing.cpp \
+	$(CPP_DIR)/sim_2d3d_wart_mc.cpp \
+	$(CPP_DIR)/verify_kirkwood_bound.cpp \
+	$(CPP_DIR)/bench_bm_and_exact.cpp
 CPP_BINS := $(patsubst $(CPP_DIR)/%.cpp,$(BIN_DIR)/%,$(CPP_SRCS))
 
 .PHONY: all foundations paper01 paper02 thesis vrm-note research verify trace-4x3 clean
