@@ -489,6 +489,14 @@ is safely pruned at boundary $c = K - 2$.
 \caption{Post-Boundary Exact-$P$ Tail Gate at $c=K-2$ (Proposition~\ref{prop:post_boundary}). Exact inputs $(Q_{\mathrm{start}},P_{\mathrm{start}},a)$ give tight 1-cycle ceilings ($\sim 1.2\,\mathrm{ms}/\text{subset}$) cutting $87\%\text{--}89\%$ of rows before Cycle~$K-1$.}\label{fig:post_boundary_gate}
 \end{figure}
 
+\begin{prop}[Two-Cycle Row Tail Pruning at $c = K - 3$]\label{prop:two_cycle_tail}
+Assume $K\ge 3$ and $\Cclr=\varnothing$. Let a batched Light row exit boundary $c=K-3$ (for $K=3$, after Cycle~$0$, where $\sim 78\%$ of fungi are already known) with exact state $(Q_{K-2,\mathrm{start}}, W_{K-2}^{\mathrm{pre}}, R_{K-2,\mathrm{in}}, P_{\mathrm{pop},<K-2}, W_{\mathrm{wall},<K-2})$ and prefix $F_{<K-2}$. Propagating 1-Box together with Proposition~\ref{prop:conservation_y1} (\eq{eq:Wmid_u} and~\eq{eq:qpop_coupled}) across Cycles~$K-2$ and~$K-1$ yields $Q_{K-1,\mathrm{end}}^L$, $\Delta Q_{\mathrm{pop},K-2}^U$, and $\Delta W_{\mathrm{wall},K-2}^L$, and any row satisfying
+\[
+F_{<K-2} + \frac{1}{9}\sum_{x\in\Active}\Bigl(Q_{K-2,\mathrm{start}}(x) - Q_{K-1,\mathrm{end}}^L(x) + \Delta Q_{\mathrm{pop},K-2}^U(x) - \Delta W_{\mathrm{wall},K-2}^L(x)\Bigr) < \Finc - 10^{-12}
+\]
+(weighted by $\gamma_c$ via Proposition~\ref{prop:abel} under finite \code{post\_growth}) is safely pruned before Cycle~$K-2$. On $5\times 5, M=5, K=3$ (Light, \code{wart+pop}), this achieves $1.0368\times$ total row ratio ($1.1600\times$ tail ratio) and prunes $580/600$ ($96.7\%$) sampled rows against $F^*=2.331349$ ($0$ violations).
+\end{prop}
+
 % =====================================================================
 \section{Mazurkiewicz Trace Lex-Min Partial-Order Reduction (POR)}\label{sec:por}
 
@@ -611,6 +619,18 @@ Component-POR cut ($I_{\mathrm{comp}}$: Kirkwood) & $2.1\%$ & $0.9\%$ & $13.8\%$
 \caption{Unified state pipeline consolidating Light, Pairs $+$ Kirkwood, Exact~$2^M$, clearing/jamming, 3D $y{+}1$ canopy boundaries, Abel \code{post\_growth} accounting, and Mazurkiewicz POR across one coherent platform state representation.}\label{fig:unified_state}
 \end{figure}
 
+\begin{prop}[Kirkwood vs.\ Light Ordering Gap and Obstructions]\label{prop:kirk_vs_light}
+Let $\Delta Q(x):=Q_{\mathrm{L}}(x)-Q_{\mathrm{K}}(x)$ and $D_d(x):=P_d(x)-Q_{\mathrm{K}}(x)Q_{\mathrm{K}}(t_d)$ along a shared firing order $\pi$. At firing~$d$:
+\[
+\Delta Q'(t_d) = (1-s_0)\Delta Q(t_d), \qquad
+\Delta Q'(x) = \bigl(1-s_d(x)Q_{\mathrm{L}}(t_d)\bigr)\Delta Q(x) - s_d(x)Q_{\mathrm{K}}(x)\Delta Q(t_d) + s_d(x)D_d(x) \quad (x\neq t_d).
+\]
+Consequently: \emph{(1)} For $M=2, K=1$ (any board, cleared or not), $F_{\mathrm{Kirk}}(\pi)\le F_{\mathrm{Light}}(\pi)$ ($\varepsilon=0$). \emph{(2)} For $M\ge 3$ or $K\ge 2$, $F_{\mathrm{Kirk}}(\pi)\le 1.01\,F_{\mathrm{Light}}(\pi)$ is \textbf{false in general}: with cleared dispensers it reaches $1.016446$ ($5\times 5, M=7, K=1$), and without clearing it reaches $1.008239$ ($5\times 5, M=6, K=1$); without tracking $D_d$, any \emph{a priori} Gr\"onwall bound grows as $(1+s_{\max})^{MK-1}$ ($s_{\max}=1-(25/27)^9\approx 0.4998$).
+\end{prop}
+
+\noindent\textbf{Landscape Flatness and C-Kernel Targets.}
+Empirical sweeps of every canonical set ($K=3$, \code{wart+pop}) show why small dense boards require tight bounds: on $4\times 4, M=5$ (Light), $63\%$ of sets lie within $1.05\times$ of $F^*$ ($1.10\times$ prunes only $18\%$), whereas on $5\times 5, M=5$, $1.10\times$ prunes $63\%$ (Light) / $60\%$ (Kirkwood) and $1.05\times$ prunes $93\%$ / $92\%$; on sparse boards ($6\times 6, M=4$), $1.20\times$ already prunes $83\%$. Porting Propositions~\ref{prop:conservation_y1}, \ref{prop:light_dp}, \ref{prop:post_boundary}, and~\ref{prop:two_cycle_tail} into the C99 kernel (\code{light\_set\_bounds} and \code{floor} row pruning) keeps Cycle-1 DP overhead to $\sim 258\text{--}431$ states/set ($1\text{--}4\,\mu\mathrm{s}$, $<3\%$ of native scoring).
+
 % =====================================================================
 \appendix
 \section{Proofs}\label{app:proofs}
@@ -655,6 +675,14 @@ Under any $\sigma\in\mathrm{Perm}(\mathcal{R})$, let $d\in S_6(x)$ fire after lo
 
 \begin{proof}[Proof of Proposition~\ref{prop:post_boundary}]
 Since $K\ge 2$, exact fungi at $c=K-2$ equal $\sum_{x\in\Active}F_{<K-1}(x) + \sum_{x\in\Active\setminus\Cclr}\tfrac{\gamma_{K-1}(x)}{9}G_{K-1}(x)$ plus $\sum_{t_d\in\Cclr}\tfrac{\gamma_{K-1}(t_d)}{9}(a_d-Q_{K-1,\mathrm{end}}(t_d))$. At $Q_{\mathrm{start}}(x)=0$, $G_{K-1}(x)=0=G_{K-1}^U(x)$; otherwise Proposition~\ref{prop:tarski_canopy}(1), $P_d$ monotonicity, and Proposition~\ref{prop:tarski_canopy}(3) ($h=0$) give the 3-way $G_{K-1}^U(x)$, while $Q_{K-1,\mathrm{end}}(t_d)\ge Q_{K-1,\mathrm{end}}^L(t_d)$ closes the cleared sum.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:two_cycle_tail}]
+Starting from the exact post-boundary state at $c=K-3$, telescoping~\eq{eq:cons_G} over $r\in\{K-2,K-1\}$ gives $G_{K-2}+G_{K-1} = Q_{K-2,\mathrm{start}}-Q_{K-1,\mathrm{end}}+\Delta Q_{\mathrm{pop},K-2}-\Delta W_{\mathrm{wall},K-2}$ ($\Cclr=\varnothing$). By monotonicity of 1-Box and Proposition~\ref{prop:conservation_y1} (\eq{eq:Wmid_u} and~\eq{eq:qpop_coupled}), the stated sum upper-bounds $F(\pi)$, so any row below $\Finc-10^{-12}$ cannot improve the incumbent.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:kirk_vs_light}]
+Subtracting $Q_{\mathrm{K}}'=Q_{\mathrm{K}}-s_d P_d$ from $Q_{\mathrm{L}}'=Q_{\mathrm{L}}(1-s_d Q_{\mathrm{L}}(t_d))$ and substituting $Q_{\mathrm{L}}(x)Q_{\mathrm{L}}(t_d)-Q_{\mathrm{K}}(x)Q_{\mathrm{K}}(t_d)=Q_{\mathrm{L}}(t_d)\Delta Q(x)+Q_{\mathrm{K}}(x)\Delta Q(t_d)$ yields the exact $\Delta Q'$ identity. For $M=2, K=1$, $d=0$ starts with $Q\equiv 1$, giving $\Delta Q=0$ and $D'_1(x)=-Q(x)Q(t_1)\delta_0(x,t_1)\le 0$ ($\delta_0\ge 0$ is the 9-draw budget exclusion), so firing $d=1$ gives $\Delta Q'(x)=s_1(x)D'_1(x)\le 0$, i.e.\ $F_{\mathrm{Kirk}}\le F_{\mathrm{Light}}$. The $1.016446$ ($5\times 5$, order $[4,2,7,3,13,18,9]$, cleared) and $1.008239$ ($5\times 5$, $[19,14,9,17,16,24]$, plain) values follow by direct evaluation, and dropping cancellation in the $\Delta Q'$ recurrence with $|D_d|\le 1/4$ gives the $(1+s_{\max})^{MK-1}$ bound.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:por}]
