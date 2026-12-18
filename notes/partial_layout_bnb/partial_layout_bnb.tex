@@ -1,0 +1,135 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{silviculture_base}
+\geometry{margin=1.40cm,top=1.15cm,bottom=1.15cm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+  {\LARGE\bfseries Partial-Layout Branch-and-Bound: Orderly Prefix Symmetry and Sound $r$-Completion Bounds}\\[0.55em]
+  {\large Technical Note \quad$\cdot$\quad Nether Silviculture Working Series}\\[0.35em]
+  {\small\color{gray} ncolyer \quad$\cdot$\quad December 2026}
+\end{center}
+\vspace{0.3em}
+\begin{abstract}
+\noindent
+Current \emph{Stemlight} Branch-and-Bound (\code{sl\_light\_set\_bounds}) deduplicates all canonical $M$-dispenser sets up front and evaluates them one full $M$-set at a time ($5\text{--}42\,\mu\mathrm{s}/\text{set}$ in C). We investigate \textbf{Partial-Layout Branch-and-Bound}: pruning an entire subtree of $\binom{N-k}{r}$ completions from a placed $k$-dispenser prefix $P$ ($r = M - k$ remaining dispensers) without enumerating them. First, we prove an exact Read/Farad\v{z}ev orderly-generation theorem showing that lex-minimality of $P$ under $G \le D_4$ (plus $\mathrm{avail}(d_1,d_k)\ge r$) is necessary for every canonical extension, with internal nodes numbering only $0.069\times\text{--}0.362\times$ of full leaves. Second, we derive a sound, $O(Nk + 25N)$ upper bound $U_{\mathrm{prefix}}(P, r)$ combining a worst-$r$ envelope, self-decayed multipliers $Q^{\mathrm{self}}$, a $W_{\mathrm{wall}}$-cancelling telescoping product, and a Lagrangian overlap cap. Measured across $K=3$ (\code{wart+pop}, $0$ violations), $U_{\mathrm{prefix}}(P, 1)$ lies within $0.16\%\text{--}3.0\%$ of the exact completion maximum and prunes $100\%$ of $r=1$ prefixes on $8\times 8, M=4$, $97.5\%$ on $6\times 6, M=4$, and $67.5\%$ on $6\times 6, M=5$ ($57.5\%$ at $r=2$ on $8\times 8, M=4$). Finally, we show why flat C-batched set bounds still win on small/sparse $M=4$ grids ($37\text{--}681\,\mathrm{ms}$ total), whereas batched frontier prefix BnB yields an estimated $5\text{--}6\times$ speedup on $8\times 8, M\ge 5$ and eliminates $O(M\cdot\text{leaves})$ memory spikes.
+\end{abstract}
+\vspace{0.7em}
+}]
+
+\section{Motivation and Architectural Question}\label{sec:pl_motivation}
+
+In \emph{Stemlight}, \code{optimise\_bnb} currently enumerates all $D_4/D_2$-canonical $M$-subsets $T\subset\Active$ ($|T|=M$, $|\Active|=N$) and evaluates each set via \code{sl\_light\_set\_bounds} in chunks of $128$. For small boards or $M=4$, this flat C loop already finishes in $37\text{--}681\,\mathrm{ms}$ on one core. However, as $M$ and $N$ grow (e.g.\ $8\times 8, M=5$ with $954{,}226$ canonical sets, or $9\times 4, M=8$ with $7{,}567{,}940$ sets and $\sim 242\,\mathrm{MB}$ of \code{int32} index storage), evaluating every full $M$-set becomes the bottleneck.
+
+A natural question is whether \emph{partial-layout} Branch-and-Bound---bounding all $\binom{N-k}{r}$ completions of a $k$-dispenser prefix $P$ ($k=M-r$) in one shot---can prune doomed subtrees early without missing any canonical optimum. Doing so requires two exact ingredients:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item A zero-miss symmetry rule on prefixes $P=(d_1<\dots<d_k)$ (Section~\ref{sec:pl_symmetry}).
+    \item A sound, $O(Nk+25N)$ bound $U_{\mathrm{prefix}}(P,r)$ that does not enumerate $\binom{N-k}{r}$ completions (Section~\ref{sec:pl_bound}).
+\end{enumerate}
+
+\section{Orderly Prefix Symmetry and Tree Sizes}\label{sec:pl_symmetry}
+
+\begin{thm}[Zero-Miss Orderly Prefix Pruning]\label{thm:orderly_prefix}
+Let $G \le D_4$ be the platform symmetry group on $\{0,\dots,N-1\}$, and let $T = P \cup R$ be an $M$-subset with $P = (d_1 < \dots < d_k)$ and $R = (d_{k+1} < \dots < d_M)$ ($\min(R) > d_k$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Lex-minimal prefix)} If $P$ is \textbf{not} lex-minimal in its $G$-orbit, then $T$ cannot be lex-minimal in its $G$-orbit.
+    \item \emph{(Orbit-floor dead-end filter)} Setting $\mathrm{lowest}[d] := \min_{\tau\in G}\tau(d)$, $P$ can extend to a canonical $M$-set only if
+    \[
+    \mathrm{avail}(d_1, d_k) := \bigl|\{d\in(d_k, N) : \mathrm{lowest}[d] \ge d_1\}\bigr| \ge M - k.
+    \]
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{(1)} Suppose $\exists\tau\in G$ with $\mathrm{sort}(\tau(P))=(b_1<\dots<b_k)<_{\mathrm{lex}}(d_1,\dots,d_k)$, and let $j\le k$ be the first index with $b_j < d_j$. Because $d_1<\dots<d_k<d_{k+1}<\dots<d_M$, $T$ has exactly $j-1$ elements $< d_j$, and its $j$-th smallest element is $d_j$. Meanwhile $\tau(P)\subseteq\tau(T)$ already contains the $j$ distinct elements $\{d_1,\dots,d_{j-1},b_j\}$ all $< d_j$. Thus the $i$-th smallest element of $\tau(T)$ is $\le d_i$ for $i<j$ and $< d_j$ if equality holds up to $j-1$, so $\mathrm{sort}(\tau(T))<_{\mathrm{lex}} T$.
+\emph{(2)} Any $d\in R$ with $\mathrm{lowest}[d]<d_1$ yields $\min(\tau(T))\le\tau(d)<d_1=\min(T)$ for the minimising $\tau\in G$.
+\end{proof}
+
+Empirically, Theorem~\ref{thm:orderly_prefix} reproduces \code{count\_canonical\_subsets} with $0$ misses across all tested grids ($5\times 5, 6\times 6, 8\times 8$), and $\mathrm{avail}(d_1,d_k)\ge M-k$ eliminates $100\%$ of depth-1 dead ends (e.g.\ grid centre $(12,)$ on $5\times 5$). Table~\ref{tab:prefix_trees} compares internal prefix counts against full canonical $M$-sets and flat \code{sl\_light\_set\_bounds} timings.
+
+\begin{table}[tbh]\centering
+\resizebox{\linewidth}{!}{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Grid, $M$ & Internal Nodes ($k<M$) & Canonical $M$-Sets & Ratio & Flat C Bound ($y{+}1$)\\ \midrule
+$5{\times}5, M{=}5$ & $1{,}944$ & $6{,}814$ & $0.285\times$ & $86.1\,\mathrm{ms}$ ($12.6\,\mu\mathrm{s}$/set)\\
+$5{\times}5, M{=}6$ & $8{,}134$ & $22{,}475$ & $0.362\times$ & $593.7\,\mathrm{ms}$ ($26.4\,\mu\mathrm{s}$/set)\\
+$6{\times}6, M{=}4$ & $1{,}007$ & $7{,}509$ & $0.134\times$ & $49.0\,\mathrm{ms}$ ($6.5\,\mu\mathrm{s}$/set)\\
+$6{\times}6, M{=}5$ & $8{,}336$ & $47{,}358$ & $0.176\times$ & $457.2\,\mathrm{ms}$ ($9.7\,\mu\mathrm{s}$/set)\\
+$8{\times}8, M{=}4$ & $5{,}546$ & $79{,}920$ & $0.069\times$ & $680.8\,\mathrm{ms}$ ($8.5\,\mu\mathrm{s}$/set)\\
+$8{\times}8, M{=}5$ & $85{,}466$ & $954{,}226$ & $0.090\times$ & $\sim 8\text{--}9.5\,\mathrm{s}$ (est.)\\
+$9{\times}4, M{=}8$ & $\sim 2.4\mathrm{M}$ & $7{,}567{,}940$ & $\sim 0.32\times$ & $\sim 321.0\,\mathrm{s}$ ($42.4\,\mu\mathrm{s}$/set)\\ \bottomrule
+\end{tabular}}
+\caption{Exact canonical prefix counts ($k=1\dots M-1$, $9\times 4, M=8$ estimated at $k=6,7$) vs.\ flat \code{sl\_light\_set\_bounds} ($1$ thread, $K=3$, \code{wart+pop}).}\label{tab:prefix_trees}
+\end{table}
+
+\section{Sound \texorpdfstring{$r$}{r}-Completion Upper Bound \texorpdfstring{$U_{\mathrm{prefix}}(P,r)$}{U\_prefix(P, r)}}\label{sec:pl_bound}
+
+Fix a prefix $P\subset\Active$ ($|P|=k=M-r$) and let $\mathcal{A}_{\mathrm{avail}}:=\Active\setminus P$. Let $\mathrm{omd}:=1-s_0$ and define for $y\in\mathcal{A}_{\mathrm{avail}}$:
+\[
+m_c^L(y\to x) := \begin{cases} \mathrm{omd}, & y=x,\\ 1 - s_y(x)\,Q_{\mathrm{start},c}^U(y), & y\neq x.\end{cases}
+\]
+
+\begin{thm}[Sound $U_{\mathrm{prefix}}(P,r)$ via Telescoping Product and Lagrangian Cap]\label{thm:u_prefix}
+Run the Light $y{+}1$ box recurrence on $P$ using, at each cycle~$c$ and cell~$x$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \emph{(Worst-$r$ envelope)} $\phi_{c,\mathrm{all}}^L(x) := \phi_{c,P}^L(x)\prod_{j=1}^r m_c^L(y_{(j)}\to x)$, taking the $r$ smallest multipliers over $y\in\mathcal{A}_{\mathrm{avail}}$, and Cycle-$1$ DP on $P$ with $q_{\min,P}[d]=\min\bigl(Q_{\mathrm{start},c}^L(t_d),\, Q_{\mathrm{start},c}^L(t_d)\phi_{c,\mathrm{all}}^L(t_d)/\mathrm{omd}\bigr)$ to obtain sound bounds $(Q_{\mathrm{start},c}^{U,\mathrm{all}}, Q_{\mathrm{start},c}^L, \phi_{c,P}^L, \phi_{c,P}^U, \sigma_c^U, G_{\le K-1}^{U,\mathrm{all}})$.
+    \item \emph{(Self-decayed multipliers for $y\in R$)} Conditioned on $y\in R$, $y$ hits itself every cycle, so $Q_{\mathrm{start},c}(y)\le Q_{\mathrm{start},c}^{\mathrm{self}}(y)$ with $Q_{\mathrm{start},0}^{\mathrm{self}}(y)=1$ and
+    \begin{multline*}
+    Q_{\mathrm{start},c+1}^{\mathrm{self}}(y) = \sigma_c^U(y)\min\!\Bigl(1,\; Q_{\mathrm{start},c}^{\mathrm{self}}(y)\,\phi_{c,P}^U(y)\,\mathrm{omd} \\
+    + \mathrm{rise}_c^U(y)\Bigr).
+    \end{multline*}
+    Replacing $Q_{\mathrm{start},c}^{U,\mathrm{all}}(y)$ by $Q_{\mathrm{start},c}^{\mathrm{self}}(y)$ inside $m_c^L(y\to x)$ defines $m_c^{L,\mathrm{self}}(y\to x)$ for $y\in R$.
+    \item \emph{(Telescoping product \& linear gain)} Using $Q_{\mathrm{start},c+1}+W_{\mathrm{wall},c}=\phi_c Q_{\mathrm{start},c}+P_{\mathrm{pop},c}$ and $W_{\mathrm{wall},c}\ge 0$, backward induction into $G_{\le K-1}=1-Q_{\mathrm{end},K-1}+P_{\mathrm{pop},<K-1}-W_{\mathrm{wall},<K-1}$ yields
+    \begin{multline*}
+    G_{\le K-1}(x) \le 1 - \prod_{c=0}^{K-1}\phi_c(x) \\
+    + \sum_{c=0}^{K-2}\Bigl(1-\prod_{j=c+1}^{K-1}\phi_j(x)\Bigr)P_{\mathrm{pop},c}(x).
+    \end{multline*}
+    Applying Weierstrass's inequality $1-\Phi_P\prod_{d\in R}M_d \le (1-\Phi_P)+\Phi_P\sum_{d\in R}(1-M_d)$ with $\phi_c(x)\ge\phi_{c,P}^L(x)\prod_{d\in R}m_c^{L,\mathrm{self}}(d\to x)$ and linearising $P_{\mathrm{pop},c}(x)\le\mathrm{rise}_{c,0}(x)+\sum_{d\in R}\delta\mathrm{rise}_c(d,x)$ gives per-cell $(\mathrm{base}_x, \mathrm{gain}_{d,x}, \mathrm{cap}_x)$ satisfying $G_{\le K-1}(x)\le \mathrm{base}_x + \min(\mathrm{cap}_x, \sum_{d\in R}\mathrm{gain}_{d,x})$.
+    \item \emph{(Lagrangian overlap cap)} For $r=1$,
+    \begin{multline*}
+    U_{\mathrm{prefix}}(P,1) = \frac{1}{9}\Bigl(\sum_{x\in\Active}\mathrm{base}_x \\
+    + \max_{d\in\mathcal{A}_{\mathrm{avail}}}\sum_{x\in\Active}\min(\mathrm{gain}_{d,x},\mathrm{cap}_x)\Bigr).
+    \end{multline*}
+    For any $r\ge 1$ and $\lambda\in[0,1]^N$, $\min(\mathrm{cap}_x,\sum_{d\in R}\mathrm{gain}_{d,x})\le(1-\lambda_x)\mathrm{cap}_x+\lambda_x\sum_{d\in R}\mathrm{gain}_{d,x}$, so
+    \begin{multline*}
+    U_{\mathrm{prefix}}(P,r) = \frac{1}{9}\Bigl(\sum_{x\in\Active}\mathrm{base}_x + \sum_{x\in\Active}(1-\lambda_x)\mathrm{cap}_x \\
+    + \max_{\substack{R\subseteq\mathcal{A}_{\mathrm{avail}}\\|R|=r}}\sum_{d\in R}\sum_{x\in\Active}\lambda_x\mathrm{gain}_{d,x}\Bigr)
+    \end{multline*}
+    is a sound upper bound for all $R$ and all firing orders, computable in $O(Nk+25N)$ ops without enumerating $\binom{N-k}{r}$ sets.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Every $R\subseteq\mathcal{A}_{\mathrm{avail}}$ ($|R|=r$) has $\prod_{d\in R}m_c^L(d\to x)\ge \prod_{j=1}^r m_c^L(y_{(j)}\to x)$, so the worst-$r$ envelope encloses all trajectories of $P\cup R$. Conditioned on $y\in R$, $y$ undergoes self-hit $\mathrm{omd}$ in every cycle, proving $Q_{\mathrm{start},c}(y)\le Q_{\mathrm{start},c}^{\mathrm{self}}(y)$. Backward induction on $Q_{\mathrm{start},c+1}(x)\le\phi_c(x)Q_{\mathrm{start},c}(x)+P_{\mathrm{pop},c}(x)$ with $Q_{\mathrm{start},0}=1$ and $\phi_j(x)\in[0,1]$ eliminates $W_{\mathrm{wall},c}(x)\ge 0$ and gives the telescoping product inequality; Weierstrass and $0\le\min(a,b)\le(1-\lambda)a+\lambda b$ ($\lambda\in[0,1]$) complete the bound.
+\end{proof}
+
+\section{Measured Prefix Pruning and Expert Verdict}\label{sec:pl_bench}
+
+Table~\ref{tab:prefix_bench} reports $U_{\mathrm{prefix}}(P,r)$ across $K=3$ (\code{wart+pop}, Light, uncleared, $0$ violations across $400$ stress prefixes and all sampled completions) against $\max_R \mathrm{set\_ub}(P\cup R)$ from \code{sl\_light\_set\_bounds}.
+
+\begin{table}[tbh]\centering
+\resizebox{\linewidth}{!}{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccr@{}}\toprule
+Board, $M$, $r$ & $U_{\mathrm{prefix}}/F^*$ & $\mathrm{set\_ub}/F^*$ & Prefix Pruned & $\mathrm{set\_ub}$ Pruned & Py $t_{\mathrm{pref}}$ vs C $t_{\mathrm{enum}}$\\ \midrule
+$5{\times}5, M{=}5, r{=}1$ & $1.0386$ & $1.0290$ & $12.5\%$ & $15.0\%$ & $6.11$ vs $0.76\,\mathrm{ms}$ ($0.1\times$)\\
+$6{\times}6, M{=}4, r{=}1$ & $0.9187$ & $0.8932$ & $\mathbf{97.5\%}$ & $100.0\%$ & $3.54$ vs $1.09\,\mathrm{ms}$ ($0.3\times$)\\
+$6{\times}6, M{=}5, r{=}1$ & $0.9750$ & $0.9585$ & $\mathbf{67.5\%}$ & $90.0\%$ & $3.05$ vs $0.69\,\mathrm{ms}$ ($0.2\times$)\\
+$8{\times}8, M{=}4, r{=}1$ & $0.8324$ & $0.8027$ & $\mathbf{100.0\%}$ & $100.0\%$ & $3.92$ vs $1.18\,\mathrm{ms}$ ($0.3\times$)\\
+$8{\times}8, M{=}4, r{=}2$ & $0.9889$ & $0.8727$ & $\mathbf{57.5\%}$ & $100.0\%$ & $5.10$ vs $25.62\,\mathrm{ms}$ ($\mathbf{5.0\times}$)\\
+$9{\times}4, M{=}8, r{=}1$ & $1.0508$ & $1.0491$ & $0.0\%$ & $3.3\%$ & $9.76$ vs $3.54\,\mathrm{ms}$ ($0.4\times$)\\
+$9{\times}4, M{=}8, r{=}3$ & $1.2205$ & $1.0747$ & $0.0\%$ & $0.0\%$ & $4.23$ vs $74.41\,\mathrm{ms}$ ($\mathbf{17.6\times}$)\\ \bottomrule
+\end{tabular}}
+\caption{Measured $U_{\mathrm{prefix}}(P,r)$ ($K=3$, \code{wart+pop}, $0$ violations; $n=40$ random prefixes per row, $n=30$ on $9\times 4, M=8$; $12$ subgradient steps on $\lambda$ for $r\ge 2$).}\label{tab:prefix_bench}
+\end{table}
+
+\noindent\textbf{Expert Recommendation (When to Implement vs.\ Skip):}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+    \item \textbf{Do NOT use for $4\times 4$, $5\times 5$ ($M\le 6$), or $M=4$ on $6\times 6\text{--}8\times 8$:} Flat \code{sl\_light\_set\_bounds} already solves the entire canonical set space in $37\text{--}681\,\mathrm{ms}$ on $1$ core, and on crowded boards ($5\times 5, M=5$ or $9\times 4, M=8$) almost every prefix still has at least one good empty cell for the last dispenser ($0\%\text{--}15\%$ pruned even by exact $\max_R \mathrm{set\_ub}$).
+    \item \textbf{DO implement as a batched C frontier for $8\times 8, M\ge 5$ and $6\times 6, M\ge 6$:} On $8\times 8, M=5$ ($954{,}226$ leaves vs.\ $79{,}920$ prefixes at $k=4$, $5{,}260$ at $k=3$), expanding canonical prefixes in $128$-wide C batches via $U_{\mathrm{prefix}}(P,r)$ cuts bound work by an estimated $\mathbf{5\text{--}6\times}$ and avoids materialising $O(M\cdot\text{leaves})$ arrays in RAM.
+\end{itemize}
+
+\end{document}
